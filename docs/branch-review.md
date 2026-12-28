@@ -1,0 +1,8 @@
+# Pre-freeze challenges on the double-fork experiment
+
+An independent AI-assisted review examined the method and tests before any new tracks were decoded. The [resulting protocol](branches.md) includes the following changes.
+
+- **B1. Grip diversity.** A fourth family combines the same grip assignments as revision at the same rate slots. This gives a fixed constitutive model a mixture of point and tangent responses. Revision must also beat the best fixed rival for each group individually.
+- **B2. Shared tracker.** A central junction chosen by graph distance provides a comparison without calibration. The distant-point score removes every eligible sensor and its neighbors. A placebo feeds the learned map residuals from a different motion. The tracker can share drift and geometry constraints across points even at long range. A measured reading has greater information than the open-loop forecast, and a physical benefit remains untested.
+- **B3. Segment order.** Renumbering vertices can preserve a chart. Reordering segments can select a different proxy. The tests explicitly produce the latter failure and assignment changes under a near tie. The study cannot independently verify grip identity, so it asks about prediction given two supplied leaf traces.
+- **B4. Time and identity.** The [synthetic exchange](../scripts/branch_check.py) compares full projected predictions against truncated ones after perturbing later anchors, the measured site and all unrelated site histories. The estimator receives no acquisition condition. Exact sliding-window fingerprints now ignore arbitrary per-frame vertex permutations. They cannot detect every common capture or adjacent motion.

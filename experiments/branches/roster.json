@@ -1,0 +1,2972 @@
+[
+  {
+    "blob": "75474c0ed23a285d835791262fc2fe544e9a8be6",
+    "chunk": 0,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-000-000",
+    "path": "datasets/branched_rope/2sec/chunk_0/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "695ed2f92182474c593eb502dbfebd25a08d7682",
+    "chunk": 0,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-000-001",
+    "path": "datasets/branched_rope/2sec/chunk_0/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "9b4a87149fba383cf2418ab4bd2f31f32f07b8fc",
+    "chunk": 0,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-000-002",
+    "path": "datasets/branched_rope/2sec/chunk_0/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "2c11f5c6f6357a744b198d1c2075116d0e01a2b6",
+    "chunk": 0,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-000-003",
+    "path": "datasets/branched_rope/2sec/chunk_0/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "67cb1b49b04ec131c0e56a009dc7f34a27fc871d",
+    "chunk": 1,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-001-000",
+    "path": "datasets/branched_rope/2sec/chunk_1/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "85a51205ae17bf87782da7cd098c21efd23b9ab3",
+    "chunk": 1,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-001-001",
+    "path": "datasets/branched_rope/2sec/chunk_1/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "6ed140775ed3586ffad220e10434cd24c11ffd8a",
+    "chunk": 1,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-001-002",
+    "path": "datasets/branched_rope/2sec/chunk_1/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "f9bea1136c411cb100f1fd116b9cfe86480e73b9",
+    "chunk": 1,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-001-003",
+    "path": "datasets/branched_rope/2sec/chunk_1/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "3ba8ea521d780abbf17cec206a27b0ad53889792",
+    "chunk": 2,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-002-000",
+    "path": "datasets/branched_rope/2sec/chunk_2/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "1851afe2b786bf5392c68766179ee363da19c6c0",
+    "chunk": 2,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-002-001",
+    "path": "datasets/branched_rope/2sec/chunk_2/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "b6cf2a7737060d3fb6fb0f1656df8c439f32e973",
+    "chunk": 2,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-002-002",
+    "path": "datasets/branched_rope/2sec/chunk_2/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "ccf66450b0d4e8cabf35a80aa9b349ac8a3562dc",
+    "chunk": 2,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-002-003",
+    "path": "datasets/branched_rope/2sec/chunk_2/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "47a2294d77e94ebc33d681cf89a3838306e0fdcf",
+    "chunk": 3,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-003-000",
+    "path": "datasets/branched_rope/2sec/chunk_3/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "d6c6bb2b709d10d5f06b552709a7e0f4ef318f66",
+    "chunk": 3,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-003-002",
+    "path": "datasets/branched_rope/2sec/chunk_3/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "8e6d7900b83c38e7ec7943bb734008ee191d480f",
+    "chunk": 3,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-003-003",
+    "path": "datasets/branched_rope/2sec/chunk_3/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "43da9a45ab2098e9e696e8d41c4e516264a85f77",
+    "chunk": 4,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-004-001",
+    "path": "datasets/branched_rope/2sec/chunk_4/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "b4099dbccefed32c232c86f2633d275ba025afb1",
+    "chunk": 4,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-004-002",
+    "path": "datasets/branched_rope/2sec/chunk_4/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "517952b997d12cbc1284612c2ce795c4bbab0491",
+    "chunk": 4,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-004-003",
+    "path": "datasets/branched_rope/2sec/chunk_4/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "3d06ac2960dda4b67ebedd93480caffe7f139816",
+    "chunk": 5,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-005-000",
+    "path": "datasets/branched_rope/2sec/chunk_5/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "b36ff18820983ed43051a35209a6603bf1f89670",
+    "chunk": 5,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-005-001",
+    "path": "datasets/branched_rope/2sec/chunk_5/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "757689ed06534dc44666fe5b8ce73fa8b7f3b508",
+    "chunk": 5,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-005-002",
+    "path": "datasets/branched_rope/2sec/chunk_5/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "9535581cd61aa4095ac5a0e980909f273eded8ca",
+    "chunk": 5,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-005-003",
+    "path": "datasets/branched_rope/2sec/chunk_5/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "b65416df45cf5f53d46b005bc976cd79b4e686ce",
+    "chunk": 6,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-006-002",
+    "path": "datasets/branched_rope/2sec/chunk_6/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "c8f293b690fa95a3a7a3e226b4b6b7008c57aa5a",
+    "chunk": 6,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-006-003",
+    "path": "datasets/branched_rope/2sec/chunk_6/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "2024585c5d84e1fca3a3be72abbd90910b714cec",
+    "chunk": 7,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-007-000",
+    "path": "datasets/branched_rope/2sec/chunk_7/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "f77a3fd75ee89e9e85c69a1eff3d2f9a7ada80aa",
+    "chunk": 7,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-007-001",
+    "path": "datasets/branched_rope/2sec/chunk_7/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "e0253c1ec274c12562edaa58e96733707eccdc95",
+    "chunk": 7,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-007-002",
+    "path": "datasets/branched_rope/2sec/chunk_7/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "85549cab2774fe62c4f7e5534a7a07ebdb022adc",
+    "chunk": 7,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-007-003",
+    "path": "datasets/branched_rope/2sec/chunk_7/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "5001ae563c1d4a14b3558874c767546520189a51",
+    "chunk": 8,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-008-001",
+    "path": "datasets/branched_rope/2sec/chunk_8/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "cd100a8cac5072c693bd9286229a9c283d8ba679",
+    "chunk": 8,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-008-002",
+    "path": "datasets/branched_rope/2sec/chunk_8/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "cd3d806849f88d2dde39fa77616db753c09cce0e",
+    "chunk": 9,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-009-000",
+    "path": "datasets/branched_rope/2sec/chunk_9/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "e09519c3f440fc19307eb0f2118c9d647c2a436c",
+    "chunk": 9,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-009-001",
+    "path": "datasets/branched_rope/2sec/chunk_9/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "802d0c283c7c73eed58626986f2f6548b9403471",
+    "chunk": 9,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-009-002",
+    "path": "datasets/branched_rope/2sec/chunk_9/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "f6b6375344a2552ab2ca184ecde6d090b25fc4a0",
+    "chunk": 9,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-009-003",
+    "path": "datasets/branched_rope/2sec/chunk_9/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "0dcf8d113cbd2152b30720e94d777a59a77e7d9a",
+    "chunk": 10,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-010-002",
+    "path": "datasets/branched_rope/2sec/chunk_10/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "0d69bb14b58e57afdf1d81e03b8db7d10207db17",
+    "chunk": 11,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-011-002",
+    "path": "datasets/branched_rope/2sec/chunk_11/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "87fdc08561ed878c3d6240b9d58ada0ac75cd009",
+    "chunk": 11,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-011-003",
+    "path": "datasets/branched_rope/2sec/chunk_11/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "b4c064e0aaa4db8029b89adaf520134a202c381e",
+    "chunk": 12,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-012-001",
+    "path": "datasets/branched_rope/2sec/chunk_12/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "64e2287655a3cf1a145b50c5260a857ed068d47a",
+    "chunk": 12,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-012-003",
+    "path": "datasets/branched_rope/2sec/chunk_12/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "bd00d4c7eb60babb7362bd3e4b828d70ec633817",
+    "chunk": 13,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-013-000",
+    "path": "datasets/branched_rope/2sec/chunk_13/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "8cc38ef1e615af9aa6838989f75c889c3b5a45a1",
+    "chunk": 13,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-013-001",
+    "path": "datasets/branched_rope/2sec/chunk_13/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "63c77cff84638fc86bee3adc342d01ac1304547f",
+    "chunk": 13,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-013-003",
+    "path": "datasets/branched_rope/2sec/chunk_13/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "adfec9aed19ea48b20feef80a1abc1d657657f1d",
+    "chunk": 14,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-014-002",
+    "path": "datasets/branched_rope/2sec/chunk_14/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "a26b1cf4b14f52da1c45a60b180e3ffbf2f5c518",
+    "chunk": 14,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-014-003",
+    "path": "datasets/branched_rope/2sec/chunk_14/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "9069e56310ada863e9b199dec7de9d8c5e005c69",
+    "chunk": 15,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-015-001",
+    "path": "datasets/branched_rope/2sec/chunk_15/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "30d4e0b756b60aadda94dadcb322e8f545809f71",
+    "chunk": 16,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-016-001",
+    "path": "datasets/branched_rope/2sec/chunk_16/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "46bd7079e5b6bc57ef1435bca36d1c0812c24340",
+    "chunk": 16,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-016-002",
+    "path": "datasets/branched_rope/2sec/chunk_16/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "585741fdbac3fc28f5293caa2b04a7a659ed171d",
+    "chunk": 16,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-016-003",
+    "path": "datasets/branched_rope/2sec/chunk_16/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "0dfe878f6abeb8787e522f190517f3935f241afd",
+    "chunk": 18,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-018-000",
+    "path": "datasets/branched_rope/2sec/chunk_18/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "87059ff14bfb5bd744265fcd2eca9b66f97488fb",
+    "chunk": 19,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-2sec-019-001",
+    "path": "datasets/branched_rope/2sec/chunk_19/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "1feca27c25c7254afb65ec0edcf2553a3d3d57f4",
+    "chunk": 0,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-000-000",
+    "path": "datasets/branched_rope/4sec/chunk_0/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "3fd81a02ac04545d5c2de3850c3381ab65aeef21",
+    "chunk": 0,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-000-001",
+    "path": "datasets/branched_rope/4sec/chunk_0/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "761bc4d69eea1c41c96bd21de66cc9625d7f9448",
+    "chunk": 0,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-000-002",
+    "path": "datasets/branched_rope/4sec/chunk_0/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "0ba2ced4d8f3c1b4bcd9c78af6569c008c60d71e",
+    "chunk": 0,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-000-003",
+    "path": "datasets/branched_rope/4sec/chunk_0/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "c8daef737ca8bfdeecea41008314fffd5d000020",
+    "chunk": 1,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-001-000",
+    "path": "datasets/branched_rope/4sec/chunk_1/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "4c0a98ac89d5fdcec97d8b0bbf4f38cdef56edfa",
+    "chunk": 1,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-001-001",
+    "path": "datasets/branched_rope/4sec/chunk_1/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "4ddaab9c974ad31c7c5016ac84515735e6a8590b",
+    "chunk": 1,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-001-002",
+    "path": "datasets/branched_rope/4sec/chunk_1/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "b1b62f533148ef3967537f54210d016e702cabfb",
+    "chunk": 1,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-001-003",
+    "path": "datasets/branched_rope/4sec/chunk_1/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e222ee607392d70d12dd54e28e81824989fe14e2",
+    "chunk": 2,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-002-000",
+    "path": "datasets/branched_rope/4sec/chunk_2/clip_0/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "dbba5592ac38cdb2aa9fb7b6c570d67fb7e04a5e",
+    "chunk": 2,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-002-002",
+    "path": "datasets/branched_rope/4sec/chunk_2/clip_2/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "7a9a19f71b9b3fdc4c73ea587f7d8f1ab1643df1",
+    "chunk": 2,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-002-003",
+    "path": "datasets/branched_rope/4sec/chunk_2/clip_3/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "6b871799e4495bca6c6ce23db2a7aef4bbbecbe2",
+    "chunk": 3,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-003-000",
+    "path": "datasets/branched_rope/4sec/chunk_3/clip_0/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "7f6e23cb182ed488c6e68f2c3c7ca81061993c5f",
+    "chunk": 3,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-003-001",
+    "path": "datasets/branched_rope/4sec/chunk_3/clip_1/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "34d5a50a7d5c23e06fc302952f41260e50440355",
+    "chunk": 3,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-003-002",
+    "path": "datasets/branched_rope/4sec/chunk_3/clip_2/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "f5a984567c028ece29b3e44a013005ba2d92e749",
+    "chunk": 3,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-003-003",
+    "path": "datasets/branched_rope/4sec/chunk_3/clip_3/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "47b1a1f1c9cec45d3ff0a150282b8a5e4d9281b6",
+    "chunk": 4,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-004-000",
+    "path": "datasets/branched_rope/4sec/chunk_4/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "0ee80594943c2194312bfdbc9684faac266c9e03",
+    "chunk": 4,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-004-001",
+    "path": "datasets/branched_rope/4sec/chunk_4/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "5fa7a23a92b1742ff876fe8f2332eeaa92821d1a",
+    "chunk": 4,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-004-002",
+    "path": "datasets/branched_rope/4sec/chunk_4/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "432e1b18f6441fc8e1d9960d69b7d768ca04bed0",
+    "chunk": 4,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-004-003",
+    "path": "datasets/branched_rope/4sec/chunk_4/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "09c3c8103e6dd5989913b27f0c8d134484e26cba",
+    "chunk": 5,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-005-000",
+    "path": "datasets/branched_rope/4sec/chunk_5/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "c59f4b5cef88193c7dd2df590a6b1e54fe822f6b",
+    "chunk": 5,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-005-001",
+    "path": "datasets/branched_rope/4sec/chunk_5/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a684c9330e26b4a82d8b8bcb2f5432db82d20683",
+    "chunk": 5,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-005-002",
+    "path": "datasets/branched_rope/4sec/chunk_5/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "772d9c9d3b3164ed04f729fe8c42e66d2b4c74e0",
+    "chunk": 6,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-006-000",
+    "path": "datasets/branched_rope/4sec/chunk_6/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "d64d752386153229dd16189cd18c8af36a3678e6",
+    "chunk": 6,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-006-001",
+    "path": "datasets/branched_rope/4sec/chunk_6/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "6ccba9394dc1777dac77e640b0d82ae32d229f4f",
+    "chunk": 6,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-006-003",
+    "path": "datasets/branched_rope/4sec/chunk_6/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "9001f3c04a06c4bb2da7c6f8eeaa5eeab287744c",
+    "chunk": 7,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-007-000",
+    "path": "datasets/branched_rope/4sec/chunk_7/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "43703ff7ec5c16e8551f5ca4e705bde12f5e2ae4",
+    "chunk": 7,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-007-001",
+    "path": "datasets/branched_rope/4sec/chunk_7/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e6bd018e0e25d65008fe1cc99b38bf64bb230234",
+    "chunk": 7,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-007-002",
+    "path": "datasets/branched_rope/4sec/chunk_7/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "ad3afe1297e0f125e354356767b31e67f9a2dbd2",
+    "chunk": 7,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-007-003",
+    "path": "datasets/branched_rope/4sec/chunk_7/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "4001e573b7cbec77c7d6b31e3e18ec30be38be10",
+    "chunk": 8,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-008-000",
+    "path": "datasets/branched_rope/4sec/chunk_8/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "dc49ee9fa760b8caff7342614893f56e9b5aeb4e",
+    "chunk": 8,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-008-002",
+    "path": "datasets/branched_rope/4sec/chunk_8/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "0265be0110edfa057bd3138b983ab0d09928ee49",
+    "chunk": 8,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-008-003",
+    "path": "datasets/branched_rope/4sec/chunk_8/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "ab2fcc2b1c04ab283ceba7ed14728d5d826ee8d5",
+    "chunk": 9,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-009-000",
+    "path": "datasets/branched_rope/4sec/chunk_9/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "6753d9d7a926c1822c7b24f07cbf6a5c974da087",
+    "chunk": 9,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-009-001",
+    "path": "datasets/branched_rope/4sec/chunk_9/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "622557c1f05dfea6e59b65283e42b27b811e480f",
+    "chunk": 9,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-009-002",
+    "path": "datasets/branched_rope/4sec/chunk_9/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "de26ea7d8484bd335c082f54487b2f14dc5e267c",
+    "chunk": 10,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-010-000",
+    "path": "datasets/branched_rope/4sec/chunk_10/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "62fb4862f7413ecc6ada8a247a476e4f542d2232",
+    "chunk": 10,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-010-001",
+    "path": "datasets/branched_rope/4sec/chunk_10/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "eed1a6f794f6fb928ff7b4e2bd58d096bfea5ac3",
+    "chunk": 10,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-010-002",
+    "path": "datasets/branched_rope/4sec/chunk_10/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "05551b62fa3425bb3c7d52dcba88d391c906bdba",
+    "chunk": 10,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-010-003",
+    "path": "datasets/branched_rope/4sec/chunk_10/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "6d657d38cccf01f991c912e689b7990038cdf097",
+    "chunk": 11,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-011-000",
+    "path": "datasets/branched_rope/4sec/chunk_11/clip_0/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "dbf10ef7418143e76b9f8bb66385da319d374f3b",
+    "chunk": 11,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-011-001",
+    "path": "datasets/branched_rope/4sec/chunk_11/clip_1/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "7f13ffa587867b64a22cf3ba3e6de1ad82c518d9",
+    "chunk": 11,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-011-002",
+    "path": "datasets/branched_rope/4sec/chunk_11/clip_2/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e494a79863a79a331b30a2c12b9e88759406fe5b",
+    "chunk": 11,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-011-003",
+    "path": "datasets/branched_rope/4sec/chunk_11/clip_3/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "1c1ac54068baf9095a83f28df2c099cb20f554b1",
+    "chunk": 12,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-012-000",
+    "path": "datasets/branched_rope/4sec/chunk_12/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "916bacb83d1ab5b5889af13e727fb52f2f13069d",
+    "chunk": 12,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-012-001",
+    "path": "datasets/branched_rope/4sec/chunk_12/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "0541c8b9b504ec4fe79b2f5e3ed40ebf94dfd8a7",
+    "chunk": 13,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-013-000",
+    "path": "datasets/branched_rope/4sec/chunk_13/clip_0/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "08f436a7d694902633d14e0e62aa2268b6cee328",
+    "chunk": 13,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-013-001",
+    "path": "datasets/branched_rope/4sec/chunk_13/clip_1/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "71de7161b4dee89e5e5063977ca872802741f754",
+    "chunk": 13,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-013-002",
+    "path": "datasets/branched_rope/4sec/chunk_13/clip_2/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "95256aef1fa282c829cd667cd3459eda54fb433f",
+    "chunk": 13,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-013-003",
+    "path": "datasets/branched_rope/4sec/chunk_13/clip_3/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "fe662e6b02ad813a1452f09f7e8543dcd4c433ae",
+    "chunk": 14,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-014-000",
+    "path": "datasets/branched_rope/4sec/chunk_14/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "4abbe79db785727c08e285b52c0cb4418b79ae9b",
+    "chunk": 14,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-014-002",
+    "path": "datasets/branched_rope/4sec/chunk_14/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "0372edd20a9d4c58679bccf644d6b103240a8e36",
+    "chunk": 14,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-014-003",
+    "path": "datasets/branched_rope/4sec/chunk_14/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a1fb07c707153ed5bd33d0be28e761d0ec363576",
+    "chunk": 15,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-015-000",
+    "path": "datasets/branched_rope/4sec/chunk_15/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "c3af0a62c6423d0fe6d861e656f326f0d542c2da",
+    "chunk": 15,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-015-001",
+    "path": "datasets/branched_rope/4sec/chunk_15/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "f75aac79e3dd897c10143af39012cea4cd4703b7",
+    "chunk": 15,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-015-002",
+    "path": "datasets/branched_rope/4sec/chunk_15/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e3f62baf3fa87c0f760832af46b94dabce7b9e8f",
+    "chunk": 15,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-015-003",
+    "path": "datasets/branched_rope/4sec/chunk_15/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "35ed2b964dca00df35471b464a2698a45e03258e",
+    "chunk": 16,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-016-000",
+    "path": "datasets/branched_rope/4sec/chunk_16/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "883dfd35b15be0703ce607a09e2c9b490bbc4aa2",
+    "chunk": 16,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-016-002",
+    "path": "datasets/branched_rope/4sec/chunk_16/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "f9f9f1180797197cf90a40e1af8277ddcee31d8d",
+    "chunk": 16,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-016-003",
+    "path": "datasets/branched_rope/4sec/chunk_16/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "94a1e68b9c500f4971d97e202d847f6c607436a3",
+    "chunk": 17,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-017-001",
+    "path": "datasets/branched_rope/4sec/chunk_17/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "c7ca4b7d768a2efcf0cc0f0d5f26270f1ad8ddbc",
+    "chunk": 17,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-017-002",
+    "path": "datasets/branched_rope/4sec/chunk_17/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "1fae2c7a43b7bc2d9324315920f9e2ad3c85991a",
+    "chunk": 17,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-017-003",
+    "path": "datasets/branched_rope/4sec/chunk_17/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e8d75cfc4eee64ff1ab217314f8f27b32c48b372",
+    "chunk": 18,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-018-000",
+    "path": "datasets/branched_rope/4sec/chunk_18/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "d50eaf05caee5683115056b328ef3369c93d0789",
+    "chunk": 18,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-018-001",
+    "path": "datasets/branched_rope/4sec/chunk_18/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "13c4d847ae4d8af4e1a897038dce80d367e7d32b",
+    "chunk": 19,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-019-000",
+    "path": "datasets/branched_rope/4sec/chunk_19/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "72f6ce02b24e333b503c3312dc6e01837b9734df",
+    "chunk": 19,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-019-001",
+    "path": "datasets/branched_rope/4sec/chunk_19/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "b571b245ee394380d5a6fb758d45a52cdb71be02",
+    "chunk": 19,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-019-003",
+    "path": "datasets/branched_rope/4sec/chunk_19/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "810b34054658f1e7bbcd6e99317bc80e0b7c88f2",
+    "chunk": 20,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-020-001",
+    "path": "datasets/branched_rope/4sec/chunk_20/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "59f635d041b1165f1341bd289386c6f924c2ebca",
+    "chunk": 20,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-020-003",
+    "path": "datasets/branched_rope/4sec/chunk_20/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "b45f905b9356b92ce633bf88ab1d4fa04f1dd378",
+    "chunk": 21,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-021-000",
+    "path": "datasets/branched_rope/4sec/chunk_21/clip_0/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "f3cbd169eabba8e085fb54ecea73857d7c97d893",
+    "chunk": 21,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-021-001",
+    "path": "datasets/branched_rope/4sec/chunk_21/clip_1/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "b66c93d93be07d0901d5031bd95266efff846ca7",
+    "chunk": 21,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-021-002",
+    "path": "datasets/branched_rope/4sec/chunk_21/clip_2/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "802616903327ae97ff99c908d86f88bb7159b2e0",
+    "chunk": 21,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-021-003",
+    "path": "datasets/branched_rope/4sec/chunk_21/clip_3/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e7fac90e14161431e61ceaafbf86ab3ddf5df1d3",
+    "chunk": 23,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-023-000",
+    "path": "datasets/branched_rope/4sec/chunk_23/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "9a7bbab97b4c4efcbcf245fb4d7988b340a11c8d",
+    "chunk": 23,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-023-001",
+    "path": "datasets/branched_rope/4sec/chunk_23/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "feae0f6b21c10df7fcc0ea30ee71952198047288",
+    "chunk": 23,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-023-002",
+    "path": "datasets/branched_rope/4sec/chunk_23/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "0cd790251d21840b2890982d056845a3bea21b5e",
+    "chunk": 23,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-023-003",
+    "path": "datasets/branched_rope/4sec/chunk_23/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "46f4d2dd45715e0982be3e29686c0985cb2dc60a",
+    "chunk": 24,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-024-000",
+    "path": "datasets/branched_rope/4sec/chunk_24/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "3bb995156ac6f77f946e6b247648e95f42e80ac4",
+    "chunk": 24,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-024-002",
+    "path": "datasets/branched_rope/4sec/chunk_24/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "ac618c8192e27ed62b2def87a1e67a79dabe66ab",
+    "chunk": 24,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-024-003",
+    "path": "datasets/branched_rope/4sec/chunk_24/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "337ed82aeaf24a57749c1467ae05bb5d95dfd38f",
+    "chunk": 25,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-025-002",
+    "path": "datasets/branched_rope/4sec/chunk_25/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "178c27c8ca4429fec21459b3f68015d197765ea9",
+    "chunk": 25,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-025-003",
+    "path": "datasets/branched_rope/4sec/chunk_25/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "9180f9bb60c65c9febb143420a46d4f6f9093be7",
+    "chunk": 26,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-026-000",
+    "path": "datasets/branched_rope/4sec/chunk_26/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "836e6115bc84da60ef7987ba866c52c801601d3b",
+    "chunk": 26,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-026-001",
+    "path": "datasets/branched_rope/4sec/chunk_26/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e1d65c6704ccf2a4179bdc0217953af6f6f5c425",
+    "chunk": 26,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-026-002",
+    "path": "datasets/branched_rope/4sec/chunk_26/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "4815762b9c3cc8489c1b333bcf3ee02e6cbc4ff3",
+    "chunk": 27,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-027-000",
+    "path": "datasets/branched_rope/4sec/chunk_27/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "8b91f1180d01581a4114db5a2aeb2e76c7de6254",
+    "chunk": 27,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-027-001",
+    "path": "datasets/branched_rope/4sec/chunk_27/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "138773a384761f530910a9c7883fd1ff99afbdf2",
+    "chunk": 27,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-027-002",
+    "path": "datasets/branched_rope/4sec/chunk_27/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "6a9c380dd4d3b28927c6afe28c001a0a3420c715",
+    "chunk": 27,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-027-003",
+    "path": "datasets/branched_rope/4sec/chunk_27/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "5c00b548ae4439082d33cfec13b635b07298c38b",
+    "chunk": 28,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-028-000",
+    "path": "datasets/branched_rope/4sec/chunk_28/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "23bd1afc71bc91149700c848dc40923378b189fa",
+    "chunk": 28,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-028-002",
+    "path": "datasets/branched_rope/4sec/chunk_28/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "85caa2bc90d70c7f6622390a5f0baf08f342d83f",
+    "chunk": 28,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-028-003",
+    "path": "datasets/branched_rope/4sec/chunk_28/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "0a1641f8bc350021705fa615478eb3f0671a200f",
+    "chunk": 29,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-029-000",
+    "path": "datasets/branched_rope/4sec/chunk_29/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "672bf9ae4596d2a3e2d34a5d7b919d6ba5bd5672",
+    "chunk": 29,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-029-001",
+    "path": "datasets/branched_rope/4sec/chunk_29/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "c6b32a059dd49b4cc423723d35b0a6a88a4ea3eb",
+    "chunk": 29,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-029-002",
+    "path": "datasets/branched_rope/4sec/chunk_29/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "0887a58b0b85293b16f220213ac5b7050adf1ead",
+    "chunk": 29,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-029-003",
+    "path": "datasets/branched_rope/4sec/chunk_29/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "d8fdea0d57494c4987992a000fa137dfbecd3e0b",
+    "chunk": 30,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-030-000",
+    "path": "datasets/branched_rope/4sec/chunk_30/clip_0/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "bba079bba4066e99a976b8a80c0fc830824c4c4c",
+    "chunk": 30,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-030-001",
+    "path": "datasets/branched_rope/4sec/chunk_30/clip_1/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "835164cccec7d0cc2e4a9ae3593df6072be01176",
+    "chunk": 30,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-030-002",
+    "path": "datasets/branched_rope/4sec/chunk_30/clip_2/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "811c15585a8817770c0c293bd074330b07ccba03",
+    "chunk": 30,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-030-003",
+    "path": "datasets/branched_rope/4sec/chunk_30/clip_3/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "ed01650981d27ec4019e95949888f129e6269d71",
+    "chunk": 32,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-032-000",
+    "path": "datasets/branched_rope/4sec/chunk_32/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "6c9944f3125161fea2e8326ecd04d0a3da4602e9",
+    "chunk": 32,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-032-001",
+    "path": "datasets/branched_rope/4sec/chunk_32/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "797fd72abe4a8f7d5ba678cf1d837cf2a516f4c0",
+    "chunk": 32,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-032-002",
+    "path": "datasets/branched_rope/4sec/chunk_32/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "c3a200f0fc79408d4bf9d7d67ca244d7d59a7bbd",
+    "chunk": 32,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-032-003",
+    "path": "datasets/branched_rope/4sec/chunk_32/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "d2c87c08605fe89471ee31bc0bbbe09f694bf413",
+    "chunk": 33,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-033-000",
+    "path": "datasets/branched_rope/4sec/chunk_33/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "17c7109ebc09efc8d3b1404e86eda7f1dceb3c1d",
+    "chunk": 33,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-033-002",
+    "path": "datasets/branched_rope/4sec/chunk_33/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "5ffccd976775986f1660165c947cb5a7dfb71a42",
+    "chunk": 33,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-033-003",
+    "path": "datasets/branched_rope/4sec/chunk_33/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "b62f512e8260bc7a5b5c55f2a8afe66412623e32",
+    "chunk": 34,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-034-000",
+    "path": "datasets/branched_rope/4sec/chunk_34/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "68eb817a12384ca524a1a88e632d1f551ed854d1",
+    "chunk": 34,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-034-002",
+    "path": "datasets/branched_rope/4sec/chunk_34/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "72f0cbc9685c4eb001c4c1c4061f2537f381ea88",
+    "chunk": 34,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-034-003",
+    "path": "datasets/branched_rope/4sec/chunk_34/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "67d8227ce965e4d96b1f23e7b1bf60ec8b5335df",
+    "chunk": 35,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-035-001",
+    "path": "datasets/branched_rope/4sec/chunk_35/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "7403970b22af49565cdf547bd3531047f685a80f",
+    "chunk": 35,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-035-002",
+    "path": "datasets/branched_rope/4sec/chunk_35/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "7cae0c073aa5cadc41f47e096351030ecc3211ec",
+    "chunk": 36,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-036-000",
+    "path": "datasets/branched_rope/4sec/chunk_36/clip_0/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "871e0d908eff0c46f129c1d26b006590b348f5b1",
+    "chunk": 36,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-036-002",
+    "path": "datasets/branched_rope/4sec/chunk_36/clip_2/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a5e05995185312b31070d1d640f4943e8df9aaa8",
+    "chunk": 36,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-036-003",
+    "path": "datasets/branched_rope/4sec/chunk_36/clip_3/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "ea7396456621a6ccf20c4d97a25b7e68e2971c27",
+    "chunk": 37,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-037-000",
+    "path": "datasets/branched_rope/4sec/chunk_37/clip_0/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "1b96d3089c71a0eed491bda10dc626f1ec09f955",
+    "chunk": 38,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-038-000",
+    "path": "datasets/branched_rope/4sec/chunk_38/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "1149f4a8339b29c06fdab813633e75bfe4919b2a",
+    "chunk": 38,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-038-001",
+    "path": "datasets/branched_rope/4sec/chunk_38/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a36b4efdc466f7c9039e00d8f9575167ea3d4d84",
+    "chunk": 38,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-038-002",
+    "path": "datasets/branched_rope/4sec/chunk_38/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "934cefe1c6cd2865af2f837b3b77e38dbbd79d1a",
+    "chunk": 38,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-038-003",
+    "path": "datasets/branched_rope/4sec/chunk_38/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "6dd70947701321c1e95d9f6b869a057344a78e14",
+    "chunk": 39,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-039-001",
+    "path": "datasets/branched_rope/4sec/chunk_39/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "fbe4df29d69fb229a699e83da95443068d1ff3ba",
+    "chunk": 40,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-040-003",
+    "path": "datasets/branched_rope/4sec/chunk_40/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "436077bb4616ef34bfe166459aafef1abf8b2928",
+    "chunk": 44,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-044-000",
+    "path": "datasets/branched_rope/4sec/chunk_44/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "1a74128dddce529e07e75ef16413bbe9e952a493",
+    "chunk": 44,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-044-002",
+    "path": "datasets/branched_rope/4sec/chunk_44/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "537e1fe06adcb6633565f3be451feb359f0e8287",
+    "chunk": 44,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-044-003",
+    "path": "datasets/branched_rope/4sec/chunk_44/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a1c68bc660fbe571c1fcf452cb5ebdf88c3efce7",
+    "chunk": 45,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-4sec-045-002",
+    "path": "datasets/branched_rope/4sec/chunk_45/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "b9fa2f4dd26751d750be9a202a4b2e358681d99c",
+    "chunk": 0,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-000-001",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_0/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "f71b44411856f592e278ee85008ba0a9f0d6da7e",
+    "chunk": 17,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-017-000",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_17/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "50d546242f840b09bfa8132c2a69d96bfb2f7747",
+    "chunk": 17,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-017-001",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_17/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "0b0a170195a5beaeaacc99f4e1952bbabc6b5e30",
+    "chunk": 17,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-017-002",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_17/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "5bd367ef15f71c9d2055c0fbf5f481ad746ea3aa",
+    "chunk": 17,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-017-003",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_17/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "29246c537d5dfe381d72d4d589f1f3883b37391a",
+    "chunk": 18,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-018-000",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_18/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "c4289868228a0dd669c93e40a4c78fbf97072f91",
+    "chunk": 18,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-018-001",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_18/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "e7110b0e57f7051b27bf03e0e352c1c48bdba8aa",
+    "chunk": 18,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-018-003",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_18/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "a49ebb2cd50c3cbcd4132f7bc63ef09add91e0f2",
+    "chunk": 20,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-020-001",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_20/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "dfda63b7e4c7724a57364429d3b60b33170dd42e",
+    "chunk": 20,
+    "clip": 3,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-020-003",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_20/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "1158bf510ac8f6362400c3f305c6f1657bc3ba95",
+    "chunk": 21,
+    "clip": 0,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-021-000",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_21/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "a3fbcacb733a0f62976ba2861767a56cf80e6f09",
+    "chunk": 21,
+    "clip": 1,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-021-001",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_21/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "dd9ab0e45188de55bcf6d3ae78d8deef2e02f140",
+    "chunk": 21,
+    "clip": 2,
+    "group": "branched_rope",
+    "key": "branched_rope-bdlo_contact-021-002",
+    "path": "datasets/branched_rope/bdlo_contact/chunk_21/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "bdlo_contact"
+  },
+  {
+    "blob": "abb8cfd7bd2ddfe5a62fd1761bb819613ea4f76f",
+    "chunk": 0,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-000-000",
+    "path": "datasets/branched_wire/2sec/chunk_0/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "7e7868c72f7797eabe539e646f3a8f6762b126d1",
+    "chunk": 0,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-000-002",
+    "path": "datasets/branched_wire/2sec/chunk_0/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "0fe8eb9c495addb831e64d680a2fb8a78fefd4f9",
+    "chunk": 0,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-000-003",
+    "path": "datasets/branched_wire/2sec/chunk_0/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "19fe878ed16df2b92c3eb0b2b1e9471ee8277269",
+    "chunk": 1,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-001-000",
+    "path": "datasets/branched_wire/2sec/chunk_1/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "afdcb4112919670485cb4575966279c9a0258387",
+    "chunk": 1,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-001-001",
+    "path": "datasets/branched_wire/2sec/chunk_1/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "a9c19da2abda7f49f76c609cd57e6730ab349dc5",
+    "chunk": 1,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-001-002",
+    "path": "datasets/branched_wire/2sec/chunk_1/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "a14f790d8a71908eed10dd530d3f26527233c452",
+    "chunk": 1,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-001-003",
+    "path": "datasets/branched_wire/2sec/chunk_1/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "e166e7df42d71728ce132e836471ed16d5fbd47d",
+    "chunk": 2,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-002-000",
+    "path": "datasets/branched_wire/2sec/chunk_2/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "d51f735353de353072476a36471f54f18d52cd72",
+    "chunk": 3,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-003-000",
+    "path": "datasets/branched_wire/2sec/chunk_3/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "2360042f8dbe3e99cff00e577a03ac90157151fc",
+    "chunk": 3,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-003-002",
+    "path": "datasets/branched_wire/2sec/chunk_3/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "0db434a6c4928ccc42055aef57a32a4fc1e68810",
+    "chunk": 3,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-003-003",
+    "path": "datasets/branched_wire/2sec/chunk_3/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "1e68c5e4006bf249fefa4f9c51f7588cbeb323dd",
+    "chunk": 4,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-004-001",
+    "path": "datasets/branched_wire/2sec/chunk_4/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "7f05201576b351596c3a817971ece43cb41bdb46",
+    "chunk": 5,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-005-000",
+    "path": "datasets/branched_wire/2sec/chunk_5/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "666420cc37a181453909f4accd5ab6c6897f8c29",
+    "chunk": 5,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-005-001",
+    "path": "datasets/branched_wire/2sec/chunk_5/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "558aab880da62f97a18944f771a8577965bb9dbf",
+    "chunk": 5,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-005-003",
+    "path": "datasets/branched_wire/2sec/chunk_5/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "3c7f47a4c36e612e9c865618699d277ac9cb101b",
+    "chunk": 6,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-006-000",
+    "path": "datasets/branched_wire/2sec/chunk_6/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "5f2f19e45b155ec27efe00613a34c73d5d9fb971",
+    "chunk": 6,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-006-002",
+    "path": "datasets/branched_wire/2sec/chunk_6/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "917ed301182791534dce482ad6dab4ebbbf4434d",
+    "chunk": 7,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-007-000",
+    "path": "datasets/branched_wire/2sec/chunk_7/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "cbcdaacffcf145700d93bf518e52a29a532af048",
+    "chunk": 7,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-007-001",
+    "path": "datasets/branched_wire/2sec/chunk_7/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "439fc8f5fa35f60dc461b42e6a713401985a54ae",
+    "chunk": 7,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-007-003",
+    "path": "datasets/branched_wire/2sec/chunk_7/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "994ab83af4bcefe69a720a3ea6e62ecfac0c8768",
+    "chunk": 9,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-009-000",
+    "path": "datasets/branched_wire/2sec/chunk_9/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "0a53dd8c9d4be1150b1548591688f28decc34640",
+    "chunk": 9,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-009-001",
+    "path": "datasets/branched_wire/2sec/chunk_9/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "634990d4762c110661ae6f89a1dd7ee526a936f1",
+    "chunk": 9,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-009-003",
+    "path": "datasets/branched_wire/2sec/chunk_9/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "758a93a646f5e7a7ca4a8f782cfc6e2fd67706e3",
+    "chunk": 10,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-010-001",
+    "path": "datasets/branched_wire/2sec/chunk_10/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "9c8e2bd4f49ba1574911a72ae3cc94281360d55f",
+    "chunk": 10,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-010-003",
+    "path": "datasets/branched_wire/2sec/chunk_10/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "26f26b247b614c6447150fabb181b209bbd68d4a",
+    "chunk": 11,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-011-000",
+    "path": "datasets/branched_wire/2sec/chunk_11/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "ea0901354bb5cba6c2ff65a45b08a9595ddad475",
+    "chunk": 11,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-011-002",
+    "path": "datasets/branched_wire/2sec/chunk_11/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "69ebc6063cf19216f5c352a9bdf69954c4a0f240",
+    "chunk": 11,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-011-003",
+    "path": "datasets/branched_wire/2sec/chunk_11/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "06cd0d1a5b05a8f4e75133c95b6e65be84108c22",
+    "chunk": 12,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-012-001",
+    "path": "datasets/branched_wire/2sec/chunk_12/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "36c3f2fbe51e8e28a7098ca78869aa75d92e5ea9",
+    "chunk": 13,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-013-002",
+    "path": "datasets/branched_wire/2sec/chunk_13/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "abeedfeda97cea6eb305f97b243c7f9900cee7d5",
+    "chunk": 13,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-013-003",
+    "path": "datasets/branched_wire/2sec/chunk_13/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "6a761d4a0d1472f9a1394f35c465b0d6e8641e8c",
+    "chunk": 14,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-014-002",
+    "path": "datasets/branched_wire/2sec/chunk_14/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "79f2fe33efaac5895f68158563dc172f9b0fff7d",
+    "chunk": 16,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-016-000",
+    "path": "datasets/branched_wire/2sec/chunk_16/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "4d7355c4f28e50acc565bfad30f4322e55c8d1aa",
+    "chunk": 16,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-016-002",
+    "path": "datasets/branched_wire/2sec/chunk_16/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "9b7b6c873ebec0fb1d4546ff841b97edc0e291e9",
+    "chunk": 17,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-017-003",
+    "path": "datasets/branched_wire/2sec/chunk_17/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "e5b0f6d4598c8743034b8e3cca782e8f894da6b9",
+    "chunk": 18,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-018-001",
+    "path": "datasets/branched_wire/2sec/chunk_18/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "fa61a7432ce0ea4f7af676b429f05e3e5bdf63e7",
+    "chunk": 18,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-018-002",
+    "path": "datasets/branched_wire/2sec/chunk_18/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "e260f858ec11c9ee04bb4551ed24f71fc48b81f0",
+    "chunk": 19,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-019-000",
+    "path": "datasets/branched_wire/2sec/chunk_19/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "c3963f7a089bf5aed5a718cef6865d43502c930d",
+    "chunk": 19,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-019-001",
+    "path": "datasets/branched_wire/2sec/chunk_19/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "392943451a829a194dad7a9b4a1776dc801d9b30",
+    "chunk": 19,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-2sec-019-003",
+    "path": "datasets/branched_wire/2sec/chunk_19/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "2sec"
+  },
+  {
+    "blob": "27b0d6667db9e06dde1248e732d6025bea98453b",
+    "chunk": 0,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-000-002",
+    "path": "datasets/branched_wire/4sec/chunk_0/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "b94359030aa03f688928940d133d612f1c4b102c",
+    "chunk": 1,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-001-000",
+    "path": "datasets/branched_wire/4sec/chunk_1/clip_0/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e53b626a3b8844cba26ba2d77546c682821089c0",
+    "chunk": 1,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-001-002",
+    "path": "datasets/branched_wire/4sec/chunk_1/clip_2/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "f11d5a8450409dbf93bcdf46e52662facf0de1d0",
+    "chunk": 1,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-001-003",
+    "path": "datasets/branched_wire/4sec/chunk_1/clip_3/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "290ba1440b8011861f9ac2a608e222ced3c95ba6",
+    "chunk": 2,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-002-002",
+    "path": "datasets/branched_wire/4sec/chunk_2/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "9c6816a511d0e257cf63a1e9b9683171899d6107",
+    "chunk": 3,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-003-002",
+    "path": "datasets/branched_wire/4sec/chunk_3/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "53ddb6b9540857437b3e53a2f4a62db13e2975d1",
+    "chunk": 4,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-004-000",
+    "path": "datasets/branched_wire/4sec/chunk_4/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "ba4f0b73de4f4bc1511512d7a319e4e9ecdbce29",
+    "chunk": 4,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-004-001",
+    "path": "datasets/branched_wire/4sec/chunk_4/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "00e42e30b195b7d8398ab6611ae19e545303cd43",
+    "chunk": 4,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-004-002",
+    "path": "datasets/branched_wire/4sec/chunk_4/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a9e63e6b971bdce2cc8b1bf571087c70777f063a",
+    "chunk": 5,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-005-000",
+    "path": "datasets/branched_wire/4sec/chunk_5/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e1fee5cbfe77997fffd99c7e9a925a28ef1a4ca4",
+    "chunk": 5,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-005-003",
+    "path": "datasets/branched_wire/4sec/chunk_5/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "c461bc56ac9d7aa0fc107dd3d70a1a4b2508ab61",
+    "chunk": 6,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-006-000",
+    "path": "datasets/branched_wire/4sec/chunk_6/clip_0/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "9b5b577ded63835b45a08087f74e4b9fa70db445",
+    "chunk": 6,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-006-003",
+    "path": "datasets/branched_wire/4sec/chunk_6/clip_3/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "815c0931484135d1d3835b953fdde1d5a32293cd",
+    "chunk": 7,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-007-000",
+    "path": "datasets/branched_wire/4sec/chunk_7/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "fe4a32e0a1c0c1dc0e33975ec38921f80bd177ef",
+    "chunk": 7,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-007-001",
+    "path": "datasets/branched_wire/4sec/chunk_7/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "3290b6a59076ad1701ee5a8d206b999dcb3b529c",
+    "chunk": 7,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-007-002",
+    "path": "datasets/branched_wire/4sec/chunk_7/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "9819887a0a64e469274a9aafe7345a43e770ad15",
+    "chunk": 7,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-007-003",
+    "path": "datasets/branched_wire/4sec/chunk_7/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "62dcaca13de70b52391e2b511cb5fab5b50db519",
+    "chunk": 8,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-008-000",
+    "path": "datasets/branched_wire/4sec/chunk_8/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "85154c4c37cf0bfbb80c63bf723522d548ccabe1",
+    "chunk": 8,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-008-002",
+    "path": "datasets/branched_wire/4sec/chunk_8/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "bac358c416dfcbf441b65728a73a4c6405d645f6",
+    "chunk": 8,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-008-003",
+    "path": "datasets/branched_wire/4sec/chunk_8/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "fa7b14a69a620f223284ab9162445c02c9c4843d",
+    "chunk": 10,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-010-001",
+    "path": "datasets/branched_wire/4sec/chunk_10/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "d5f9b84025834e41bfc269422588db920d4ae3dd",
+    "chunk": 10,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-010-002",
+    "path": "datasets/branched_wire/4sec/chunk_10/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "16e25bf01cf748ad5b67c0008db02a2be8b8a47c",
+    "chunk": 10,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-010-003",
+    "path": "datasets/branched_wire/4sec/chunk_10/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "4be42bc72ec54c3494761f204fe7e653551255cf",
+    "chunk": 13,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-013-002",
+    "path": "datasets/branched_wire/4sec/chunk_13/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "61052b5b1887b49ed39e736c4f64bf8b5f11f978",
+    "chunk": 13,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-013-003",
+    "path": "datasets/branched_wire/4sec/chunk_13/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "f9f238e68896b3534209aedf7c58c3936b6f47ec",
+    "chunk": 15,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-015-001",
+    "path": "datasets/branched_wire/4sec/chunk_15/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "5c6c1bd29d2f21fdf1b5920f47cc3ab1f6d145be",
+    "chunk": 15,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-015-003",
+    "path": "datasets/branched_wire/4sec/chunk_15/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "3df64708c1cafe324abda9207555ec6418d270c3",
+    "chunk": 18,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-018-001",
+    "path": "datasets/branched_wire/4sec/chunk_18/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "1f4fa320bc94322c768df827364ab9b7deae28e4",
+    "chunk": 18,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-018-003",
+    "path": "datasets/branched_wire/4sec/chunk_18/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "fc6b6c5a6ae95e3d0bf31e71ad2b288259530726",
+    "chunk": 19,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-019-001",
+    "path": "datasets/branched_wire/4sec/chunk_19/clip_1/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "1c0ad8fff95288993ab63b807db538549c6a5cef",
+    "chunk": 19,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-019-003",
+    "path": "datasets/branched_wire/4sec/chunk_19/clip_3/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e84847cb41f59597a339ffa0c49d5fd516ddb60b",
+    "chunk": 20,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-020-001",
+    "path": "datasets/branched_wire/4sec/chunk_20/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "82f37223bd758d047db7712b77d7331a45199da7",
+    "chunk": 20,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-020-002",
+    "path": "datasets/branched_wire/4sec/chunk_20/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "04dffc978d874eea6d0877a7695af97f8afcb4b2",
+    "chunk": 22,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-022-000",
+    "path": "datasets/branched_wire/4sec/chunk_22/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "4120a76c9ee611edc74726d30c2d4a7c9cfc779e",
+    "chunk": 22,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-022-001",
+    "path": "datasets/branched_wire/4sec/chunk_22/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "1c93728043b678db1961fcd7fc6b42a5dd76f7ca",
+    "chunk": 22,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-022-002",
+    "path": "datasets/branched_wire/4sec/chunk_22/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "aa86f50a6e2aad43813ac2c00f093b93b290c148",
+    "chunk": 22,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-022-003",
+    "path": "datasets/branched_wire/4sec/chunk_22/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "893837de353af75c475a6146f7c54cfe8cb32aa6",
+    "chunk": 23,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-023-000",
+    "path": "datasets/branched_wire/4sec/chunk_23/clip_0/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "155c1ead0fc0dedec9bbb6e2ba8b510877eedd8d",
+    "chunk": 23,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-023-001",
+    "path": "datasets/branched_wire/4sec/chunk_23/clip_1/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "bcdf992baf1a2a003a5b192752e860db3d98f97a",
+    "chunk": 23,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-023-002",
+    "path": "datasets/branched_wire/4sec/chunk_23/clip_2/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "0a9ec13874afed9495f81aff31297f9128013aa8",
+    "chunk": 23,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-023-003",
+    "path": "datasets/branched_wire/4sec/chunk_23/clip_3/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "eda17d5149addae1505c54adc9c9bff1669311a8",
+    "chunk": 24,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-024-000",
+    "path": "datasets/branched_wire/4sec/chunk_24/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "dcf8a00db6857dd793bee6cb4bf398411d35d923",
+    "chunk": 24,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-024-002",
+    "path": "datasets/branched_wire/4sec/chunk_24/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "8327529276c949dd3bccf0bf84d0b4e2bdcbef20",
+    "chunk": 26,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-026-000",
+    "path": "datasets/branched_wire/4sec/chunk_26/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a8d5f09715b4cd63d995af94abf5c8674696de02",
+    "chunk": 26,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-026-001",
+    "path": "datasets/branched_wire/4sec/chunk_26/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "1befbb466082de9b5cf3348a69b95c6289033dd1",
+    "chunk": 26,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-026-003",
+    "path": "datasets/branched_wire/4sec/chunk_26/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "bbdb091f653242158320168d05f92651e3bc8aa9",
+    "chunk": 27,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-027-001",
+    "path": "datasets/branched_wire/4sec/chunk_27/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a18fb4edabcb084210b67c48fd4a5a0583b5e489",
+    "chunk": 27,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-027-002",
+    "path": "datasets/branched_wire/4sec/chunk_27/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "26b3dff7581a9b6d1432303a751ee4035752441f",
+    "chunk": 27,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-027-003",
+    "path": "datasets/branched_wire/4sec/chunk_27/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "80df6f7a8d41ee2488e7e2e27bad2d9a25ad54ac",
+    "chunk": 28,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-028-003",
+    "path": "datasets/branched_wire/4sec/chunk_28/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "610fdea946441d72d80e3e3712ec1d3ccd5a8c71",
+    "chunk": 29,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-029-001",
+    "path": "datasets/branched_wire/4sec/chunk_29/clip_1/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "041c8468836033e3346cc8f4c923055429a22260",
+    "chunk": 31,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-031-003",
+    "path": "datasets/branched_wire/4sec/chunk_31/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "bca4f7362103b02d6cca0f9130dd8629bb1351f6",
+    "chunk": 32,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-032-000",
+    "path": "datasets/branched_wire/4sec/chunk_32/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "d5667c81d595e22da51a5bda73b29be8c4d418a1",
+    "chunk": 32,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-032-003",
+    "path": "datasets/branched_wire/4sec/chunk_32/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "176cfa66698977486fc39343badec3cef7fb726d",
+    "chunk": 34,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-034-002",
+    "path": "datasets/branched_wire/4sec/chunk_34/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "ac2f6b494b986507aa3b3c15d1caaf38cc4a2af2",
+    "chunk": 35,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-035-001",
+    "path": "datasets/branched_wire/4sec/chunk_35/clip_1/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a28b7ff29cdee492b1a916737e6955f005f6ade6",
+    "chunk": 35,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-035-002",
+    "path": "datasets/branched_wire/4sec/chunk_35/clip_2/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "fa888cc36e298176eab785a45a7601626a5bc8a9",
+    "chunk": 35,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-035-003",
+    "path": "datasets/branched_wire/4sec/chunk_35/clip_3/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a560f9df8c06cd0cc924b40f361207f3e3326a0e",
+    "chunk": 36,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-036-000",
+    "path": "datasets/branched_wire/4sec/chunk_36/clip_0/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "a419c96a5084380e4d5cf9056698d4d1a39e5254",
+    "chunk": 36,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-036-001",
+    "path": "datasets/branched_wire/4sec/chunk_36/clip_1/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "e668ce2ef46ab3d711ceee02ab4666c39194bf3a",
+    "chunk": 36,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-036-002",
+    "path": "datasets/branched_wire/4sec/chunk_36/clip_2/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "1f6df48c69a49876afd9289400a00f6f1d2a5ca0",
+    "chunk": 36,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-036-003",
+    "path": "datasets/branched_wire/4sec/chunk_36/clip_3/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "6014849410974fb8bc599e6186b4b5b5ef1f7595",
+    "chunk": 37,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-037-000",
+    "path": "datasets/branched_wire/4sec/chunk_37/clip_0/3d_keypoints.npz",
+    "role": "fit",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "3b9b474fcad34f61b30c367df7c76fd87f849cfc",
+    "chunk": 37,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-037-001",
+    "path": "datasets/branched_wire/4sec/chunk_37/clip_1/3d_keypoints.npz",
+    "role": "buffer",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "b064a220051125b88be0f30d00be6ebc4a82d0dd",
+    "chunk": 38,
+    "clip": 0,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-038-000",
+    "path": "datasets/branched_wire/4sec/chunk_38/clip_0/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "4e6106f4d1e792ba48eda5d9d3ee575ebe40210f",
+    "chunk": 38,
+    "clip": 1,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-038-001",
+    "path": "datasets/branched_wire/4sec/chunk_38/clip_1/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "c0ddd2684cfb5b4aafac2314e5b5e95c88181cfc",
+    "chunk": 38,
+    "clip": 2,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-038-002",
+    "path": "datasets/branched_wire/4sec/chunk_38/clip_2/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  },
+  {
+    "blob": "066d8664debf29bc72c5cdf8ea12532de0eada6e",
+    "chunk": 38,
+    "clip": 3,
+    "group": "branched_wire",
+    "key": "branched_wire-4sec-038-003",
+    "path": "datasets/branched_wire/4sec/chunk_38/clip_3/3d_keypoints.npz",
+    "role": "test",
+    "stratum": "4sec"
+  }
+]
