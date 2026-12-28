@@ -1,0 +1,392 @@
+{
+  "costs": {
+    "completion": {
+      "calls": 169,
+      "cpu": 10.669773999999952,
+      "wall": 98.78927042004216
+    },
+    "deft/load": {
+      "calls": 6,
+      "cpu": 7.964416000000007,
+      "wall": 70.35116575099528
+    },
+    "deft/rollout": {
+      "calls": 127,
+      "cpu": 611.772784,
+      "wall": 5432.145013999994
+    },
+    "delay/baselines": {
+      "calls": 169,
+      "cpu": 1.7458589999999263,
+      "wall": 9.061908918978588
+    },
+    "delay/training": {
+      "calls": 9,
+      "cpu": 2.268883999999994,
+      "wall": 15.529802541008394
+    },
+    "fixed/correction": {
+      "calls": 169,
+      "cpu": 1.99988599999994,
+      "wall": 13.044285714058788
+    },
+    "fixed/physics": {
+      "calls": 169,
+      "cpu": 2.8112890000000923,
+      "wall": 32.68326642098691
+    },
+    "fixed/raw": {
+      "calls": 169,
+      "cpu": 1.9762830000001208,
+      "wall": 9.374912958992354
+    },
+    "fixed/raw_train": {
+      "calls": 7,
+      "cpu": 3.4181829999999733,
+      "wall": 22.156950915989
+    },
+    "fixed/response": {
+      "calls": 7,
+      "cpu": 0.8682280000000198,
+      "wall": 10.099463874998037
+    },
+    "fixed/search": {
+      "calls": 7,
+      "cpu": 4.976483000000003,
+      "wall": 48.34072945899243
+    },
+    "fixed/training": {
+      "calls": 7,
+      "cpu": 3.466935999999995,
+      "wall": 33.450461748987436
+    },
+    "no_contact/correction": {
+      "calls": 169,
+      "cpu": 1.9128400000001466,
+      "wall": 10.821285626960162
+    },
+    "no_contact/physics": {
+      "calls": 169,
+      "cpu": 2.9632579999999873,
+      "wall": 30.721052374974533
+    },
+    "no_contact/response": {
+      "calls": 7,
+      "cpu": 0.8954850000000043,
+      "wall": 9.506035960010195
+    },
+    "no_contact/search": {
+      "calls": 7,
+      "cpu": 5.127149000000021,
+      "wall": 50.48457975000201
+    },
+    "no_contact/training": {
+      "calls": 7,
+      "cpu": 3.3844980000000024,
+      "wall": 22.559476915012056
+    },
+    "no_geometry/correction": {
+      "calls": 169,
+      "cpu": 1.960638000000026,
+      "wall": 14.60594470599608
+    },
+    "no_geometry/physics": {
+      "calls": 169,
+      "cpu": 2.803053999999907,
+      "wall": 28.53385362300469
+    },
+    "no_geometry/response": {
+      "calls": 7,
+      "cpu": 0.830073999999982,
+      "wall": 8.34924920800404
+    },
+    "no_geometry/search": {
+      "calls": 7,
+      "cpu": 4.908771999999987,
+      "wall": 49.3127358740021
+    },
+    "no_geometry/training": {
+      "calls": 7,
+      "cpu": 3.711313000000011,
+      "wall": 42.31426233498496
+    },
+    "no_inverse/correction": {
+      "calls": 169,
+      "cpu": 1.9275129999999443,
+      "wall": 16.144044744971325
+    },
+    "no_inverse/physics": {
+      "calls": 169,
+      "cpu": 2.9240500000001717,
+      "wall": 28.55120728797192
+    },
+    "no_inverse/response": {
+      "calls": 7,
+      "cpu": 0.8791960000000163,
+      "wall": 9.333062249999784
+    },
+    "no_inverse/search": {
+      "calls": 7,
+      "cpu": 5.072660999999995,
+      "wall": 49.14426283400098
+    },
+    "no_inverse/training": {
+      "calls": 7,
+      "cpu": 3.4508920000000085,
+      "wall": 24.056855916998757
+    },
+    "no_material/correction": {
+      "calls": 169,
+      "cpu": 1.9763029999998576,
+      "wall": 15.723524497028848
+    },
+    "no_material/physics": {
+      "calls": 169,
+      "cpu": 3.0464309999998846,
+      "wall": 36.90155724300712
+    },
+    "no_material/response": {
+      "calls": 7,
+      "cpu": 0.9239409999999975,
+      "wall": 12.169308584001556
+    },
+    "no_material/search": {
+      "calls": 7,
+      "cpu": 5.247358000000025,
+      "wall": 65.84535396100546
+    },
+    "no_material/training": {
+      "calls": 7,
+      "cpu": 3.331149999999983,
+      "wall": 23.867907958003343
+    },
+    "no_transfer/correction": {
+      "calls": 169,
+      "cpu": 1.9111019999999392,
+      "wall": 12.563337786974444
+    },
+    "no_transfer/physics": {
+      "calls": 169,
+      "cpu": 2.943163999999962,
+      "wall": 29.36651884396997
+    },
+    "no_transfer/response": {
+      "calls": 7,
+      "cpu": 0.8839950000000059,
+      "wall": 8.822618749007233
+    },
+    "no_transfer/search": {
+      "calls": 7,
+      "cpu": 5.138547000000006,
+      "wall": 59.898120293008105
+    },
+    "no_transfer/training": {
+      "calls": 7,
+      "cpu": 3.432219000000037,
+      "wall": 29.080390123010147
+    },
+    "preload/correction": {
+      "calls": 169,
+      "cpu": 1.9677610000000398,
+      "wall": 12.721598407981219
+    },
+    "preload/physics": {
+      "calls": 169,
+      "cpu": 2.8292959999998266,
+      "wall": 30.740653412038228
+    },
+    "preload/raw": {
+      "calls": 169,
+      "cpu": 1.9690890000000438,
+      "wall": 10.169536540022818
+    },
+    "preload/raw_train": {
+      "calls": 7,
+      "cpu": 3.1873919999999942,
+      "wall": 17.167216001995257
+    },
+    "preload/response": {
+      "calls": 7,
+      "cpu": 0.8382749999999892,
+      "wall": 8.652844250987982
+    },
+    "preload/search": {
+      "calls": 7,
+      "cpu": 4.8480260000000035,
+      "wall": 46.429199123995204
+    },
+    "preload/training": {
+      "calls": 7,
+      "cpu": 3.3454859999999904,
+      "wall": 18.004896205995465
+    },
+    "read_inputs": {
+      "calls": 7,
+      "cpu": 0.44466200000001066,
+      "wall": 5.17921995800134
+    },
+    "reconstruction": {
+      "calls": 7,
+      "cpu": 0.3369529999999867,
+      "wall": 2.609923499985598
+    },
+    "revision/correction": {
+      "calls": 169,
+      "cpu": 2.0655720000000475,
+      "wall": 13.118034960025398
+    },
+    "revision/physics": {
+      "calls": 169,
+      "cpu": 3.1250650000001308,
+      "wall": 35.50423192499875
+    },
+    "revision/raw": {
+      "calls": 169,
+      "cpu": 2.0249620000001682,
+      "wall": 12.071854924070067
+    },
+    "revision/raw_train": {
+      "calls": 7,
+      "cpu": 3.1342909999999984,
+      "wall": 21.802352583996253
+    },
+    "revision/response": {
+      "calls": 7,
+      "cpu": 0.9141200000000129,
+      "wall": 8.885673706994567
+    },
+    "revision/search": {
+      "calls": 7,
+      "cpu": 5.2227509999999935,
+      "wall": 59.90163554199535
+    },
+    "revision/training": {
+      "calls": 7,
+      "cpu": 3.4445869999999976,
+      "wall": 29.821474625998235
+    },
+    "tcn/rollout": {
+      "calls": 169,
+      "cpu": 0.930911999999978,
+      "wall": 4.4275763670229935
+    },
+    "tcn/training": {
+      "calls": 9,
+      "cpu": 62.763813,
+      "wall": 515.4664604989812
+    }
+  },
+  "methods": [
+    "chord",
+    "deft",
+    "delay",
+    "delay_projected",
+    "fixed_best",
+    "fixed_hybrid",
+    "fixed_linear",
+    "fixed_mean",
+    "fixed_raw",
+    "no_contact",
+    "no_geometry",
+    "no_inverse",
+    "no_material",
+    "no_transfer",
+    "preload_best",
+    "preload_hybrid",
+    "preload_linear",
+    "preload_mean",
+    "preload_raw",
+    "prior",
+    "revision_best",
+    "revision_hybrid",
+    "revision_linear",
+    "revision_mean",
+    "revision_raw",
+    "rigid",
+    "stationary",
+    "tcn"
+  ],
+  "paired": [
+    {
+      "interval": [
+        4.407976672857142,
+        13.977553661035712
+      ],
+      "mean_mm": 8.993006224285713,
+      "policy": "revision_mean",
+      "rival": "fixed_mean",
+      "wins": 7
+    },
+    {
+      "interval": [
+        1.2904689314285716,
+        12.435786282571412
+      ],
+      "mean_mm": 6.387064418571429,
+      "policy": "revision_mean",
+      "rival": "preload_mean",
+      "wins": 5
+    },
+    {
+      "interval": [
+        6.717877466285714,
+        15.56273438057143
+      ],
+      "mean_mm": 10.639329934571427,
+      "policy": "revision_hybrid",
+      "rival": "revision_mean",
+      "wins": 7
+    },
+    {
+      "interval": [
+        6.529116217857143,
+        20.56871845942857
+      ],
+      "mean_mm": 13.120993064428573,
+      "policy": "revision_hybrid",
+      "rival": "tcn",
+      "wins": 7
+    },
+    {
+      "interval": [
+        6.806155923714286,
+        20.66670324142857
+      ],
+      "mean_mm": 13.488239421000001,
+      "policy": "preload_hybrid",
+      "rival": "tcn",
+      "wins": 7
+    },
+    {
+      "interval": [
+        -1.4605183728571434,
+        0.7088528357142857
+      ],
+      "mean_mm": -0.36724635657142873,
+      "policy": "revision_hybrid",
+      "rival": "preload_hybrid",
+      "wins": 2
+    },
+    {
+      "interval": [
+        -0.33473855085714277,
+        1.772680898571428
+      ],
+      "mean_mm": 0.49131963171428555,
+      "policy": "revision_hybrid",
+      "rival": "no_transfer",
+      "wins": 2
+    },
+    {
+      "interval": [
+        -1.0238215897142857,
+        0.5112955823142852
+      ],
+      "mean_mm": -0.2821960071428568,
+      "policy": "revision_hybrid",
+      "rival": "revision_raw",
+      "wins": 1
+    }
+  ],
+  "sequences": 4690
+}

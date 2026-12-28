@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef3f3">
+<title>RealityForge · Cable laboratory</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" role="img" aria-label="Forked cable"><path d="M5 5v12c0 7 6 10 12 10h9M5 10c13 0 8 11 20 11M5 17c12 0 6-11 20-11" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="currentColor"><circle cx="5" cy="5" r="3.1"/><circle cx="26" cy="6" r="3.1"/><circle cx="26" cy="21" r="3.1"/><circle cx="26" cy="27" r="2"/></g></svg>
+    RealityForge
+  </div>
+  <div class="topbar">
+    <button id="drawer" class="only-small icon" aria-label="Open scene layers" data-ico="layers"></button>
+    <span class="crumb">Cable lab <i>/</i> <strong>Experiment</strong></span>
+    <div class="row">
+      <button id="help" class="icon" aria-label="Capture and controls" title="Capture and controls" data-ico="help"></button>
+      <button id="open" data-ico="folder">Open</button>
+      <button id="export" class="primary" data-ico="export">Export</button>
+    </div>
+  </div>
+</header>
+<main>
+  <aside id="side" aria-label="Scene and landmarks">
+    <div class="side-head"><h2>Scene</h2><button class="icon only-small" id="hideSide" aria-label="Close layers" data-ico="close"></button></div>
+    <section class="layers" id="layers"></section>
+    <section class="point">
+      <div class="spread"><h3>Landmark</h3><select class="small" id="point" aria-label="Selected landmark"></select></div>
+      <div id="point-kind"></div>
+      <div id="coordinates"></div>
+      <button class="ghost wide" id="pin" data-ico="pin">Fix in place</button>
+    </section>
+    <section class="source">
+      <h3>Evidence</h3>
+      <div id="provenance"></div>
+      <button class="link" id="info" data-ico="info">Source details</button>
+    </section>
+    <div class="foot"><span data-ico="shield">Local session</span><button class="link" id="shortcuts">Keys</button></div>
+  </aside>
+  <article>
+    <div class="bench">
+      <div class="title">
+        <div><div class="row"><h1 id="name">Cable experiment</h1><span id="origin" class="pill"></span></div><div class="sub" id="subtitle">Opening local model…</div></div>
+        <div class="row tools"><button id="undo" disabled class="icon" aria-label="Undo last change" title="Undo" data-ico="undo"></button><button class="quiet" id="reset" data-ico="reset">Reset</button></div>
+      </div>
+      <section class="stage">
+        <canvas id="view" tabindex="0" role="img" aria-label="Orbitable 3D cable. Arrow keys rotate. Select a point with the landmark menu."></canvas>
+        <div class="view-tools" aria-label="Camera presets">
+          <div class="switch"><button data-view="3d" aria-pressed="true">3D</button><button data-view="front">Front</button><button data-view="top">Top</button></div>
+          <div class="switch"><button id="zoomOut" class="icon" title="Zoom out" aria-label="Zoom out" data-ico="minus"></button><button id="zoomIn" class="icon" title="Zoom in" aria-label="Zoom in" data-ico="plus"></button><button class="icon" id="fit" title="Frame model" aria-label="Frame model" data-ico="fit"></button></div>
+        </div>
+        <div id="editHint"></div>
+        <div id="callout" role="status"></div>
+      </section>
+      <section class="timeline">
+        <div class="transport">
+          <div class="row playtools">
+            <button class="icon" id="rewind" title="First frame" aria-label="First frame" data-ico="rewind"></button>
+            <button class="icon primary" id="play" aria-label="Play" data-ico="play"></button>
+            <button class="icon" id="step" title="Next frame" aria-label="Next frame" data-ico="step"></button>
+            <span class="time"><b id="time">0.00</b> / <span id="duration">0.00</span> s</span>
+          </div>
+          <div class="row speeds">
+            <button id="repeat" class="icon" title="Loop" aria-label="Loop" aria-pressed="true" data-ico="repeat"></button>
+            <select id="speed" aria-label="Playback speed" class="small"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+          </div>
+        </div>
+        <div class="chartgrid">
+          <div class="readout">
+            <div class="sub" id="metricName">Frame error</div>
+            <div><b id="stat">—</b><small>mm</small></div>
+            <div id="mean" class="sub"></div>
+          </div>
+          <div class="chart">
+            <canvas id="trace" aria-label="Frame values over time"></canvas>
+            <input type="range" id="scrub" min="0" max="1" step="1" value="0" aria-label="Scrub recording">
+          </div>
+        </div>
+        <div class="message" id="comparison"></div>
+      </section>
+    </div>
+    <section class="inspector">
+      <nav aria-label="Inspector">
+        <button data-tab="model" aria-pressed="true">Model</button>
+        <button data-tab="action">Action</button>
+        <button data-tab="plan">Plan</button>
+      </nav>
+      <div class="scroll">
+        <div id="model" class="panel">
+          <section>
+            <h2>Physical model</h2>
+            <label class="field" for="member">Prediction</label>
+            <select id="member"></select>
+            <p id="explanation"></p>
+            <button id="showWorlds" class="link" data-ico="compare">Compare hypotheses</button>
+          </section>
+          <section>
+            <div class="spread"><h3>Material</h3><button class="link" id="materialReset">Restore</button></div>
+            <div id="material"></div>
+          </section>
+          <section>
+            <h3>Geometry</h3>
+            <div id="geometry"></div>
+            <select id="span" aria-label="Local span"></select>
+            <div id="segment"></div>
+          </section>
+          <section>
+            <h3>Environment</h3>
+            <div id="environment"></div>
+            <label class="check"><input id="ground" type="checkbox"> Contact plane</label>
+            <div id="table" hidden></div>
+            <label class="check"><input id="obstacle" type="checkbox"> Spherical obstacle</label>
+            <div id="sphere" hidden></div>
+            <div id="surface" hidden></div>
+            <label class="check"><input id="self" type="checkbox"> Self-contact</label>
+            <p>Contacts are discrete in time. Rapid passes can be missed. Grips override obstacles.</p>
+          </section>
+        </div>
+        <div id="action" class="panel" hidden>
+          <section>
+            <h2>Grip motion</h2>
+            <label class="field" for="grip">Move</label>
+            <select id="grip"></select>
+            <label class="field" for="program">Base path</label>
+            <select id="program"><option value="record">Original motion</option><option value="reset">Hold starting pose</option></select>
+            <label class="field" for="profile">Offset</label>
+            <select id="profile"><option value="ramp">Smooth pull</option><option value="pulse">Pull and return</option><option value="wave">Two oscillations</option></select>
+            <p>Drag a grip in the view or set its displacement below. Positive Z lifts it.</p>
+          </section>
+          <section><h3>Displacement</h3><div id="motion"></div></section>
+          <section><h3>Timing</h3><div id="timing"></div>
+            <label class="check"><input type="checkbox" id="release"> Release after motion</label>
+            <button id="clearAction" class="wide">Restore original motion</button>
+            <p>New actions are simulations. Grip travel and force limits are unknown.</p>
+          </section>
+        </div>
+        <div id="plan" class="panel" hidden>
+          <section>
+            <h2>Place a landmark</h2>
+            <p id="planningPoint"></p>
+            <div id="goal"></div>
+            <button class="wide primary" id="optimize" data-ico="target">Compare moves</button>
+            <p>Simulated from reset. Each move takes 1.6 s or less. Confirm actual reach, clearance and load separately.</p>
+          </section>
+          <div id="advice"></div>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+<dialog id="modal"><div class="spread"><h2 id="dialogTitle"></h2><button class="icon" data-ico="close" id="dismiss" aria-label="Close"></button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div id="notice" role="alert" hidden></div>
+<noscript>JavaScript and WebAssembly are required. Use the Python replay tool for a nonvisual forecast.</noscript>
+<script src="kernel.js"></script>
+<script src="view.js"></script><script src="experiment.js"></script>
+<script src="app.js"></script>
+</body></html>

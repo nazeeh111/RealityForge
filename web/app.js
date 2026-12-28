@@ -1,0 +1,1292 @@
+(function (F) {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const $all = (s) => [...document.querySelectorAll(s)];
+  const { add, sub, norm, clip, edges, average, check } = F;
+  const drawings = {
+    folder: "M3 7V5a2 2 0 012-2h5l3 3h6a2 2 0 012 2v2M2 10h20l-3 10H4z",
+    export: "M4 15v5h16v-5 M12 16V3m-5 5 5-5 5 5",
+    help: "M21 12a9 9 0 11-18 0 9 9 0 1118 0M9 9a3 3 0 116 0c0 2-3 2-3 5m0 3v.2",
+    close: "M6 6l12 12M18 6 6 18",
+    layers: "M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",
+    undo: "M4 10h11a5 5 0 010 10h-4M9 5l-5 5 5 5",
+    reset: "M3 4v6h6 M3 10a9 9 0 119 11 9 9 0 01-8-5",
+    compare: "M8 4h12v12M4 8h12v12H4zM10 8v12",
+    shield: "M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM8.6 12l2 2 4.7-5",
+    pin: "M9 3h6v3l2 5 2 2v1H5v-1l2-2 2-5zM12 14v8",
+    info: "M21 12a9 9 0 11-18 0 9 9 0 1118 0M12 11v6m0-10v.2",
+    eye: "M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 11-6 0 3 3 0 116 0",
+    off: "M3 3l18 18M9 5q7-2 13 7l-3 4M5 8l-3 4q6 9 13 7M10 10q-2 4 4 4",
+    minus: "M5 12h14",
+    plus: "M5 12h14M12 5v14",
+    fit: "M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5",
+    rewind: "M5 5v14M19 5v14L8 12z",
+    step: "M19 5v14M5 5v14l11-7z",
+    play: "M7 4l12 8-12 8z",
+    pause: "M8 5v14M16 5v14",
+    repeat:
+      "M19 8H7a4 4 0 00-4 4v2m13-9 3 3-3 3M5 16h12a4 4 0 004-4v-2M8 13l-3 3 3 3",
+    target:
+      "M21 12a9 9 0 11-18 0 9 9 0 1118 0M16 12a4 4 0 11-8 0 4 4 0 118 0M12 12h.1",
+    down: "M4 15v5h16v-5M12 3v13m-5-5 5 5 5-5",
+    chart: "M3 4v16h18M6 15l5-7 4 4 6-8",
+  };
+  const svg = (id) =>
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+    drawings[id] +
+    '"/></svg>';
+  const set = (id, text) => {
+    $(id).textContent = text;
+  };
+  const node = (tag, text, cls) => {
+    const e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  };
+  const button = (label, action, kind = "wide") => {
+    const b = node("button", label, kind);
+    b.onclick = () => safe(action);
+    return b;
+  };
+  function notice(message, err = false) {
+    const e = $("notice");
+    e.textContent = message;
+    e.hidden = false;
+    e.style.background = err ? "#852f21" : "";
+    clearTimeout(notice.timer);
+    notice.timer = setTimeout(() => (e.hidden = true), err ? 8500 : 3400);
+  }
+  function safe(fn) {
+    try {
+      const r = fn();
+      if (r && r.catch) r.catch((e) => notice(e.message, true));
+    } catch (e) {
+      notice(e.message, true);
+    }
+  }
+  $all("[data-ico]").forEach((b) =>
+    b.insertAdjacentHTML("afterbegin", svg(b.dataset.ico)),
+  );
+  let doc,
+    c,
+    job,
+    result,
+    frame = 0,
+    pos = 0,
+    playing = false,
+    last = 0,
+    selected = 0,
+    tab = "model",
+    history = [],
+    show = {},
+    trace = [],
+    foot = "",
+    angle = "3d",
+    motionRequest = 0,
+    queue = 0,
+    activePlan = null;
+  const view = new F.RigView($("view"), (event, i, delta) => {
+    if (event === "pick") pick(i);
+    if (event === "drag") {
+      const grip = F.grips(doc.trial).findIndex((group) => group.includes(i));
+      if (grip < 0) return;
+      stop();
+      commit({
+        grip,
+        profile: "ramp",
+        start: 0,
+        duration: 0.5,
+        x: Math.round(delta[0] * 1000),
+        y: Math.round(delta[1] * 1000),
+        z: Math.round(delta[2] * 1000),
+      });
+      seek(Math.max(frame, Math.ceil(doc.trial.driver.length * 0.6)));
+      panel("action");
+    }
+  });
+  const isSim = () => doc.source?.kind === "simulation";
+  const total = () => doc.trial.driver.length;
+  const dt = () => doc.trial.dt;
+  const fmt = (x) => x.toFixed(1);
+  const at = (x) => String(Math.round(x * 1000));
+
+  const optimal = () => c.member === "hybrid" && result.hybrid;
+  const tracePoints = () => optimal() || result.mean;
+  const freezeFrame = () => (frame = Math.min(frame, total() - 1));
+  function layerControls() {
+    const box = $("layers");
+    box.replaceChildren();
+    const choices = [
+      ["pred", "Prediction"],
+      ["ref", isSim() ? "Reference" : "Observation"],
+      ["ensemble", "Alternatives"],
+      ["nodes", "Landmarks"],
+      ["clamps", "Grips"],
+      ["trail", "Point path"],
+      ["diff", "Error lines"],
+      ["grid", "Grid"],
+    ];
+    for (const [id, title] of choices) {
+      if (!doc.observation && ["ref", "diff"].includes(id)) continue;
+      const display = () => {
+        b.setAttribute("aria-pressed", show[id]);
+        b.innerHTML =
+          '<i class="' + id + '"></i>' + title + svg(show[id] ? "eye" : "off");
+      };
+      const b = button(
+        title,
+        () => {
+          show[id] = !show[id];
+          if (id === "ref" && !show.ref) show.diff = false;
+          if (id === "diff" && show.diff) show.ref = true;
+          if (!show.pred && !show.ref) show.pred = true;
+          layerControls();
+          renderFrame();
+        },
+        "layer",
+      );
+      display();
+      box.append(b);
+    }
+  }
+  function options(id, list, value) {
+    $(id).replaceChildren(
+      ...list.map(([v, s]) => {
+        const o = node("option", s);
+        o.value = v;
+        return o;
+      }),
+    );
+    $(id).value = String(value);
+  }
+  function modelLabels() {
+    const list = [["mean", "Weighted mechanics"]];
+    if (doc.world.correction) list.unshift(["hybrid", "Calibrated hybrid"]);
+    doc.world.members.forEach((m, i) =>
+      list.push([
+        i,
+        "Model " +
+          (i + 1) +
+          " · " +
+          Math.round(c.weights[i] * 100) +
+          "% weight",
+      ]),
+    );
+    options("member", list, c.member);
+  }
+  function mount(d) {
+    const incoming =
+      d.format === "realityforge.capture/1" ? F.fromCapture(d) : F.validate(d);
+    const newResult = F.replay(incoming);
+    stop();
+    cancelAnimationFrame(queue);
+    queue = 0;
+    doc = incoming;
+    result = newResult;
+    job = doc;
+    c = F.defaults(doc);
+    history = [];
+    activePlan = null;
+    const t = doc.trial;
+    show = {
+      pred: true,
+      ref: !!doc.observation,
+      nodes: true,
+      ensemble: false,
+      clamps: true,
+      grid: true,
+      diff: false,
+      trail: false,
+    };
+    selected =
+      t.chains.length > 1
+        ? t.chains[1].at(-1)
+        : t.chains[0][Math.floor(t.chains[0].length / 2)];
+    if (t.driver[1][selected][0])
+      selected = t.driver[1].findIndex((a) => !a[0]);
+    selected = Math.max(0, selected);
+    frame = pos = Math.floor(total() * 0.42);
+    $("scrub").max = total() - 1;
+    set("name", doc.label || "Imported cable");
+    set(
+      "origin",
+      isSim()
+        ? "Simulation"
+        : doc.source?.kind === "recorded"
+          ? "Motion capture"
+          : doc.observation
+            ? "Imported"
+            : "Prediction",
+    );
+    $("origin").classList.toggle("live", doc.source?.kind === "recorded");
+    set(
+      "subtitle",
+      t.start[0].length +
+        " landmarks  ·  " +
+        (t.chains.length - 1) +
+        " side branches  ·  " +
+        (1 / dt()).toFixed(1).replace(/\.0$/, "") +
+        " Hz",
+    );
+    set("duration", ((total() - 1) * dt()).toFixed(2));
+    options(
+      "point",
+      t.start[0].map((_, i) => [i, "P" + i]),
+      selected,
+    );
+    options(
+      "grip",
+      F.grips(t).map((g, j) => [
+        j,
+        "Grip " +
+          String.fromCharCode(65 + j) +
+          " · " +
+          g.map((i) => "P" + i).join(" & "),
+      ]),
+      0,
+    );
+    options(
+      "span",
+      edges(t.chains).map(([i, j], k) => [k, "Span P" + i + " – P" + j]),
+      0,
+    );
+    const count = doc.source?.calibration_count;
+    const evidence = $("provenance");
+    evidence.replaceChildren();
+    for (const [category, content] of [
+      [
+        "Input",
+        isSim() ? "Generated motion" : doc.source?.label || "Local file",
+      ],
+      [
+        "Calibration",
+        count
+          ? count + " experiments"
+          : isSim()
+            ? "Scenario presets"
+            : "Two-frame estimate",
+      ],
+      ["Inferred", isSim() ? "Model alternatives" : "Lengths and rest shape"],
+      ["Assumed", "Gravity, radius and grip behavior"],
+    ]) {
+      const row = node("p");
+      row.append(node("strong", category + " "), String(content));
+      evidence.append(row);
+    }
+    view.fit(t, tracePoints());
+    angle = "3d";
+    panel("model");
+    layerControls();
+    buildSliders();
+    refresh();
+    $("side").classList.remove("open");
+  }
+  function stop() {
+    cancelAnimationFrame(motionRequest);
+    motionRequest = 0;
+    playing = false;
+    last = 0;
+    $("play").innerHTML = svg("play");
+    $("play").setAttribute("aria-label", "Play");
+  }
+  function play() {
+    if (!doc) return;
+    if (playing) {
+      stop();
+      return;
+    }
+    if (frame >= total() - 1) pos = frame = 0;
+    playing = true;
+    last = 0;
+    $("play").innerHTML = svg("pause");
+    $("play").setAttribute("aria-label", "Pause");
+    motionRequest = requestAnimationFrame(animate);
+  }
+  function animate(t) {
+    if (!playing) return;
+    if (last)
+      pos +=
+        (Math.min(0.12, (t - last) / 1000) * Number($("speed").value)) / dt();
+    last = t;
+    if (pos >= total()) {
+      if ($("repeat").getAttribute("aria-pressed") === "true") pos %= total();
+      else {
+        pos = total() - 1;
+        stop();
+      }
+    }
+    const i = Math.floor(pos);
+    if (i !== frame) {
+      frame = i;
+      renderFrame();
+    }
+    if (playing) motionRequest = requestAnimationFrame(animate);
+  }
+  function seek(f) {
+    if (!doc) return;
+    stop();
+    pos = frame = clip(Math.round(f), 0, total() - 1);
+    renderFrame();
+  }
+  function pick(i) {
+    selected = i;
+    $("point").value = i;
+    activePlan = null;
+    const match = edges(doc.trial.chains).findIndex(
+      ([a, b]) => b === i || (i === 0 && a === 0),
+    );
+    if (match >= 0 && c.section === 1) {
+      c.span = match;
+      $("span").value = match;
+    }
+    planLabel();
+    renderFrame();
+  }
+  function panel(id) {
+    tab = id;
+    for (const b of $all("[data-tab]")) {
+      $(b.dataset.tab).hidden = id !== b.dataset.tab;
+      b.setAttribute("aria-pressed", String(id === b.dataset.tab));
+    }
+    document.querySelector(".scroll").scrollTop = 0;
+    set(
+      "editHint",
+      tab === "action"
+        ? "Drag a grip to apply an offset"
+        : "Drag to orbit · Scroll to zoom · Select a marker",
+    );
+    if (doc && job) {
+      planLabel();
+      renderFrame();
+    }
+  }
+  function planLabel() {
+    set(
+      "planningPoint",
+      "Move P" +
+        selected +
+        " toward a target directly above or below its initial position. Compare grip " +
+        String.fromCharCode(65 + c.grip) +
+        " moves in every model.",
+    );
+    if (!activePlan) $("advice").replaceChildren();
+  }
+  function queueRefresh() {
+    if (queue) return;
+    queue = requestAnimationFrame(() => {
+      queue = 0;
+      simulate();
+    });
+  }
+  function saveUndo() {
+    if (history.length > 48) history.shift();
+    history.push(structuredClone(c));
+  }
+  function commit(patch, record = true, immediate = true) {
+    stop();
+    if (record) saveUndo();
+    Object.assign(c, patch);
+    activePlan = null;
+    if (F.changed(doc, c).edited && c.member === "hybrid") c.member = "mean";
+    if (immediate) simulate();
+    else queueRefresh();
+  }
+  function simulate() {
+    if (queue) {
+      cancelAnimationFrame(queue);
+      queue = 0;
+    }
+    try {
+      const all = F.experiment(doc, c, false);
+      if (!F.changed(doc, c).edited && doc.world.correction)
+        all.world.correction = doc.world.correction;
+      F.validate(all);
+      const group = F.replay(all);
+      job = all;
+      result = group;
+      if (Number.isInteger(c.member)) result.mean = result.runs[c.member].xyz;
+      refresh();
+    } catch (e) {
+      notice(e.message, true);
+      if (history.length) {
+        c = history.pop();
+        refresh();
+      }
+    }
+  }
+  const sliders = [];
+  function slider(box, key, text, min, max, step, format) {
+    const group = node("div", null, "param"),
+      head = node("div", null, "spread");
+    const label = node("label", text),
+      out = node("output"),
+      input = node("input");
+    label.htmlFor = "s-" + key;
+    out.setAttribute("for", "s-" + key);
+    input.id = "s-" + key;
+    input.type = "range";
+    input.min = min;
+    input.max = max;
+    input.step = step;
+    const update = () => {
+      input.value = c[key];
+      out.textContent = format(c[key]);
+      input.setAttribute("aria-valuetext", out.textContent);
+    };
+    let moving = false;
+    input.oninput = () => {
+      if (!moving) {
+        saveUndo();
+        moving = true;
+      }
+      c[key] = Number(input.value);
+      if (["start", "duration"].includes(key)) {
+        if (c.start + c.duration > 1)
+          c[key === "start" ? "duration" : "start"] = +(1 - c[key]).toFixed(3);
+      }
+      update();
+      if (key === "goal") {
+        activePlan = null;
+        $("undo").disabled = false;
+        planLabel();
+        renderFrame();
+        return;
+      }
+      commit({}, false, false);
+    };
+    input.onchange = () => {
+      moving = false;
+    };
+    head.append(label, out);
+    group.append(head, input);
+    $(box).append(group);
+    sliders.push(update);
+  }
+  function buildSliders() {
+    sliders.length = 0;
+    for (const box of [
+      "material",
+      "geometry",
+      "segment",
+      "environment",
+      "table",
+      "sphere",
+      "surface",
+      "motion",
+      "timing",
+      "goal",
+    ])
+      $(box).replaceChildren();
+    const factor = (x) => x.toFixed(2) + "×",
+      mm = (x) => Math.round(x) + " mm",
+      pct = (x) => Math.round(100 * x) + "%";
+    slider("material", "bend", "Bend resistance", 0.05, 4, 0.05, factor);
+    slider("material", "drag", "Damping", 0, 4, 0.05, factor);
+    slider("geometry", "length", "Total rest length", 0.8, 1.2, 0.005, pct);
+    slider("segment", "section", "Local rest length", 0.55, 1.5, 0.01, pct);
+    slider(
+      "environment",
+      "gravity",
+      "Gravity",
+      0,
+      24,
+      0.01,
+      (x) => x.toFixed(2) + " m/s²",
+    );
+    const p = doc.trial.start[1],
+      r = view.span;
+    const lo = (i) => Math.min(...p.map((v) => v[i])) - r,
+      hi = (i) => Math.max(...p.map((v) => v[i])) + r;
+    const meter = (x) => mm(x * 1000);
+    slider("table", "floor", "Plane height", lo(2), hi(2), 0.001, meter);
+    slider("surface", "friction", "Friction", 0, 1.5, 0.01, (x) =>
+      x.toFixed(2),
+    );
+    slider("sphere", "radius", "Sphere radius", 0.005, 0.25, 0.001, meter);
+    for (const [i, a] of ["X", "Y", "Z"].entries()) {
+      slider("sphere", "ball" + a, "Center " + a, lo(i), hi(i), 0.001, meter);
+      slider("motion", a.toLowerCase(), a + " offset", -180, 180, 1, mm);
+    }
+    const seconds = (x) => (x * dt() * (total() - 2)).toFixed(2) + " s";
+    slider("timing", "start", "Start", 0, 0.95, 0.01, seconds);
+    slider("timing", "duration", "Duration", 0.05, 1, 0.01, seconds);
+    slider("goal", "goal", "Target Z offset", -150, 150, 1, mm);
+  }
+  function refresh() {
+    freezeFrame();
+    modelLabels();
+    for (const k of ["ground", "obstacle", "self", "release"])
+      $(k).checked = c[k];
+    for (const k of ["span", "grip", "program", "profile"]) $(k).value = c[k];
+    sliders.forEach((fn) => fn());
+    $("table").hidden = !c.ground;
+    $("sphere").hidden = !c.obstacle;
+    $("surface").hidden = !c.obstacle && !c.ground;
+    $("undo").disabled = !history.length;
+    $("grip").disabled = F.grips(doc.trial).length === 0;
+    const kind = Number.isInteger(c.member)
+      ? doc.world.members[c.member]
+      : null;
+    const about = kind
+      ? describe(kind)
+      : optimal()
+        ? "Mechanics plus a learned correction. Editing switches to the mechanical models."
+        : doc.world.members.length +
+          " weighted models. Adjust the constraints to compare their responses.";
+    set("explanation", about);
+    const hybridOption = $("member").querySelector('option[value="hybrid"]');
+    if (hybridOption) hybridOption.disabled = F.changed(doc, c).edited;
+    planLabel();
+    const y = tracePoints(),
+      change = F.changed(doc, c);
+    const comparable =
+      doc.observation &&
+      !change.simulation &&
+      doc.trial.driver.every((row) =>
+        row.every((x, i) => x[0] === doc.trial.driver[0][i][0]),
+      );
+    const isKnown = doc.source?.kind === "recorded";
+    if (comparable) {
+      trace = F.errors(job.trial, y, doc.observation).trace;
+      set("metricName", isSim() ? "Frame gap" : "Frame error");
+      set("mean", fmt(average(trace.slice(2))) + " mm mean");
+      foot = isSim()
+        ? "Simulated reference. The gap uses free landmarks only."
+        : isKnown && !change.edited
+          ? "Mean 3D distance at free landmarks. The two starting frames are excluded."
+          : "Free landmarks only. The comparison is descriptive after editing or fitting.";
+    } else {
+      trace = y.map((p, k) =>
+        average(p.map((v, i) => 1000 * norm(sub(v, y[0][i])))),
+      );
+      set("metricName", "Displacement");
+      set("mean", fmt(Math.max(...trace)) + " mm peak");
+      foot = doc.observation
+        ? "Simulated intervention. The original path is context only. No recorded error is available."
+        : "Forecast only. No matching observations are attached.";
+    }
+    set("comparison", foot);
+    $("comparison").classList.toggle("warn", !comparable);
+    set(
+      "editHint",
+      tab === "action"
+        ? "Drag a grip to apply an offset"
+        : "Drag to orbit · Scroll to zoom · Select a marker",
+    );
+    renderFrame();
+  }
+  function renderFrame() {
+    if (!result) return;
+    const t = job.trial,
+      n = t.start[0].length;
+    const selectedRun = Number.isInteger(c.member) ? c.member : null;
+    const run = result.runs[selectedRun ?? 0],
+      settings = job.world.members[selectedRun ?? 0].model.settings;
+    const xyz = tracePoints();
+    const prediction = xyz[frame],
+      obs = doc.observation?.[frame];
+    const driven = t.driver[frame].flatMap((q, i) => (q[0] ? [i] : []));
+    const physical = selectedRun !== null;
+    const pairs = edges(t.chains);
+    const links = physical
+      ? job.world.members[selectedRun].model.links
+          .filter((r) => r[4] !== 2)
+          .map((a) => a.slice(0, 2))
+      : pairs;
+    const flags = physical
+      ? run.flags.slice(frame * run.n, (frame + 1) * run.n)
+      : null;
+    const target =
+      tab === "plan" ? add(t.start[1][selected], [0, 0, c.goal / 1000]) : null;
+    const trail = show.trail
+      ? xyz.slice(0, frame + 1).map((p) => p[selected])
+      : null;
+    view.scene = {
+      pose: physical ? run.full[frame] : prediction,
+      ref: obs,
+      links,
+      edges: pairs,
+      driven,
+      selected,
+      floor: settings[4],
+      ball: settings.slice(7, 11),
+      radius: settings[6],
+      bits: flags,
+      count: n,
+      show,
+      trail,
+      edit: tab === "action",
+      ensemble: result.runs.map((x) => x.xyz[frame]),
+      target,
+    };
+    view.draw();
+    const change = F.changed(doc, c);
+    const warning = change.simulation
+      ? "Simulation · New conditions"
+      : flags?.some((x) => x & 14)
+        ? "Model contact"
+        : "";
+    set("callout", warning);
+    set(
+      "point-kind",
+      (driven.includes(selected)
+        ? "Driven"
+        : !t.observed[1][selected]
+          ? "Generated"
+          : "Free marker") + " · mm",
+    );
+    const coordinates = $("coordinates");
+    const row = (values) => {
+      const el = node("div", null, "coord");
+      for (const v of values) el.append(node("span", v));
+      return el;
+    };
+    coordinates.replaceChildren(
+      row(["", "Pred.", "Ref."]),
+      ...[0, 1, 2].map((i) =>
+        row([
+          "XYZ"[i],
+          at(prediction[selected][i]),
+          obs ? at(obs[selected][i]) : "—",
+        ]),
+      ),
+    );
+    const pin = c.pins.includes(selected);
+    $("pin").innerHTML = svg("pin") + (pin ? "Free landmark" : "Fix in place");
+    $("pin").disabled = !!doc.trial.driver[1][selected][0];
+    set("time", (frame * t.dt).toFixed(2));
+    $("scrub").value = frame;
+    $("scrub").setAttribute(
+      "aria-valuetext",
+      "Frame " + frame + ", " + (frame * t.dt).toFixed(2) + " seconds",
+    );
+    set("stat", fmt(trace[frame] || 0));
+    plot();
+  }
+  function plot() {
+    const cv = $("trace"),
+      ctx = cv.getContext("2d"),
+      w = cv.clientWidth,
+      h = cv.clientHeight;
+    if (!w || !h || !trace.length) return;
+    const r = Math.min(2, devicePixelRatio || 1);
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) {
+      cv.width = Math.round(w * r);
+      cv.height = Math.round(h * r);
+    }
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const high = Math.max(1, ...trace),
+      tick = 10 ** Math.floor(Math.log10(high / 2));
+    const maximum = Math.ceil(high / tick) * tick;
+    const right = 33,
+      x = (i) => 5 + (i * (w - right - 10)) / (trace.length - 1),
+      y = (v) => h - 20 - (v * (h - 27)) / maximum;
+    ctx.font = '11px "IBM Plex Mono",monospace';
+    ctx.fillStyle = "#58696d";
+    function segment(x0, y0, x1, y1, col, width) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    }
+    ctx.textAlign = "right";
+    for (let j = 0; j <= 2; j++) {
+      const v = (maximum * j) / 2;
+      segment(x(0), y(v), x(trace.length - 1), y(v), "#dbe4e6", 0.9);
+      ctx.fillText(String(+v.toFixed(1)), w - 1, y(v) + 4);
+    }
+    const ticks = w < 315 ? 2 : 4;
+    for (let i = 0; i <= ticks; i++) {
+      const f = ((trace.length - 1) * i) / ticks;
+      ctx.textAlign = i === 0 ? "left" : i === ticks ? "right" : "center";
+      ctx.fillText((dt() * f).toFixed(1) + "s", x(f), h - 2);
+    }
+    ctx.beginPath();
+    trace.forEach((v, i) =>
+      i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)),
+    );
+    ctx.strokeStyle = "#126c7c";
+    ctx.lineWidth = 1.7;
+    ctx.stroke();
+    segment(x(frame), 1, x(frame), h - 15, "#31494e", 1.2);
+    ctx.fillStyle = "#126c7c";
+    ctx.beginPath();
+    ctx.arc(x(frame), y(trace[frame]), 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+  }
+  function describe(m) {
+    const q = m.law || {};
+    const material =
+      {
+        cord: "Tension only",
+        inverse: "Inferred preload",
+        set: "Initial curvature",
+        history: "Median curvature",
+        straight: "Straight rest",
+      }[q.material] || "Custom";
+    const g =
+      {
+        refined: "subdivided",
+        median: "median",
+        arc: "expanded",
+        pose: "initial",
+      }[q.geometry] || "custom";
+    return (
+      material + " · " + g + " shape · " + (q.contact || "custom") + " grips"
+    );
+  }
+  function modal(title) {
+    stop();
+    set("dialogTitle", title);
+    $("dialogBody").replaceChildren();
+    if (!$("modal").open) $("modal").showModal();
+    return $("dialogBody");
+  }
+  function choice(box, ico, title, details, action) {
+    const b = button(
+      null,
+      () => {
+        $("modal").close();
+        action();
+      },
+      "choice wide",
+    );
+    b.innerHTML = svg(ico);
+    const tx = node("div", title);
+    tx.append(node("span", details));
+    b.append(tx);
+    box.append(b);
+  }
+  function download(content, ext, name = "cable") {
+    const data =
+      typeof content === "string" ? content : JSON.stringify(content);
+    const url = URL.createObjectURL(
+      new Blob([data], {
+        type: ext === "json" ? "application/json" : "text/plain",
+      }),
+    );
+    const a = node("a");
+    a.href = url;
+    a.download = name + "." + ext;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+  function showModels() {
+    const box = modal("Competing explanations");
+    box.append(
+      node(
+        "p",
+        "Weights compare fit within this set. A close fit does not uniquely identify stiffness, friction or a hidden branch.",
+      ),
+    );
+    doc.world.members.forEach((m, i) => {
+      const r = node("div", null, "optionrow"),
+        l = node("div"),
+        h = m.model.latent?.[0].length || 0;
+      l.append(
+        node(
+          "strong",
+          "Model " + (i + 1) + " · " + (100 * c.weights[i]).toFixed(1) + "%",
+        ),
+        node("p", describe(m)),
+        node(
+          "p",
+          (h ? h + " generated points · " : "") +
+            (Number.isFinite(m.validation_mm)
+              ? "Selection error " + fmt(m.validation_mm) + " mm"
+              : "Uncalibrated preset"),
+        ),
+      );
+      r.append(
+        l,
+        button(
+          "Use",
+          () => {
+            $("modal").close();
+            commit({ member: i });
+          },
+          "",
+        ),
+      );
+      box.append(r);
+    });
+    box.append(
+      button("Overlay all forecasts", () => {
+        show.ensemble = true;
+        layerControls();
+        $("modal").close();
+        renderFrame();
+      }),
+    );
+  }
+  function chooseFile() {
+    const box = modal("Open experiment");
+    choice(
+      box,
+      "folder",
+      "Open a local file",
+      "World, saved session, or metric capture (.json). Files stay on this device.",
+      () => $("file").click(),
+    );
+    choice(
+      box,
+      "reset",
+      "Reset to the synthetic example",
+      "A branching harness with two moving grips, four models and a simulated reference.",
+      () => safe(async () => mount(await resource("example.json"))),
+    );
+    choice(
+      box,
+      "help",
+      "Capture your own cable",
+      "Learn about stereo, CSV tracks and calibration.",
+      help,
+    );
+  }
+  function help() {
+    const b = modal("Capture and controls");
+    b.append(
+      node(
+        "p",
+        "Capture at constant intervals with stable landmark IDs. Supply a trunk, branch roots and grip positions. The lab uses metres, seconds, and Z up.",
+      ),
+      node(
+        "p",
+        "Convert a metric track or two rectified views with the included Python tools. Open the resulting JSON here. Two frames initialize the model. Additional calibration experiments can change your model selection.",
+      ),
+      node(
+        "code",
+        "python3 -m forge.capture setup.json take.csv --out take.json",
+      ),
+      node(
+        "p",
+        "Orbit by dragging, shift-drag to pan, scroll to zoom, or press F to frame. Pick a bead to inspect its position. In Action, drag an imposed endpoint to offset a grip.",
+      ),
+      node(
+        "p",
+        "Space plays or pauses. Left and right step through frames outside the viewport. Inside it the arrows rotate the model. Export a session before closing this tab.",
+      ),
+    );
+    const a = node("a", "Recording and calibration protocol");
+    a.href =
+      "https://github.com/nazeeh111/RealityForge/blob/main/docs/capture.md";
+    a.target = "_blank";
+    a.rel = "noopener";
+    b.append(a);
+  }
+  function exports() {
+    const b = modal("Export experiment");
+    choice(
+      b,
+      "down",
+      "Portable simulator",
+      "Current model, initial poses and imposed paths. Free-marker outcomes are excluded.",
+      () => {
+        download(F.experiment(doc, c), "json", "model");
+      },
+    );
+    choice(
+      b,
+      "chart",
+      "Predicted motion",
+      "Metric landmark trajectories at every sample. CSV, including the two initial frames.",
+      () => {
+        const header = [
+          "time_s",
+          ...doc.trial.start[0].flatMap((_, i) =>
+            ["x", "y", "z"].map((k) => i + "." + k),
+          ),
+        ].join(",");
+        download(
+          [
+            header,
+            ...tracePoints().map((p, i) => [i * dt(), ...p.flat()].join(",")),
+          ].join("\n") + "\n",
+          "csv",
+          "forecast",
+        );
+      },
+    );
+    choice(
+      b,
+      "down",
+      "Save local session",
+      "Contains your observations and current edits. Review permission before sharing.",
+      () => {
+        download(
+          {
+            format: "realityforge.session/1",
+            document: doc,
+            settings: c,
+            frame,
+            selected,
+            show,
+          },
+          "json",
+          "session",
+        );
+      },
+    );
+    choice(
+      b,
+      "down",
+      "Grip path",
+      "Boundary conditions with a driven flag per point. Not robot commands.",
+      () => {
+        const lines = ["time_s,marker,active,x_m,y_m,z_m"];
+        job.trial.driver.forEach((p, f) =>
+          p.forEach((v, i) => lines.push([f * dt(), i, ...v].join(","))),
+        );
+        download(lines.join("\n") + "\n", "csv", "boundary");
+      },
+    );
+  }
+  function plan() {
+    stop();
+    activePlan = F.plan(doc, c, selected);
+    const { decision, plans, probe, robust, rank, duration, removed } =
+      activePlan;
+    const block = $("advice");
+    block.replaceChildren();
+    const list = node("section");
+    list.append(
+      node("h2", rank.title + " · " + fmt(decision.risk) + " mm"),
+      node(
+        "p",
+        "Lowest weighted target distance over the final 120 ms. Perfect information could save " +
+          fmt(decision.regret) +
+          " mm.",
+      ),
+    );
+    for (const a of [...plans].sort((a, b) => a.risk - b.risk)) {
+      const r = node("div", null, "rankrow");
+      r.append(node("span", a.title), node("strong", fmt(a.risk) + " mm"));
+      list.append(r);
+    }
+    if (removed)
+      list.append(
+        node("p", removed + " moves excluded by a trunk-length check."),
+      );
+    list.append(
+      button("Preview " + rank.title.toLowerCase(), () => {
+        commit(rank.settings);
+        panel("action");
+        seek(0);
+        play();
+      }),
+    );
+    block.append(list);
+    const b = node("section");
+    b.append(node("h3", "Next measurement"));
+    if (!probe)
+      b.append(
+        node(
+          "p",
+          "No tested binary observation changes the preferred action. Try another target or another free landmark.",
+        ),
+      );
+    else {
+      const { action, mark, frame: f, axis, th, p, value } = probe;
+      const title =
+        "P" + mark + " · " + "XYZ"[axis] + " > " + th.toFixed(2) + " mm";
+      b.append(
+        node(
+          "p",
+          action.title +
+            " from reset over " +
+            duration.toFixed(2) +
+            " s. Read at " +
+            (f * dt()).toFixed(2) +
+            " s.",
+        ),
+        node("strong", title),
+        node(
+          "p",
+          "Estimated saving " +
+            value.toFixed(2) +
+            " mm, assuming uniform ±6 mm readout error. Weights and model mismatch can reverse this ranking.",
+        ),
+        button("Export measurement plan", () =>
+          download(
+            {
+              format: "realityforge.probe/1",
+              marker: mark,
+              frame: f,
+              axis: "xyz"[axis],
+              threshold_mm: th,
+              uniform_half_width_mm: 6,
+              trial: F.experiment(doc, action.settings).trial,
+            },
+            "json",
+            "probe",
+          ),
+        ),
+        node(
+          "p",
+          "Enter a result only after a separate, matched measurement. This updates the model weights.",
+        ),
+      );
+      for (const [yes, label] of [
+        [true, "Above threshold"],
+        [false, "At or below"],
+      ])
+        b.append(
+          button(label, () => {
+            const next = F.update(c.weights, yes ? p : p.map((x) => 1 - x));
+            commit({ weights: next, evidence: c.evidence + 1, member: "mean" });
+            notice("Observation applied. Compare the moves again.");
+          }),
+        );
+    }
+    block.append(b);
+    const safety = node("section");
+    safety.append(node("h3", "Allow for sensor bias"));
+    if (!robust) {
+      safety.append(
+        node(
+          "p",
+          "With up to 12 mm of bias per model, no test improves the worst expected cost. Keep the original move.",
+        ),
+      );
+    } else {
+      const { mark, frame: f, axis, th, no, yes, value, action } = robust;
+      safety.append(
+        node(
+          "p",
+          action.title +
+            " from reset. At " +
+            (f * dt()).toFixed(2) +
+            " s, measure P" +
+            mark +
+            " on " +
+            "XYZ"[axis] +
+            ".",
+        ),
+        node("strong", "Above " + th.toFixed(2) + " mm → " + plans[yes].title),
+        node("p", "Otherwise → " + plans[no].title),
+        node(
+          "p",
+          "After the reading, reset before the chosen move. Estimated saving " +
+            value.toFixed(2) +
+            " mm with ±12 mm bias per model and uniform ±6 mm noise. This assumes the simulated target distances are correct.",
+        ),
+        button("Export two-way plan", () =>
+          download(
+            {
+              format: "realityforge.policy/1",
+              marker: mark,
+              frame: f,
+              axis: "xyz"[axis],
+              threshold_mm: th,
+              bias_mm: 12,
+              uniform_half_width_mm: 6,
+              probe: F.experiment(doc, action.settings).trial,
+              above: F.experiment(doc, plans[yes].settings).trial,
+              otherwise: F.experiment(doc, plans[no].settings).trial,
+            },
+            "json",
+            "policy",
+          ),
+        ),
+      );
+    }
+    block.append(safety);
+  }
+  $("optimize").onclick = () => safe(plan);
+  $("open").onclick = chooseFile;
+  $("export").onclick = exports;
+  $("dismiss").onclick = () => $("modal").close();
+  $("help").onclick = $("shortcuts").onclick = help;
+  $("info").onclick = () => {
+    const b = modal("Source details");
+    b.append(
+      node("p", doc.source?.label || "Local file"),
+      node("p", doc.source?.note || "No further source description supplied."),
+    );
+    if (doc.source?.sha256)
+      b.append(node("code", "SHA-256 " + doc.source.sha256));
+    b.append(
+      node(
+        "p",
+        "The connecting tubes and grip hardware illustrate an assumed shape. A hollow node is a generated point. No contact forces were measured.",
+      ),
+      node(
+        "p",
+        "Model weights reflect the chosen candidates and fit. The mechanisms can agree on observed motion and disagree on a new action.",
+      ),
+    );
+  };
+  $("file").onchange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      check(file.size <= 32 * 1024 * 1024, "Choose a JSON file under 32 MiB");
+      const data = JSON.parse(await file.text());
+      if (data.format === "realityforge.session/1") {
+        F.validate(data.document);
+        const member = data.settings?.member;
+        check(
+          member === "mean" ||
+            (member === "hybrid" &&
+              data.document.world.correction &&
+              !F.changed(data.document, data.settings).edited) ||
+            (Number.isInteger(member) &&
+              member >= 0 &&
+              member < data.document.world.members.length),
+          "Unknown active model",
+        );
+        check(
+          Number.isInteger(data.selected) && Number.isInteger(data.frame),
+          "Invalid playback state",
+        );
+        const candidate = F.experiment(data.document, data.settings, false);
+        F.validate(candidate);
+        F.replay(candidate);
+        mount(data.document);
+        c = data.settings;
+        show = { ...show, ...data.show };
+        pick(
+          Math.round(
+            clip(
+              Number(data.selected) || 0,
+              0,
+              candidate.trial.start[0].length - 1,
+            ),
+          ),
+        );
+        simulate();
+        seek(Number(data.frame) || 0);
+        layerControls();
+      } else mount(data);
+    } catch (err) {
+      notice("Could not open this file. " + err.message, true);
+    }
+  };
+  $("showWorlds").onclick = showModels;
+  $("member").onchange = (e) =>
+    commit({
+      member: /^\d+$/.test(e.target.value)
+        ? Number(e.target.value)
+        : e.target.value,
+    });
+  $("point").onchange = (e) => pick(Number(e.target.value));
+  $("span").onchange = (e) =>
+    commit({ span: Number(e.target.value), section: 1 });
+  $("pin").onclick = () =>
+    commit({
+      pins: c.pins.includes(selected)
+        ? c.pins.filter((i) => i !== selected)
+        : [...c.pins, selected],
+    });
+  $("materialReset").onclick = () => commit({ bend: 1, drag: 1 });
+  $("clearAction").onclick = () => commit({ ...F.actionDefaults(), pins: [] });
+  $("reset").onclick = () => {
+    saveUndo();
+    stop();
+    c = F.defaults(doc);
+    activePlan = null;
+    simulate();
+    view.fit(job.trial, tracePoints());
+    renderFrame();
+  };
+  $("undo").onclick = () => {
+    if (!history.length) return;
+    stop();
+    c = history.pop();
+    activePlan = null;
+    simulate();
+  };
+  for (const k of ["ground", "obstacle", "self", "release"])
+    $(k).onchange = (e) => commit({ [k]: e.target.checked });
+  for (const k of ["grip", "program", "profile"])
+    $(k).onchange = (e) =>
+      commit({ [k]: k === "grip" ? Number(e.target.value) : e.target.value });
+  $("play").onclick = play;
+  $("rewind").onclick = () => seek(0);
+  $("step").onclick = () => seek(frame + 1);
+  $("scrub").oninput = (e) => seek(+e.target.value);
+  $("repeat").onclick = () => {
+    const e = $("repeat");
+    e.setAttribute("aria-pressed", e.getAttribute("aria-pressed") !== "true");
+  };
+  $("drawer").onclick = () => $("side").classList.toggle("open");
+  $("hideSide").onclick = () => $("side").classList.remove("open");
+  $("zoomIn").onclick = () => view.zoomBy(1.2);
+  $("zoomOut").onclick = () => view.zoomBy(1 / 1.2);
+  $("fit").onclick = () => {
+    view.fit(job.trial, tracePoints());
+    view.draw();
+  };
+  for (const b of $all("[data-view]"))
+    b.onclick = () => {
+      $all("[data-view]").forEach((el) =>
+        el.setAttribute("aria-pressed", el === b),
+      );
+      angle = b.dataset.view;
+      view.home(angle);
+      view.draw();
+    };
+  for (const b of $all("[data-tab]")) b.onclick = () => panel(b.dataset.tab);
+  new ResizeObserver(() => {
+    if (trace.length) plot();
+  }).observe($("trace"));
+  window.onkeydown = (e) => {
+    if (e.key === "Escape") $("side").classList.remove("open");
+    if (
+      !doc ||
+      $("modal").open ||
+      ["INPUT", "BUTTON", "SELECT"].includes(e.target.tagName)
+    )
+      return;
+    if (e.code === "Space") {
+      e.preventDefault();
+      play();
+    }
+    if (e.target.id !== "view" && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+      seek(frame + (e.key === "ArrowLeft" ? -1 : 1));
+    }
+    if (e.key.toLowerCase() === "f") $("fit").click();
+  };
+  async function resource(name) {
+    const file = window.RF_FILES?.[name];
+    if (file) {
+      const bytes = Uint8Array.from(atob(file), (c) => c.charCodeAt(0));
+      return name.endsWith("json")
+        ? JSON.parse(new TextDecoder().decode(bytes))
+        : bytes;
+    }
+    const res = await fetch(name);
+    if (!res.ok) throw Error("Cannot load " + name);
+    return name.endsWith("json") ? res.json() : res.arrayBuffer();
+  }
+  async function start() {
+    const [cpu, blood] = await Promise.all([
+      resource("solver.wasm"),
+      resource("decision.wasm"),
+    ]);
+    await F.init(cpu, blood);
+    let data;
+    try {
+      data = await resource("session.json");
+    } catch {
+      data = await resource("example.json");
+    }
+    mount(data);
+  }
+  start().catch((e) => {
+    notice(e.message, true);
+    set(
+      "subtitle",
+      "Open the packaged HTML or start the included local server.",
+    );
+  });
+})(window.Forge);

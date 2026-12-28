@@ -1,0 +1,53 @@
+{
+  "best": "preload_hybrid",
+  "ci": [
+    -1.4567153663457655,
+    0.7019336987882081
+  ],
+  "compared_with": [
+    "fixed_best",
+    "fixed_mean",
+    "fixed_linear",
+    "fixed_hybrid",
+    "fixed_raw",
+    "preload_best",
+    "preload_mean",
+    "preload_linear",
+    "preload_hybrid",
+    "preload_raw",
+    "delay",
+    "delay_projected",
+    "tcn"
+  ],
+  "criteria": {
+    "absolute": false,
+    "interval": false,
+    "objects": false,
+    "relative": false,
+    "trigger": true
+  },
+  "gain_mm": -0.3672463554228659,
+  "leave_out_mm": {
+    "BDLO1": -0.3821052634777047,
+    "BDLO3": -0.0354428784620513,
+    "BDLO5": -0.6705134502011632,
+    "BDLO6": -0.37992680821301406,
+    "DLO2": -0.37098975934387646,
+    "DLO3": -0.050134965396907205,
+    "DLO5": -0.6816113628653468
+  },
+  "object_reduction_mm": {
+    "BDLO1": -0.27809290709383916,
+    "BDLO3": -2.3580672171877577,
+    "BDLO5": 1.4523562132469259,
+    "BDLO6": -0.2911636386819767,
+    "DLO2": -0.3447859318968085,
+    "DLO3": -2.2699146955786365,
+    "DLO5": 1.5189436892320316
+  },
+  "passed": false,
+  "primary": "revision_hybrid",
+  "relative": -0.02892744947017879,
+  "trigger_increase_mm": -0.04889571258568955,
+  "wins": 2
+}

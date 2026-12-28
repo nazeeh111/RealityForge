@@ -1,0 +1,12 @@
+*.wasm binary
+*.woff2 binary
+*.png binary
+*.pdf binary
+*.csv -text
+*.tex text eol=lf
+*.cpp text eol=lf
+*.py text eol=lf
+*.blood text eol=lf
+*.md text eol=lf
+RealityForge.html linguist-generated
+web/example.json linguist-generated

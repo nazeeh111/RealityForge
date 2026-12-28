@@ -1,0 +1,98 @@
+[
+  {
+    "batched_mm": 41.17891223261036,
+    "cost": {
+      "cpu_s": 57.766088,
+      "wall_s": 529.3205709590038
+    },
+    "grip": "ends",
+    "id": "000",
+    "input": "663d2e6f15b509a6d47721363618f166433630ad445151ef54f9292074a4cd08",
+    "isolated_mm": 41.16643508480687,
+    "mean_prediction_change_mm": 0.7282786491629398,
+    "object": "BDLO1",
+    "peak_prediction_change_mm": 2.6442158447573885,
+    "sha256": "f374b27958fff2ff6b0d83eb90d3b0ebe77b7dfcaf4e9dcc9572b6bf8cd717f4",
+    "torch": "2.15.0"
+  },
+  {
+    "batched_mm": 36.38904203553299,
+    "cost": {
+      "cpu_s": 52.321830999999996,
+      "wall_s": 250.39283041599992
+    },
+    "grip": "middle",
+    "id": "024",
+    "input": "663d2e6f15b509a6d47721363618f166433630ad445151ef54f9292074a4cd08",
+    "isolated_mm": 36.50471190551331,
+    "mean_prediction_change_mm": 0.5179708509062803,
+    "object": "BDLO1",
+    "peak_prediction_change_mm": 1.4941207433141215,
+    "sha256": "46473381ad29bbedca93a9f70a61f214543953d3a1834c66b305e0eb7d299c37",
+    "torch": "2.15.0"
+  },
+  {
+    "batched_mm": 36.622648646689,
+    "cost": {
+      "cpu_s": 49.402453,
+      "wall_s": 345.0957914169994
+    },
+    "grip": "ends",
+    "id": "000",
+    "input": "95b74e7834cd16d72a4f70a9f4126053f8f5c7aba5581b5c69b56aa02e7adf46",
+    "isolated_mm": 36.68989011225993,
+    "mean_prediction_change_mm": 0.4979224168452583,
+    "object": "BDLO3",
+    "peak_prediction_change_mm": 1.552923401736531,
+    "sha256": "4b155745289637bab0ac2cb2c3e325ae8d4540c4310a9336921bccb2818ef29a",
+    "torch": "2.15.0"
+  },
+  {
+    "batched_mm": 21.292647668938674,
+    "cost": {
+      "cpu_s": 50.391684,
+      "wall_s": 548.3205151250004
+    },
+    "grip": "middle",
+    "id": "026",
+    "input": "95b74e7834cd16d72a4f70a9f4126053f8f5c7aba5581b5c69b56aa02e7adf46",
+    "isolated_mm": 21.406863437074694,
+    "mean_prediction_change_mm": 0.35813468087981076,
+    "object": "BDLO3",
+    "peak_prediction_change_mm": 1.0737717343223752,
+    "sha256": "811615539ff4e3ed9e409c339e90a067e0f4db978a96ac51ad4fad3c3f672e33",
+    "torch": "2.15.0"
+  },
+  {
+    "batched_mm": 11.340293574309806,
+    "cost": {
+      "cpu_s": 101.33643,
+      "wall_s": 1259.0375356250006
+    },
+    "grip": "ends",
+    "id": "000",
+    "input": "dade3dd82a5d49f3166ec6d296b2a0c28c0cb95b47f6faa259e00275a0e95099",
+    "isolated_mm": 11.166310043553237,
+    "mean_prediction_change_mm": 0.8894418098418241,
+    "object": "BDLO5",
+    "peak_prediction_change_mm": 5.922106187380787,
+    "sha256": "ef84862536f6eacd678e3917c50f419d7b409b1f0445d6573d13c662c15dd7ed",
+    "torch": "2.15.0"
+  },
+  {
+    "batched_mm": 27.34022495724497,
+    "cost": {
+      "cpu_s": 153.46304999999998,
+      "wall_s": 2179.4330368330047
+    },
+    "grip": "ends",
+    "id": "000",
+    "input": "7170107fd9f332cdfaf5812c93ee8be91cd32920fc440582bd8319a07f5cf504",
+    "isolated_mm": 27.719139558599956,
+    "mean_prediction_change_mm": 1.4353978694582876,
+    "object": "BDLO6",
+    "peak_prediction_change_mm": 28.851913799514286,
+    "sha256": "afe9450e46b6a6fd2ebbcba4a5a6104d88fe993df51d00739a9a0f59da6559b8",
+    "torch": "2.15.0"
+  }
+]
