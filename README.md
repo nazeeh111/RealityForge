@@ -13,7 +13,8 @@ Turn a tracked cable into an editable experiment. Import a straight cable or bra
 1. Press **Space** to play. Drag to orbit, shift-drag to pan and scroll to zoom. Pick a marker to compare its coordinates with the synchronized reference. Turn on **Error lines** or **Alternatives** to see which predictions disagree.
 2. In **Model**, change a local rest length, make a branch harder to bend, or pin its tip. In **Action**, drag a grip, prescribe a pull or release it. Add an obstacle, change gravity and scrub back through the response. Edits rerun mechanics and disable the learned correction outside its calibration conditions.
 3. In **Plan**, select P13 and compare moves. The lab ranks moves by the simulated final distance to a target. It can suggest one measurement, estimate its value and export a two-way decision if the sensor is biased. These choices assume a reset between trials. Only enter a result from a separate matched measurement.
-4. Use **Export** for a replayable world, grip paths, forecast CSV or local session. A session contains the observations. A world contains two initial poses and the imposed trajectories. Both can contain sensitive information.
+4. In **Inspect**, schedule a camera trigger, compare the choice with the closest observed frame, and check minimum clearance.
+5. Use **Export** for a replayable world, grip paths, forecast CSV or local session. A session contains the observations. A world contains two initial poses and the imposed trajectories. Both can contain sensitive information.
 
 ## Score a real recording
 
@@ -46,6 +47,8 @@ The [precommitted comparison](https://github.com/nazeeh111/RealityForge/commit/9
 | Revised mechanics with learned correction | 13.06 mm |
 
 Changing the representation helped mechanics alone on all seven objects. **The revised hybrid missed the success criteria.** It beat the strongest fixed hybrid on two objects. Moving a grip gave 51.39 mm for the revised hybrid, worse than a rigid transport heuristic. This is a conditional motion benchmark. Grip paths can reflect cable forces. The data do not establish collision accuracy, unique material parameters or the consequences of an unrecorded robot command.
+
+The [endpoint transfer test](docs/markerless.md) uses two starts and only two driven points in a separate markerless corpus. See the [independent review findings and fixes](docs/review.md).
 
 Inspect the [split](docs/split.md), [protocol](docs/protocol.md), [decision](results/recorded/decision.json), [object scores](results/recorded/objects.csv), [all trials](results/recorded/sequences.csv) and [simulation results](results/simulation). The first simulated stress test changed radius by mistake. Its output is archived as invalid. The corrected friction study is exploratory.
 

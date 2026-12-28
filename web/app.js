@@ -85,7 +85,8 @@
     angle = "3d",
     motionRequest = 0,
     queue = 0,
-    activePlan = null;
+    activePlan = null,
+    shot = null;
   const view = new F.RigView($("view"), (event, i, delta) => {
     if (event === "pick") pick(i);
     if (event === "drag") {
@@ -371,6 +372,7 @@
         " moves in every model.",
     );
     if (!activePlan) $("advice").replaceChildren();
+    if (tab === "inspect") inspect();
   }
   function queueRefresh() {
     if (queue) return;
@@ -598,7 +600,11 @@
       ? run.flags.slice(frame * run.n, (frame + 1) * run.n)
       : null;
     const target =
-      tab === "plan" ? add(t.start[1][selected], [0, 0, c.goal / 1000]) : null;
+      tab === "plan"
+        ? add(t.start[1][selected], [0, 0, c.goal / 1000])
+        : tab === "inspect"
+          ? shot?.goal
+          : null;
     const trail = show.trail
       ? xyz.slice(0, frame + 1).map((p) => p[selected])
       : null;
@@ -712,6 +718,8 @@
     ctx.strokeStyle = "#126c7c";
     ctx.lineWidth = 1.7;
     ctx.stroke();
+    if (tab === "inspect" && shot)
+      segment(x(shot.index), 1, x(shot.index), h - 15, "#2f70bb", 2.2);
     segment(x(frame), 1, x(frame), h - 15, "#31494e", 1.2);
     ctx.fillStyle = "#126c7c";
     ctx.beginPath();
@@ -948,11 +956,209 @@
       },
     );
   }
+  function inspect() {
+    const pane = $("inspect");
+    pane.replaceChildren();
+    const t = job.trial;
+    shot = null;
+    const el = node("section");
+    pane.append(el);
+    el.append(node("h2", "Camera timing"));
+    const canonical = F.referenceMarker(t);
+    if (canonical !== selected && !t.driver[1][canonical][0])
+      el.append(
+        button("Use study marker P" + canonical, () => pick(canonical), "link"),
+      );
+    try {
+      shot = F.schedule(t, tracePoints(), selected);
+    } catch (e) {
+      el.append(node("p", e.message));
+      return;
+    }
+    const time = (i) => (i * t.dt).toFixed(2) + " s";
+    const plan = shot;
+    const row = (label, v, section = el) => {
+      const r = node("div", null, "rankrow");
+      r.append(node("span", label), node("strong", v));
+      section.append(r);
+    };
+    el.append(
+      node(
+        "p",
+        "Photograph P" +
+          selected +
+          " nearest the blue target, 100 mm left of the starting grip line and 40 mm below the marker. Start at " +
+          time(plan.from) +
+          ".",
+      ),
+    );
+    row("Best predicted time", time(plan.index));
+    row("Predicted distance", fmt(plan.predicted_mm) + " mm");
+    el.append(button("Go to predicted frame", () => seek(plan.index)));
+    const times = result.runs.map((x) => F.schedule(t, x.xyz, selected).index);
+    if (times.length > 1)
+      el.append(
+        node(
+          "p",
+          "Mechanical alternatives choose " +
+            time(Math.min(...times)) +
+            " to " +
+            time(Math.max(...times)) +
+            ". This range omits model error.",
+        ),
+      );
+    el.append(
+      button("Export camera plan", () =>
+        download(
+          {
+            format: "realityforge.trigger/1",
+            units: "m",
+            up: "z",
+            dt: t.dt,
+            ...plan,
+          },
+          "json",
+          "camera",
+        ),
+      ),
+    );
+    const check = node("section");
+    check.append(node("h3", "Check the choice"));
+    pane.append(check);
+    const observed =
+      doc.observation && !F.changed(doc, c).simulation
+        ? F.grade(plan, doc.observation)
+        : null;
+    if (observed) {
+      check.append(
+        node(
+          "p",
+          isSim()
+            ? "Compared with a simulated reference."
+            : "Compared with the supplied observation. A fitted or edited comparison is descriptive.",
+        ),
+      );
+      row("At predicted time", fmt(observed.selected_mm) + " mm", check);
+      row("Closest available", fmt(observed.oracle_mm) + " mm", check);
+      row("Extra distance", fmt(observed.trigger_mm) + " mm", check);
+      check.append(
+        button("See closest at " + time(observed.best), () =>
+          seek(observed.best),
+        ),
+      );
+    } else
+      check.append(
+        node(
+          "p",
+          "No matching recording for this forecast. Test the motion before interpreting the schedule.",
+        ),
+      );
+    const live = node("section");
+    live.append(
+      node("h3", "With no advance schedule"),
+      node(
+        "p",
+        "Trigger on the first prediction within 70 mm, or at the last frame if none qualifies.",
+      ),
+    );
+    row(
+      plan.threshold_reached ? "First match" : "Fallback",
+      time(plan.online),
+      live,
+    );
+    if (observed) row("Extra distance", fmt(observed.online_mm) + " mm", live);
+    live.append(button("Show this frame", () => seek(plan.online)));
+    pane.append(live);
+    const clearance = node("section");
+    pane.append(clearance);
+    clearance.append(
+      node("h3", "Vertical clearance"),
+      node(
+        "p",
+        "Inspect a virtual limit 50 mm below the lowest free point at the start. A negative distance indicates a crossing. The limit exerts no force.",
+      ),
+    );
+    row("Predicted minimum", fmt(plan.clearance_mm) + " mm", clearance);
+    if (observed)
+      row("Reference minimum", fmt(observed.clearance_mm) + " mm", clearance);
+    clearance.append(button("Go to lowest point", () => seek(plan.frameLow)));
+  }
+  function applyReading(plan, event) {
+    if (!plan || plan !== activePlan)
+      throw Error("The plan changed. Compare the moves again.");
+    const { weights, receipt } = F.assimilate(c.weights, plan.probe, event);
+    const receipts = [...(c.receipts || []), receipt];
+    commit({ weights, receipts, evidence: receipts.length, member: "mean" });
+    notice("Observation applied. Compare the moves again.");
+  }
+  $("reading").onchange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    const plan = activePlan;
+    try {
+      check(plan?.probe, "Compare the moves again.");
+      check(
+        file.size <= 32 * 1024 * 1024,
+        "Choose a converted JSON capture under 32 MiB.",
+      );
+      const capture = JSON.parse(await file.text());
+      const probe = plan.probe;
+      const trial = F.experiment(doc, probe.action.settings).trial;
+      const value = F.reading(capture, trial, probe);
+      const identity = new TextEncoder().encode(JSON.stringify(capture.xyz));
+      check(
+        globalThis.crypto?.subtle,
+        "File matching needs a browser with local SHA-256 support.",
+      );
+      const digest = Array.from(
+        new Uint8Array(await crypto.subtle.digest("SHA-256", identity)),
+        (i) => i.toString(16).padStart(2, "0"),
+      ).join("");
+      check(
+        !(c.receipts || []).some((r) => r.sha256 === digest),
+        "This capture was already used.",
+      );
+      check(plan === activePlan, "Recompute the plan first.");
+      const panel = modal("Review follow-up trial");
+      panel.append(
+        node(
+          "p",
+          "P" +
+            probe.mark +
+            " read " +
+            value.measurement_mm.toFixed(2) +
+            " mm, " +
+            (value.above ? "above" : "at or below") +
+            " the proposed threshold.",
+        ),
+        node(
+          "p",
+          "Maximum reset discrepancy " +
+            fmt(value.max_start_mm) +
+            " mm. Maximum grip discrepancy " +
+            fmt(value.max_grip_mm) +
+            " mm.",
+        ),
+        node(
+          "p",
+          "Verify the same specimen, loading, coordinate frame and fixtures. Only the binary result changes model weights.",
+        ),
+        button("Apply this reading", () => {
+          $("modal").close();
+          applyReading(plan, { ...value, kind: "capture", sha256: digest });
+        }),
+      );
+    } catch (err) {
+      notice(err.message, true);
+    }
+  };
   function plan() {
     stop();
     activePlan = F.plan(doc, c, selected);
     const { decision, plans, probe, robust, rank, duration, removed } =
       activePlan;
+    const displayed = activePlan;
     const block = $("advice");
     block.replaceChildren();
     const list = node("section");
@@ -1033,15 +1239,17 @@
           "Enter a result only after a separate, matched measurement. This updates the model weights.",
         ),
       );
+      b.append(
+        button("Check follow-up capture", () => $("reading").click()),
+        node("p", "Or record the comparator result manually."),
+      );
       for (const [yes, label] of [
         [true, "Above threshold"],
         [false, "At or below"],
       ])
         b.append(
           button(label, () => {
-            const next = F.update(c.weights, yes ? p : p.map((x) => 1 - x));
-            commit({ weights: next, evidence: c.evidence + 1, member: "mean" });
-            notice("Observation applied. Compare the moves again.");
+            applyReading(displayed, { kind: "manual", above: yes });
           }),
         );
     }
@@ -1110,6 +1318,27 @@
       node("p", doc.source?.label || "Local file"),
       node("p", doc.source?.note || "No further source description supplied."),
     );
+    if (c.receipts?.length) {
+      b.append(node("h3", "Follow-up readings"));
+      for (const r of c.receipts)
+        b.append(
+          node(
+            "p",
+            r.kind +
+              " · " +
+              r.action +
+              " · P" +
+              r.marker +
+              " " +
+              r.axis +
+              " · " +
+              (r.above ? "above" : "at or below") +
+              " " +
+              Number(r.threshold_mm).toFixed(2) +
+              " mm",
+          ),
+        );
+    }
     if (doc.source?.sha256)
       b.append(node("code", "SHA-256 " + doc.source.sha256));
     b.append(

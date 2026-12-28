@@ -57,6 +57,7 @@
       pins: [],
       goal: 95,
       evidence: 0,
+      receipts: [],
       ...actionDefaults(),
     };
   };
@@ -174,11 +175,15 @@
       world,
       label: d.label,
       source: {
-        ...d.source,
+        label: d.source?.label,
+        calibration_count: d.source?.calibration_count,
+        sha256: d.source?.sha256,
         kind: change.simulation ? "intervention" : d.source?.kind,
         edited: change.edited,
         action: change.action,
-        assumptions: change.edited ? c : undefined,
+        assumptions: change.edited
+          ? { ...c, receipts: undefined }
+          : d.source?.assumptions,
       },
     };
   }

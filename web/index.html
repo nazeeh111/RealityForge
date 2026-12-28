@@ -88,6 +88,7 @@
         <button data-tab="model" aria-pressed="true">Model</button>
         <button data-tab="action">Action</button>
         <button data-tab="plan">Plan</button>
+        <button data-tab="inspect">Inspect</button>
       </nav>
       <div class="scroll">
         <div id="model" class="panel">
@@ -138,6 +139,7 @@
             <p>New actions are simulations. Grip travel and force limits are unknown.</p>
           </section>
         </div>
+        <div id="inspect" class="panel" hidden></div>
         <div id="plan" class="panel" hidden>
           <section>
             <h2>Place a landmark</h2>
@@ -153,10 +155,11 @@
   </article>
 </main>
 <dialog id="modal"><div class="spread"><h2 id="dialogTitle"></h2><button class="icon" data-ico="close" id="dismiss" aria-label="Close"></button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="reading" accept=".json,application/json" hidden>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <div id="notice" role="alert" hidden></div>
 <noscript>JavaScript and WebAssembly are required. Use the Python replay tool for a nonvisual forecast.</noscript>
 <script src="kernel.js"></script>
 <script src="view.js"></script><script src="experiment.js"></script>
-<script src="app.js"></script>
+<script src="measure.js"></script><script src="app.js"></script>
 </body></html>

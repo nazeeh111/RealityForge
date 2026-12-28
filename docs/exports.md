@@ -42,3 +42,17 @@ python3 -m scripts.mujoco_check web/example.json work/branch.csv
 Lengths become spatial spring tendons. Three fixed tendons per bend implement its vector components. The default mass scale of 0.01 kg per unit is an assumption. Rates scale with mass. Elective `--member` is zero-based. A fixed imposed set is required. Contact is bead-based and the player excludes segment self-contact and learned corrections. Explicit spring forces, constraint enforcement and time integration differ from the native numerical scheme.
 
 With MuJoCo 3.1.6, the first member of the 321-frame example and the 500-frame DLO2 trial 000 both replayed with initial poses and grips matching within a nanometre. Mean free-point distances between simulators were 4.18 and 22.94 mm, including the two starting frames. These are portability checks. Only the native replay preserves the calibrated numerical model.
+
+## Inspect a camera decision
+
+**Inspect** places a virtual camera target at the same coordinates used by the [recorded benchmark](protocol.md). Pick a free landmark or switch to the study marker. The blue cross marks the target and the timeline shows the chosen frame. The first schedule takes the entire predicted motion into account. A second rule triggers the first time the prediction is close enough. The recording is consulted only after each choice. Use the two frame buttons to inspect misses. If you change a motion or obstacle, only the forecast remains eligible for scheduling. A vertical crossing is a geometric warning. No physical barrier was measured or simulated by that warning.
+
+## Add an independent reading
+
+After **Plan → Compare moves**, export the measurement plan. Use its reset poses, frame rate, grip layout, action and zero-based readout frame. The plan is a simulation specification. There is no actuator controller. Return to the same initial condition before performing the later move. Confirm feasibility with your own fixture and load limits.
+
+Convert the follow-up experiment with `forge.capture` and choose **Check follow-up capture** in the same plan. The tool compares the landmark tree and period, requires both starting poses within 6 mm per point, and checks each imposed point through the reading against the proposed path within 3 mm. If every model misses the measured coordinate by more than 6 mm, refit with the new capture. These are pragmatic tolerances. They cannot verify a reset of hidden stress or rule out changes in fixtures. The lab reports discrepancies and asks you to review the result. Accepting a measurement uses only the binary comparison with the planned threshold. Manual entries bypass all matching checks.
+
+The ordinary probe assumes independent uniform noise within ±6 mm and exact model predictions. **Allow for sensor bias** exports a separate contingent policy accounting for up to ±12 mm of extra error in each world's reading. Neither policy allows error in its table of action losses. Loss of contact, slipping or an unmodeled support can make those costs unreliable. The policy can recommend skipping a probe. The value of time, equipment wear and reset error are outside the objective.
+
+A saved session includes reading details and the cumulative weights. A digest helps detect an identical capture reused within that session. Session history cannot prevent data reuse outside it. An exported simulator retains the updated weights and omits the reading history.

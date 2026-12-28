@@ -3,13 +3,20 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const F = require("../web/kernel.js");
 require("../web/experiment.js");
+require("../web/measure.js");
 const html = fs.readFileSync("RealityForge.html", "utf8");
 const files = JSON.parse(html.match(/window\.RF_FILES=({[^;]+});/)[1]);
 const load = (name) => Buffer.from(files[name], "base64");
 async function run() {
   for (const n of ["solver.wasm", "decision.wasm", "example.json"])
     assert.deepEqual(load(n), fs.readFileSync("web/" + n));
-  for (const n of ["kernel.js", "experiment.js", "view.js", "app.js"])
+  for (const n of [
+    "kernel.js",
+    "experiment.js",
+    "measure.js",
+    "view.js",
+    "app.js",
+  ])
     assert(html.includes(fs.readFileSync("web/" + n, "utf8")));
   assert(!html.includes('src="kernel.js"'));
   await F.init(load("solver.wasm"), load("decision.wasm"));
@@ -81,6 +88,45 @@ async function run() {
     plan.probe.value > 0 && plan.probe.value <= plan.decision.regret + 1e-8,
   );
   assert((plan.robust?.value || 0) <= plan.probe.value + 1e-8);
+  const shot = F.schedule(t, base);
+  assert.equal(shot.from, 50);
+  assert.equal(shot.marker, 15);
+  const truth = F.grade(shot, d.observation);
+  assert(truth.trigger_mm >= 0 && truth.online_mm >= 0);
+  const change = structuredClone(base);
+  change[shot.index][shot.marker] = shot.goal;
+  const ideal = F.schedule(t, change);
+  assert.equal(ideal.index, shot.index);
+  assert.equal(F.grade(ideal, change).trigger_mm, 0);
+  assert.throws(() => F.schedule(t, base, 0), /free/);
+  const motion = F.experiment(d, { ...c, release: true }).trial;
+  assert.throws(() => F.schedule(motion, base), /fixed grip/);
+  const probe = plan.probe;
+  const proposed = F.experiment(d, probe.action.settings, false);
+  const sim = F.replay(proposed);
+  const follow = {
+    ...raw,
+    source: { kind: "simulation" },
+    xyz: sim.runs[0].xyz,
+  };
+  const observed = F.reading(follow, proposed.trial, probe);
+  assert(Math.abs(observed.measurement_mm - probe.read[0]) < 1e-7);
+  const updated = F.assimilate(c.weights, probe, observed);
+  assert.notDeepEqual(updated.weights, c.weights);
+  const personal = F.experiment(d, {
+    ...c,
+    weights: updated.weights,
+    evidence: 1,
+    receipts: [updated.receipt],
+  });
+  assert(!JSON.stringify(personal).includes("measurement_mm"));
+  assert.notDeepEqual(F.replay(personal).mean, base);
+  const wrong = structuredClone(follow);
+  wrong.xyz[0][0][2] += 0.015;
+  assert.throws(() => F.reading(wrong, proposed.trial, probe), /Reset/);
+  const mismatch = structuredClone(follow);
+  mismatch.xyz[probe.frame][probe.mark][probe.axis] = 1e1;
+  assert.throws(() => F.reading(mismatch, proposed.trial, probe), /miss/);
   assert.throws(() => F.plan(d, c, 0), /free/);
   assert.throws(() => F.update([1, 0], [0, 1]), /outside/);
   assert.deepEqual(F.update([0.4, 0.6], [0, 1]), [0, 1]);

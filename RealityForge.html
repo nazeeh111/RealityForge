@@ -622,8 +622,9 @@ article {
   display: flex;
   border-bottom: 1px solid var(--border);
   min-height: 55px;
-  padding: 0 18px;
-  gap: 16px;
+  padding: 0 14px;
+  gap: 8px;
+  justify-content: space-between;
   align-items: stretch;
 }
 .inspector nav button {
@@ -938,7 +939,7 @@ dialog a {
   }
   .inspector nav {
     min-height: 46px;
-    gap: 22px;
+    gap: 8px;
   }
   .scroll {
     overflow: visible;
@@ -1112,6 +1113,24 @@ dialog a {
   }
 }
 
+#inspect .rankrow {
+  align-items: baseline;
+  gap: 6px;
+}
+#inspect .rankrow strong {
+  white-space: nowrap;
+}
+#inspect .rankrow + button {
+  margin-top: 12px;
+}
+#inspect h2 span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.panel section button.wide + button.wide {
+  margin-top: 7px;
+}
+
 </style>
 </head>
 <body>
@@ -1194,6 +1213,7 @@ dialog a {
         <button data-tab="model" aria-pressed="true">Model</button>
         <button data-tab="action">Action</button>
         <button data-tab="plan">Plan</button>
+        <button data-tab="inspect">Inspect</button>
       </nav>
       <div class="scroll">
         <div id="model" class="panel">
@@ -1244,6 +1264,7 @@ dialog a {
             <p>New actions are simulations. Grip travel and force limits are unknown.</p>
           </section>
         </div>
+        <div id="inspect" class="panel" hidden></div>
         <div id="plan" class="panel" hidden>
           <section>
             <h2>Place a landmark</h2>
@@ -1259,6 +1280,7 @@ dialog a {
   </article>
 </main>
 <dialog id="modal"><div class="spread"><h2 id="dialogTitle"></h2><button class="icon" data-ico="close" id="dismiss" aria-label="Close"></button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="reading" accept=".json,application/json" hidden>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <div id="notice" role="alert" hidden></div>
 <noscript>JavaScript and WebAssembly are required. Use the Python replay tool for a nonvisual forecast.</noscript>
@@ -2530,6 +2552,7 @@ dialog a {
       pins: [],
       goal: 95,
       evidence: 0,
+      receipts: [],
       ...actionDefaults(),
     };
   };
@@ -2647,11 +2670,15 @@ dialog a {
       world,
       label: d.label,
       source: {
-        ...d.source,
+        label: d.source?.label,
+        calibration_count: d.source?.calibration_count,
+        sha256: d.source?.sha256,
         kind: change.simulation ? "intervention" : d.source?.kind,
         edited: change.edited,
         action: change.action,
-        assumptions: change.edited ? c : undefined,
+        assumptions: change.edited
+          ? { ...c, receipts: undefined }
+          : d.source?.assumptions,
       },
     };
   }
@@ -2858,6 +2885,152 @@ dialog a {
 
 </script>
 <script>
+// Scheduling is deliberately separate from scoring. The recorder can be
+// absent without changing the chosen frame or the error-free forecast.
+(function (F) {
+  "use strict";
+  const { check, add, sub, mul, norm } = F;
+  function referenceMarker(t) {
+    const a = t.chains;
+    return a.length > 1 ? a.at(-1).at(-1) : a[0][Math.floor(a[0].length / 2)];
+  }
+  function minimum(array, k) {
+    let j = k;
+    for (let i = k + 1; i < array.length; i++) if (array[i] < array[j]) j = i;
+    return j;
+  }
+  function lowest(points, free) {
+    let z = Infinity,
+      index = 2;
+    for (let j = 2; j < points.length; j++)
+      for (const id of free) {
+        if (points[j][id][2] < z) {
+          z = points[j][id][2];
+          index = j;
+        }
+      }
+    return { z, index };
+  }
+  function schedule(t, x, marker = referenceMarker(t)) {
+    check(
+      t.driver.every((row) => row.every((d, i) => d[0] === t.driver[0][i][0])),
+      "Use a fixed grip set for camera scheduling.",
+    );
+    const free = t.driver[0].flatMap((d, i) => (d[0] ? [] : [i]));
+    check(free.includes(marker), "Pick a free marker to schedule a camera.");
+    const chord = sub(t.start[1][t.frame[1]], t.start[1][t.frame[0]]);
+    const offset = mul(
+      [-chord[1], chord[0], 0],
+      0.1 / Math.max(Math.hypot(chord[0], chord[1]), 1e-9),
+    );
+    const goal = add(t.start[1][marker], add(offset, [0, 0, -0.04]));
+    const from = Math.min(
+      t.driver.length - 1,
+      Math.max(2, Math.round(0.5 / t.dt)),
+    );
+    const distance = x.map((p) => norm(sub(p[marker], goal)));
+    const index = minimum(distance, from);
+    const first = distance.findIndex((v, i) => i >= from && v <= 0.07);
+    const online = first < 0 ? distance.length - 1 : first;
+    const height = Math.min(...free.map((i) => t.start[1][i][2])) - 0.05;
+    const worst = lowest(x, free);
+    return {
+      marker,
+      goal,
+      index,
+      online,
+      from,
+      free,
+      height,
+      frameLow: worst.index,
+      clearance_mm: (worst.z - height) * 1000,
+      predicted_mm: distance[index] * 1000,
+      time_s: index * t.dt,
+      online_s: online * t.dt,
+      threshold_reached: first >= 0,
+    };
+  }
+  function grade(plan, observations) {
+    const { goal, marker, index, online, from, free, height } = plan;
+    const d = observations.map((p) => 1000 * norm(sub(p[marker], goal)));
+    const best = minimum(d, from);
+    return {
+      best,
+      oracle_mm: d[best],
+      selected_mm: d[index],
+      trigger_mm: d[index] - d[best],
+      online_mm: d[online] - d[best],
+      clearance_mm: 1000 * (lowest(observations, free).z - height),
+    };
+  }
+
+  // A repeat can revise weights only when it matches the proposed reset and
+  // action through the sample. Tolerances are acceptance screens, not priors.
+  function reading(capture, trial, probe) {
+    const { frame, axis, th, mark } = probe;
+    check(
+      capture.format === "realityforge.capture/1",
+      "Choose a converted follow-up capture.",
+    );
+    const q = F.fromCapture(capture).trial;
+    check(
+      JSON.stringify(q.chains) === JSON.stringify(trial.chains) &&
+        Math.abs(q.dt - trial.dt) < 1e-7,
+      "Use the same tree, axes and sample period.",
+    );
+    check(
+      q.driver.length > frame,
+      "The recording stops before the proposed reading.",
+    );
+    let start = 0,
+      grip = 0;
+    for (let k = 0; k < 2; k++)
+      for (let i = 0; i < trial.start[0].length; i++) {
+        start = Math.max(start, norm(sub(q.start[k][i], trial.start[k][i])));
+      }
+    for (let f = 0; f <= frame; f++)
+      for (let i = 0; i < q.driver[f].length; i++) {
+        const a = q.driver[f][i],
+          b = trial.driver[f][i];
+        check(a[0] === b[0], "Different grip layout. Reconstruct the model.");
+        if (a[0]) grip = Math.max(grip, norm(sub(a.slice(1), b.slice(1))));
+      }
+    check(
+      start <= 0.006 && grip <= 0.003,
+      "Reset or grip path differs from the probe. Reconstruct with this trial instead.",
+    );
+    const mm = capture.xyz[frame][mark][axis] * 1000;
+    check(
+      probe.read.some((v) => Math.abs(mm - v) <= 6 + 1e-8),
+      "All models miss this readout by over 6 mm. Add the trial to calibration instead.",
+    );
+    return {
+      above: mm > th,
+      measurement_mm: mm,
+      max_start_mm: start * 1000,
+      max_grip_mm: grip * 1000,
+    };
+  }
+  function assimilate(weights, probe, event) {
+    const likelihood = probe.p.map((v) => (event.above ? v : 1 - v));
+    return {
+      weights: F.update(weights, likelihood),
+      receipt: {
+        ...event,
+        marker: probe.mark,
+        axis: "xyz"[probe.axis],
+        frame: probe.frame,
+        threshold_mm: probe.th,
+        action: probe.action.title,
+        prior: [...weights],
+        likelihood,
+      },
+    };
+  }
+  Object.assign(F, { referenceMarker, schedule, grade, reading, assimilate });
+})(typeof module !== "undefined" ? require("./kernel.js") : window.Forge);
+
+</script><script>
 (function (F) {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -2945,7 +3118,8 @@ dialog a {
     angle = "3d",
     motionRequest = 0,
     queue = 0,
-    activePlan = null;
+    activePlan = null,
+    shot = null;
   const view = new F.RigView($("view"), (event, i, delta) => {
     if (event === "pick") pick(i);
     if (event === "drag") {
@@ -3231,6 +3405,7 @@ dialog a {
         " moves in every model.",
     );
     if (!activePlan) $("advice").replaceChildren();
+    if (tab === "inspect") inspect();
   }
   function queueRefresh() {
     if (queue) return;
@@ -3458,7 +3633,11 @@ dialog a {
       ? run.flags.slice(frame * run.n, (frame + 1) * run.n)
       : null;
     const target =
-      tab === "plan" ? add(t.start[1][selected], [0, 0, c.goal / 1000]) : null;
+      tab === "plan"
+        ? add(t.start[1][selected], [0, 0, c.goal / 1000])
+        : tab === "inspect"
+          ? shot?.goal
+          : null;
     const trail = show.trail
       ? xyz.slice(0, frame + 1).map((p) => p[selected])
       : null;
@@ -3572,6 +3751,8 @@ dialog a {
     ctx.strokeStyle = "#126c7c";
     ctx.lineWidth = 1.7;
     ctx.stroke();
+    if (tab === "inspect" && shot)
+      segment(x(shot.index), 1, x(shot.index), h - 15, "#2f70bb", 2.2);
     segment(x(frame), 1, x(frame), h - 15, "#31494e", 1.2);
     ctx.fillStyle = "#126c7c";
     ctx.beginPath();
@@ -3808,11 +3989,209 @@ dialog a {
       },
     );
   }
+  function inspect() {
+    const pane = $("inspect");
+    pane.replaceChildren();
+    const t = job.trial;
+    shot = null;
+    const el = node("section");
+    pane.append(el);
+    el.append(node("h2", "Camera timing"));
+    const canonical = F.referenceMarker(t);
+    if (canonical !== selected && !t.driver[1][canonical][0])
+      el.append(
+        button("Use study marker P" + canonical, () => pick(canonical), "link"),
+      );
+    try {
+      shot = F.schedule(t, tracePoints(), selected);
+    } catch (e) {
+      el.append(node("p", e.message));
+      return;
+    }
+    const time = (i) => (i * t.dt).toFixed(2) + " s";
+    const plan = shot;
+    const row = (label, v, section = el) => {
+      const r = node("div", null, "rankrow");
+      r.append(node("span", label), node("strong", v));
+      section.append(r);
+    };
+    el.append(
+      node(
+        "p",
+        "Photograph P" +
+          selected +
+          " nearest the blue target, 100 mm left of the starting grip line and 40 mm below the marker. Start at " +
+          time(plan.from) +
+          ".",
+      ),
+    );
+    row("Best predicted time", time(plan.index));
+    row("Predicted distance", fmt(plan.predicted_mm) + " mm");
+    el.append(button("Go to predicted frame", () => seek(plan.index)));
+    const times = result.runs.map((x) => F.schedule(t, x.xyz, selected).index);
+    if (times.length > 1)
+      el.append(
+        node(
+          "p",
+          "Mechanical alternatives choose " +
+            time(Math.min(...times)) +
+            " to " +
+            time(Math.max(...times)) +
+            ". This range omits model error.",
+        ),
+      );
+    el.append(
+      button("Export camera plan", () =>
+        download(
+          {
+            format: "realityforge.trigger/1",
+            units: "m",
+            up: "z",
+            dt: t.dt,
+            ...plan,
+          },
+          "json",
+          "camera",
+        ),
+      ),
+    );
+    const check = node("section");
+    check.append(node("h3", "Check the choice"));
+    pane.append(check);
+    const observed =
+      doc.observation && !F.changed(doc, c).simulation
+        ? F.grade(plan, doc.observation)
+        : null;
+    if (observed) {
+      check.append(
+        node(
+          "p",
+          isSim()
+            ? "Compared with a simulated reference."
+            : "Compared with the supplied observation. A fitted or edited comparison is descriptive.",
+        ),
+      );
+      row("At predicted time", fmt(observed.selected_mm) + " mm", check);
+      row("Closest available", fmt(observed.oracle_mm) + " mm", check);
+      row("Extra distance", fmt(observed.trigger_mm) + " mm", check);
+      check.append(
+        button("See closest at " + time(observed.best), () =>
+          seek(observed.best),
+        ),
+      );
+    } else
+      check.append(
+        node(
+          "p",
+          "No matching recording for this forecast. Test the motion before interpreting the schedule.",
+        ),
+      );
+    const live = node("section");
+    live.append(
+      node("h3", "With no advance schedule"),
+      node(
+        "p",
+        "Trigger on the first prediction within 70 mm, or at the last frame if none qualifies.",
+      ),
+    );
+    row(
+      plan.threshold_reached ? "First match" : "Fallback",
+      time(plan.online),
+      live,
+    );
+    if (observed) row("Extra distance", fmt(observed.online_mm) + " mm", live);
+    live.append(button("Show this frame", () => seek(plan.online)));
+    pane.append(live);
+    const clearance = node("section");
+    pane.append(clearance);
+    clearance.append(
+      node("h3", "Vertical clearance"),
+      node(
+        "p",
+        "Inspect a virtual limit 50 mm below the lowest free point at the start. A negative distance indicates a crossing. The limit exerts no force.",
+      ),
+    );
+    row("Predicted minimum", fmt(plan.clearance_mm) + " mm", clearance);
+    if (observed)
+      row("Reference minimum", fmt(observed.clearance_mm) + " mm", clearance);
+    clearance.append(button("Go to lowest point", () => seek(plan.frameLow)));
+  }
+  function applyReading(plan, event) {
+    if (!plan || plan !== activePlan)
+      throw Error("The plan changed. Compare the moves again.");
+    const { weights, receipt } = F.assimilate(c.weights, plan.probe, event);
+    const receipts = [...(c.receipts || []), receipt];
+    commit({ weights, receipts, evidence: receipts.length, member: "mean" });
+    notice("Observation applied. Compare the moves again.");
+  }
+  $("reading").onchange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    const plan = activePlan;
+    try {
+      check(plan?.probe, "Compare the moves again.");
+      check(
+        file.size <= 32 * 1024 * 1024,
+        "Choose a converted JSON capture under 32 MiB.",
+      );
+      const capture = JSON.parse(await file.text());
+      const probe = plan.probe;
+      const trial = F.experiment(doc, probe.action.settings).trial;
+      const value = F.reading(capture, trial, probe);
+      const identity = new TextEncoder().encode(JSON.stringify(capture.xyz));
+      check(
+        globalThis.crypto?.subtle,
+        "File matching needs a browser with local SHA-256 support.",
+      );
+      const digest = Array.from(
+        new Uint8Array(await crypto.subtle.digest("SHA-256", identity)),
+        (i) => i.toString(16).padStart(2, "0"),
+      ).join("");
+      check(
+        !(c.receipts || []).some((r) => r.sha256 === digest),
+        "This capture was already used.",
+      );
+      check(plan === activePlan, "Recompute the plan first.");
+      const panel = modal("Review follow-up trial");
+      panel.append(
+        node(
+          "p",
+          "P" +
+            probe.mark +
+            " read " +
+            value.measurement_mm.toFixed(2) +
+            " mm, " +
+            (value.above ? "above" : "at or below") +
+            " the proposed threshold.",
+        ),
+        node(
+          "p",
+          "Maximum reset discrepancy " +
+            fmt(value.max_start_mm) +
+            " mm. Maximum grip discrepancy " +
+            fmt(value.max_grip_mm) +
+            " mm.",
+        ),
+        node(
+          "p",
+          "Verify the same specimen, loading, coordinate frame and fixtures. Only the binary result changes model weights.",
+        ),
+        button("Apply this reading", () => {
+          $("modal").close();
+          applyReading(plan, { ...value, kind: "capture", sha256: digest });
+        }),
+      );
+    } catch (err) {
+      notice(err.message, true);
+    }
+  };
   function plan() {
     stop();
     activePlan = F.plan(doc, c, selected);
     const { decision, plans, probe, robust, rank, duration, removed } =
       activePlan;
+    const displayed = activePlan;
     const block = $("advice");
     block.replaceChildren();
     const list = node("section");
@@ -3893,15 +4272,17 @@ dialog a {
           "Enter a result only after a separate, matched measurement. This updates the model weights.",
         ),
       );
+      b.append(
+        button("Check follow-up capture", () => $("reading").click()),
+        node("p", "Or record the comparator result manually."),
+      );
       for (const [yes, label] of [
         [true, "Above threshold"],
         [false, "At or below"],
       ])
         b.append(
           button(label, () => {
-            const next = F.update(c.weights, yes ? p : p.map((x) => 1 - x));
-            commit({ weights: next, evidence: c.evidence + 1, member: "mean" });
-            notice("Observation applied. Compare the moves again.");
+            applyReading(displayed, { kind: "manual", above: yes });
           }),
         );
     }
@@ -3970,6 +4351,27 @@ dialog a {
       node("p", doc.source?.label || "Local file"),
       node("p", doc.source?.note || "No further source description supplied."),
     );
+    if (c.receipts?.length) {
+      b.append(node("h3", "Follow-up readings"));
+      for (const r of c.receipts)
+        b.append(
+          node(
+            "p",
+            r.kind +
+              " · " +
+              r.action +
+              " · P" +
+              r.marker +
+              " " +
+              r.axis +
+              " · " +
+              (r.above ? "above" : "at or below") +
+              " " +
+              Number(r.threshold_mm).toFixed(2) +
+              " mm",
+          ),
+        );
+    }
     if (doc.source?.sha256)
       b.append(node("code", "SHA-256 " + doc.source.sha256));
     b.append(

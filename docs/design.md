@@ -14,3 +14,9 @@ Can an operator tell when a change to the model helps predict a cable's motion? 
 - Offer a small local simulation when no recordings have been fetched.
 
 The framed sheet (seed 1411928021) keeps controls near the replay in a long session. The frame takes its tint from a grey-green metrology bench. A forked cable is the mark. The predicted centerline, motion-capture beads and discrepancy vectors share one 3D coordinate system and time cursor. A localized error should lead to an editable constraint. No invented measurement or force readout.
+
+## Interface checks
+
+The desktop layout separates scene layers, the time-linked 3D view and the selected inspector. Narrow layouts collapse the layers behind a button and place controls below the stage. World coordinates feed a perspective renderer with depth ordering, view presets and a local scale bar. Use a named landmark and keyboard rotation as alternatives to pointer picking. The score always excludes the input prefix and prescribed grips. A changed motion or environment replaces the recorded comparison with a displacement trace.
+
+The renderer was exercised on offscreen drawing surfaces at 880, 680 and 376 pixels wide in three views with a synthetic and a real session. Browser-level layout and pointer operation remain unverified in the development environment. Numerical controls, portable assets and decision policies have separate JavaScript checks. The design lint found no hard errors. Retained warnings concern monospaced measurements, slider and overlay shadows, scene shading, byte padding in a file digest and a numerical variable named `robust`.

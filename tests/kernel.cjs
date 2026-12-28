@@ -1,6 +1,7 @@
 const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const F = require("../web/kernel.js");
+require("../web/measure.js");
 (async () => {
   await F.init(
     fs.readFileSync("web/solver.wasm"),
@@ -25,6 +26,28 @@ const F = require("../web/kernel.js");
     const err = F.errors(doc.trial, p, ref);
     console.log("Frames", p.length, "mean difference (mm)", err.mean);
     if (doc.hybrid) assert(err.mean < 1e-5);
+  }
+  if (doc.metrics) {
+    const plan = F.schedule(doc.trial, p);
+    const grades = F.grade(plan, doc.observation);
+    assert.equal(plan.index, doc.metrics.trigger_frame);
+    assert.equal(plan.online, doc.metrics.online_frame);
+    for (const key of ["trigger_mm", "online_mm", "oracle_mm", "selected_mm"])
+      assert(Math.abs(grades[key] - doc.metrics[key]) < 1e-7, key);
+    assert.equal(Number(plan.clearance_mm < 0), doc.metrics.alarm);
+    assert.equal(Number(grades.clearance_mm < 0), doc.metrics.breach);
+    assert(
+      Math.abs(
+        Math.abs(grades.clearance_mm - plan.clearance_mm) -
+          doc.metrics.clearance_mm,
+      ) < 1e-7,
+    );
+    console.log(
+      "Camera frame",
+      plan.index,
+      "extra distance (mm)",
+      grades.trigger_mm,
+    );
   }
   const clone = structuredClone(doc);
   for (let f = 2; f < p.length; f++)

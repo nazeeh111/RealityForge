@@ -40,7 +40,7 @@ def bundle(session=None):
     page = page.replace(
         '<script src="kernel.js">', loader + '\n<script src="kernel.js">'
     )
-    for name in ["kernel.js", "view.js", "experiment.js", "app.js"]:
+    for name in ["kernel.js", "view.js", "experiment.js", "measure.js", "app.js"]:
         code = (WEB / name).read_text()
         if "</script" in code.lower():
             raise ValueError("Unsafe literal in bundled script")

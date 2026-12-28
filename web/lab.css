@@ -613,8 +613,9 @@ article {
   display: flex;
   border-bottom: 1px solid var(--border);
   min-height: 55px;
-  padding: 0 18px;
-  gap: 16px;
+  padding: 0 14px;
+  gap: 8px;
+  justify-content: space-between;
   align-items: stretch;
 }
 .inspector nav button {
@@ -929,7 +930,7 @@ dialog a {
   }
   .inspector nav {
     min-height: 46px;
-    gap: 22px;
+    gap: 8px;
   }
   .scroll {
     overflow: visible;
@@ -1101,4 +1102,22 @@ dialog a {
   .timeline {
     padding: 10px 12px;
   }
+}
+
+#inspect .rankrow {
+  align-items: baseline;
+  gap: 6px;
+}
+#inspect .rankrow strong {
+  white-space: nowrap;
+}
+#inspect .rankrow + button {
+  margin-top: 12px;
+}
+#inspect h2 span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.panel section button.wide + button.wide {
+  margin-top: 7px;
 }
