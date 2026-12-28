@@ -1,0 +1,5118 @@
+{
+  "counts": {
+    "buffer": 32,
+    "fit": 16,
+    "test": 249
+  },
+  "fit": {
+    "branched_rope": {
+      "cost": {
+        "adaptation": {
+          "cpu_s": 3.5938219999999994,
+          "wall_s": 141.14657162499498
+        },
+        "features": {
+          "cpu_s": 10.033934,
+          "wall_s": 488.2433400000009
+        }
+      },
+      "file": "6ebf35517c4c33ab0f67f61e415c197a0899a1e9fd23127d8e6b1806e913a6a5",
+      "stats": {
+        "held_out_mm": [
+          [
+            [
+              7.510119936653819,
+              7.825077410787527,
+              7.758288482816132,
+              7.769914644477238
+            ],
+            [
+              9.50890948514264,
+              9.012074987836538,
+              9.11580770200087,
+              8.120311249385074
+            ],
+            [
+              8.691075849789067,
+              8.598026337320338,
+              8.3448929058945,
+              8.094011063535527
+            ],
+            [
+              8.726438183181514,
+              8.71517424585734,
+              8.520698391349974,
+              8.05930575623469
+            ]
+          ],
+          [
+            [
+              4.572221329874222,
+              5.003999157487666,
+              5.389533058311201,
+              5.017686544847263
+            ],
+            [
+              5.001613773537539,
+              4.934217595019302,
+              5.518934478574674,
+              4.8984643618654635
+            ],
+            [
+              4.862726874898454,
+              4.793886006742568,
+              5.395063050525062,
+              4.900384293496644
+            ],
+            [
+              4.856484509491591,
+              4.803216122425663,
+              5.523328276650286,
+              4.960418299017904
+            ]
+          ],
+          [
+            [
+              6.576601148047648,
+              6.907715580860781,
+              6.8730646687223285,
+              6.590943055465336
+            ],
+            [
+              7.358406102157048,
+              7.88041890464022,
+              7.687097329588317,
+              6.997103423341451
+            ],
+            [
+              6.919016398170948,
+              7.459852484536021,
+              7.340843864390643,
+              6.901630324413897
+            ],
+            [
+              7.0870283417691065,
+              7.852510108663021,
+              7.43395118651758,
+              7.019585134621462
+            ]
+          ],
+          [
+            [
+              6.692589027510523,
+              6.139705110693564,
+              5.862486258553056,
+              5.888868352937677
+            ],
+            [
+              6.912196452578757,
+              6.041017745353169,
+              5.884461787493967,
+              5.84976140648721
+            ],
+            [
+              6.6290023766088115,
+              6.044260752952003,
+              5.53884896311516,
+              5.755349182099156
+            ],
+            [
+              6.680845013360953,
+              6.005595805204383,
+              5.718219744143223,
+              5.792697419863372
+            ]
+          ],
+          [
+            [
+              6.343196344676771,
+              7.085720288746774,
+              7.255485555037404,
+              7.819724131298042
+            ],
+            [
+              6.772880125778059,
+              7.125015438788044,
+              8.219951154390001,
+              7.024674097007637
+            ],
+            [
+              6.219906041753122,
+              6.980481232085042,
+              7.463549412681012,
+              7.2255019673272045
+            ],
+            [
+              6.418050481674892,
+              6.982020306355591,
+              7.85727523946087,
+              7.385253134076662
+            ]
+          ],
+          [
+            [
+              7.2409735816908505,
+              7.041404570174882,
+              6.723120149734056,
+              6.692889653121958
+            ],
+            [
+              6.843552059362595,
+              6.939766949982877,
+              6.731569455532954,
+              7.728848386083691
+            ],
+            [
+              6.5620577788489705,
+              6.624482591845986,
+              6.331473093580199,
+              7.963032093714379
+            ],
+            [
+              7.00893338369586,
+              6.759954847712309,
+              6.900678191105946,
+              8.239794070885631
+            ]
+          ],
+          [
+            [
+              8.645070518950076,
+              8.563249382706186,
+              8.895555533070304,
+              8.907749811265843
+            ],
+            [
+              7.696780037093311,
+              8.23681208415627,
+              8.284371968039604,
+              9.088577153196773
+            ],
+            [
+              7.815034710506722,
+              8.295613635793385,
+              8.482034431424038,
+              8.950855271507711
+            ],
+            [
+              7.403464141732515,
+              8.091345985171005,
+              8.310720849404657,
+              9.056680844092462
+            ]
+          ],
+          [
+            [
+              7.807330671854592,
+              7.724417694962075,
+              7.911061923879333,
+              7.958844158154539
+            ],
+            [
+              6.336139349893821,
+              7.771132715379281,
+              6.822013064947102,
+              6.3529274175398465
+            ],
+            [
+              6.432855144600707,
+              7.373874586739608,
+              6.672558800299056,
+              6.037121243079485
+            ],
+            [
+              6.484303002268811,
+              7.523247214651418,
+              6.92159588029706,
+              6.882400208006166
+            ]
+          ]
+        ],
+        "mean_mm": [
+          6.894243818036071,
+          7.0979777463009635,
+          7.115266714110331,
+          7.060353379763982
+        ],
+        "slot": 0,
+        "spread_m2": [
+          5.85705170286317e-05,
+          6.226461209654858e-05,
+          0.0001521069408151831,
+          0.000324335577466352
+        ],
+        "spread_slot": 3
+      }
+    },
+    "branched_wire": {
+      "cost": {
+        "adaptation": {
+          "cpu_s": 5.044677,
+          "wall_s": 202.02624529199966
+        },
+        "features": {
+          "cpu_s": 13.812262,
+          "wall_s": 714.6687357499977
+        }
+      },
+      "file": "9a82a09866e28a6c71f196a225a015f4cc03db0a6614e0c089d4952cf759e125",
+      "stats": {
+        "held_out_mm": [
+          [
+            [
+              6.209139321053228,
+              5.59695418966154,
+              9.299977718511775,
+              6.267597819142898,
+              7.3693276658995215
+            ],
+            [
+              7.103651601248548,
+              6.7334261502884445,
+              8.698899355517016,
+              6.252237891191223,
+              8.000331920455517
+            ],
+            [
+              6.046757277937192,
+              5.821535276979565,
+              7.348696587481853,
+              6.110814599817561,
+              6.1473661055634645
+            ],
+            [
+              6.200633610000877,
+              6.132443232747304,
+              7.522928159167606,
+              6.209631822627138,
+              6.431184989722481
+            ]
+          ],
+          [
+            [
+              7.756757179736992,
+              8.375232658989315,
+              8.000842148667218,
+              9.099826715506225,
+              11.213638869974885
+            ],
+            [
+              6.074832722163803,
+              6.049285072293836,
+              6.203842324940733,
+              6.693013636187431,
+              7.395612794949772
+            ],
+            [
+              7.331501049807749,
+              7.329117436424508,
+              6.563447457518545,
+              7.0660125591092795,
+              8.780247863041492
+            ],
+            [
+              5.95843056342645,
+              6.031933542657123,
+              6.088348277537311,
+              6.189606112420214,
+              7.387318146366494
+            ]
+          ],
+          [
+            [
+              8.101481421564957,
+              6.749179554466936,
+              7.636229894459531,
+              7.510494505596293,
+              7.486592801735421
+            ],
+            [
+              8.012905175119407,
+              7.5674926569679135,
+              7.662736776378521,
+              8.319359279490136,
+              8.254887657668258
+            ],
+            [
+              7.735933843779057,
+              7.101205208614717,
+              7.421386404455821,
+              7.4266008896541145,
+              8.26043542999284
+            ],
+            [
+              8.274507363393324,
+              7.275841972893734,
+              7.320933582768965,
+              7.327294641669672,
+              8.392476013761467
+            ]
+          ],
+          [
+            [
+              15.401545775829739,
+              10.549818884083056,
+              12.04149920576198,
+              11.8163947540903,
+              12.053441324086094
+            ],
+            [
+              9.650745211440832,
+              9.396352611278031,
+              9.578032345539633,
+              14.295787875394021,
+              10.656271113096292
+            ],
+            [
+              10.377568311683799,
+              9.864508478414848,
+              9.780392824482856,
+              13.806904020506098,
+              10.196733897571272
+            ],
+            [
+              11.757283330742775,
+              10.481535667220497,
+              11.65338821585664,
+              13.322078727294555,
+              11.349862274674928
+            ]
+          ],
+          [
+            [
+              8.054888424407718,
+              6.726416782024323,
+              7.167668948200578,
+              8.001857977077425,
+              9.150430686663007
+            ],
+            [
+              6.765687742016098,
+              6.66903617646956,
+              8.003362871003068,
+              9.13123530325916,
+              10.162108910913233
+            ],
+            [
+              7.379275762619204,
+              6.679602201026495,
+              8.188037368821098,
+              9.127788151546637,
+              10.88763789173494
+            ],
+            [
+              9.480312154249974,
+              7.534976624155494,
+              8.456580923910106,
+              11.004330134457275,
+              12.030791502524481
+            ]
+          ],
+          [
+            [
+              11.645589854123191,
+              8.959526707656053,
+              9.84894459184635,
+              9.794193305548072,
+              9.060693560768781
+            ],
+            [
+              8.02809417089011,
+              8.234363572672068,
+              8.319077174273835,
+              8.443840467692867,
+              8.91947859017374
+            ],
+            [
+              7.937486738111192,
+              8.215666708361486,
+              7.895258914971006,
+              7.930094367003527,
+              8.80726225007336
+            ],
+            [
+              8.908993138281254,
+              7.989472633152313,
+              8.188674212454382,
+              8.142437954858066,
+              8.326700432854228
+            ]
+          ],
+          [
+            [
+              8.42847213898202,
+              7.736039917513462,
+              7.380634628305042,
+              9.125245859333448,
+              8.356056086680002
+            ],
+            [
+              7.721645875940317,
+              8.365332173924486,
+              8.16237387342933,
+              11.661498888717661,
+              8.744107436788859
+            ],
+            [
+              7.443731775607122,
+              8.14653624922684,
+              7.747048983798703,
+              9.847751853048822,
+              8.623986420921469
+            ],
+            [
+              7.864260521542594,
+              8.159845567784508,
+              7.621003790028818,
+              10.930347354628113,
+              8.43394414778769
+            ]
+          ],
+          [
+            [
+              12.767798042120077,
+              11.199538731226472,
+              10.68369374565399,
+              10.409025701768122,
+              13.38234838063248
+            ],
+            [
+              9.560848540763093,
+              10.403621182702157,
+              10.277702446953217,
+              9.46892678882148,
+              10.603043441795265
+            ],
+            [
+              11.484131665159728,
+              10.074774546304571,
+              10.340997443868535,
+              9.19970933733428,
+              10.747873562109577
+            ],
+            [
+              11.55771010813206,
+              10.63558451081562,
+              13.432990665890193,
+              10.224919092302326,
+              12.39805044277051
+            ]
+          ]
+        ],
+        "mean_mm": [
+          8.656956262871079,
+          8.024568652468664,
+          8.579238495701695,
+          9.067401824596704,
+          9.312820081679744
+        ],
+        "slot": 1,
+        "spread_m2": [
+          1.3375415605091127e-05,
+          6.752927036441495e-05,
+          0.0002000634856969399,
+          0.0011560564124724825,
+          0.0006475128437002204
+        ],
+        "spread_slot": 3
+      }
+    }
+  },
+  "lock": "753dc180e68bbeed72b5eafcaaf731c0ee62d0278a955975deb8f1eee6f8f8e4",
+  "preparation": {
+    "cpu_s": 8.488231,
+    "wall_s": 308.5024960419978
+  },
+  "seals": {
+    "open": {
+      "cost": {
+        "mechanics": {
+          "cpu_s": 365.13136099999963,
+          "wall_s": 17669.42719050099
+        },
+        "readouts": {
+          "cpu_s": 38.55420900000014,
+          "wall_s": 1693.4862202900113
+        }
+      },
+      "fit": "21f17f73801a470c526505de9ed2074ffc45ce0b179324dc2898718767f052b2",
+      "receipts": {
+        "branched_rope-2sec-000-000": "76bc27e5637c9090179fd9b626f2a7f0e83f13ba82c0f2a6b3c737c0356b8a00",
+        "branched_rope-2sec-000-001": "0b624a1421d41955885e7c22882c094780b4d1858cd676c9f0da0a788ae436d3",
+        "branched_rope-2sec-000-002": "b103d26e94fdc8d581df5f3132f71eab1eca83436e52354e24e13617940669b4",
+        "branched_rope-2sec-000-003": "34d939fcd445026249539df820182b8e699c7091cd0ec3b04110eaf288133d09",
+        "branched_rope-2sec-001-000": "3259cb3ebcc696e09d410505aa4e265c776a9b73557243c33902367fba5a174d",
+        "branched_rope-2sec-001-001": "34f43fb96dfce3b17fc04e604407598eee5450c706341bd835cc1272d2d3f76c",
+        "branched_rope-2sec-001-002": "15a6fedad7083d13b916709745f598131b84e036b8e7736f77a1afa28ddee569",
+        "branched_rope-2sec-001-003": "65a2f87c999c51264ef4c4f9b85012e1cae21b745bcbdf404fb00de89f9f9f13",
+        "branched_rope-2sec-002-000": "ad0118f48f5a9257103eaaf2ee2690b40b4a33fc700f8c79dfce64be009dd125",
+        "branched_rope-2sec-002-001": "8230673e6b498cb0e567abb3d8540fb8f63211beef16dd4cc2dbf35c625964ee",
+        "branched_rope-2sec-002-002": "4feb749feb65cdf6855509440d23ad1f84a0fb1eeba71fead69848d782f13fe4",
+        "branched_rope-2sec-002-003": "ce79dac47c72a4c304a9b5a679cdcea414417a55fff21adb11a487c8765c6c1f",
+        "branched_rope-2sec-003-000": "13d5d1bcf16cd6436300e875befead4e79ebf73139df5ea6a6dae512c442d3e4",
+        "branched_rope-2sec-003-002": "9de4233bc7cb58fae0840530e045bf7c4472f24dbc8f09f134de412e898c0637",
+        "branched_rope-2sec-003-003": "ce867d4f0b83396056313662987589a8f01b8dffc56bd5a909898c8607004253",
+        "branched_rope-2sec-004-001": "961c43a7ea1e71a6b9319cda83f5bf714285292602479b3b3f1d80c033da7d9c",
+        "branched_rope-2sec-004-002": "35abfcfcb8f8f960c2368d514adafcd46ada7bb522056ddf7480c3a386ca6f70",
+        "branched_rope-2sec-004-003": "7cde63038699ba41375f389f6928c72cd61af43a598163fdb594d65bc8ac374d",
+        "branched_rope-2sec-005-000": "84a82de847ea55a7d11459b3bad73c3cf2fe237000900b37628a34e91211bd9d",
+        "branched_rope-2sec-005-001": "f59b9b65cf1f2255936e32d1d42cd85fb4f61fac1312574e76c2eefaecb8aa86",
+        "branched_rope-2sec-005-002": "cdcb1faf2680c89c00c4c289233618d246b17263baf3a82aa5b9aba30f4840dc",
+        "branched_rope-2sec-005-003": "ed19a731cc28b8dd27467e00d334986dc73fb7606c99df5aa540034c3ba6e418",
+        "branched_rope-2sec-006-002": "eb1427768dca3bff2fc3975c88fb4684c7ae8b59eda6d94be969305a64135040",
+        "branched_rope-2sec-006-003": "dc583e9b93a92cca257956275ad6bd0e5e5e67f3c515e227314bdf4c5439d145",
+        "branched_rope-2sec-007-000": "6ee31be4ea3a6d9c05cb813611482863c70c1694d5daa44af6cdcd0898f0e8f0",
+        "branched_rope-2sec-007-001": "09f65437d9532d02d477520f3e7243cd6fa4677a4e79ee852110feeb0a9c26cd",
+        "branched_rope-2sec-007-002": "add5958689d6b130d94d527c073b58067aac081b13790bff987d81a9483ec991",
+        "branched_rope-2sec-007-003": "1cc3560524c1dd0e62472ad3a6e113094138fa9e7e4fe107b4efa65fb42d1ac0",
+        "branched_rope-2sec-008-001": "aedc5e62509b9e4f3aceb157f87892992faa166de3a11e971ff6e01c5d476324",
+        "branched_rope-2sec-008-002": "096e16d044caa103e0170665eb49abc12418cbe9d55bd4a447c1dcd4facf8c7b",
+        "branched_rope-2sec-009-000": "6314d53373fdaba33b31a438cc15991af14809a6b4d6d4d396ecc25f477e03d9",
+        "branched_rope-2sec-009-001": "a7892779b77774b3c20c28800265bb915a102fbbb2a7d8098dce0edca8ea05d0",
+        "branched_rope-2sec-009-002": "9f69785f7ad4d770ba9b1f148c3afd0c9333dc1f624b3e8502e1b9c3347086e8",
+        "branched_rope-2sec-009-003": "3a8f9d4f0ea76ab700774bd2776240fd938d50bbf7ac2d50de3c98d62be25d27",
+        "branched_rope-2sec-010-002": "1695f98a4ff84e37b3aa675e52d42dd2fa865e4cd26be7e6968b6aea0a60eeb4",
+        "branched_rope-2sec-011-002": "dc8d126347dec01e3f8b65acc298497fd64f0e47c7578121132955462b8ccaae",
+        "branched_rope-2sec-011-003": "de08970702763cd440ba34ee24888d59002696828dbcc16638cf7afdd3ac642c",
+        "branched_rope-2sec-012-001": "165cc0217738e5f3beed862ee3c6bc649d5e9bade1e0ef167178c14c216c7d32",
+        "branched_rope-2sec-012-003": "fb07224fd2854a616bf4a6d2b801edc8caf48e2d383a3ec564e103716662094f",
+        "branched_rope-2sec-013-000": "07edfd74f4b56c3890878ca68f1fe67c8dc4155c1f9590bae807e6ea23df1573",
+        "branched_rope-2sec-013-001": "49bf6555ce8b3df843bf926cd6db0c8a740b341c95dfc495c106a8e7537d84e9",
+        "branched_rope-2sec-013-003": "1c0048f1c059bd38722ff478185937ad686c4f00954d4f60a98ef677a2c7a0fd",
+        "branched_rope-2sec-014-002": "41021e67d13b7e9776ae4dad6e5ccd9b7c0a10f0b3bac8b3d33232100be48b9e",
+        "branched_rope-2sec-014-003": "3398b687d72ab1e07f347982c3c88a8a56da74469d59bb286d1c5bb728748167",
+        "branched_rope-2sec-015-001": "f8329955b925b7efcc82b3a37e2aba12a6377e3c493ea25f82cddc7b412c546b",
+        "branched_rope-2sec-016-001": "8542712cd34c97dcf805c7d3989f99869b4fcd3fb335d24a3ed20c999d28be5c",
+        "branched_rope-2sec-016-002": "79151186420b03c7d63e6e8d3b445708064866eeb52cb94f08007fef475307d8",
+        "branched_rope-2sec-016-003": "79d18ad32f9342ef8a6ae33e923e49890e09a0739df2bf44def360105d5821f9",
+        "branched_rope-2sec-018-000": "2772f6e3cee48e501c83962ab40859037b1c0528934cbce7aca864ee9c08def2",
+        "branched_rope-2sec-019-001": "ebcfec8e2f9e34b4fbf7b615f73d1611b37011a4a5a50cc7be86de90b1b48640",
+        "branched_rope-4sec-000-000": "410792b17cb17772bb840313b4e8d41ce213a6565be0364d28c16b9becebb1a5",
+        "branched_rope-4sec-000-001": "02aa828405653fcbd44ee880083c73655547588bd734540e611c6d2464546656",
+        "branched_rope-4sec-000-002": "30c03333f040e80ff6da4cff53b87fe2a1084d76b6b70551692bfa38166f561e",
+        "branched_rope-4sec-000-003": "098694e4a3ac264782022cdc4cdb7eca022eb7c1aaf259b3baa512f66641299a",
+        "branched_rope-4sec-001-000": "6364da1cd3f8fceb24cb62d013dfbb2468ac885862d67542d9a91d9bc24b06ef",
+        "branched_rope-4sec-001-001": "7da5b6e51097e087d33093c877e1a73822dc8a56eab82b0a98ae9087da493dd6",
+        "branched_rope-4sec-001-002": "df732dae14930d84e9c248be8740d96bdf09ed6f62c14c079f3ceb94a368da80",
+        "branched_rope-4sec-001-003": "779ff7ed15b836297af13977a8b88d3e888a29fd27eaf82671fdc75c1a1073e3",
+        "branched_rope-4sec-004-000": "e283585b2cd2b81da552cf2ff127b0d90989211fc719da7b7a4c6925e01af6e9",
+        "branched_rope-4sec-004-001": "f2b8d3ce75299bda7d6536537fa07a4929962c422b65c3cada15e08558165d51",
+        "branched_rope-4sec-004-002": "a0a64fc131fb395ad0175c9dde8e070c089b1f59b470a32a5625d6f99b10a346",
+        "branched_rope-4sec-004-003": "5b45a007f7b791a38ea4e35825765a4ed6f3a090d65e83eb4b2e030702a7535d",
+        "branched_rope-4sec-005-000": "be3a34e2f5161587a3d51330c3e33a90e5b942933657d5885d9587f510e5a7fc",
+        "branched_rope-4sec-005-001": "0239ef825ffb7c20d79a31c6529dfdc1f78da5a2b4bac2307ad4b1dd43f3028a",
+        "branched_rope-4sec-005-002": "5f496ece611c5e0851b7638db539608f800181c7261f38e4967da99fd4cc6441",
+        "branched_rope-4sec-006-000": "2801beab1179d3a99e13792bb811bfebe3a07a7c4d740b7f550e4f0302543f16",
+        "branched_rope-4sec-006-001": "2c760661d0e72776ccda604be575885cb44f2d628621e7e670aa9663240708c9",
+        "branched_rope-4sec-006-003": "ea149809ef782a6f51f6f8e4daca55a674b25b8ca8cf2ba9c578af72ecaf8113",
+        "branched_rope-4sec-007-000": "6ed91784811a0bcb3688ce3d340d90a1b965de87820767f3b4a04294449e6246",
+        "branched_rope-4sec-007-001": "7123610272ddd8747160089d25c77cef00a54adc488dafd7997e292dcfa3b7a5",
+        "branched_rope-4sec-007-002": "ae559d22c9f5d03d22aea3759d8f68ffaa3e70f523e8af86c4eb5e085e39b194",
+        "branched_rope-4sec-007-003": "a2d310c2a3dd97d1287d0e3c0783eacf2badc2409d344d5553e7c15bb8671ce0",
+        "branched_rope-4sec-008-000": "7470c78d62b18ebf2b9de56e50211ceefb11a064159fc4ec74317891bf26b0a6",
+        "branched_rope-4sec-008-002": "d405aec17c7dc0e565f6f428320fa824fb8d60398bf2bc25738442296dac6b17",
+        "branched_rope-4sec-008-003": "8310a967f2a24b7f14ebc43a14d777f6d2add3659dc4ccf0558ec11a2572dfd5",
+        "branched_rope-4sec-009-000": "5fe73e766f3b8fbd2f7c56792fe5d8ba38c6f79429315266d69f82be5a8b2a3d",
+        "branched_rope-4sec-009-001": "f04aaf51a28802861ed226db1d62293be6ff844ad3221e1021b89cfbed38dc44",
+        "branched_rope-4sec-009-002": "819c0dcfc185f9f5d5d7ed446097dcf3abd2a795cd95cb459cb085f9971b2478",
+        "branched_rope-4sec-010-000": "c2a416cda465da9eb336c1ac7b29d9e39ad5ecc69467786636b047abc85f59a1",
+        "branched_rope-4sec-010-001": "758ecf9d6335fa601974e5c3d0736b9ca9104c5155ae0690d03f96dd8ee089a0",
+        "branched_rope-4sec-010-002": "98d502393a7f45a1945620b19b71625290c5b22586a4fd366c6646c2ae59bf11",
+        "branched_rope-4sec-010-003": "6f806169bb82a93f5dd860969bfa4887d93a2c71df805dc59cff48da69282d44",
+        "branched_rope-4sec-012-000": "e7c60f05a7f4d90053c6d5e7f312b2599d1883eeb4cb3750657f73e1515f24bc",
+        "branched_rope-4sec-012-001": "fedf74f84ed0838a8cd526dfcaa1ef73cbe02049bfac9b5ccd894f96f01f79a8",
+        "branched_rope-4sec-014-000": "1445c4f821b7a0396b3e571f503760afb0b97ec4068371b509ebecabd9c20a19",
+        "branched_rope-4sec-014-002": "90deae055f64fe23bf71f761fc376e39eb01463621e51ebe23652c3f91e22d99",
+        "branched_rope-4sec-014-003": "ca71d4a60151c416daebfc65b82c3c5459cb439eeaeb8a353501d23a2e2638b7",
+        "branched_rope-4sec-015-000": "f0835bc85e4982afc1c59ac2da15de5a48d957baf770dc533f8071cdcf4724ae",
+        "branched_rope-4sec-015-001": "a819b6fb2f690b46387937f684238ba7719dd87003bb6e1769e408c151da908c",
+        "branched_rope-4sec-015-002": "0641c75df808de8874b49f97eb818a674e467976b3193317f06820eb627ab4a1",
+        "branched_rope-4sec-015-003": "30c2b5ebe6094fef9d92f408ae1c85a42a8394721f15b138962a47c5e68446d2",
+        "branched_rope-4sec-016-000": "161903bfe5180e32d5c7f1d1e1e9428f02d7e75e6e8d839ac2159347f85b1d43",
+        "branched_rope-4sec-016-002": "195ad9f68cb37e63951e1c26a8f6cf1dec45f539d4860e43d616f9b5a06a72bf",
+        "branched_rope-4sec-016-003": "cf5e37f4a53a817b1704ea531057863bb1f28f8c0811907bf0dadc9c5099543c",
+        "branched_rope-4sec-017-001": "d93cb51b34f58164da48a489d7bddc2f2405dd0dcd8566843d67c3d728cf3966",
+        "branched_rope-4sec-017-002": "2c07248ffe391fda3041512db3297e7d0c004f4c9b2a7033eb353a428aef2b68",
+        "branched_rope-4sec-017-003": "b853a0f999d56325955f0d880510165b143675d1c66e8dd05f23dcbd45a59722",
+        "branched_rope-4sec-018-000": "b7358eeb6ddac9ef14b1580b59e2266f12e3c02e090298281721169251cbc814",
+        "branched_rope-4sec-018-001": "98d6c38b717f9ab67e8b441e811f4a4af3c098c76b745767ca1a3d5988ab1597",
+        "branched_rope-4sec-019-000": "17caf5b6fc73ec50337c56a30293eb358ad7e28512f3565e439983cdea7fb60d",
+        "branched_rope-4sec-019-001": "efab658beeb0482775ac0122f22119c44c79ad772cf99402debfed48bbe38eca",
+        "branched_rope-4sec-019-003": "15bc05c9debc7f5e6c664b27016d39f38fcffab337350438e575398ffe91bc4d",
+        "branched_rope-4sec-020-001": "5a6dad4f6964122f1ed1abe92eee5101eeef2f8593dbe39884ffc800d1fa905d",
+        "branched_rope-4sec-020-003": "c43f514594139c895db340bf179a863b9e72b7c46b1540ea21cbb5728f4477e1",
+        "branched_rope-4sec-023-000": "e3b213cb0adc701687e7f29e7e5086444a734ad90d135f7c5a986f7118feeca7",
+        "branched_rope-4sec-023-001": "29f25775171578fc40558f7570406f0412b9627e8f461fe12b4eecf40e70f15e",
+        "branched_rope-4sec-023-002": "a9b9125334230c079747abd2b4119982ba2f88f6fa7c75e7d318cd843104bf13",
+        "branched_rope-4sec-023-003": "22c075104ad89d4f7c38ab9530f99b3a9c36ff6f5ececcdc613f531e86bdcce7",
+        "branched_rope-4sec-024-000": "7ff649e468e688d98f906cf5734ffa15e57d9e5df16bfe8606040ed97598813b",
+        "branched_rope-4sec-024-002": "7ac2973f1908c152b9fd947b47155c5b1d9e0dd11a67c74e0eb63db6e88859bf",
+        "branched_rope-4sec-024-003": "c2f3c5b98fca08d66a91d7021034ff3110decf930847da8c672fba489e0152a6",
+        "branched_rope-4sec-025-002": "5359458626a9547f3aa64331a687dc8159b9b00fcc7717289e98aa28d868cb7f",
+        "branched_rope-4sec-025-003": "81f9fd0a4433cb0ba577ee80fdbda4c9014ee206b860e9b598fee9b4f091a595",
+        "branched_rope-4sec-026-000": "b87195fdcdb8d0610cbf899760ccd593871c4dbddcae2d0c0ed29de1c4eaa257",
+        "branched_rope-4sec-026-001": "201b70556104574134a12b5a748fc795dc4d02de275c1d23ad6cee7e43ab8cf2",
+        "branched_rope-4sec-026-002": "e890e6ecf9c829d7269672f86ef0575cef4a08d89aa4fb3ee90d0773daa748ae",
+        "branched_rope-4sec-027-000": "f9e514d224ca99b9a4b82a09305d637bf15ed16278923eb57efdbae9b9d2ddc7",
+        "branched_rope-4sec-027-001": "dc6eb4327dbf4ff08d463de4385ec3c95001f3fc6ac83178e2a166c4d1414114",
+        "branched_rope-4sec-027-002": "9fa0aaf126280bc32d57db09c3947e157b4812a67d16db3e2d885d5871afb7ef",
+        "branched_rope-4sec-027-003": "b2a4fd1d2f53f9cadccfa9c46b29f1450bc2628674dccf5e41cb2561dc698e5e",
+        "branched_rope-4sec-028-000": "e6065b567604d98e635b336a805ff93c4bfe56956d2ade89c8c54844dae8f2a6",
+        "branched_rope-4sec-028-002": "09458c37231f69caeb61448264afdfc3d84a2e558b7338fe9f9a37c10d61f954",
+        "branched_rope-4sec-028-003": "2fac83091b35522a441f748d50f910c80f3eb4a9fa8bf3e454ecef99fc21e727",
+        "branched_rope-4sec-029-000": "d292cdb9e959621ba3af64a86ec4b8ff99ba87ab70e6a41147893c7202b910fd",
+        "branched_rope-4sec-029-001": "d040bdb2b4bea85e6da75e00c2cc6aeada9fcaca9e840cf112a957bd655bf7f2",
+        "branched_rope-4sec-029-002": "ed1a6c6a708fae3d2640702c6da3c356ad3b12e19b5f04a6f3ab5996dcf76330",
+        "branched_rope-4sec-029-003": "0db16e19575442af48a9a03f791e96ab710b6ab477bbc8320388e12f90de586b",
+        "branched_rope-4sec-032-000": "4ba8f3966e42b1f005afa7e28910e28d3d575b4df0338df5ea3101672ec46fa0",
+        "branched_rope-4sec-032-001": "529e0368bb1bb7df31ad5758254123554c1d551af2f66eb39068419507048a67",
+        "branched_rope-4sec-032-002": "2beb1408eb7c3d38b61c076320346a9cbb209f6fb0a826d30d2d670478ae5f9e",
+        "branched_rope-4sec-032-003": "da47aaa77572da502271178d3e4df20e92f3a97db438aca7c3ae71a98e7bcfc2",
+        "branched_rope-4sec-033-000": "569965128cb8c4efe7f063596669e225c496a32f911c5722393f2f30c4189289",
+        "branched_rope-4sec-033-002": "5e66ccf97e0f160c1ba1589d2b55d037575f25db27ab8f57eb24fd776f7f6f92",
+        "branched_rope-4sec-033-003": "de03fae5e2c24d50557fc946c7cbda4da097eb102e858aad240532f132ecb61b",
+        "branched_rope-4sec-034-000": "33b6eaef259973088043c3dba992af2964695c5693f50b4e9d4ab1293ab7c89c",
+        "branched_rope-4sec-034-002": "012794bf4386173b82a2e34e429d324ef6825ac0ded4d15eb65a2489407f560a",
+        "branched_rope-4sec-034-003": "fda5c7471350a9fa15222bea96a947c9c465bc4301eb37509492e168bf20bc95",
+        "branched_rope-4sec-035-001": "7a8dbe59faa42e21b9dca01ee2cc5f1a4d1339cdf468a135969617ab9b2c574e",
+        "branched_rope-4sec-035-002": "f4f8d3be104152849ed503d12edd48f6eb095c59ead4c6ad999a5aa7a5441410",
+        "branched_rope-4sec-038-000": "fd792aeee1f8a7e94a9be7b02007a06e1401d78807473584143b93197dd33b50",
+        "branched_rope-4sec-038-001": "bae65c32b2c6d921285012a14187d7c4d9007b9326c31c4207126c5f2d981dc7",
+        "branched_rope-4sec-038-002": "03159247fb5af387423969232d3c9a2831df04b7b107f8937925107b756217de",
+        "branched_rope-4sec-038-003": "269be8205b497283cd669a168e8f5cd2bbd4b68a5aa2574bf2c2d8cb4bcb9039",
+        "branched_rope-4sec-039-001": "236d0e5ba27169e992cdfc8e6d3dec5490c912331f5d5f8d0749d7040e5a9f86",
+        "branched_rope-4sec-040-003": "473ef262a43f184203f7ea366565decf31ece252c0e2f4a9b888b1e7789719c4",
+        "branched_rope-4sec-044-000": "421f799eb8b9a6b68200b922669eaf0a555d0faaa806728543876331515c3ee7",
+        "branched_rope-4sec-044-002": "fe9ae878c38dc577cf9d73035ed9e4ed944a7c704a398c4cb28419e7d150b580",
+        "branched_rope-4sec-044-003": "8bd8fd14849c02d8eab20ec892de6cbd4756016fbe3940b2e6091c6baa8cdf40",
+        "branched_rope-4sec-045-002": "9057d4798ce9e3ce7f70079de0f1fec7825d73e2935b0f2ea40316f535869b89",
+        "branched_rope-bdlo_contact-000-001": "d23df0e699c4f78160884fdc78a137d18459598b6bd8c75802985214e4bad5d2",
+        "branched_rope-bdlo_contact-017-000": "2a5af0221899ae20cbb81bedb04a5cc0742f1b5c697bac3ff7a24a4256718b6f",
+        "branched_rope-bdlo_contact-017-001": "560cc4eca6d602183e8bf736e37dd20a3d79b7a407fdf972ea240b6d86dd87b4",
+        "branched_rope-bdlo_contact-017-002": "e64d732f68eda0d54eca1f8f2f37e13ea221d1c0f8e41bc916cc752a9439384b",
+        "branched_rope-bdlo_contact-017-003": "c0281befb1983e726de9f54cb1b6cf09fe01b38197aa90819ff021f7803a0571",
+        "branched_rope-bdlo_contact-018-000": "31cb5ee05d209d3a2dfd68e79197458a227d1b725704527de028964b7ec5b0ab",
+        "branched_rope-bdlo_contact-018-001": "5b9fb8cc2331aab1bbae59151a2b51b4fa23b8c1d340de7f20857790d862b0ad",
+        "branched_rope-bdlo_contact-018-003": "1b7b03e1e6fe348b56e800c4ea32416bc1f3d94b94ea0c92219dfd17798ddbc0",
+        "branched_rope-bdlo_contact-020-001": "aa6a0c71f81c992c84c3245b55b3dd2f943bffc625c4cd8258d5d61cf1d0a46e",
+        "branched_rope-bdlo_contact-020-003": "8685116344aa1b2be1af943acc183d36c1d794f2a2354c0f5e564e64b0648aec",
+        "branched_rope-bdlo_contact-021-000": "72c27bade6d6eedb18c37b2033e961eb406f7229568250e12ece96cdf6ebe1bb",
+        "branched_rope-bdlo_contact-021-001": "f1bd8d2fce9ea15c03926517c864d84a4992e08af6c0e79410e8d8bd3fe1baaa",
+        "branched_rope-bdlo_contact-021-002": "7a4f772dccb70163df9e5f3555592f8402efc7cc21ad2d0a6e137df3960ae2e8",
+        "branched_wire-2sec-000-000": "e9175abf283b0c3e51447fff0380643b4ce71f69185679a93561b4d6eebffdc3",
+        "branched_wire-2sec-000-002": "a3e06433e33bb91e79388ab5efc158b74fed11b389c8e6ef4ab7e664d9dc040e",
+        "branched_wire-2sec-000-003": "981a7887a85e8ba9af0618b320fe209c130183a12da71a91bd8b90d11be4df42",
+        "branched_wire-2sec-001-000": "0cfb88cd1632e9492a805b07f1ded2be38d050bc4a6d28474b24a17b89aed194",
+        "branched_wire-2sec-001-001": "12073e99e400f9f4868692166e95569ad1a505ea39e9f11016534c035b823c88",
+        "branched_wire-2sec-001-002": "0ad630f63164e4b882959fed9402ce97880817988ac8bc55113b021ee199100e",
+        "branched_wire-2sec-001-003": "b33e7a2ed64cbdde892641ce6704f7cb961d408060bc62ded066d32587c2c2ac",
+        "branched_wire-2sec-002-000": "e0fc5524d78fe7f8ffad9a08430befbce6dfda86b9ff93af39195b2f2765756a",
+        "branched_wire-2sec-003-000": "83f02008f658c19af1c1bc1e0827a755e85f8e35f8f96a58491d05f6acfa6319",
+        "branched_wire-2sec-003-002": "9557a5ad8f1d80d712d276f143f02277933b291564834105c2caa05921f4ee56",
+        "branched_wire-2sec-003-003": "7a3938c127934f26fb817dbb59d326b5b9325ae8521bff8b668b255c75f91e7a",
+        "branched_wire-2sec-004-001": "92060701e6c011f1ddfb78686a96209724aa593a5f9ed13ced9b8675502a43b2",
+        "branched_wire-2sec-005-000": "ab19f4f6915010c4bb0aef178da46c415cadcd7bef5e7be9577a485613297350",
+        "branched_wire-2sec-005-001": "97360f9457d1f3f9b1e6356a18a89c5bceb66c89f2e0f8e92c8263825c931ec7",
+        "branched_wire-2sec-005-003": "bd4712d7bd01277566e30031eea53185fdce00662d8c1797ac0baf8c44aa22b1",
+        "branched_wire-2sec-006-000": "1d61583612c052e21debfd1bcf7891e7a9090659f3dbf7143dc20022bb796417",
+        "branched_wire-2sec-006-002": "45ce5c17a55392bfa9e2800898b98631bc4ae84d22aa5e57164e20b27d31adf8",
+        "branched_wire-2sec-007-000": "f9e4865b4e3d57f3005cc66c4e1537ca72166c41f92de0f2ec5cc4c73355a8dc",
+        "branched_wire-2sec-007-001": "8543e0816bca0d5cb5d936d5ab2833cd3f430ac7d3a269706fc58a76e2486108",
+        "branched_wire-2sec-007-003": "46f4eb35bec24b875a4a0fa2cb869917d018544441c48f013152991c7e610af8",
+        "branched_wire-2sec-009-000": "e730243ea4d63edaa9f78389f7ed2edbd8ba533957aa6f0c8ba986e07a6eccc4",
+        "branched_wire-2sec-009-001": "b25cc135c9b389c7a6fc7e649fb92994a0f722a43505ba82c2bd593db6ca8890",
+        "branched_wire-2sec-009-003": "eb7d4a65446a683a467df198378d126a69fadad077fdbd88d4867bf91f7c858a",
+        "branched_wire-2sec-010-001": "9e77caaa49fc5e3418c539c8111ce8522725c164cf18cf562290a9e88fd071cd",
+        "branched_wire-2sec-010-003": "af42b2dcfece5bbf7447ced75e9dfddc67fbc5552dd8525e64586b0b4df68e81",
+        "branched_wire-2sec-011-000": "6a9c5ba362f8dce65aee88ca955b4a916eb0d3f25d0240417e2116b9df5aab69",
+        "branched_wire-2sec-011-002": "0cfa47b3c3b07992bcf042c885b854fa50ba204af62c2d229576406bb7eef707",
+        "branched_wire-2sec-011-003": "3ef0a4ffd58cd5a6b95aa5d4ec2b84edb99cdd3ea72671d87122d63796d391b4",
+        "branched_wire-2sec-012-001": "79a1436051c746c9a940d920cb087b0bf111c90da0c2cfe353f72b387a6725aa",
+        "branched_wire-2sec-013-002": "40143f3a5a9688784e4190312383966fa2ea6eb80de16614ae2b12c1e820381a",
+        "branched_wire-2sec-013-003": "a3100e4fcb952ff4a02f28099b858f02042fad614cde7d45eb599f7d7d3c75f1",
+        "branched_wire-2sec-014-002": "6bb2680bee9b7c70638c44eb33ea2099c1c6b72f9a5f86434c1ce3efaccbd993",
+        "branched_wire-2sec-016-000": "63cc9ee93117ea60c95c2b61329c22e9bc2c773a4704f8103b684b6d3c68fdfd",
+        "branched_wire-2sec-016-002": "d45176803db6ea05ebf35c838abbe35b7bf2741f696424e31b5c6d8dc446a84a",
+        "branched_wire-2sec-017-003": "9879f294b960cfc09c859d748eca0a557d228b71a957238bc8de0404ae1567a6",
+        "branched_wire-2sec-018-001": "47155ae6b64c9999b8cbe366c32f53bbb3da977855837c0ac482a9210f929c53",
+        "branched_wire-2sec-018-002": "68d1be092571bd48e7173077ad31966d6fe4a0c16aaa3c80a602b3ad383e767d",
+        "branched_wire-2sec-019-000": "f46116af67df60ef7198defed02dc5caaa4720c77d9a4295fa35b668209e96a5",
+        "branched_wire-2sec-019-001": "3aca2dc011d92acfc9f5636134b3dc751e664f6ac56aed164c6d7d5ada532375",
+        "branched_wire-2sec-019-003": "3af5d4ea2367dd56290b745243bd3591ce30411cefdaad62c44cdfb24c1783b2",
+        "branched_wire-4sec-000-002": "d9ac4137152c259f5006957ad8c677941accf666d0c0106aa336340fa0d9a1d3",
+        "branched_wire-4sec-002-002": "b2696c3f7f3170febd769d5e0593565af730d59e1ee9b1241e1ce87ceb9fac34",
+        "branched_wire-4sec-003-002": "f050d35b1a1bbcea32f94d5f6189dcf161b19151d1bffa5ecbb07cbca3e5fc46",
+        "branched_wire-4sec-004-000": "c820714bb0e9a6993a6df091c77661c65055e9d9da4abcdd9d9468fec16eac1a",
+        "branched_wire-4sec-004-001": "affb40888684be22e4ef1bc793de8c4571d82f11ca5beaf1bcf550d57469b410",
+        "branched_wire-4sec-004-002": "64da38347579c13b96863e69c73ff0497e2cb0ab03ec2886748fb9be203b08ab",
+        "branched_wire-4sec-005-000": "34b23cfcb16dcede9bfbfa212e399dae62edd2c2beaa30ecbaf147179bad791d",
+        "branched_wire-4sec-005-003": "eb11f5ff8fe17c88904e5a977ec01eb4d7a2e144775d40117aed6e600feaa9ed",
+        "branched_wire-4sec-007-000": "cd88ae8fa842308cf966c9b28b775efb5071d16be0c220625430a79a00389050",
+        "branched_wire-4sec-007-001": "9bc88bc9d17bd4149e9cc3bba10dc2b206a1aeed7bc8d954d7ef8825c3f2f74d",
+        "branched_wire-4sec-007-002": "f46cce62da03caf756119b55847d177dbe0309891b42dada27792f4a39ab3d47",
+        "branched_wire-4sec-007-003": "74d68147b29bb519ace359b9273123901eb0904a6e8c04faf2b47bbba7053e64",
+        "branched_wire-4sec-008-000": "5abfe23431bfb452415a9f4765e2a0727acbd557f4c8b20c74fe51fc22ad454d",
+        "branched_wire-4sec-008-002": "407e7ace5108c1fac951d34d205bfa31c22f26a44740ed867db81115506713e6",
+        "branched_wire-4sec-008-003": "1883ff60065c49a84a60c6d9be69eb5a4520e5b0f8a130815e18b7cfc1f50ea6",
+        "branched_wire-4sec-010-001": "70c2593fe4e2a9f27e1198f5c50089249daa030c8f738ac0ef206d3f38a9cd80",
+        "branched_wire-4sec-010-002": "0e2bde628da82bfe6a318aac38c0a91629d8050c7889f05e14c384098d936e79",
+        "branched_wire-4sec-010-003": "11ee721814ace235b2fa6eb4f5981860027acd3ed48f86f9768fd1eeaa5fcc79",
+        "branched_wire-4sec-013-002": "d71ca55224e642562160790937af6af6b34efec45b02e36a58f4dd90b1055329",
+        "branched_wire-4sec-013-003": "98c9a304651b308a94518a2e1cc627e324c321bc5dd59df93489201dfabf2627",
+        "branched_wire-4sec-015-001": "76680c3b0eeacf2521bf3f87379360e7dcb56ca438f5fb18c598a944af21fa82",
+        "branched_wire-4sec-015-003": "cf2cc82d6d0ca6e9c4c6284f233f00c49db0743664f04923a94681ece188093e",
+        "branched_wire-4sec-018-001": "2bbab81b77c346102195d5655dfdd7da62df550601905b65d7dcfeacbba93412",
+        "branched_wire-4sec-018-003": "b09122d91d7be7d4e52eae202f7802f377e9da84f8590d16b2c953b046f66ed2",
+        "branched_wire-4sec-020-001": "42c3b37b8736bf00e9635ea81e59ef2333432d72e3bb1a7791ebda9411c03c1e",
+        "branched_wire-4sec-020-002": "c912b8842574dbd2ad751b3da2ad7d53a54a9e16c67dac6397fce378071fb5ca",
+        "branched_wire-4sec-022-000": "e6e0e515add6a6881f0a69a19b1d9f3d52262f1bc20a1843caf3a2888bd627bf",
+        "branched_wire-4sec-022-001": "517b81dfc40fefc1035a114938d4215a21a1175969796c08ac5324ed7a4f67fa",
+        "branched_wire-4sec-022-002": "e13869f1cb6e57b7fa94770fb1bb0192f599eeea2252151efe1608eeaa0995a1",
+        "branched_wire-4sec-022-003": "8e1058129ce489e6ee5efc690ca93c746402dc6051d8c003768ca377f88a7eb4",
+        "branched_wire-4sec-024-000": "0d3574db98dce148023279c2cf135eefc883bef1fa7a5c78ec3a8f55e208f5a8",
+        "branched_wire-4sec-024-002": "9cb0ffbe47fd2f8469d9d9bbd904e1e2c3c2dc6c46c599f6dee137fa0d2c06c3",
+        "branched_wire-4sec-026-000": "1c5a848a392d026266b759d1e2c940abcc3dd7531f0d132597ef67083620aacb",
+        "branched_wire-4sec-026-001": "0697463e102a8d2e0214abca609bfbd32dfaeb4efa8e46749eb933f1b2d6c25b",
+        "branched_wire-4sec-026-003": "4b3fe13a688524f00ca014f0bec073491b943fe3fc8823b0de8621512060b22d",
+        "branched_wire-4sec-027-001": "ca33db20039b61ebcf1af9dcd166dfa1319ffa6e80b8ee0706167cb33c0596c5",
+        "branched_wire-4sec-027-002": "ca6c3c34a7092527abfc1c7f584ebd94c93bcd58d5e8712f3f2d95bcf9dceeb8",
+        "branched_wire-4sec-027-003": "7db84e6522fa484c4223fe5ea1ed5fbf6cc3d9a95fffa05a7afb7f3f3272ac1b",
+        "branched_wire-4sec-028-003": "aa56b36eff43ba71535e864cebb3e2b3b71cb5e5e882c43f43d07688d5a324d2",
+        "branched_wire-4sec-031-003": "77b9e8005c92db356b05443070b9a26650aa9e805187d5e415c1e5b3b40f7ec1",
+        "branched_wire-4sec-032-000": "c3a2afacdce126f9be00f66215fe6f8fcc0c79af1243e9e81e3a6cde099c5198",
+        "branched_wire-4sec-032-003": "29b55d3b08f1dc154eb20eebfe0b342b59ad59d57153c9a12b300cf04595f219",
+        "branched_wire-4sec-034-002": "7fa4268dd40a5055051d2dbef06ea20e51d938b7ecfed85df2cbeee801e17b33",
+        "branched_wire-4sec-038-000": "3f5c347ef2db6184f4aa5e302edb3b58e38e0e48f59a63b7d8845d6a93accbc1",
+        "branched_wire-4sec-038-001": "3070e7a0c2fd74f0ce1e2a16137ec1341bb6a243b00f9415948462d0ec3f5c08",
+        "branched_wire-4sec-038-002": "e3671b07442e6bc7b8e6033bbae529ef469a4323f609e37322157d614571405d",
+        "branched_wire-4sec-038-003": "a2026192d57dbdc0e7721a54356a84012cdcb4d3af22e789e169a1752473f71b"
+      }
+    },
+    "sensor": {
+      "cost": {
+        "policy_controls": {
+          "cpu_s": 4.425465000000008,
+          "wall_s": 33.49635344910348
+        },
+        "sensor": {
+          "cpu_s": 39.93396100000004,
+          "wall_s": 1772.4782213669823
+        }
+      },
+      "fit": "21f17f73801a470c526505de9ed2074ffc45ce0b179324dc2898718767f052b2",
+      "open": "b96d286cda7c3fb4c0f1a112986e54643cb3253bc6f22098fd14c62b0c3d6df5",
+      "receipts": {
+        "branched_rope-2sec-000-000": "ffb85cbccfac17467415418763166759fbc3d9f1a27543abad179ec7e7d830a0",
+        "branched_rope-2sec-000-001": "8e808d462b25aaf4bf8055303b85a0c8323f30d855998b526ca3e2ff76f6b8b0",
+        "branched_rope-2sec-000-002": "85678fc42044a97538d69be5f5fa7008fbdec0695de52f0e8b3260b36b21029e",
+        "branched_rope-2sec-000-003": "8da5d0ec42bbbc096ab9b0b6935261654b965cfe024eb8bbe8c5b1be5efb4c9c",
+        "branched_rope-2sec-001-000": "402c0d5ab61dee52360d40d0d73a23c55f227c0f48a58f09b095f9e2d6d48e2b",
+        "branched_rope-2sec-001-001": "9427cb124f9d7a51e84b9a54acef02c4d0ccc82f863b43c7a51c033b7e508be6",
+        "branched_rope-2sec-001-002": "76f17502464370e014792eece890416469023fafa26345e21e862620289d7987",
+        "branched_rope-2sec-001-003": "0b47860255d6c36fdc2f5252768ff81bb6f549aae3d9e2a456ff475af9e03635",
+        "branched_rope-2sec-002-000": "692abfb88d308e01ef4c53df378d44252eeb4603f06e9ae2ec5097ef144c4a3e",
+        "branched_rope-2sec-002-001": "536f6fd64271b31958f9370ba703718cd62c78aa153d51f4d4d86e5ecfd4dd19",
+        "branched_rope-2sec-002-002": "54d3604b2e260332d0337e4ba622c5dacccec9064e11f5656ffeb3b5e9d6641b",
+        "branched_rope-2sec-002-003": "80f0dc91d595b77f9534a0be5373453f1c8c6254f78f2c48d139bc851efbfa46",
+        "branched_rope-2sec-003-000": "45e1604d5e4654ba94fdf9f2862ca1334f931c7303971c46794449dcd327fff2",
+        "branched_rope-2sec-003-002": "10738971e0851f7f3a16e01e3683ce7dae426ab8060c6e7f1750e962d9ec288f",
+        "branched_rope-2sec-003-003": "382aea19ff5b9669a8326e28b33718dbec711bb4221758eacb7f30b999f4b07f",
+        "branched_rope-2sec-004-001": "3789efa97a6586fdfd569fe97fea85eb4a977d3f56a5e6ac9a0de86e31f14d5a",
+        "branched_rope-2sec-004-002": "9f06a4bebe34f6c91e4936d0dd4e62a7af75ccb9a7ac7a245cee41c692cff523",
+        "branched_rope-2sec-004-003": "d84bd97e67774d6b56a2eb1e0d070a766f01fecaddac58d572b0d59c08a8a992",
+        "branched_rope-2sec-005-000": "1324e44a3fe3801ac8ec32bf3db6a3bba231e35871760e2f0bb924c29bbf0c1c",
+        "branched_rope-2sec-005-001": "723d09693ecdf9fab8fe98f8fd0c499ace5717e289d15eb5e4c6f0dc386d5cbf",
+        "branched_rope-2sec-005-002": "5c69f6f36362e4dd4c9516b6b5e7573791c167ecc1a222114390a98a4877fffa",
+        "branched_rope-2sec-005-003": "0e13cd9e3592b28d2f8f747aa2f0a679dbbfd0005f969f9c488ff9137194c48d",
+        "branched_rope-2sec-006-002": "da7801f4851a8b4299cedb3a2f47907a255881235deb278819a296115f558838",
+        "branched_rope-2sec-006-003": "53bb2fcffacb949d75e4ea6679d70e055fb2f4004ccfc445f352135c0bb65b92",
+        "branched_rope-2sec-007-000": "17f77db76b2c297763ee79fd2b3cc6340651d6266c83c74064d1182ab363aa19",
+        "branched_rope-2sec-007-001": "b2d86132ccd7fabe134e5a8492cc26d7b17ac27184fe18b3662e098f835228fc",
+        "branched_rope-2sec-007-002": "573b6a857ee7b912eb04f0c8f8e285da8648c0f152799a54867b928266f6538e",
+        "branched_rope-2sec-007-003": "282df6277f4654ddc8f7755f5e7111fb9a18fca7f46883d592a464da65d57e6c",
+        "branched_rope-2sec-008-001": "55b97c50db1f3cc8d4ec361b97516f8e30a345db52ae71dd3cda8e80062265f7",
+        "branched_rope-2sec-008-002": "62c4644075ee7fe7aee9fc13d6c8ff4789aed34c4cef1e15d743ca21c3506711",
+        "branched_rope-2sec-009-000": "d6666fdea1503c6af091456ccadb93e5650be776dc1a0f1d0fde7a943d921e75",
+        "branched_rope-2sec-009-001": "220aed273b9d8188c3f85083842536e17fae9f1a6036b233adc09c09945fbe6d",
+        "branched_rope-2sec-009-002": "2b93f03da46f5e5d2bd9570098e7f78ecd286dee5946f0a5a31b5784930da3ea",
+        "branched_rope-2sec-009-003": "9cf5d2c400756e94650a4c49c2623ece22882189558c8aa54395acb1a28f31f9",
+        "branched_rope-2sec-010-002": "379da25074b36c71bbf315136eb0bebaa43592b92585cf72cc426b028dc90606",
+        "branched_rope-2sec-011-002": "dfaf1a70f4726c3192344af1450b697676df145fff8fd2d553bc86c6c453606e",
+        "branched_rope-2sec-011-003": "f3f732d4acb5160569af7858e0951f9e1e043c9ac152d0e478924cccfdabcb5a",
+        "branched_rope-2sec-012-001": "6b2d3bb7a9e7c7e464b45c31153b53265d4e6f5ec592b73f48c69ea44dc93b47",
+        "branched_rope-2sec-012-003": "a702a0f972e66c6a93ab45f1f6809576080778860a51bf573c1b63abfa41d47f",
+        "branched_rope-2sec-013-000": "7cf03b2f0d5a818a7a18bfddb73457822c569f5a792e4f7a33f5ffb5c6b3c0fb",
+        "branched_rope-2sec-013-001": "d36613349474e44ed0ec4881919a850ef5b81f51398c62db9fba70d9f5832e18",
+        "branched_rope-2sec-013-003": "c3ae20a14b99f930b55eadd1b8b10882c8cae96dc1fc73e49e57201ee26bc19d",
+        "branched_rope-2sec-014-002": "eda14a92808d3800d967b4c1c8681452c55484d59c3072e5c585d76c711d6bf8",
+        "branched_rope-2sec-014-003": "a817387cb0f66680ecbfcfca79b6c6f53acf36ea6db5042ea1945cf65d89f42d",
+        "branched_rope-2sec-015-001": "5c9dd54adf620c47d47db811e8f45a6ec5134e21797e76cab89861d14084c722",
+        "branched_rope-2sec-016-001": "1400ca206084ed4b48255615eb1e9235e6f652b2b3eb0d24840ac5a01e2e5fee",
+        "branched_rope-2sec-016-002": "586c3884a90ff11ffd0890c6cb3080a339303e79c8b413a205f054b06491c6d3",
+        "branched_rope-2sec-016-003": "1a96f7bf202b9115af469aab0e7740d88a5ff54981cedda4e4d258ac5eb1973e",
+        "branched_rope-2sec-018-000": "84d6dc543d7590bf6c4b6dc1f01718adfcd6fce343d1a379fd9ec26489621c8d",
+        "branched_rope-2sec-019-001": "79d75c07deb7031999eedd3082629a7706efa60be9c6d86b5f54458581e5dcfd",
+        "branched_rope-4sec-000-000": "e0273128a5a2626a1f87b10a45c56d9239de276eba295fd4f08ccbbb6bb80a5d",
+        "branched_rope-4sec-000-001": "e6494b3a7c189cbdf8c9e5a9a04c621b1a3c035e80d62e4b66d0ed4078318e6d",
+        "branched_rope-4sec-000-002": "f2df2d3d24f4d51c8345a2ea675f5036f2c53daf9109cc3a9ee2530177c4a38b",
+        "branched_rope-4sec-000-003": "e47b94daea53a025cf472d36688c3664aa0ab872e9fd08f7b2954acd5901ee22",
+        "branched_rope-4sec-001-000": "9009ee4d697e0ba6fde8945f33589efef37d3bf504e6dc79f6b2cdf19300ac55",
+        "branched_rope-4sec-001-001": "cf22b2f676e33103847a98c0dd89c4a29f6512ff79df91f72e1b1af594addab4",
+        "branched_rope-4sec-001-002": "f9afcdb70de70a05f66350d6ff003c56ac892a42ddd9fc2d6837d2311bdbf0c8",
+        "branched_rope-4sec-001-003": "a0a477b6f94c0206639e4f89e0257a4b14a600acf4f5e0d94eb97700ba97270b",
+        "branched_rope-4sec-004-000": "bb62cb7a30eb28abcb10991d20d766671385830ca912785636378a7b69d9a262",
+        "branched_rope-4sec-004-001": "3b7aa952cfdacad00723a817f6b3a7cb3ab7b1d56773ba76d5ff66c6370e2d5a",
+        "branched_rope-4sec-004-002": "1c9a8d3e7912914dec6c51ba4d485349696acdda006b32b200a597aa57a71875",
+        "branched_rope-4sec-004-003": "414bf8a583b5eae1f8a88f06b719108bcbd7ae7cdf500026e51fc6b59a7c7cc2",
+        "branched_rope-4sec-005-000": "fcb2cd401afe7cf87556e20676bdfc15176a422380974d4a89a4ff202f3a4f02",
+        "branched_rope-4sec-005-001": "ec921767eb156d43bbca206e47d7116176094a93699599f177eef517c99c5584",
+        "branched_rope-4sec-005-002": "1c54857502e36ed765e5ab5c797fe9e193ef779a8abf3c45458cd1eef78e89aa",
+        "branched_rope-4sec-006-000": "bf1e86f1e8e51706b14dfe21c5a587dbfd5726ca2294d1cabc57e58e4d4fb1bd",
+        "branched_rope-4sec-006-001": "d330f63171fe480e37612e18aa6af5a4f41af6ae1bcc8c4e6bd10b76c9122104",
+        "branched_rope-4sec-006-003": "bf102e4113abe53946c79c7366f0f142be43239bf21f796b34aa1a3a5db8e035",
+        "branched_rope-4sec-007-000": "45f1f8350a43a3a0b72805b133d49ed289127512f3fef5285a74fe7910617834",
+        "branched_rope-4sec-007-001": "cdfd1bacf2fb3144af87bea3edafdff22e9eb6c30b8137bd114319b1ef9c616b",
+        "branched_rope-4sec-007-002": "d4a17bc4aceaed4574838401c6805b5977127aae2bd5c8f9b82eebc8f7f42246",
+        "branched_rope-4sec-007-003": "840afb08da068caf38bae1ef82b27869afaacc64309a7a2b41d571803fe02134",
+        "branched_rope-4sec-008-000": "44853631224703bafd75308718a8409fca5e2bb746de32d42829ca70a80ee869",
+        "branched_rope-4sec-008-002": "7de4222bafd1dc4f59c43b161eb02ac6881bd1f38f64625e026894c656d75fb6",
+        "branched_rope-4sec-008-003": "c2acda4f7ec9a4fccd2df07aad63e8065f4a044d1fc8699da3c5ce1ae707fdc9",
+        "branched_rope-4sec-009-000": "4cdd81ceffcb6430087ec626409e4890467946d5c69c3b0a00bf0c9c8768b355",
+        "branched_rope-4sec-009-001": "9ff68b622954e185a7e69237a98c3dac1f7da609057e0d6eb6e64b8ca1ff1f3c",
+        "branched_rope-4sec-009-002": "bcf989071fee1c6ad4d517f9232be3ce669fafd04ec194857fe7cacd224b7672",
+        "branched_rope-4sec-010-000": "f4a41b3982be22093e9a77d62f58cf7b4963b705380204246623bcc88996bcea",
+        "branched_rope-4sec-010-001": "9b3d097c888f1ad18979cff35f05976a9ab4bc77d54d737b915bca75fa597b0c",
+        "branched_rope-4sec-010-002": "7869ebd97c3f60b257f9d1dadd4cd99b7e8d313b931eda91698037eefaf835b6",
+        "branched_rope-4sec-010-003": "89b7880c9a87b54c32ed029103f2f809642e8616f04b3e15d4610eb3ed749cc1",
+        "branched_rope-4sec-012-000": "f8e5f7d9e04d830b4beb8fa8c7cf94729feba10737f5c1c33dfd5411cb22654f",
+        "branched_rope-4sec-012-001": "c138b8deb339449ffbe14129424329179746aed128710280d722c76c11d35268",
+        "branched_rope-4sec-014-000": "10470719602c8738f3fb2d66dea6a1fd03ddf6cb59188c460491056a8ef91412",
+        "branched_rope-4sec-014-002": "e4e9de70da2df6b090af8e5b53c4ac2d5a5789c599b0b86989041ec3f8e09526",
+        "branched_rope-4sec-014-003": "f537815e39633ee140575ab976d3031469b84fce9a4b300f1d70e37865a4ed07",
+        "branched_rope-4sec-015-000": "043dc16cd9e7a66e22aae61e29a63521fcd99072ef0947b3f9f432442778d9e5",
+        "branched_rope-4sec-015-001": "40ae3352bb4cbf00c3946600ba8818ca06665027add603fb35921da5dff2291f",
+        "branched_rope-4sec-015-002": "0799d4e3d259e800123af90d75c638647f7c39dcce7042a2aaecc1de00fdfa2d",
+        "branched_rope-4sec-015-003": "af51ed18e12413361f101baa87f686391965615cc54d9b10e1391271dcf6a1be",
+        "branched_rope-4sec-016-000": "256c9a615c3c37531058d46cdef4f4f9f125e4be4f2c89f0c7ab250b35f2bf79",
+        "branched_rope-4sec-016-002": "db06072faa9d22c0a3669d91f32a50b76fbe6b59e6a6ad241db7afb41524af25",
+        "branched_rope-4sec-016-003": "6ba5a3edb534024f0ef552d163c3c44838553ea211bd06cf2256a5ca1ef4234b",
+        "branched_rope-4sec-017-001": "b11cb79f2d292c6abaa99f418f38e83995ee174d8eabd6bf7492a3f878a222a9",
+        "branched_rope-4sec-017-002": "b2608e08d8638fbd5e36b27591c234f4c315936ac3228731cacb9917be22fd57",
+        "branched_rope-4sec-017-003": "5e5714c9068227a3651e0ea6717815b611a5f7d3810453876c6dd1311c8fb250",
+        "branched_rope-4sec-018-000": "a363ad54bfc4968d6544886e4baabfb8d585e82401e40cbcfbd31557baadc1cc",
+        "branched_rope-4sec-018-001": "04d3b2b9d64d629b9bf404dea954ec6fa05c4eccf3dcedf59ef5c4eba07e78aa",
+        "branched_rope-4sec-019-000": "3cb028154722e1dec29334ff8952b5cb84cd68457c02f87168592ebb5d5c6ed5",
+        "branched_rope-4sec-019-001": "81c8baf1472d660454b23f175d55aefbd5b9413b70e42ddf2437383f8f607162",
+        "branched_rope-4sec-019-003": "ca8a5741dd436beb687858eaf0608ad8082ab5c0e877ea2385d73e3dba393be5",
+        "branched_rope-4sec-020-001": "172375ba7d92f89c2a99388cfaabfbf077474417f93b3b3b845a6d2ac7e46681",
+        "branched_rope-4sec-020-003": "bfeff689538a3358a57c5b50d9a2decd9fb68573e8c8f831ad71c4e68fb82fea",
+        "branched_rope-4sec-023-000": "0b5faffc7b3c775b579ef98b94583cd2788d74ef16fcc76a64e2a06d6497059b",
+        "branched_rope-4sec-023-001": "fc9616237a55160c90e997f32731664bd36f1d0931e37ed669180419b643e662",
+        "branched_rope-4sec-023-002": "44af924e777fc3dfdac0fef18bdbcba15f6ca15b7307954d74d1e3354ae93d6d",
+        "branched_rope-4sec-023-003": "ad54c5a9dd2152acc470ead6aa59577d505f7ed004c98357a49f5a683308abaf",
+        "branched_rope-4sec-024-000": "1caed859aca67918748f1cb21926c9c96dbf2315ae500c3cda340c7dce230b0b",
+        "branched_rope-4sec-024-002": "f44bee98af6520cf0f181b7e4272a37ddc96b3b7ee01b75a0e62198ce1f40a0c",
+        "branched_rope-4sec-024-003": "2fea097c20a120734026df762af821c2204934b4e9b0e5d240cdd5b8c39af454",
+        "branched_rope-4sec-025-002": "0eee72d621290f4e62aefbf3981a5faf712f2ba3fc09f9a13895a51b2049ec3a",
+        "branched_rope-4sec-025-003": "db0fc9c3448ca107c63dadfcb8463337b2950c108b3d28affdb2d1d834973c0e",
+        "branched_rope-4sec-026-000": "918e8382be26c91e7c2eb4e62b30c5ec7ec21fb5a670909f0d0121557894e663",
+        "branched_rope-4sec-026-001": "b0a902d01e4de63163b7285268cd49e2dd2c821f5eeffff74ec3cf0f07acdabc",
+        "branched_rope-4sec-026-002": "f15be515bb165de627cd9cae17b711488f579f10edfdc029edaaa3ccafeda840",
+        "branched_rope-4sec-027-000": "a0a56932962c3914b8736d5fff9e863a94185671278e47430ddb0c2a083636a7",
+        "branched_rope-4sec-027-001": "87e3bcfbffe32d9567eb11ea7ec8f116619b1b81cc8f449784d9d6fc459b7ecc",
+        "branched_rope-4sec-027-002": "57fd36810bd3c7f21a4ad8751a6a0760ead51d26efac90630f22aa04fad36b96",
+        "branched_rope-4sec-027-003": "ee2110c15888780eb13cf2b2a9be5b3f3b39d477e10fc917999ec6c188f59ee1",
+        "branched_rope-4sec-028-000": "4844e2516965c09d05a581a1374a2d97b0fc1aba635a8d695a34d0a91fbfe6d9",
+        "branched_rope-4sec-028-002": "5a0e2c27bd17edd2f5d19f2a1ed5269cdd01778acc045861ec6efc8d25ca61c7",
+        "branched_rope-4sec-028-003": "7bb9897988a24a9cf97850ccb57298f2e40a53c500879993e95eb62c4ea43522",
+        "branched_rope-4sec-029-000": "1fa7dc95e9f1d21576a7ae0bee17a19103c2c8dd8cae6e58bf56c46bd7e436f0",
+        "branched_rope-4sec-029-001": "5adc430afe125bdf609873a9f656f5e7bbecf3b38df286815c3084c4eb389742",
+        "branched_rope-4sec-029-002": "6b388e8142be4d0c17cffc82c32ecd7adeb6c75d7e4a49a4fe77d78bb5c17269",
+        "branched_rope-4sec-029-003": "bde350557f842d091d697cbd1027cc1b9e5fe2c5ad7dfb9ebbf942190e7d6162",
+        "branched_rope-4sec-032-000": "8c218c9a4f874fff839b704c04230cd6142da99098c77d801deb0ff515dbf843",
+        "branched_rope-4sec-032-001": "4dc1e1e2644c72759eae31ed9c18cd4c22fd5355fcd27c5a5367265c651efa24",
+        "branched_rope-4sec-032-002": "2935126ed9b668165ff8b58bc5b534a33642dcacd1d3c6355944e7deffa88398",
+        "branched_rope-4sec-032-003": "70b37c9a0518e757ebd0e38e526fb5f2cf89315ba0043f8d5e93b9bbdeaf7e6b",
+        "branched_rope-4sec-033-000": "887b167986ff0a27a0954834f8f0b20f107bd3ab1cb1246d33e4a9413a806645",
+        "branched_rope-4sec-033-002": "226c3be5a3a28b562b15fc978a4943bbd2a819f9e6c9733e52292e106265930b",
+        "branched_rope-4sec-033-003": "3a505f325cccfef29c9a3e34f0b3fabd43c59130a7f83e71ddf93500e9bec2e2",
+        "branched_rope-4sec-034-000": "6d18b5ff06564a98dfafa6990726fbd29a340e984868e30f923b135e3d5f9c39",
+        "branched_rope-4sec-034-002": "b235038428f77d6beb04d8dae4e962c2956b19971b4c2c6c8f0c917cecfe7dbd",
+        "branched_rope-4sec-034-003": "32ac799d4194f635677aa3f0f94e487369e27a40aef31e4c374e3dc69cfe6429",
+        "branched_rope-4sec-035-001": "5d7babdffc1c09870186cd9f42ba754883c6e78cf722c6683459514aac0f1706",
+        "branched_rope-4sec-035-002": "4244931368a98a65d396d618bdd3871937ad4cbd7c72e7c28a384fa05d6ed953",
+        "branched_rope-4sec-038-000": "4e858076675ec132a53661ecd37eeec1fdcf80eba802dd850b8cbe25880108f5",
+        "branched_rope-4sec-038-001": "368d992506030211f50e625f1259d835919db849551fbf7569b3388ea50b80dc",
+        "branched_rope-4sec-038-002": "56022f27223cdae77938f99e1ce57c5ee6dde4014fe5412bff66594e0c0b1da8",
+        "branched_rope-4sec-038-003": "13405c5330bd8423545b5e49ba5e5abb82877be120c9f55ae7a18fbf480b40d6",
+        "branched_rope-4sec-039-001": "1550650a83efa19d1d0d515807b6a754d20d4b976cda145768a2767e0d5ab947",
+        "branched_rope-4sec-040-003": "538357e269c94d8a9884a13ba46282af5cd11491b18d8e7d26a1ec50203e926a",
+        "branched_rope-4sec-044-000": "fd49d7da35c969f1faa4b1d653dd080c561a0d0aa33dc114beeeeacbbea55353",
+        "branched_rope-4sec-044-002": "b0a4aba9d316de9c42dcdc255f349c2e49b155d2da01b4cce167b0cc7a48fd2e",
+        "branched_rope-4sec-044-003": "6726bb14a4f2d3d8531ebd5b24c134dc1cbcc05c2860844f14106e92533ea59a",
+        "branched_rope-4sec-045-002": "b447a8d32c6c5b7b62772f67cb0bc4f969549fe70df762db126716c7d1445f5c",
+        "branched_rope-bdlo_contact-000-001": "9d94aaa954c67ce8cd9863477700ff4448974fb1eed8524b9ac37a9656bbd189",
+        "branched_rope-bdlo_contact-017-000": "41d847cc000f3c100f1e2ae07a9d74922a63e93e75fc362a391d54d2893a7992",
+        "branched_rope-bdlo_contact-017-001": "e9eb36b74f4d2afe01646c17072ca6a18426f8644f5270eed257a872c8158456",
+        "branched_rope-bdlo_contact-017-002": "d9f1af1f48e320f2db96ea9db008f92733945263ae8e883eaa05b3a9f8fa0673",
+        "branched_rope-bdlo_contact-017-003": "037a0c4289dfa92eb4fea093e1d7ee96f27bc21922fde3d0a036c4760d6aa091",
+        "branched_rope-bdlo_contact-018-000": "34b81379833b06913d64f4d00f6b20ebeb6df4c9a64496996e1f839a29203c97",
+        "branched_rope-bdlo_contact-018-001": "35f42220ddbab42db6da1c1bef01676fc3534f3835f0b2a93deeb1225e0f59b0",
+        "branched_rope-bdlo_contact-018-003": "ee97cea9eae22fe899b5453c1db343f79d1cdbd18819ee121b24f7c546e4f69a",
+        "branched_rope-bdlo_contact-020-001": "11b0abd0dda5d1fd46a07230944c29809a4618e276e36fb7f7925f8c3d1e27f5",
+        "branched_rope-bdlo_contact-020-003": "52dd70f3d682fbfa9843665c6f820cdfc812a03415e40aa753ddf8e95db376d2",
+        "branched_rope-bdlo_contact-021-000": "feacfbdc0fb1355077d5275e60600461eb485782141092f4e7246140a6852abe",
+        "branched_rope-bdlo_contact-021-001": "374c8db2becdde4f9f8db76b5eb5f2a193914a6be03d21639808c6380f5a16e6",
+        "branched_rope-bdlo_contact-021-002": "a91fc558e1e9789b6f7eca4a0e027f0a2413ced7594e806c9ed9bf88330c4214",
+        "branched_wire-2sec-000-000": "28ec966ae4c6d0699c9f20776710d862ce36168a3e1c950cdbb82c3add395cc6",
+        "branched_wire-2sec-000-002": "3b08d2e2f26a246bb6b563a9847fcedfe2772c3a9746d5870f9e5a1afc142eba",
+        "branched_wire-2sec-000-003": "76e78f01ebab83b84eefe65e3bb5cc48a1579071fcab534bbeda697a94931a0a",
+        "branched_wire-2sec-001-000": "61fb93482d44fe9e047edd1be73e551b8301406e744c2a70fb5a328416adfa87",
+        "branched_wire-2sec-001-001": "0ac4d49522bdae8090df8c6fd804302616b04883cb230ade3a204b904696ed94",
+        "branched_wire-2sec-001-002": "6746c39dc87caa9e512bd6aa5749d914ad262eb3b6cfc53460af2b9c11533f7d",
+        "branched_wire-2sec-001-003": "7ab2e818981098c1e6d5b7556aff90902970df5462f35e84f7b8388cfbf4dbe6",
+        "branched_wire-2sec-002-000": "7531c9599ba966dcf57834436d412fff1e3a75d0ffb4247a65a1fbb6ff215630",
+        "branched_wire-2sec-003-000": "fcec982ece295e2a28a72f3838653cd253b201423a8d9e8abb5e8e5a9d964c49",
+        "branched_wire-2sec-003-002": "0fcfd059540d6e171da182b6dfccbc58497174094ba44ee5f74bba8c69dcc9f9",
+        "branched_wire-2sec-003-003": "484c7a5163992a4487da4f08422ea9728e35ab5c6149949d80fa0a7162624812",
+        "branched_wire-2sec-004-001": "dd98d8ff73215ffd2ea48132e2468ff901e378025ff90cbb5fb85c3e385f66ad",
+        "branched_wire-2sec-005-000": "57c2e38631e0d3641de2064d5d84bda826a95301c3a62ed32af0ef0b72ec3dcc",
+        "branched_wire-2sec-005-001": "baa33e194c0bb582929b45cc45243bf8b4a76aa3f64a1db64bb07c9780ec2a0b",
+        "branched_wire-2sec-005-003": "590a35417bcbc0b627b40db167ba5ca2c21c76b6844fd6f71c758a9c8efc89b3",
+        "branched_wire-2sec-006-000": "b4947fbd855a57951379c84421a8ca8a3a4973cbd79ff2d713def639eae825b6",
+        "branched_wire-2sec-006-002": "d02d986a91c1ab81f3d40bfc1ce7c593a8eb9b146f50a2a72f4b962dcbd60f8a",
+        "branched_wire-2sec-007-000": "e2d0c340170e48e7b9cd27152148d161671d5e10c217da67a91c82ae2c7a302c",
+        "branched_wire-2sec-007-001": "d4b09f716fa6c42d86a0b0dd4796c1dc4f2a4a36b41b3ae9f1942216e6db67f4",
+        "branched_wire-2sec-007-003": "e436752b8232e4c1a4f7df120b31b1933e09e2b61cb4fd6917353212b2c7aff0",
+        "branched_wire-2sec-009-000": "9961f1203bdc89be481e96d9643c3cf0f80943f2a35b4516ddd3565cd815dcec",
+        "branched_wire-2sec-009-001": "e9fe45add2fd9003cd533c742bd16407465b4a1d63dd2cff2a4e5d3e43658470",
+        "branched_wire-2sec-009-003": "5993a0b3c4bf3f562cc9e4a775c06acbff2f4884c3e4e7acfeb359eac9951a8a",
+        "branched_wire-2sec-010-001": "432cefce7287f2e9de695db915b03dbb68e9c0af01bdce1e700840564e5c1e92",
+        "branched_wire-2sec-010-003": "55a39bf536d846eb26f8c68c9aa0bb7f28ad363bbd8efdaa7ef200379382422c",
+        "branched_wire-2sec-011-000": "7759035a55a784ed5d914fad6b8126693f1517b41fb880ab87fc3d0c11d08bf8",
+        "branched_wire-2sec-011-002": "ff6c0adbe7fc707e75c8da274403281a7de8478c6438353998781e197d3fef78",
+        "branched_wire-2sec-011-003": "730305bf475eeedf2eb82069f7a4876daf69dd74cb20116be1355974e6837bc0",
+        "branched_wire-2sec-012-001": "b9ff9aace272dca7af6839fff2c2b8a6ae2ef3039546bf01fa73ffff7a6dc4a1",
+        "branched_wire-2sec-013-002": "f4313f1877db6dc5aabcdd9da64b231ba1574641f1bc4d9a1d5ddd144afdadf6",
+        "branched_wire-2sec-013-003": "70ee94244ba8edb42956fcda1c60c1fcd0781e6f7eaf11a31453e76111edc70c",
+        "branched_wire-2sec-014-002": "5d831295f1c9a9052eed5f33baf49cfe4132fff8340c71c92d48176b5d91d383",
+        "branched_wire-2sec-016-000": "2c1df47f54bdb01ce13ecdbf14396abf5c696a6a900428ae47d753fb5cee4d3e",
+        "branched_wire-2sec-016-002": "4a78396421e0a874b4c74974a3233314b29093caf59c7953f30793b0342cf489",
+        "branched_wire-2sec-017-003": "3d784b740aa711db542a045649a76c152aece90a7fd1dc503a59305081e5e6ba",
+        "branched_wire-2sec-018-001": "447c625d5fadcb8ced32387fab4ae13126b6564381b6cbca121a4fb65807c490",
+        "branched_wire-2sec-018-002": "8d9e50b86cd3dd0bea6c3e9456c74bb071dc1fee8a2bcf09e793e55ed83054f7",
+        "branched_wire-2sec-019-000": "dca4385fecf7ca7807533daef6b7c0220af69b8f4008a8ff704d9bdfa6566252",
+        "branched_wire-2sec-019-001": "e5bf2b82b9fe18c383ca3d7746ae2d11df93872047560fe8aface4b43d17fc18",
+        "branched_wire-2sec-019-003": "7c978409f13ff833a25af6666b48ea8ee8f3eb7c0fcacc51837a65addf373a9f",
+        "branched_wire-4sec-000-002": "ea24f8b7dd2a5b71c24b14bcd30d6ed3ce4361edf383ae0f592331e60cda5aa8",
+        "branched_wire-4sec-002-002": "58cfc1df589dec893af75a18d6c87bab23d48caa95d4d230aa7b6c139db6daed",
+        "branched_wire-4sec-003-002": "7ccd8c141d5163efe1d4ac7a28ef78fbac74e7c1799aedc1088cb8aa96163cca",
+        "branched_wire-4sec-004-000": "72991005d73a4350815b9affc12c6a7458992ed83fcaefda904c08a7e2f23fd3",
+        "branched_wire-4sec-004-001": "6e8d63f9f79fe1e30c8ba9f10a90701614b2c99b763923f6dbf046e98006e3d5",
+        "branched_wire-4sec-004-002": "5aadb2d388cc79ed405567900281b9ee646c012fd7a2b7fa1128e78ce58746ae",
+        "branched_wire-4sec-005-000": "bd9fc26b68e3f15772f83790d2a38abda7423cbb978aea4fcaffd8fb296d3184",
+        "branched_wire-4sec-005-003": "0bc5239e941887c0092a5a9454d8cf6afc698ba9699d086020f8ef809c3ee9c2",
+        "branched_wire-4sec-007-000": "5a74474d70fba5d656e54f66419525482a07739c470e138d981e4e58403724d8",
+        "branched_wire-4sec-007-001": "4ee157110d4f7e8a13823af97192bc42820c53a518ddc11744979508c2aea862",
+        "branched_wire-4sec-007-002": "844e5a03bdb5773249c58a82d35fe50d73940147a0d8ee4afcad4aaefd8964bd",
+        "branched_wire-4sec-007-003": "363d8549c460c96b97fc82efb5b889b9b274d5e5c7b1780d6424be6a090f39d7",
+        "branched_wire-4sec-008-000": "f18a9d93976fac27ad8fb9a1c150adff9508ea3300758f7ff073f24a80e92f6c",
+        "branched_wire-4sec-008-002": "5a8f6a4bbe0149704955f0fb86befd7ebce2a6aa710b64e0469e6ad0eb8bb432",
+        "branched_wire-4sec-008-003": "ba94a54995176b6a5cba5567d493ae39444879d2c417397be58f6a89573e8ccf",
+        "branched_wire-4sec-010-001": "fb903ba09786a635f7f567bfe0860199e124977de96ad1e502ca508a46ae2ff7",
+        "branched_wire-4sec-010-002": "2bbd18defc3477228c2c70a9c27a61099eb03dddb220dddcbdafe0b5886c257a",
+        "branched_wire-4sec-010-003": "3253e988777c4fde0a56caa62f1b009ccbc2eddd7ef831ed53ee050da27c67cf",
+        "branched_wire-4sec-013-002": "341250f683c463d1a03ea35356ed70b802917f24df851da8db1a78515399d21e",
+        "branched_wire-4sec-013-003": "903883d848629ac2d80317e8dbc2bb6bb3665d990fa1143b6fa2bbb01ad0fa86",
+        "branched_wire-4sec-015-001": "f9c8b2f4cea1b4701af498514441e8ac7a8ebf6f8842632b7202c3a2d3a329ce",
+        "branched_wire-4sec-015-003": "d129bbeb53d87a58139b5580fc4c466a603fdb5eb24e6ad8871629c5f9c9d844",
+        "branched_wire-4sec-018-001": "7190bf03f105c6c3b078778d7bc56d6dc697fb0acae691bb56b49d84eddbfffc",
+        "branched_wire-4sec-018-003": "9d5ae81b0ed3f3df229a46a79f9d63e51208139fcc65c63ba2dde4fc8988a08c",
+        "branched_wire-4sec-020-001": "3f3e01c54ffb7ce1b0f62dc60c6bae74fedb91e11ab28be671ef147fb2171bad",
+        "branched_wire-4sec-020-002": "17c8d48e0b4b8133b7174e0beb92b82f8a93f8aac587efb71d416b2278da3d6d",
+        "branched_wire-4sec-022-000": "146d287e156d5e3669dad2ffaffd57926ae63ce0e92e63a9538069034cc67dc9",
+        "branched_wire-4sec-022-001": "ab729566f1467aa977982e4678a000daeef4d0323611570d1602215990e42f39",
+        "branched_wire-4sec-022-002": "08bd50e87a96021d95fef69c6d4343b46b2e871f0d9e14597b1ab0f663ff3b86",
+        "branched_wire-4sec-022-003": "27f529c4a5f3a6b9fe62515106aecf9db985f70ef53303f3a6ea4edd558c95ba",
+        "branched_wire-4sec-024-000": "f53cebb85d78de3f94b7828ec231fb46de60c7d7e916f6a22e99319cde79e8e3",
+        "branched_wire-4sec-024-002": "92b70a5907d0848f294cf42b759f89ec4c4bb21864b5827e7fcb4847332f9a86",
+        "branched_wire-4sec-026-000": "3a7afff950f82915a61136ab5ebfd7283128e7f22d0a4eec8d3996fbf51825d3",
+        "branched_wire-4sec-026-001": "ef51a9f4fadf7f358da37d6beb703364d705bb3713bdf1b7e6535b09b7020e00",
+        "branched_wire-4sec-026-003": "956e984cb37ed23a66994869a02c12ef5990c70e1e841b6273a6412078cf91e7",
+        "branched_wire-4sec-027-001": "3913dd59d6ae66b87d27e4bce8b5e2f13ace6d5b422e1ab158701e7e6425dc5d",
+        "branched_wire-4sec-027-002": "215dd0897037677d1780ea14d81d21024a97b19b6290b91c7cbe55285f0bf92a",
+        "branched_wire-4sec-027-003": "d42d169e49a02439dbf365c0b1a10b5263911db9552fa59c2d81300ed0a82e73",
+        "branched_wire-4sec-028-003": "37b59615b88e22e7e596bada2ab20ae00adab584d829590e22a6b6ff9d7accd7",
+        "branched_wire-4sec-031-003": "5e47cef784661937761665b6371131230fcc7e7de3debc8b5e11cfacf7368500",
+        "branched_wire-4sec-032-000": "50da28cb2eec81a76a4609a78ae599c04644779578de3dcac016e06f66084e2e",
+        "branched_wire-4sec-032-003": "0ce0c7f7fa1f7d1b293bd78ff138252cde84dd2b95b6b25ebd474df04ad9cf8a",
+        "branched_wire-4sec-034-002": "7b7c15ef5857e2b6330d0425db6ab9dbfded05aa15f21436bac2db65079d1e59",
+        "branched_wire-4sec-038-000": "acb8062f1e084bf99eaed41623aefc32cd4b999c28d694072857ce0bdbaceaf1",
+        "branched_wire-4sec-038-001": "fdbe1f3e856313017bf6c93a1d6996a96ec3bd9a07277eb710c9609d183edc08",
+        "branched_wire-4sec-038-002": "5d9e94ffe3c1632de40f36cd4630565c2c771354741d36b1d4ab9d2323d13e0e",
+        "branched_wire-4sec-038-003": "6192f5244fce3b90b4a4f094657e15c11d12292081f8ebee1650e10e55b46ee2"
+      }
+    }
+  },
+  "targets": [
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-000-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "420a4e18666abcdece7108c9ab51838583cf0703804e9b15cc4c5d651c70a08c"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-000-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "df1f14e04055c90b106571b9ac5ea5105bd178ade4c0ee5681c6be6e1f961341"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-000-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "a96dbb53391aa8ec5f69493c298c001f3268c3671e9b9a5bde165f7093f7efd4"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-000-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "465adcc339efdbe3b0c71da5f14089528a90ad594ea8d162ec8e34d57bb064ce"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-001-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "0c9e6b83c6518a003141aa834ab53b656ce1e99853fded1de819157a0c625622"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-001-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "a99a6513274f68b9205975966c48bcf39e6d38e2510c3800140dcd5f874f477b"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-001-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "6a236acd215e8edc5990cb1a40cb8b26ec5a7fabeb48afdfba60473974c1df7d"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-001-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "c664ed56c6787ff503a07a1840320193b5d94591445bea6c0e1f43a7e2ac3673"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-002-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "12ab577010405028de62713bff708a6edc7ec040976fc9274b8aa9a7e16f0d07"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-002-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "18d7b5ea720e4393c096bf644a18a966080d3e73193ed7ede69bc63397e178f2"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-002-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "f07d49c03dd6e698f38237a941b8094ef06ac6db4c505c49f42c064529ba09f2"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-002-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "6f7817b71d9cdc862e8138301f85fd863417a964d36226457b73e642a0266c4e"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-003-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "65dbbcbee0956f157279d2ede1f2b199e47de5816ed43850d744c6dc025b0b1d"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-003-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "755bb02e9f18a43c9f3df420c74e02ab359942d5326d9940c30855358604d81c"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-003-003",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "166dd1fbe9bb43c63bb0b0a8e00dfe539ad20fc180ba5e16dea65f1e0189b401"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-004-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "5fe840fa8873eac2238d835b29856c8d90f1cab490fdc9f024b8fa21d6590a52"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-004-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "76f7e2fdfd5e3fa9807bd362c63f49021ba87a706584c333ca9b5f196f5a6428"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-004-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "a128ab8b9e38c9b0faa047dd98ed08ab6124fc755441e2cf9c4db973e6bad166"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-005-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "1e1a7a902b6355320f1ae4ae14acefbe670a1079491bd356006620a1fbaa2386"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-005-001",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "bbfa01dac32e696d767871264ca8d85cf50e20c638045329a69a1a406b06388f"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-005-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "0432006ce59cd8ca23c070cd19c08f8e311f2e10799ec2dd47c780df61f501ee"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-005-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "719994ef74a72ea444e70b5eb130fd65a8f42ea0b2d0f113ee6a9c77b327b2bc"
+    },
+    {
+      "failure": "Expected a finite tree on the recorded IDs",
+      "key": "branched_rope-2sec-006-002"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-006-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "c04f093587360a0f6190c1129637e24e24243a5dd32ac29434f4ee4e66db21a5"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-007-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "ef2ca3217e6b41bb140c6f743476887cdb94c887ccab16cac843936daa6a270c"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-007-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "cf2d2f35095c8f9eed2383c4905e1b1d45024b8a91742d667bd93174640a2fb1"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-007-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "1899a2466056103343bbaade8bb4d02d6daa068b037dacdad9c755ec65824c1e"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-007-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f9863e6ba7291ec1faabe9579b3b57b245f1bf01d3944f05437d5f421f3a3ccd"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-008-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "61f3be6f0890365f280760c47e3abd797b2500ba124b9443e8f86c1a0c709968"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-008-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "6a6e04f749127e51ea1d73be3244fecea61d04fe3280b0116ee65b386b603f02"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-009-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "931a3ee9feb71772baf7bb1f141f0eac7105c0fd3d6e9d8c30d2b7b389215a41"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-009-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "b1da3e32efb30cb627a49897bb321593e9584c9e85a496784dc2a82a9fa6dbad"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-009-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "43aeca50662c22ead316f6b17fb32db80cd957dac9e4d29de38dd18d21a8ee9d"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-009-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "253b56cdd7d696895f96bbab930421c7bf890a6b7f3f4c3b7846f8218e1b4b45"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-010-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f4674fcbb42464fe9a39faf10f91d5bd1663a088df1709e08b3b61fd2e37f570"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-011-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "4c20c598e260db9e781b9790b165d32cf6d6300c3d8cfa362223d796d9d4efc2"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-011-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "d4f44c50076961cfc637a9ec1ea564772cabaf7ce6d93326905fc9020598d6e2"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-012-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "e58a5e9cb03fd852c91b13db02b80f00e1a4d98b4b47fcea7d87975c41e32091"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-012-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "58d9faf5832e204a97236de45cc69e1d57d6714adc5443ad193358810eccc4c3"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-013-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "ecd6c0aa5af2c4d67455f7e6346a5801f63a3e50140be81457684a3c4105512c"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-013-001",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "24036d8cd51852f1d89801b541377eb013cf1cfceb7fe6cecbae705ab20a39e5"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-013-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "057c0692a1b41682b35bf37b4af6df6b3deb18d69868703f7ab44da57cd4547c"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-014-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "0a4a19527bb19698f826995179e326074a1d46b9994878fff5d45a1434ccc34b"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-014-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "660f5af48bc8c5941504b0ba199bd3f6979291055b553558d74403119ab88aa4"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-015-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "ce8753f30139983a3bd16e572bdcf03874699fef561f0b236ffa1dae015540ef"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-016-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "13263fe3b7f1202189953862dd1fa666e9005a6bc821052879c9c51f6b739d78"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-016-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f478e15c118d1b95751bfc6b4eb606f97ee86246c80afc443cda590f54593d77"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-016-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "c0f78228717e1a7b60dcb445fc4faf8e06d3d732a1bab3afe3b9859c4d7093d0"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-018-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "43d7f5c2695242b239105ba921d5ce78b3ad293e99510720e5c6c4761d25fef3"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-2sec-019-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "524b5e91bc61413a2383f8cb95a82da904919b96bb534f3889adda8626e48fcb"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-000-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "af965518a6b30d01a39fba6cbc1487e06a7fc853834eff4ad7801ec6c5fd3155"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-000-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "989839a8e15317512e3d641a3000e6f98e2ea81315d3eb2cb2be0c51b2250579"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-000-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "22f9b4bff21725739e5272a49417abe2edfa1cef02dc13282f39063dbf7054a1"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-000-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "d0fb191497a8f2575280dcdf4edef14108e72fffa7bb4e3c446b9b902b25fad4"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-001-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f316c6d9b7a138e7f427fe51688ea1461310b730fd6e102b9544233207b3fbad"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-001-001",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "31014ba8c0b9a4d490f126341d98fcd86aadc3aec3ce308a6346ec569f98dbe7"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-001-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "775179414cf8f98637a42b0721d1fb3d7a484a94c2438ce61e04b1f819654934"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-001-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "d6b4e0457fe83aa3eda552f8689b13a9837715ff7b0bc7a26ab43d7d02a08c8f"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-004-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "ca9c9f62744107e174827dfff81132573c437eab9d99a77ea3fe8224bedf846b"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-004-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "d23b06cff773273cfa20ec29fb62da1b1db5df713045e5e369dcdf55684de642"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-004-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "3cf1375eb40ea265e8d68adc33271886b530765234825e4abb7d1cf59256cbae"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-004-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "ba78eb5c0f6e3b6f09c4f2c0f8032ad595806818f8cd412f5c4a5fea2c1727fc"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-005-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "efc1752ac60491582819d721281a8d11af9eba99cd4ee1d286e399462c874182"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-005-001",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "4ddbaa477490a00ad61600f0c897c023b52a8910c103e73a5637dfb5c1871154"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-005-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f5dcccb98c5050b98f209173d6fdfc139cbf7b8954a308027860221e9ff6096d"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-006-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "5f411d33a4d506c1c5ce3c7101b62c4186179c4af029deb34d7168d36a42c7ba"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-006-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "a2c6d0448fe01bc6c342a0ea62b1f9bf651973e296c6f0520496596b33dd2314"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-006-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "86f940ea8d64b86bc5357de1dde1c51e9f2c1cca0950473419ed4c05deb091f8"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-007-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "27b3a0539664f5ae671335ba6eaf4a06f22a1cadd36cb1bf8f780ce6cb6aa0d6"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-007-001",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "e20d1b063272c2873664d17e4b28032c79141f0db1c11af19384129d95fc7482"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-007-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "8ab7bc06c176f3333b4f1d84e7a4f82031ba5b0d759b632844f1d7c3b1ea7d0f"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-007-003",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "01e7be75a07fb0278add3faee2888a5924fe33c992fdcb9c4a408c6ed9ffefdf"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-008-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "7070a515af546924c309360f0477a4e1a4144b34f8906edee4bfc1cb95f8e6bf"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-008-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "6742e8784a675698f1c48cdf6d11f42fd88a8e8b4b9e686fb95878882b992bd4"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-008-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "d66ec0368f3826b010a5418383ad27aa16eceab2542cfc4a2a3a53cb349867d8"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-009-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "0913ae21ff47bc505bd4e28773a8a5834ba883670f20930d7c7664736a25431b"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-009-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f233f6eff6106e1b21f78d1329b05fc30f90aac35e376f9ab3e68fb5cb64fed7"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-009-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "4f9b48ff3adaf4f9a5e0ec0e873c40192d80f6ecf4337405b072fc729bb56ff6"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-010-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "4aaa92d6201d05771b620e1a0e2fa8c78f93848a3447d305b0870c40142c0682"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-010-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "6dccada17d4899b5b2e84e7243e054749c44a5956791f8d00afddb8f7cd0f28f"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-010-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "c5db549274ada9dcdc2ebc89c57e57b66ad7b2d3ffad9e23c8b5e0b0382a7b1b"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-010-003",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "ef8849d8c7d32bae545bad5b4c24d2c233ff712af88ad2d99d38123262214881"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-012-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f29f9e7508cf34329f873b05d803821d6001dc0b800cadcaeaeba33f4dea6b22"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-012-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "5c2fa3076eaa5d62772d16bb173a1bcd37a59416960819d1569d943c3c7f23e1"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-014-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "b43af8c8e7eda69837810d70be511485c3b3b97071e60c4c195352f75ce94e24"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-014-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f8769c2c488e4fbc3a118a6959b5623dbb8a7495e08544b77ea131fd18d1167a"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-014-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "c751e8df5b5601911aa9a57147f94a7b471ae908fd29818ca630c8c3d60d7aca"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-015-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "45ccf6348c852cd60560e5d7f0cc719a5875f74e162be422add6dcbe2288f969"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-015-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "8b26c605ce534d75c0c885a2a8efd8c8a45eaf25007c5f8457014f9da7302feb"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-015-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "9f2f1abe6651442e70d2234faa97898d3431cd7c5b4d6d59c9a11c0cd1f3441a"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-015-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "92d93ee3bb986dd8c7874e39e6f97d353777e1582b93442bf7699318386eeaa9"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-016-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "fb089236a602319db12088052a3e513f2cca9df2ddb2c25d17cc36eaf9462f08"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-016-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "fbff6e6da3ac97bcece129a4141d83bbed84d7ab5a1eb1280ba474ce8c0efcde"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-016-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "6995fb85f782964866ff9bf0d5c6786011ca08cf0f831a64754fb0b02dea5964"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-017-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "008c864073b3a019076e4e31b8fbc4bb55ea0484c03997962b227904e25db302"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-017-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "0602f39b1f5313aeb7dfd3ae64b82409f45afea286a01c68a6e47ca437f38cd0"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-017-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "a684f58b82a3b39ff0912609efb30f860d25beba632ab5969b5edfed1efd7896"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-018-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "d1bc9a225f08d7bea32028690113b5865a3b53a74b2692491daf868854d63961"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-018-001",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "8d54f35be7d3a4a761b490f5abc225ae362710f1c96f06d6c6fabda5998be0c6"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-019-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "1bc73008e7bb0b0f62c06bd078e0ca2a2c19b71412af55f4b4158b6faeb584f0"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-019-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "cb0e201b342454a62463d8ee1c2b9a56f9d5556f44ab2678d36ff460c176b682"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-019-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f6c67768cb506f953108b25eb9b28589c92d24005a1ce60cfe7996b9f1ac3149"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-020-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "936b41aea74ec8e76cae0d253fab8e5bdec5c3b0ee1c53a983ca0f3440eaab57"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-020-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "36517cc63a56d81abde3aadce8b24eb7dcedec1edfb698b2dc5ce776d2c53fd0"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-023-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "395baea52244998ac13b6c7b4e0dbc1a8042673632de909cba9a597de251d9c8"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-023-001",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "79be09b4c2d25a2d03e56e61bbaa99c83d33533cf26e13498326f5bc54d75a8c"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-023-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "766a27513a82608cdd6519cf7f33764248c9b152bffe67e720de36420307f431"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-023-003",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "ebb16360d20ed2d916e35497e2a2914077b1ff1b17e27337b0f717abf7921a3a"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-024-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "5b8b0f19fe198e3ee3910c55140e906b172445cc242818503021d29fbb291817"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-024-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "7bfa93cdc58480e0828314cece9543035d9eaed738ab3b66f0d19afaeced5190"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-024-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "3305506ffca21a8c0c229adb345985102bef8a0df0d780b9d5f18f00440684df"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-025-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "86a99f3d2c1773f0aa61d70ccffa0be4021c698329b121eb341e427b745d2230"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-025-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "492ab9e1ebf33700dcfb6ef825878797f034ed3ad1bcfa46a2d1dc9dd6372099"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-026-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "6ac730147f8756568cc5389231615f2b9122d28d343f01f34bbea3431b6a6604"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-026-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "df6708a7421b30dba3faea2b36fb86885e9ffb06f2ec874c8d240187e8191fc6"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-026-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "34b4364e488622d3c857bedee5b3d3d5108fb29375ecf7b392ec18e3acd5b8a8"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-027-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "b526c169d5dadb5e609e1db894d1feb16c8f0e58a5fb2a049b1699aff6dcc9e7"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-027-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "bfa835ceb8aa3ccf81dc549abf76225e9e47dc20df25c7578a7d4fb010c92191"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-027-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "22e98835fc909b10f014fe5d479b7b707368261450d8becc565fc85207690a4d"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-027-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "773483d2f8e1dd735a6898b953bdac762f9b96f656df8dcf2e6d351367efb2d8"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-028-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "8da81d9e17341183edc4b6a5d94bbafd60df1928e4dca86527d2cb6c5832dbd0"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-028-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "eb59daababa89e81f95bfd6fb224f52f8a38f9e53de18f3d59a91a0af1560d5e"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-028-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "a70bd1c5ce4e96325cc1a8a0e5a9a108f02b3bc7d5029fc422e6f3b8a3f8d748"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-029-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "048ea0690e2a3af1c03158df12c0a071292b8670d764e4c34bde340e33f82484"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-029-001",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "a8c3a4eb05225c4b6b2b3d494e3a4ec4acaa8c06e60df5394c5c1a190e64cc54"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-029-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "21c1a28a60e6022e1dbdb29eb3e33d4b6071dea63e791fa94ce338b1dd389edc"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-029-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "9e65093dcf48e1cebaeab5fd7f6c2047349dead53ca2fa751b0d8f030d734e24"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-032-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "2fdb4a083de4e22c9ba39a6d98ba0302e57a7202a24be1485b4f7c6565a1b179"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-032-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "0862a1e6732e4bf29cdd7a117f0a9366fedbdff1321fda4ddb2b34f5d4ac46cd"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-032-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f418b1d851602e5483101fd5b242a25f0284d7f6092c3b4144c9109e9c97ad52"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-032-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "2d40b00f5b0d3558a4867d31da0519cdd5cdabd26c33ea2a728dec21a26d7af7"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-033-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "17f84afca9164d8b5adf447b5314f8730da36b8b0db23d159d15daf2081f67de"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-033-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "e5d0d85bc7b78a77787bf213ca5fe22254e17a1589f963155253f38da9adb423"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-033-003",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "7b0a5bc4a1cece725f2bdf30aa01e9d311565e2a5465a0039889d8de45467938"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-034-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "2e352073bb113d816bd4b20de5a37e917ca264c4455766765bbbc60afaabe022"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-034-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "02939eb94f80bb17db8b7211082cb9a3653de26f28f0bccb078a08ed60287f50"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-034-003",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "7fa660dad4165b06443caabc51ab4a9b9fed3c9f90c7efecbfcf52ee1a7f2c14"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-035-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f6bebcc4c0f39d6cd6ca963dafc619059814da2635bd45aebeadcb29bb3b9922"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-035-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "d8b1b75e80b6327c6a8e457f311236a8854e8094c288af1e5a341b49327b1cd8"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-038-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "fd714be4f15f026e27697aa48c4a41d7a7b36d3bc283604f52f7c355c1227f50"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-038-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "a59a35d45203294eb8d1df3c1216a380021a1c7776009e7df7ea0ed7b1fea050"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-038-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "8ec079429f2c06d70ce87b0a1eea0e15ac65684d5a37828e23da8ac393306866"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-038-003",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "6d80dff752f19bbb50f04c6ea02928933803766a7c92d12b44c97904f1e75701"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-039-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "f6906236a659ecd139657e8b0825d910382e663d80dbd01de05b4ac8664735b2"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-040-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "80c0e5028569b29af95e0562bceb682377ce238f5ff4f12df82c761d78095bf6"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-044-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "1c2a373e9ae958942d4ae9851f3bea217ff3a2c4bb5f94877e183cb1e8e051d7"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-044-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "6020939d0cebee2e2100013283c30986eeeac688c05da413198f1ff0190f3e22"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-044-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "8f66c0adbf1d70dd4173112ced3c2c4957bf6f665ad60abfd10590fc4d6ec494"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-4sec-045-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "541aff854e2f0024c13493a35fc953d26e9d54069683b3fb8273bb5a15292e23"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-000-001",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "332cd65ddbe054752d50b686d667b5858e987d3bab49746af8e98f68f8e65282"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-017-000",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "y": "8476dd35c2298d4885e056ea359da3be41bbbcc81450a7ef0db601f60c3c58a7"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-017-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "257793ca7007d960685ddfda77d9f5c479172e376c5723737919cd956f85c140"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-017-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "23ce11baed7fb9524fe74b7138e34ccab22e440d43b69ab0d77e2da9d045b6e8"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-017-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "7c8d85ff259808e54e86323362ec18ac134a367c7f85193aa7b915d693f06a5f"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-018-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "a0b42ee2d91a250e47410b67af1345438d2d0c8c0d3ea28f6c4a2edd0e09d744"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-018-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "dc7affb87e7346d36a2dee956c361e4d2423437d1445a4c1b158b4ba9ec69b21"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-018-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "b65e1d965f4f100f470d4af8936590fbd60e54f92d0f2ae27b645f9023f3eb21"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-020-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "356beddae31888f0a46667a9d65b82f9363b0e2ecaabf8fd7944e6affe7db528"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-020-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "75c67191895405213f1159983bc40b599a7386d3d6d269f8220f287724f201c6"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-021-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "dcf5e4284c7b93dc4bf0da793621f37308fc6528bba9c188aa97c813a09b92d6"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-021-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "y": "ebf927eba865fddacdea37065ec198e1b3c8659f1cfeef4c2408b7daa5f5741f"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_rope-bdlo_contact-021-002",
+      "shared_15": 0,
+      "sites": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "y": "279a30b7aa5d2fe6d2a4f632b7bb1f3e3b9aaccfa5bf5be7a42b52162cf9c3af"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-000-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "cee497e7a4cdb9b4f02f2aac1d99b36c7fd194871c9fb0955dbb2541cdf88734"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-000-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "ec8f44585e005a9bb9a8fe053e2dbed24bf9a408ece20c493207d288d8ef44f1"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-000-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "97d0b67939ac9c7bd2c2ea017fea6eefececd8a28296a3066d08f5f44f337ab7"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-001-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "a4f8662c77fd6c3b8a8ed763b2f6b0fc0ac20351a5d93f64d45d7e3907a83c2d"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-001-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "e425ebeadf95262854351bbfab6002b5991b059840a91e284f5fb942c9ba4851"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-001-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "9346a66a9649a8222ff2eb0aedaa52403aec9915129e9ca69b90d9a0708d6a8e"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-001-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "84bfa18a4d36618f7c042833e89f1d8c3aa60c7de87b49280807bf762f6b7508"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-002-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "d845ba73109e0f6efc6f387d9837978a45e2d7d9c9cbafdede62a3a2ee2cd4a6"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-003-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "9f2bf936e6375e97a5265d7af82d91eda727d2192904caa27e76fe7bc2aca03c"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-003-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "88261dfcf43775f1b02f92a68e5c9e7c37497aaaa6d9882463a63bf638efcf5a"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-003-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        5,
+        4
+      ],
+      "y": "990be8bd2c0f6cfaa209cfcfa67704509dded3b10e483be599330e070dcfa4ba"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-004-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "c5e4d051bc9a4113db7ee4a3cc047995bdf481ef888c68d256dbfa87897aa1c7"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-005-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "46e1de55e1283a91dc32bc186468011ece61eeddab79035cbafa62abeaf5e205"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-005-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "083b0505ac07cf5947d1a0bb248f1ee493343deadd1c51c7852725858a1976f3"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-005-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "c342a9dcbf4ca1144c59aaa576470899fc4c085f93957b659101c01c3a65f6a7"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-006-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "7be1aaa9e55b835f6a59aca6f1f7f5d01c7ac6e10adcadeab2b96293c9363583"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-006-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "37f104daa178617bab36bcb34fb7149430814f97dc4785dd1b0c16e2244c9e96"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-007-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "f53226e19a5d065e3bced86c5658e921e42f23f2342351fc2deb6e06ec1174bc"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-007-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "da0e063c3c96793a8496ae12c6b45c96c8f5e170ee6ff6b8bcef3628a11afd57"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-007-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "3424fc47c7e7b2f58f9029a8d3c914afeaadea98280be7b07885999faf488389"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-009-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        6,
+        4
+      ],
+      "y": "3bff48a21e3e19161f7c07a2a8987effb06209889134cb0b4775a45ed09da897"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-009-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "24ca99e65520ba76729d43e5306b13ca32229963d06add1e295df97eafa88ca6"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-009-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "e30eec965430b6dcc6afc52225ec66fd899cbff38967a9460e187ece61cb35b3"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-010-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "9a90635df4bc3ae98377de5bac58487f1d6c3101626604e093d56e0a059f9056"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-010-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "c54be41cae1a225aa29cb267470788fec558ba2f9abfe5ce2d5b1a928ffb097a"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-011-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "6cd3b68bcab588f1a3bac8e885d1d8faeb86746c8e97cd9e27c0d0f60c9e39dc"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-011-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "ac7f82071fab499e5abe03bdd3fd1939ba08cd1de6b0ffb32d740c7313a3fe4c"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-011-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "5365b56c905922ae93cf42fc386e2c314b8daf1988bdd2013a62005c544309aa"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-012-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "a7cef005303f621d647da3799e23aac0bf9ebdae390b53c3e8b181a29ab7d520"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-013-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "b4fb7fbb868e178fe81cec0101f191811bf17b50801f5a09a57b2db77e2f4a7f"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-013-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "08f0b8466a04ed466bbeaff27b5c8e200af61900a00f8eefc2121d6c33159dd8"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-014-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "266fb51798d271158b1ca8659f0e361a8e2b0660f794e662796d4423e776cf64"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-016-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "7db6f33b0947459de0b304d6ccce8ed8d464e17a300fe2f7859ebb841674e897"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-016-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "919c805d97f1a1c6391d7843d76004bd2d3c85e826bb789ba21d9025d599e8b8"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-017-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "98f2fc753d7d501819dc674425fe3c4e7f50bf6e4fd19a382d64eeeb0a369eb3"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-018-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "81410a809654202e108345422776254f68e19cafd6407b67393e922689fd52bb"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-018-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "0c55feb241fddec32efb751d1404ed1bbe823877f6f550c5336db76cacafde42"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-019-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "eadc21d44a415527a08b380983ef9c65071ce9f38d9b1ed9a6e42866862b64e9"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-2sec-019-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "d6f51c4087391f657b8aae58766140e8d44913d5e495718de036562dda08e3df"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 38,
+      "key": "branched_wire-2sec-019-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "4478e679282fad9bbe151ff0f899eeda597b0e572d17b56f645ed4952a549339"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 64,
+      "key": "branched_wire-4sec-000-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "be9de829863ae9e607ebac722346229d3cd4dddaef845a7a86a7de454a4bd555"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 95,
+      "key": "branched_wire-4sec-002-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "832299c1baea5a34549ef1c362fc6fd8d76f1fc294348d2fc40aa9975d143574"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 136,
+      "key": "branched_wire-4sec-003-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "05e504ff1464b526219ab568806d4e66faa3be3b80ce7aa98639b9c84934930e"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-004-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "47db9bbc60b389c1e0f9df788eb0f35623a8ac3c7f9bcc2b13c43ffdfd577b8b"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-004-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "c03d5062d7c56be07cab96a6d5bc2763cb2c8eaca6a631aa0d1fda7718746dbf"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-004-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "809698b6a276d84495693555e5777e845a9be7d26d2a52ef690e122463f3e026"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-005-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "d0c899af50f7b59a6511d63f74a62963384973376a4123ae14fd22b7aaa65310"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 51,
+      "key": "branched_wire-4sec-005-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "f5b4dbffcc30780c086a70625dc9221cdf07263cb6de87ecdcde1fd9ecbf84a6"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-007-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "50bb520cb2aba734e0bed97e8ff5e9a36bf55eaaefbd1221b531385e00eeeedf"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-007-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "77f37fa44dcfb91ea78dc843360928f738a63795cc24d7e1ea825eb45a4f1211"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-007-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "581f79cca07abb1dfee5dbad926da2b7f316031279365818d595cd422894736f"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 76,
+      "key": "branched_wire-4sec-007-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "8d0c0075b8e7d790d925e85daea1092adab54a44faceb114d3f6331c39b8177d"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-008-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "eb4a46f89f88e4d4a58b2f5d3ef2e1d651c99970603f512eaf9e86dc442479ec"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-008-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "fdc01be8dd06f868cc79163df2aee8dc40fb89d740d234bb7e370bd791e2ec2c"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 78,
+      "key": "branched_wire-4sec-008-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "3d54a51f7abd8bdb22d71c8983c6f61780d53583026bf16e3249046adfd6f5c5"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-010-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "53328864191ed25bb1ad59e9bf4f74c6bb03f090a821ce9902782141975d5be1"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-010-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "28de53c984b1d392916acf5c0ea170e71699179b1b34e65ea82e078105338f6f"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 56,
+      "key": "branched_wire-4sec-010-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "4bf2486c10cd570bd794f5fab68b0541de73fad6d4ae8f12f57895a7c0284729"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-013-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "3d0427ecde6c7fed972a05b224d4ed9f605474f98a5f4ca637206a9be0553e35"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 29,
+      "key": "branched_wire-4sec-013-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "0b88573cdd38d07c0a866ebc9851af27120c4c08846fed052ac4ec552c69e888"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-015-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "14558fa60d0de9f5db40176c9749ee8c47c00e24144a3304ac01c6230c26b86e"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 26,
+      "key": "branched_wire-4sec-015-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "83d7596fdf32bdeb1fee1978f738bc2cc3a54167a0ebb82ac0ad431be3561f7c"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-018-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "123a818d75fe9ae9dc13199a886dd1793fce5feda3994768ba1554b6d17815e0"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 41,
+      "key": "branched_wire-4sec-018-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "3ae5d727c3cad10c19b8c40c642965df9b00f0b923adf70dbd481d4fa55d3649"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-020-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "6f0a6446a1ec1ad805ab73ab3c09f5ff25b752f79dbbe6809b601d7ab92cd90d"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 137,
+      "key": "branched_wire-4sec-020-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "0c8f409c28b59b8c48dd1c5a02e0d6430556d311b51548da81c6fe3533105d3d"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-022-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "b87b95eb3ab909d635fcd2d9269d08d10e84587c5cabc60f4bec8982bea558d2"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-022-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "21114b2798be763f255539c161820c82b7ea2eb7b9f30529c83dfda4a76f710d"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-022-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "4eab48d199508730bf31d898342e41473b93029d842dba576476a494f65e9188"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 56,
+      "key": "branched_wire-4sec-022-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "78f8f0fc1d5494058f445ba304fe03b0f83e37291704d4c6e2f04a52ac2c8c98"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-024-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        6,
+        4
+      ],
+      "y": "98e2ffa585b644e905b34aef50d8509aa99a5197e160ca0e9910bf95c7e23c88"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-024-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "ac9b53d0ffa20ad701976d7afea77bf6476365b25d25af730406596a661c6ab0"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-026-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "5ae8d0a5db1933f188d4d48c0a272a8a7a5d23e2d27444fba998ecf3de1cbd31"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-026-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "992c5cfdfe3ac17253b7b4d351addfda69a01e0dc280010a88bafd5e1bf1b21d"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 64,
+      "key": "branched_wire-4sec-026-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "3fe65efb3517e959f105ac43a00de1d2d206bfe98db289472b3dfadd853da5f5"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-027-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "2dc4a441e8042d4a50185f4744aa959c0c61e25483077c16079e5ce68024abc2"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-027-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "39dd050cd02c6c15cc0488085d7e3c68a1942dade7a4a645389e1bea7f2931bd"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 54,
+      "key": "branched_wire-4sec-027-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "7568e8c4bfc5130dfbab0a775fba003fca1c1dfe47c07e9758312b720500ab18"
+    },
+    {
+      "anchors": [
+        2,
+        3
+      ],
+      "frames": 59,
+      "key": "branched_wire-4sec-028-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "y": "2374e4b2f904d472bebac4a35b00c4cd46c188623ecb248491b29efe8617a0d3"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 59,
+      "key": "branched_wire-4sec-031-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "6bd239229b2f5322168fabf5950261b48d24d8b7b4eef872cce18043a6005c0f"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-032-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "d0a656513f91463bef574ac670256c0e412193cbf47cd6e4d1090afabdf79e50"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 74,
+      "key": "branched_wire-4sec-032-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "39c9714b1325a98747ae9264c14003c0a27c2b62182e4f08da3fbc0a0ce44fc7"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-034-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "0d94fcce556f550cf3418fc231b01ed5ad2bf0220a41ef56b00677b44723d4d0"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-038-000",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "1d0b05527aa0dbd88d66882104f0ae2cefd161766208fcf6d844b516c5aee2de"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-038-001",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        4,
+        5
+      ],
+      "y": "2e1a4c5503878e18ca56acbe7561111f3952265b52671274649e8208cb7d1f59"
+    },
+    {
+      "anchors": [
+        3,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-038-002",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        5,
+        4,
+        6
+      ],
+      "y": "3a7438b30542079af8e0d52b26171ba0861639de4f3dee1bde75542925786a86"
+    },
+    {
+      "anchors": [
+        4,
+        2
+      ],
+      "frames": 150,
+      "key": "branched_wire-4sec-038-003",
+      "shared_15": 0,
+      "sites": [
+        0,
+        1,
+        6,
+        3,
+        5
+      ],
+      "y": "1e67a1eaed376fa3aae95b9341f1f14ad908302815443aa514cfb128392032c4"
+    }
+  ]
+}

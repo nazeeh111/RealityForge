@@ -258,6 +258,13 @@
         "Recording and imposed paths do not match",
       );
     }
+    if (d.shape_goal) {
+      check(
+        F.validateTarget,
+        "Load the shape-planning module for depth goals.",
+      );
+      F.validateTarget(d);
+    }
     if (d.monitor) validateMonitor(d);
     return d;
   }

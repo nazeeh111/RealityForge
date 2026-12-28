@@ -2,6 +2,7 @@
 const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const F = require("../web/kernel.js");
+require("../web/reach.js");
 require("../web/experiment.js");
 require("../web/measure.js");
 const html = fs.readFileSync("RealityForge.html", "utf8");
@@ -15,12 +16,14 @@ async function run() {
     "example.json",
     "fixture.json",
     "monitor.json",
+    "shape.json",
   ])
     assert.deepEqual(load(n), fs.readFileSync("web/" + n));
   for (const n of [
     "kernel.js",
     "experiment.js",
     "measure.js",
+    "reach.js",
     "view.js",
     "app.js",
   ])

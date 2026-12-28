@@ -106,7 +106,8 @@
       panel("action");
     }
   });
-  const isSim = () => doc.source?.kind === "simulation";
+  const isSim = () =>
+    doc.source?.kind === "simulation" || !!doc.source?.synthetic;
   const total = () => doc.trial.driver.length;
   const dt = () => doc.trial.dt;
   const fmt = (x) => x.toFixed(1);
@@ -216,16 +217,20 @@
     box.replaceChildren();
     const choices = [
       ["pred", "Prediction"],
-      ["ref", isSim() ? "Reference" : "Observation"],
+      [
+        "ref",
+        doc.shape_goal ? "Target shape" : isSim() ? "Reference" : "Observation",
+      ],
       ["ensemble", "Alternatives"],
       ["nodes", "Landmarks"],
       ["clamps", "Grips"],
       ["trail", "Point path"],
-      ["diff", "Error lines"],
+      ["diff", doc.shape_goal ? "Goal distances" : "Error lines"],
       ["grid", "Grid"],
     ];
     for (const [id, title] of choices) {
-      if (!doc.observation && ["ref", "diff"].includes(id)) continue;
+      if (!doc.observation && !doc.shape_goal && ["ref", "diff"].includes(id))
+        continue;
       const display = () => {
         b.setAttribute("aria-pressed", show[id]);
         b.innerHTML =
@@ -294,7 +299,7 @@
     const t = doc.trial;
     show = {
       pred: true,
-      ref: !!doc.observation,
+      ref: !!(doc.observation || doc.shape_goal),
       nodes: true,
       ensemble: false,
       clamps: true,
@@ -314,15 +319,19 @@
     set("name", doc.label || "Imported cable");
     set(
       "origin",
-      isSim()
-        ? "Simulation"
-        : doc.source?.kind === "recorded"
-          ? "Motion capture"
-          : doc.source?.kind === "markerless"
-            ? "Tracked"
-            : doc.observation
-              ? "Imported"
-              : "Prediction",
+      doc.source?.kind === "depth"
+        ? isSim()
+          ? "Synthetic pose"
+          : "Depth fit"
+        : isSim()
+          ? "Simulation"
+          : doc.source?.kind === "recorded"
+            ? "Motion capture"
+            : doc.source?.kind === "markerless"
+              ? "Tracked"
+              : doc.observation
+                ? "Imported"
+                : "Prediction",
     );
     $("origin").classList.toggle("live", doc.source?.kind === "recorded");
     set(
@@ -362,26 +371,51 @@
     for (const [category, content] of [
       [
         "Input",
-        isSim() ? "Generated motion" : doc.source?.label || "Local file",
+        doc.source?.kind === "depth"
+          ? doc.source.label
+          : isSim()
+            ? "Generated motion"
+            : doc.source?.label || "Local file",
       ],
       [
         "Calibration",
-        doc.monitor
-          ? "8 for stored estimates"
-          : count
-            ? count + " experiments"
-            : isSim()
-              ? "Scenario presets"
-              : "Two-frame estimate",
+        doc.source?.kind === "depth"
+          ? "No motion data"
+          : doc.monitor
+            ? "8 for stored estimates"
+            : count
+              ? count + " experiments"
+              : isSim()
+                ? "Scenario presets"
+                : "Two-frame estimate",
       ],
-      ["Inferred", isSim() ? "Model alternatives" : "Lengths and rest shape"],
-      ["Assumed", "Gravity, radius and grip behavior"],
+      [
+        "Inferred",
+        doc.source?.kind === "depth"
+          ? "Axis, scale from camera and mask"
+          : isSim()
+            ? "Model alternatives"
+            : "Lengths and rest shape",
+      ],
+      [
+        "Assumed",
+        doc.source?.kind === "depth"
+          ? "Virtual grips and zero velocity"
+          : "Gravity, radius and grip behavior",
+      ],
     ]) {
       const row = node("p");
       row.append(node("strong", category + " "), String(content));
       evidence.append(row);
     }
-    view.fit(t, tracePoints());
+    $("relaxed").checked = false;
+    bracket = null;
+    if (doc.shape_goal) {
+      $("reachCap").value = String(
+        1000 * Number(doc.shape_search?.virtual_radius_m ?? 0.1),
+      );
+    }
+    view.fit(t, tracePoints(), doc.shape_goal);
     angle = "3d";
     trace = [];
     shot = null;
@@ -635,12 +669,213 @@
     slider("timing", "duration", "Duration", 0.05, 1, 0.01, seconds);
     slider("goal", "goal", "Target Z offset", -150, 150, 1, mm);
   }
+  let searching = 0,
+    bracket = null;
+  function relaxedPose() {
+    if (tab !== "plan" || !doc?.shape_goal || !bracket || !$("relaxed").checked)
+      return null;
+    const p = doc.trial.start[1];
+    return [
+      ...p.slice(0, 2),
+      ...bracket.witness_m,
+      ...p.slice(-2).map((x) => add(x, bracket.upper_shift_m)),
+    ];
+  }
+  $("proof").onclick = () =>
+    safe(() => {
+      if (doc?.shape_goal && bracket)
+        download(bracket, "json", "geometry-check");
+    });
+  $("relaxed").onchange = () => renderFrame();
+  function reachSummary() {
+    const b = $("reachCurrent");
+    $("reach").hidden = !doc.shape_goal;
+    searching++;
+    $("reachCompare").disabled = false;
+    $("reachList").replaceChildren();
+    b.replaceChildren();
+    $("reachLimits").replaceChildren();
+    if (!doc.shape_goal) return;
+    const input = $("reachCap");
+    const r = Number(input.value) / 1000;
+    if (input.value === "" || !Number.isFinite(r) || r < 0 || r > 0.5) {
+      set("reachBound", "Choose a displacement between 0 and 500 mm.");
+      $("reachCompare").disabled = true;
+      bracket = null;
+      $("proof").disabled = $("relaxed").disabled = true;
+      return;
+    }
+    const q = F.shapeLimits(doc, r);
+    if (!bracket || bracket.radius_m !== r)
+      bracket = F.shapeCertificate(doc, r);
+    $("proof").disabled = $("relaxed").disabled = false;
+    $("reachLimits").append(
+      node("strong", "Best static fit"),
+      node(
+        "div",
+        (bracket.minimum_error_um / 1000).toFixed(3) +
+          " – " +
+          (bracket.witness_error_um / 1000).toFixed(3) +
+          " mm",
+        "boundRange",
+      ),
+      node(
+        "p",
+        "Bounds on the mean interior gap for the inferred points. Each span may shorten freely or extend up to 5% from its initial length. This ignores loads, collisions and how to get there. The digits describe a numerical check, not camera accuracy.",
+      ),
+    );
+    const stats = F.shapeStats(doc, result.runs);
+    const worst = Math.max(...stats.map((s) => s.error));
+    const peak = 100 * Math.max(...stats.map((s) => s.peak));
+    const row = (key, value) => {
+      const line = node("div", null, "rankrow");
+      line.append(node("span", key), node("strong", value));
+      b.append(line);
+    };
+    const builtIn = doc.shape_search?.checks;
+    const note =
+      q.tipMiss >= 0.100001
+        ? "Exact match unreachable with these grips. At least one grip misses by " +
+          (Math.floor((q.tipMiss - 1e-6) * 10) / 10).toFixed(1) +
+          " mm or more."
+        : "The grip displacement bound alone does not resolve reachability.";
+    set("reachBound", note);
+    row("Goal length difference", fmt(q.difference * 1000) + " mm");
+    row("Current worst model", fmt(worst) + " mm");
+    row("Peak stretch from start", fmt(peak) + "%");
+    let pinProblem = false;
+    for (const p of job.trial.driver)
+      for (let j = 0; j < p.length; j++) {
+        const moved = norm(sub(p[j].slice(1), doc.trial.start[1][j]));
+        if (
+          (j < 2 && moved > 1e-7) ||
+          (j >= p.length - 2 && moved > r + 1e-7) ||
+          ((j < 2 || j >= p.length - 2) && !p[j][0])
+        )
+          pinProblem = true;
+      }
+    if (pinProblem)
+      b.append(
+        node(
+          "p",
+          "The loaded motion releases or moves grips outside the assumptions above. Compare paths to apply this limit.",
+          "warning",
+        ),
+      );
+    if (doc.source.orientation === "background plane assumed horizontal")
+      row(
+        "Minimum plane clearance",
+        fmt(Math.min(...stats.map((s) => s.clear))) + " mm",
+      );
+    if (peak > 5.00001)
+      b.append(
+        node(
+          "p",
+          "The 5% extension assumption fails in at least one current model.",
+          "warning",
+        ),
+      );
+    if (builtIn && builtIn.start_clearance_mm < 0)
+      b.append(
+        node(
+          "p",
+          "The initial fitted tube extends " +
+            fmt(-builtIn.start_clearance_mm) +
+            " mm below the orientation plane. It is not a measured contact.",
+          "warning",
+        ),
+      );
+    b.append(
+      node(
+        "p",
+        "Loss averages the last ten frames at the original interior points. The cap constrains new searches only.",
+      ),
+    );
+  }
+  async function compareShapes() {
+    stop();
+    const ticket = ++searching;
+    const output = $("reachList");
+    const btn = $("reachCompare");
+    btn.disabled = true;
+    output.replaceChildren(node("p", "Checking candidate paths…"));
+    const same = () => ticket === searching;
+    let lastYield = 0;
+    try {
+      const calc = await F.searchShape(
+        doc,
+        c,
+        Number($("reachCap").value) / 1000,
+        async (count) => {
+          if (!same()) throw Error("Search cancelled.");
+          if (performance.now() - lastYield > 75) {
+            output.replaceChildren(
+              node("p", count + " simulated paths evaluated"),
+            );
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+            lastYield = performance.now();
+          }
+        },
+      );
+      if (!same()) return;
+      output.replaceChildren(
+        node(
+          "p",
+          calc.size +
+            " paths. Choose a row to replay its worst-case comparison across the models. This replaces any action offsets.",
+        ),
+      );
+      for (const [label, x] of [
+        ["Hold", calc.hold],
+        ["Direct", calc.direct],
+        ["Best tested", calc.best],
+      ]) {
+        output.append(
+          button(
+            label + " · " + fmt(x.worst) + " mm",
+            () => {
+              if (!same()) return;
+              commit({
+                ...F.actionDefaults(),
+                program: "shape",
+                grip: 1,
+                shapeMove: { middle: x.middle, end: x.end },
+                member: "mean",
+              });
+              seek(total() - 1);
+              view.fit(job.trial, tracePoints(), doc.shape_goal);
+              renderFrame();
+              notice("Path loaded. Use Undo to restore the previous action.");
+            },
+            "wide",
+          ),
+        );
+      }
+    } catch (e) {
+      if (same()) output.replaceChildren(node("p", e.message, "warning"));
+    } finally {
+      if (same()) btn.disabled = false;
+    }
+  }
+  $("reachCompare").onclick = () => safe(compareShapes);
+  $("reachCap").oninput = () => {
+    if (doc?.shape_goal) {
+      reachSummary();
+      renderFrame();
+    }
+  };
   function refresh() {
     freezeFrame();
     modelLabels();
     for (const k of ["ground", "obstacle", "self", "release"])
       $(k).checked = c[k];
-    for (const k of ["span", "grip", "program", "profile"]) $(k).value = c[k];
+    const programOptions = [
+      ["record", doc.shape_goal ? "Loaded path" : "Original motion"],
+      ["reset", "Hold starting pose"],
+    ];
+    if (c.shapeMove) programOptions.push(["shape", "Compared path"]);
+    options("program", programOptions, c.program);
+    for (const k of ["span", "grip", "profile"]) $(k).value = c[k];
     sliders.forEach((fn) => fn());
     const comparing = doc.world.family === "support";
     $("fixtureControls").hidden = !comparing;
@@ -675,6 +910,15 @@
         : "";
     set("explanation", about + hint + issue);
     sensorPanel();
+    reachSummary();
+    if (doc.source?.kind === "depth") {
+      set(
+        "explanation",
+        about +
+          " Single-pose inference. No observed dynamics." +
+          (doc.shape_goal ? " In Plan, compare paths and check reach." : ""),
+      );
+    }
     const hybridOption = $("member").querySelector('option[value="hybrid"]');
     if (hybridOption) hybridOption.disabled = F.changed(doc, c).edited;
     planLabel();
@@ -687,7 +931,13 @@
         row.every((x, i) => x[0] === doc.trial.driver[0][i][0]),
       );
     const isKnown = doc.source?.kind === "recorded";
-    if (comparable) {
+    if (doc.shape_goal) {
+      trace = F.shapeTrace(doc, y);
+      set("metricName", "To goal");
+      set("mean", fmt(average(trace.slice(-10))) + " mm end");
+      foot =
+        "Simulation only. Amber is a static target. Distances use the original interior points.";
+    } else if (comparable) {
       trace = F.errors(
         job.trial,
         y,
@@ -733,7 +983,7 @@
       settings = job.world.members[selectedRun ?? 0].model.settings;
     const xyz = tracePoints();
     const prediction = xyz[frame],
-      obs = doc.observation?.[frame];
+      obs = doc.observation?.[frame] ?? doc.shape_goal;
     const driven = t.driver[frame].flatMap((q, i) => (q[0] ? [i] : []));
     const physical = selectedRun !== null;
     const omit =
@@ -761,6 +1011,8 @@
     view.scene = {
       pose: physical ? run.full[frame] : prediction,
       ref: obs,
+      relaxed: relaxedPose(),
+      inferredTube: doc.source?.kind === "depth",
       links,
       edges: pairs,
       driven,
@@ -778,13 +1030,17 @@
     };
     view.draw();
     const change = F.changed(doc, c);
-    const warning = change.simulation
-      ? "Simulation · New conditions"
-      : omit
-        ? "Multiple support hypotheses"
-        : flags?.some((x) => x & 14)
-          ? "Model contact"
-          : "";
+    const warning = doc.shape_goal
+      ? relaxedPose()
+        ? "Violet · static fit   /   Amber · goal"
+        : "Amber · target shape"
+      : change.simulation
+        ? "Simulation · New conditions"
+        : omit
+          ? "Multiple support hypotheses"
+          : flags?.some((x) => x & 14)
+            ? "Model contact"
+            : "";
     set("callout", warning);
     set(
       "point-kind",
@@ -807,7 +1063,7 @@
       return el;
     };
     coordinates.replaceChildren(
-      row(["", "Pred.", "Ref."]),
+      row(["", "Pred.", doc.shape_goal ? "Goal" : "Ref."]),
       ...[0, 1, 2].map((i) =>
         row([
           "XYZ"[i],
@@ -1052,6 +1308,13 @@
     );
     choice(
       box,
+      "compare",
+      "Reach a target shape",
+      "Two synthetic depth views. Try a new grip path and check whether the goal is reachable.",
+      () => safe(async () => mount(await resource("shape.json"))),
+    );
+    choice(
+      box,
       "help",
       "Capture your own cable",
       "Learn about stereo, CSV tracks and calibration.",
@@ -1072,6 +1335,14 @@
       node(
         "code",
         "python3 -m forge.capture setup.json take.csv --out take.json",
+      ),
+      node(
+        "p",
+        "A single registered depth map, pinhole intrinsics and a binary rope mask can supply an inferred axis. A second pose can serve as a goal. Use the scale in metres per depth unit.",
+      ),
+      node(
+        "code",
+        "python3 -m forge.depth_lab work/pose --scale 0.001 --target work/goal --out work/reach.json",
       ),
       node(
         "p",
@@ -1638,6 +1909,24 @@
       node("p", doc.source?.label || "Local file"),
       node("p", doc.source?.note || "No further source description supplied."),
     );
+    if (doc.source?.kind === "depth") {
+      b.append(
+        node(
+          "p",
+          String(doc.source.orientation || "Gravity orientation assumed") +
+            ". The fitted radius is " +
+            fmt(Number(doc.source.inferred_radius_mm)) +
+            " mm.",
+        ),
+      );
+      if (doc.shape_goal)
+        b.append(
+          node(
+            "p",
+            "The second shape was translated to align lower endpoints. Landmark identity is assumed by normalized arclength. The recorded path between the two shapes is unknown.",
+          ),
+        );
+    }
     if (c.receipts?.length) {
       b.append(node("h3", "Follow-up readings"));
       for (const r of c.receipts)
@@ -1838,7 +2127,7 @@
     c = F.defaults(doc);
     activePlan = null;
     simulate();
-    view.fit(job.trial, tracePoints());
+    view.fit(job.trial, tracePoints(), doc.shape_goal);
     renderFrame();
   };
   $("undo").onclick = () => {
@@ -1866,7 +2155,7 @@
   $("zoomIn").onclick = () => view.zoomBy(1.2);
   $("zoomOut").onclick = () => view.zoomBy(1 / 1.2);
   $("fit").onclick = () => {
-    view.fit(job.trial, tracePoints());
+    view.fit(job.trial, tracePoints(), doc.shape_goal);
     view.draw();
   };
   for (const b of $all("[data-view]"))

@@ -148,6 +148,20 @@
         </div>
         <div id="inspect" class="panel" hidden></div>
         <div id="plan" class="panel" hidden>
+          <section hidden id="reach">
+            <h2>Match the target</h2>
+            <p>Amber marks a static goal. These moves translate the upper pair while the lower pair stays fixed.</p>
+            <label class="field" for="reachCap">Radial displacement limit (mm)</label>
+            <input id="reachCap" type="number" min="0" max="500" step="any">
+            <p id="reachBound"></p>
+            <div id="reachLimits"></div>
+            <label class="check"><input id="relaxed" type="checkbox"> Show static fit in violet</label>
+            <button class="link" id="proof">Save geometry check</button>
+            <div id="reachCurrent"></div>
+            <button class="wide primary" id="reachCompare">Compare paths</button>
+            <div id="reachList" aria-live="polite"></div>
+            <p>Compare all loaded models from reset. No real response or actuator limits are known. Grip forces and collisions are unchecked.</p>
+          </section>
           <section>
             <h2>Place a landmark</h2>
             <p id="planningPoint"></p>
@@ -168,5 +182,5 @@
 <noscript>JavaScript and WebAssembly are required. Use the Python replay tool for a nonvisual forecast.</noscript>
 <script src="kernel.js"></script>
 <script src="view.js"></script><script src="experiment.js"></script>
-<script src="measure.js"></script><script src="app.js"></script>
+<script src="measure.js"></script><script src="reach.js"></script><script src="app.js"></script>
 </body></html>

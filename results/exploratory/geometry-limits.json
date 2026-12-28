@@ -1,0 +1,252 @@
+{
+  "cases": {
+    "both": [
+      {
+        "extension_percent": 5,
+        "gap_mm": 0.014,
+        "grip_miss_lower_mm": 250.79536049957062,
+        "interior_points": 15,
+        "lower_mm": 76.172,
+        "radius_m": 0.14046109602626486,
+        "scope": "static geometric relaxation",
+        "upper_mm": 76.186
+      }
+    ],
+    "original": [
+      {
+        "extension_percent": 5,
+        "gap_mm": 0.002,
+        "grip_miss_lower_mm": 244.1434206084777,
+        "interior_points": 15,
+        "lower_mm": 54.349,
+        "radius_m": 0.14046109602626486,
+        "scope": "static geometric relaxation",
+        "upper_mm": 54.351
+      },
+      {
+        "extension_percent": 5,
+        "gap_mm": 0.94,
+        "grip_miss_lower_mm": 384.60451663474254,
+        "interior_points": 15,
+        "lower_mm": 150.694,
+        "radius_m": 0.0,
+        "scope": "static geometric relaxation",
+        "upper_mm": 151.634
+      },
+      {
+        "extension_percent": 5,
+        "gap_mm": 0.001,
+        "grip_miss_lower_mm": 184.60451663474254,
+        "interior_points": 15,
+        "lower_mm": 30.154,
+        "radius_m": 0.2,
+        "scope": "static geometric relaxation",
+        "upper_mm": 30.155
+      },
+      {
+        "extension_percent": 5,
+        "gap_mm": 0.001,
+        "grip_miss_lower_mm": 84.60451663474255,
+        "interior_points": 15,
+        "lower_mm": 4.935,
+        "radius_m": 0.3,
+        "scope": "static geometric relaxation",
+        "upper_mm": 4.936
+      },
+      {
+        "extension_percent": 5,
+        "gap_mm": 0.001,
+        "grip_miss_lower_mm": 13.223519388583453,
+        "interior_points": 15,
+        "lower_mm": 0.018,
+        "radius_m": 0.5,
+        "scope": "static geometric relaxation",
+        "upper_mm": 0.019
+      }
+    ],
+    "reverse": [
+      {
+        "extension_percent": 5,
+        "gap_mm": 0.012,
+        "grip_miss_lower_mm": 497.08164257100907,
+        "interior_points": 15,
+        "lower_mm": 167.8,
+        "radius_m": 0.14046109602626486,
+        "scope": "static geometric relaxation",
+        "upper_mm": 167.812
+      }
+    ],
+    "yaw": [
+      {
+        "extension_percent": 5,
+        "gap_mm": 0.001,
+        "grip_miss_lower_mm": 233.73682777886077,
+        "interior_points": 15,
+        "lower_mm": 48.079,
+        "radius_m": 0.14046109602626486,
+        "scope": "static geometric relaxation",
+        "upper_mm": 48.08
+      }
+    ]
+  },
+  "post_hoc": true,
+  "same_path": [
+    {
+      "height_mm": null,
+      "label": "off",
+      "members": [
+        {
+          "error_mm": 138.5328894178395,
+          "free_plane_samples": 0,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -62.78715448474295,
+          "peak_extension": 0.040782188762768845
+        },
+        {
+          "error_mm": 135.6585054965684,
+          "free_plane_samples": 0,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -56.71811396184011,
+          "peak_extension": 0.02190017281020884
+        },
+        {
+          "error_mm": 138.28084223979022,
+          "free_plane_samples": 0,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -61.6745933913892,
+          "peak_extension": 0.04274333633358407
+        },
+        {
+          "error_mm": 138.85250963269976,
+          "free_plane_samples": 0,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -62.70699087280851,
+          "peak_extension": 0.04177390272411463
+        }
+      ],
+      "worst_mm": 138.85250963269976
+    },
+    {
+      "height_mm": 0.0,
+      "label": "fitted",
+      "members": [
+        {
+          "error_mm": 138.1085574970019,
+          "free_plane_samples": 823,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": 0.0,
+          "peak_extension": 0.0250997026859201
+        },
+        {
+          "error_mm": 134.9526502319371,
+          "free_plane_samples": 351,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": 0.0,
+          "peak_extension": 0.01770878248970531
+        },
+        {
+          "error_mm": 138.19420936068124,
+          "free_plane_samples": 661,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": 0.0,
+          "peak_extension": 0.026228808231558487
+        },
+        {
+          "error_mm": 138.52998928659161,
+          "free_plane_samples": 837,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": 0.0,
+          "peak_extension": 0.027083303594250596
+        }
+      ],
+      "worst_mm": 138.52998928659161
+    },
+    {
+      "height_mm": -10.240803513275795,
+      "label": "tangent",
+      "members": [
+        {
+          "error_mm": 138.17064359344573,
+          "free_plane_samples": 657,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -10.240803513275795,
+          "peak_extension": 0.02692976741316566
+        },
+        {
+          "error_mm": 135.27511465698845,
+          "free_plane_samples": 183,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -10.240803513275795,
+          "peak_extension": 0.01776680938326125
+        },
+        {
+          "error_mm": 138.0908225456236,
+          "free_plane_samples": 541,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -10.240803513275795,
+          "peak_extension": 0.028032144756203303
+        },
+        {
+          "error_mm": 138.60480987313514,
+          "free_plane_samples": 692,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -10.240803513275795,
+          "peak_extension": 0.027321100501050966
+        }
+      ],
+      "worst_mm": 138.60480987313514
+    },
+    {
+      "height_mm": -30.240803513275793,
+      "label": "lower",
+      "members": [
+        {
+          "error_mm": 138.14356864338166,
+          "free_plane_samples": 328,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -30.240803513275793,
+          "peak_extension": 0.030296891123324787
+        },
+        {
+          "error_mm": 135.80235305343896,
+          "free_plane_samples": 97,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -30.240803513275793,
+          "peak_extension": 0.01942525602458578
+        },
+        {
+          "error_mm": 137.76371592760185,
+          "free_plane_samples": 285,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -30.240803513275793,
+          "peak_extension": 0.030922456774436835
+        },
+        {
+          "error_mm": 138.3069939048861,
+          "free_plane_samples": 406,
+          "friction": 0.4,
+          "lowest_driven_mm": -10.240803513275795,
+          "lowest_free_mm": -30.240803513275793,
+          "peak_extension": 0.030765082897026064
+        }
+      ],
+      "worst_mm": 138.3069939048861
+    }
+  ],
+  "world_sha256": "27c2b0f2c964b74bf5b2f60dd894243ef53a1f3128d001ce3fa9e36d48d2c720"
+}

@@ -56,12 +56,12 @@
       this.pan = [0, 0];
       this.fitBounds = null;
     }
-    fit(t, xyz) {
-      // Use forecast geometry only to frame an experiment. Never crop a
+    fit(t, xyz, goal = null) {
+      // Frame the forecast and optional static goal. Never crop a
       // prediction to conceal its errors. The camera stays put on edits.
       const low = [Infinity, Infinity, Infinity],
         high = low.map(() => -Infinity);
-      for (const p of xyz)
+      for (const p of goal ? [...xyz, goal] : xyz)
         for (const pt of p)
           for (let i = 0; i < 3; i++) {
             low[i] = Math.min(low[i], pt[i]);
@@ -75,6 +75,7 @@
       this.bottom = low[2] - 0.12 * this.span;
       this.home();
       this.viewbox = xyz;
+      this.goalPose = goal;
       this.fixture = t;
       this.fitBounds = null;
     }
@@ -185,6 +186,7 @@
             if (this.fixture.driver[j][i][0])
               extend(add(pt, [0, 0, 0.095 * this.span]));
           }
+        if (this.goalPose) this.goalPose.forEach(extend);
         this.fitBounds = limit;
       }
       const [l, r, t, bottom] = this.fitBounds;
@@ -508,7 +510,9 @@
         "#073b45",
       ];
       const radius = (p) =>
-        clip(Math.max(s.radius * 1.65, this.span * 0.0065) * p[3], 2.3, 28);
+        s.inferredTube
+          ? clip(s.radius * p[3], 1.6, 25)
+          : clip(Math.max(s.radius * 1.65, this.span * 0.0065) * p[3], 2.3, 28);
       if (s.show.pred) {
         for (const [a, b] of s.links) {
           const p = main[a],
@@ -536,6 +540,9 @@
               this.queue(p[2] - 0.01, () =>
                 this.circle(p, 3, "#fff", "#1b7788", 1.3),
               );
+          } else if (s.inferredTube) {
+            if (!s.driven.includes(i))
+              this.queue(p[2], () => this.bead(p, radius(p) * 0.98, teal));
           } else if (!s.driven.includes(i)) {
             this.queue(p[2] - this.span * 0.014, () =>
               this.bead(
@@ -564,6 +571,24 @@
       if (s.show.clamps) grips.forEach((pt, i) => this.clamp(pt, i, span));
       this.parts.sort((a, b) => b[0] - a[0]);
       for (const [, fn] of this.parts) fn();
+      if (s.inferredTube && s.show.nodes && s.show.pred) {
+        for (const [i, p] of this.points.entries()) {
+          if (!s.driven.includes(i))
+            this.circle(
+              p,
+              3,
+              s.bits?.[i] & 14 ? "#ea6b38" : "#087783",
+              "#d6ffff",
+              1.4,
+            );
+        }
+      }
+      if (s.relaxed) {
+        const z = s.relaxed.map((v) => this.px(v));
+        for (const [a, b] of s.edges)
+          this.line(z[a], z[b], "#7658af", 2.6, [8, 3]);
+        for (const p of z) this.circle(p, 2.5, "#eeeaff", "#6244a2", 1.25);
+      }
       // Render tracked centers above the opaque model so close agreement is
       // still visible. Hollow centers remain distinguishable from generated ones.
       if (s.show.ref && real && s.show.nodes)
@@ -586,8 +611,9 @@
       const sel = this.over >= 0 ? this.over : s.selected;
       if (sel >= 0 && this.points[sel]) {
         const p = this.points[sel];
-        this.circle(p, radius(p) * 1.75 + 3, null, "#fff", 3.7);
-        this.circle(p, radius(p) * 1.75 + 3, null, "#0d6573", 1.6);
+        const ring = s.inferredTube ? 8 : radius(p) * 1.75 + 3;
+        this.circle(p, ring, null, "#fff", 3.7);
+        this.circle(p, ring, null, "#0d6573", 1.6);
         if (w > 350)
           this.tag(p, "P" + sel, "#105967", p[0] > w * 0.64 ? -64 : 26, 23);
       }

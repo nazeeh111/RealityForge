@@ -5,6 +5,7 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const { createCanvas, GlobalFonts } = require("@napi-rs/canvas");
 const F = require("../web/kernel.js");
+require("../web/reach.js");
 require("../web/experiment.js");
 global.window = { Forge: F, devicePixelRatio: 1 };
 global.ResizeObserver = class {
@@ -28,7 +29,7 @@ async function main() {
     dir = process.argv[3] || "work/view";
   fs.mkdirSync(dir, { recursive: true });
   const r = F.replay(doc);
-  const xyz = r.hybrid || r.mean;
+  const xyz = doc.monitor?.assisted || r.hybrid || r.mean;
   const driven = t.driver[1].flatMap((a, i) => (a[0] ? [i] : []));
   const frame = Math.floor(0.42 * xyz.length);
   const show = {
@@ -40,6 +41,16 @@ async function main() {
     diff: false,
     nodes: true,
   };
+  const proof = doc.shape_goal
+    ? F.shapeCertificate(doc, doc.shape_search.virtual_radius_m)
+    : null;
+  const relaxed = proof
+    ? [
+        ...t.start[1].slice(0, 2),
+        ...proof.witness_m,
+        ...t.start[1].slice(-2).map((v) => F.add(v, proof.upper_shift_m)),
+      ]
+    : null;
   const selected = t.chains.length > 1 ? t.chains[1].at(-1) : 5;
   for (const [w, h] of [
     [880, 570],
@@ -54,17 +65,19 @@ async function main() {
       style: {},
     });
     const view = new F.RigView(canvas, () => {});
-    view.fit(t, xyz);
+    view.fit(t, xyz, doc.shape_goal);
     view.scene = {
       pose: xyz[frame],
-      ref: doc.observation?.[frame],
+      inferredTube: doc.source?.kind === "depth",
+      relaxed,
+      ref: doc.observation?.[frame] ?? doc.shape_goal,
       links: F.edges(t.chains),
       edges: F.edges(t.chains),
       driven,
       selected,
       floor: -1000,
       ball: [0, 0, 0, 0],
-      radius: 0.004,
+      radius: doc.world.members[0].model.settings[6],
       bits: null,
       count: t.start[0].length,
       show,
@@ -81,12 +94,13 @@ async function main() {
       const image = canvas.toBuffer("image/png");
       fs.writeFileSync(path.join(dir, mode + "-" + w + ".png"), image);
       let misses = 0;
-      for (const p of xyz)
+      for (const p of doc.shape_goal ? [...xyz, doc.shape_goal] : xyz)
         for (const v of p) {
           const q = view.px(v);
           if (q[0] < 0 || q[0] > w || q[1] < 0 || q[1] > h) misses++;
         }
       console.log(w, mode, "out of frame", misses);
+      assert.equal(misses, 0);
     }
   }
 }

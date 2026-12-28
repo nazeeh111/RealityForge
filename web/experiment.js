@@ -68,6 +68,7 @@
   };
   const actionDefaults = () => ({
     program: "record",
+    shapeMove: null,
     profile: "ramp",
     grip: 0,
     x: 0,
@@ -111,6 +112,10 @@
     };
   }
   function makeTrial(t, c) {
+    if (c.program === "shape") {
+      check(c.shapeMove && F.shapePath, "No waypoints for this trial.");
+      t = F.shapePath(t, c.shapeMove);
+    }
     const gr = grips(t)[c.grip] || [],
       n = t.driver.length;
     const driver = t.driver.map((p, f) => {
@@ -124,7 +129,10 @@
       return p.map((cmd, i) => {
         if (c.pins.includes(i)) return [1, ...t.start[1][i]];
         if (!cmd[0]) return cmd;
-        const point = c.program === "record" ? cmd.slice(1) : t.start[1][i];
+        const point =
+          c.program === "record" || c.program === "shape"
+            ? cmd.slice(1)
+            : t.start[1][i];
         if (!gr.includes(i)) return [1, ...point];
         return c.release && r >= 1 ? [0, 0, 0, 0] : [1, ...add(point, delta)];
       });
@@ -177,6 +185,8 @@
       throw Error(
         "Export the observer fit, or choose an editable mechanical model.",
       );
+    if (c.program === "shape")
+      check(d.shape_goal, "The stored waypoints require a target.");
     const change = changed(d, c);
     const trial = change.action ? makeTrial(d.trial, c) : d.trial;
     const single = select && Number.isInteger(c.member);

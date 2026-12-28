@@ -1183,3 +1183,40 @@ dialog a {
   background: #dff2ec;
   border-color: #449a88;
 }
+
+#reachCap {
+  width: 100%;
+  font: inherit;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  background: var(--surface);
+}
+#reachList > button {
+  margin-top: 5px;
+}
+#reach .rankrow strong {
+  white-space: nowrap;
+}
+
+#reachLimits:not(:empty) {
+  background: #f2f0fa;
+  border-left: 3px solid #7658af;
+  padding: 9px 11px;
+  border-radius: 3px;
+  color: #4c397c;
+  font-size: 13px;
+  margin-block: 10px;
+}
+#reachLimits p {
+  margin-bottom: 0;
+}
+.boundRange {
+  font:
+    15px/1.6 "IBM Plex Mono",
+    monospace;
+  letter-spacing: -0.03em;
+}
+#reachCurrent {
+  margin-top: 12px;
+}

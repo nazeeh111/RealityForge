@@ -3,6 +3,7 @@
 const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const F = require("../web/kernel.js");
+require("../web/reach.js");
 require("../web/experiment.js");
 require("../web/measure.js");
 
@@ -228,6 +229,43 @@ async function run() {
   assert.equal($("metricName").textContent, "Displacement");
   assert.equal($("member").value, "mean");
   check();
+  await load("Reach a target shape", /reconstructed shape/i);
+  tab("plan");
+  assert.equal($("metricName").textContent, "To goal");
+  assert.equal($("reach").hidden, false);
+  assert.match($("comparison").textContent, /static target/);
+  assert.match($("reachLimits").textContent, /Best static fit/);
+  const target = scene.ref,
+    initial = $("mean").textContent;
+  $("step").click();
+  assert.deepEqual(scene.ref, target);
+  $("relaxed").checked = true;
+  $("relaxed").onchange();
+  assert.equal(scene.relaxed.length, target.length);
+  $("proof").click();
+  assert.equal(files.at(-1)[0], "geometry-check.json");
+  $("reachCap").value = "501";
+  $("reachCap").oninput();
+  assert($("reachCompare").disabled && $("proof").disabled && !scene.relaxed);
+  $("reachCap").value = "40";
+  $("reachCap").oninput();
+  assert(!$("reachCompare").disabled && !$("proof").disabled && scene.relaxed);
+  $("reachCompare").click();
+  for (let i = 0; i < 200 && $("reachCompare").disabled; i++) {
+    await new Promise(setImmediate);
+    flush();
+  }
+  check();
+  assert.match($("reachList").textContent, /Direct/);
+  hit("reachList", "Best tested");
+  assert.equal($("program").value, "shape");
+  assert.notEqual($("mean").textContent, initial);
+  assert.equal(+$("scrub").value, 90);
+  assert.deepEqual(scene.ref, target);
+  $("undo").click();
+  assert.equal($("program").value, "record");
+  assert.equal($("mean").textContent, initial);
+  check();
   await load("Reset to the synthetic", /harness/i);
   assert($("sitePanel").hidden);
   for (const name of process.argv.slice(2)) {
@@ -246,6 +284,18 @@ async function run() {
     } else {
       const d = JSON.parse(data);
       assert.equal($("name").textContent, d.label);
+      if (d.shape_goal) {
+        tab("plan");
+        assert.deepEqual(scene.ref, d.shape_goal);
+        assert.equal($("metricName").textContent, "To goal");
+        assert.match($("comparison").textContent, /Simulation only/);
+        assert.match($("reachCurrent").textContent, /Peak stretch/);
+        if (d.shape_search.checks.start_clearance_mm < 0)
+          assert.match(
+            $("reachCurrent").textContent,
+            /below the orientation plane/,
+          );
+      }
       if (d.monitor) assert.equal($("member").value, "saved_open");
       if (d.world.correction || d.world.drift)
         assert.equal($("member").value, "hybrid");

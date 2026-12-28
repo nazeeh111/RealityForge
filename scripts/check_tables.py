@@ -362,9 +362,310 @@ def fixture():
     )
 
 
+def branches():
+    from experiments.branches import data
+    from experiments.branches.evaluate import ARMS, MEASURE
+    from experiments.branches.fit import (
+        METHODS as fork_methods,
+    )
+    from experiments.branches.fit import (
+        PRIMARY as fork_primary,
+    )
+
+    if data.frozen() != read(data.LOCK):
+        raise ValueError("Additional method lock changed")
+    root = BASE / "branches"
+    inventory = read(data.ROSTER)
+    refs = {r["key"]: r for r in inventory if r["role"] == "test"}
+    rows = keymap(table(root / "sequences.csv"), ("key", "method"))
+    aggregate = keymap(table(root / "conditions.csv"), ("group", "stratum", "method"))
+    avg = keymap(table(root / "primary.csv"), ("method",))
+    audit = read(root / "integrity.json")
+    d = read(root / "decision.json")
+    groups = data.GROUPS
+    if (
+        len(refs) != 249
+        or len(rows) != 17517
+        or len(ARMS) != 66
+        or {x[0] for x in avg} != set(ARMS)
+    ):
+        raise ValueError("Wrong fork inventory")
+    if (
+        audit["lock"] != digest(data.LOCK)
+        or [x["key"] for x in audit["targets"]] != list(refs)
+        or any(z["receipts"].keys() != refs.keys() for z in audit["seals"].values())
+        or set(audit["seals"]) != {"open", "sensor"}
+    ):
+        raise ValueError("Wrong forecast and outcome pairing")
+    trials = {}
+    for k, q in refs.items():
+        group = q["group"]
+        trials.setdefault((group, q["stratum"]), []).append(k)
+        stats = audit["fit"][group]["stats"]
+        count = 4 if group == groups[0] else 5
+        np.testing.assert_allclose(
+            np.mean(stats["held_out_mm"], axis=(0, 1)), stats["mean_mm"]
+        )
+        site = int(np.argmin(stats["mean_mm"]))
+        spread = int(np.argmax(stats["spread_m2"]))
+        if (site, spread) != (stats["slot"], stats["spread_slot"]):
+            raise ValueError("Different measurement policy")
+        for method in (*ARMS, *(f"site_{a}" for a in range(count))):
+            row = rows[k, method]
+            if (row["group"], row["stratum"], int(row["chunk"])) != (
+                group,
+                q["stratum"],
+                q["chunk"],
+            ):
+                raise ValueError("Source condition mismatch")
+        if not rows[k, "sensor_" + fork_primary].get("failure"):
+            for field in MEASURE:
+                result = [float(rows[k, f"site_{j}"][field]) for j in range(count)]
+                close(rows[k, "uniform"][field], np.mean(result))
+                close(rows[k, "spread"][field], result[spread])
+                close(rows[k, "sensor_" + fork_primary][field], result[site])
+    failures = sum(bool(r.get("failure")) for r in rows.values())
+    if failures != d["failures"]:
+        raise ValueError("Wrong number of failed estimates")
+    for (group, regime, m), row in aggregate.items():
+        subset = [rows[k, m] for k in trials[group, regime]]
+        if len(subset) != int(row["n"]) or sum(
+            bool(r.get("failure")) for r in subset
+        ) != int(row["failures"]):
+            raise ValueError("Condition count mismatch")
+        for field in MEASURE:
+            close(row[field], np.mean([float(r[field]) for r in subset]))
+    for (m,), z in avg.items():
+        for field in MEASURE:
+            close(
+                z[field],
+                np.mean([float(aggregate[g, "2sec", m][field]) for g in groups]),
+            )
+
+    def rank(m):
+        return float(avg[m,]["mm"])
+
+    def check_pair(name, candidate, rival):
+        verdict = d[name]
+        changes = []
+        for g in groups:
+            changes.append(
+                float(aggregate[g, "2sec", rival]["mm"])
+                - float(aggregate[g, "2sec", candidate]["mm"])
+            )
+        pairs = {}
+        for k, x in refs.items():
+            if x["stratum"] == "2sec":
+                key = x["group"] + "-" + str(x["chunk"])
+                pairs.setdefault(key, []).append(
+                    float(rows[k, rival]["mm"]) - float(rows[k, candidate]["mm"])
+                )
+        if (
+            verdict["candidate"] != candidate
+            or verdict["reference"] != rival
+            or pairs.keys() != verdict["chunks"].keys()
+        ):
+            raise ValueError("Mismatched fork comparison")
+        gap = rank(rival) - rank(candidate)
+        cam = float(avg[candidate,]["trigger_mm"]) - float(avg[rival,]["trigger_mm"])
+        wins = sum(bool(np.mean(x) > 0) for x in pairs.values())
+        for key, pair in pairs.items():
+            close(np.mean(pair), verdict["chunks"][key])
+        close(verdict["gain_mm"], gap)
+        close(verdict["trigger_change_mm"], cam)
+        close(verdict["wins"], wins)
+        np.testing.assert_allclose(changes, verdict["group_gains_mm"])
+        ok = not failures and 2 * wins > len(pairs) and min(changes) > 0
+        if name == "placement":
+            return (
+                ok
+                and gap >= 1
+                and rank(candidate) <= min(rank("central"), rank("spread"))
+            )
+        return ok and gap >= max(2, 0.10 * rank(rival)) and cam <= 2
+
+    original = "open_" + fork_primary
+    measured = "sensor_" + fork_primary
+    candidates = [m for m in fork_methods if not m.startswith("revision_")]
+    strong = min(["open_" + m for m in candidates], key=rank)
+    sensor = min(["sensor_" + m for m in candidates], key=rank)
+    per_group = [
+        min(float(aggregate[g, "2sec", "open_" + m]["mm"]) for m in candidates)
+        - float(aggregate[g, "2sec", original]["mm"])
+        for g in groups
+    ]
+    revision = check_pair("open", original, strong) and min(per_group) > 0
+    value = check_pair("measurement", measured, original)
+    where = check_pair("placement", measured, "uniform")
+    check_pair("same_sensor", measured, sensor)
+    for name in ("spread", "central", "placebo"):
+        check_pair(
+            "vs_" + name, measured, name if name != "placebo" else "sensor_placebo"
+        )
+    if (revision, value, where) != (
+        d["structure_passed"],
+        d["measurement_passed"],
+        d["placement_passed"],
+    ):
+        raise ValueError("Fork decisions differ")
+    print(
+        "Double forks",
+        len(refs),
+        "sequences,",
+        len(rows),
+        "scores, structure",
+        revision,
+        "measurement",
+        value,
+        "placement",
+        where,
+    )
+
+
+def depth():
+    from scripts import rope_depth as test
+
+    root = BASE / "depth"
+    raw = root / "geometry.json"
+    geo, report = read(raw), read(root / "summary.json")
+    if (
+        test.lock() != read(test.LOCK)
+        or geo["lock"] != digest(test.LOCK)
+        or geo["source_rev"] != test.REV
+        or report["geometry_sha256"] != digest(raw)
+        or any(geo[k] != report[k] for k in geo)
+        or set(geo["inputs"])
+        != {f"{folder}/{k}" for folder, z in test.FILES.items() for k in z}
+        or geo["motion_evidence"] != "simulation only"
+    ):
+        raise ValueError("Incorrect static evidence or decision ordering")
+    for q in (geo["source"], report["development"]):
+        if (
+            not 100
+            <= q["scored_pixels"]
+            <= q["withheld"]
+            <= q["foreground_pixels"] - q["fit_pixels"]
+        ):
+            raise ValueError("Invalid pixel split")
+        for method in ("corrected", "surface", "recentered", "ray_shift"):
+            w = q[method]
+            v = w["visible"]
+            if (
+                q["scored_pixels"] != v["ray_hits"] + v["misses"]
+                or not 0 <= w["median_mm"] <= w["p90_mm"]
+                or not 0 <= v["truncated_mm"] <= 2 * q["radius_mm"]
+            ):
+                raise ValueError("Inconsistent tube score")
+    s = geo["source"]
+    best = min(("ray_shift", "surface", "recentered"), key=lambda k: s[k]["median_mm"])
+    a, b = s["corrected"], s[best]
+    gain = b["median_mm"] - a["median_mm"]
+    close(gain, geo["decision"]["gain_mm"])
+    iou = max(s[p + "_mask_iou"] for p in ("ray", "surface", "recentered"))
+    passed = (
+        gain >= max(0.5, 0.1 * b["median_mm"])
+        and a["p90_mm"] <= b["p90_mm"]
+        and a["visible"]["truncated_mm"] <= b["visible"]["truncated_mm"]
+        and s["mask_iou"] >= iou - 0.02
+    )
+    if best != geo["decision"]["reference"] or passed != geo["decision"]["passed"]:
+        raise ValueError("Different static decision")
+    p = report["planning"]
+    if p["actions"] != 50 or len(p["checks"]["members"]) != 4:
+        raise ValueError("Incomplete grip path scores")
+    for k in ("hold", "direct", "searched"):
+        if len(p[k]["member_mm"]) != 4:
+            raise ValueError("Wrong number of models")
+        close(p[k]["max_mm"], max(p[k]["member_mm"]))
+        if p["searched"]["max_mm"] > p[k]["max_mm"]:
+            raise ValueError("Search discarded a better path")
+    close(
+        report["development"]["start_arc_mm"] - s["start_arc_mm"],
+        p["checks"]["length_gap_mm"],
+    )
+    print(
+        "Depth",
+        s["scored_pixels"],
+        "withheld samples, pass",
+        passed,
+        "and",
+        p["actions"],
+        "simulated paths",
+    )
+
+
+def geometry_checks():
+    g = read(BASE / "exploratory/geometry-limits.json")
+    plan = read(BASE / "depth/summary.json")["planning"]
+    if not g["post_hoc"] or len(bytes.fromhex(g["world_sha256"])) != 32:
+        raise ValueError("No world identity")
+    if {k: len(v) for k, v in g["cases"].items()} != {
+        "original": 5,
+        "reverse": 1,
+        "yaw": 1,
+        "both": 1,
+    }:
+        raise ValueError("Incomplete registration sensitivity")
+    for rows in g["cases"].values():
+        for q in rows:
+            if not 0 <= q["lower_mm"] <= q["upper_mm"] or q["extension_percent"] != 5:
+                raise ValueError("Wrong extension interval")
+            close(q["gap_mm"], q["upper_mm"] - q["lower_mm"])
+    if [z["label"] for z in g["same_path"]] != ["off", "fitted", "tangent", "lower"]:
+        raise ValueError("Missing plane sensitivity")
+    for row in g["same_path"]:
+        close(row["worst_mm"], max(q["error_mm"] for q in row["members"]))
+        if len(row["members"]) != 4:
+            raise ValueError("Wrong number of support models")
+    off = g["same_path"][0]
+    for j, q in enumerate(off["members"]):
+        close(q["error_mm"], plan["searched"]["member_mm"][j])
+        close(
+            q["peak_extension"], plan["checks"]["members"][j]["peak_stretch_fraction"]
+        )
+    print(
+        "Geometry sensitivity",
+        sum(map(len, g["cases"].values())),
+        "brackets and 4 support settings",
+    )
+
+
+def repair():
+    from scripts.branch_repair import summarize
+
+    r = read(BASE / "exploratory/recovery.json")
+    if (
+        r["post_hoc"] is not True
+        or r["original"] != digest(BASE / "branches/decision.json")
+        or r["trial"] != "branched_rope-2sec-006-002"
+    ):
+        raise ValueError("Changed post hoc repair scope")
+    for mode, values in summarize(r["repair"]).items():
+        for key, v in values.items():
+            ref = r["diagnostic"][mode][key]
+            for field, score in v["mean"].items():
+                close(score, ref["mean"][field])
+                for g, u in v["groups"].items():
+                    close(u[field], ref["groups"][g][field])
+    q = r["repair"]
+    a, b = q["candidates"]
+    close(4 * q["ranking_radius_mm"], b["offset_mm"] - a["offset_mm"])
+    vals = r["leave_one_out"].values()
+    print(
+        "Post hoc ranking",
+        sum(z["correct"] for z in vals),
+        "of",
+        sum(z["count"] for z in vals),
+    )
+
+
 if __name__ == "__main__":
     validate_files()
     recorded()
     camera()
     replication()
     fixture()
+    branches()
+    depth()
+    geometry_checks()
+    repair()
