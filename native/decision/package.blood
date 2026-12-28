@@ -1,0 +1,5 @@
+Package {
+    name: "decision"
+    caps: []
+    ffi: Ffi { symbols: ["rf_decide", "rf_probe_value"] }
+}

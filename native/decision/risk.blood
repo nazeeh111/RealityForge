@@ -1,0 +1,76 @@
+// Column j contains losses for all plausible worlds under action j.
+// Worlds have nonnegative weights. Output loss has the input units.
+@export("rf_decide")
+pub fn decide(weights: [f64], costs: [f64], mut decision: [f64]) -> i32 {
+    let n = weights.len()
+    if n == 0 || costs.len() == 0 || costs.len() % n != 0 || decision.len() != 2 { return -1 }
+    let count = costs.len() / n
+    let norm: f64 = 0.0
+    for w in weights {
+        if !(w >= 0.0 && w <= 1.0) { return -2 }
+        norm += w
+    }
+    if norm <= 0.0 { return -3 }
+    let best: f64 = 1.0e30
+    let best_index: i32 = 0
+    for a in 0..count {
+        let risk: f64 = 0.0
+        for i in 0..n {
+            let loss = costs[a * n + i]
+            if !(loss >= 0.0 && loss < 1.0e12) { return -4 }
+            risk += weights[i] * loss
+        }
+        if risk < best {
+            best = risk
+            best_index = a.to_i32()
+        }
+    }
+    let ideal: f64 = 0.0
+    for i in 0..n {
+        let known = costs[i]
+        for a in 1..count {
+            if costs[a * n + i] < known { known = costs[a * n + i] }
+        }
+        ideal += weights[i] * known
+    }
+    decision[0] = best / norm
+    decision[1] = (best - ideal) / norm
+    best_index
+}
+
+// Expected value of one binary observation in the same units as loss.
+// positive[i] is Pr(above threshold | world i). Unnormalized child
+// weights include their branch probabilities, even for impossible events.
+@export("rf_probe_value")
+pub fn probe_value(weights: [f64], costs: [f64], positive: [f64]) -> f64 {
+    let n = weights.len()
+    if n == 0 || costs.len() == 0 || costs.len() % n != 0 || positive.len() != n { return -1.0 }
+    let count = costs.len() / n
+    let norm: f64 = 0.0
+    for i in 0..n {
+        if !(weights[i] >= 0.0 && weights[i] <= 1.0 && positive[i] >= 0.0 && positive[i] <= 1.0) {
+            return -1.0
+        }
+        norm += weights[i]
+    }
+    if norm <= 0.0 { return -1.0 }
+    let prior: f64 = 1.0e30
+    let yes: f64 = 1.0e30
+    let no: f64 = 1.0e30
+    for a in 0..count {
+        let total: f64 = 0.0
+        let part: f64 = 0.0
+        for i in 0..n {
+            let loss = costs[a * n + i]
+            if !(loss >= 0.0 && loss < 1.0e12) { return -1.0 }
+            let term = weights[i] * loss
+            total += term
+            part += positive[i] * term
+        }
+        if total < prior { prior = total }
+        if part < yes { yes = part }
+        if total - part < no { no = total - part }
+    }
+    if prior <= yes + no { return 0.0 }
+    (prior - yes - no) / norm
+}

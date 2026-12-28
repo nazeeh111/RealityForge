@@ -1,0 +1,154 @@
+[
+  {
+    "family": "fixed",
+    "law": {
+      "bend": 3500.0,
+      "branch": 1.0,
+      "contact": "elastic",
+      "drag": 1.8,
+      "end": 1.0,
+      "geometry": "median",
+      "joint": "fan",
+      "junction": 16000.0,
+      "material": "straight",
+      "memory": 0.6,
+      "penalty": 0.06,
+      "scale": 1.0,
+      "stretch": 3000000.0
+    },
+    "specimen": "DLO1"
+  },
+  {
+    "family": "revision",
+    "law": {
+      "bend": 2684.7184965700326,
+      "branch": 9.88643277966615,
+      "contact": "elastic",
+      "drag": 3.973020136054349,
+      "end": 3.070774109094178,
+      "geometry": "median",
+      "joint": "fan",
+      "junction": 1074.2805511553793,
+      "material": "set",
+      "memory": 0.8195436372801562,
+      "penalty": 0.26698676554113726,
+      "scale": 1.0009851827414566,
+      "stretch": 8448276.901585588
+    },
+    "specimen": "DLO1"
+  },
+  {
+    "family": "fixed",
+    "law": {
+      "bend": 1340.8068541748648,
+      "branch": 0.7705357379027821,
+      "contact": "elastic",
+      "drag": 0.2930932971422716,
+      "end": 2.7177706983667456,
+      "geometry": "median",
+      "joint": "fan",
+      "junction": 198809.7209089041,
+      "material": "straight",
+      "memory": 0.5061653590672257,
+      "penalty": 0.11963788216664928,
+      "scale": 0.9977470339828011,
+      "stretch": 2949109.461559262
+    },
+    "specimen": "DLO4"
+  },
+  {
+    "family": "revision",
+    "law": {
+      "bend": 1340.8068541748648,
+      "branch": 0.7705357379027821,
+      "contact": "pivot",
+      "drag": 0.2930932971422716,
+      "end": 2.7177706983667456,
+      "geometry": "median",
+      "joint": "fan",
+      "junction": 198809.7209089041,
+      "material": "inverse",
+      "memory": 0.5061653590672257,
+      "penalty": 0.11963788216664928,
+      "scale": 0.9977470339828011,
+      "stretch": 2949109.461559262
+    },
+    "specimen": "DLO4"
+  },
+  {
+    "family": "fixed",
+    "law": {
+      "bend": 441.2432975125022,
+      "branch": 0.9219306881035466,
+      "contact": "elastic",
+      "drag": 2.148391408860742,
+      "end": 0.8169078550383702,
+      "geometry": "median",
+      "joint": "fan",
+      "junction": 7016.1427939258465,
+      "material": "straight",
+      "memory": 0.41613096854753373,
+      "penalty": 0.02698928312141742,
+      "scale": 0.9986293704691634,
+      "stretch": 222497.99449788008
+    },
+    "specimen": "BDLO2"
+  },
+  {
+    "family": "revision",
+    "law": {
+      "bend": 441.2432975125022,
+      "branch": 0.9219306881035466,
+      "contact": "socket",
+      "drag": 2.148391408860742,
+      "end": 0.8169078550383702,
+      "geometry": "median",
+      "joint": "lock",
+      "junction": 7016.1427939258465,
+      "material": "history",
+      "memory": 0.41613096854753373,
+      "penalty": 0.02698928312141742,
+      "scale": 0.9986293704691634,
+      "stretch": 222497.99449788008
+    },
+    "specimen": "BDLO2"
+  },
+  {
+    "family": "fixed",
+    "law": {
+      "bend": 10072.836724079641,
+      "branch": 6.860286768306751,
+      "contact": "elastic",
+      "drag": 3.8326336159217904,
+      "end": 0.5744109292021792,
+      "geometry": "median",
+      "joint": "fan",
+      "junction": 1202.8164864829628,
+      "material": "straight",
+      "memory": 0.2512364007751172,
+      "penalty": 0.20141366364214566,
+      "scale": 0.9933424684138363,
+      "stretch": 1484088.6924279528
+    },
+    "specimen": "BDLO4"
+  },
+  {
+    "family": "revision",
+    "law": {
+      "bend": 32580.342824188538,
+      "branch": 0.5023887934053275,
+      "contact": "socket",
+      "drag": 1.389466516024825,
+      "end": 0.1126730511914174,
+      "geometry": "median",
+      "joint": "fan",
+      "junction": 4978.051491282307,
+      "material": "set",
+      "memory": 0.810028872811843,
+      "penalty": 0.017740206153662803,
+      "scale": 0.9941466009036666,
+      "stretch": 527761.8238784852
+    },
+    "specimen": "BDLO4"
+  }
+]
