@@ -522,9 +522,14 @@
       $(k).checked = c[k];
     for (const k of ["span", "grip", "program", "profile"]) $(k).value = c[k];
     sliders.forEach((fn) => fn());
+    const comparing = doc.world.family === "support";
+    $("fixtureControls").hidden = !comparing;
+    $("forceSupport").checked = !!c.forceSupport;
+    $("surfaceControls").hidden = comparing && !c.forceSupport;
     $("table").hidden = !c.ground;
     $("sphere").hidden = !c.obstacle;
-    $("surface").hidden = !c.obstacle && !c.ground;
+    $("surface").hidden =
+      !(comparing && !c.forceSupport) && !c.obstacle && !c.ground;
     $("undo").disabled = !history.length;
     $("grip").disabled = F.grips(doc.trial).length === 0;
     const kind = Number.isInteger(c.member)
@@ -536,7 +541,15 @@
         ? "Mechanics plus a learned correction. Editing switches to the mechanical models."
         : doc.world.members.length +
           " weighted models. Adjust the constraints to compare their responses.";
-    set("explanation", about);
+    const hint =
+      comparing && !c.forceSupport
+        ? " Supports are hypotheses. Select one to inspect contacts."
+        : "";
+    const issue =
+      comparing && doc.world.members[0].support_fit_mm > 15
+        ? " All fits exceed 15 mm. Check the layout or capture."
+        : "";
+    set("explanation", about + hint + issue);
     const hybridOption = $("member").querySelector('option[value="hybrid"]');
     if (hybridOption) hybridOption.disabled = F.changed(doc, c).edited;
     planLabel();
@@ -590,6 +603,10 @@
       obs = doc.observation?.[frame];
     const driven = t.driver[frame].flatMap((q, i) => (q[0] ? [i] : []));
     const physical = selectedRun !== null;
+    const omit =
+      job.world.family === "support" &&
+      !physical &&
+      job.world.members.length > 1;
     const pairs = edges(t.chains);
     const links = physical
       ? job.world.members[selectedRun].model.links
@@ -615,8 +632,8 @@
       edges: pairs,
       driven,
       selected,
-      floor: settings[4],
-      ball: settings.slice(7, 11),
+      floor: omit ? -1000 : settings[4],
+      ball: omit ? [0, 0, 0, 0] : settings.slice(7, 11),
       radius: settings[6],
       bits: flags,
       count: n,
@@ -630,9 +647,11 @@
     const change = F.changed(doc, c);
     const warning = change.simulation
       ? "Simulation · New conditions"
-      : flags?.some((x) => x & 14)
-        ? "Model contact"
-        : "";
+      : omit
+        ? "Multiple support hypotheses"
+        : flags?.some((x) => x & 14)
+          ? "Model contact"
+          : "";
     set("callout", warning);
     set(
       "point-kind",
@@ -731,6 +750,23 @@
   }
   function describe(m) {
     const q = m.law || {};
+    if (m.surface && m.surface !== "user") {
+      const what =
+        {
+          plane: "Flat support",
+          ball: "Sphere",
+          none: "Unsupported",
+          both: "Plane and sphere",
+        }[m.surface] || "Unknown support";
+      return (
+        what +
+        " · bend rate " +
+        Number(q.bend).toFixed(0) +
+        " s⁻² · damping " +
+        Number(q.drag).toFixed(1) +
+        " s⁻¹"
+      );
+    }
     const material =
       {
         cord: "Tension only",
@@ -807,9 +843,11 @@
         node(
           "p",
           (h ? h + " generated points · " : "") +
-            (Number.isFinite(m.validation_mm)
-              ? "Selection error " + fmt(m.validation_mm) + " mm"
-              : "Uncalibrated preset"),
+            (Number.isFinite(m.support_fit_mm)
+              ? "Calibration fit " + fmt(m.support_fit_mm) + " mm"
+              : Number.isFinite(m.validation_mm)
+                ? "Selection error " + fmt(m.validation_mm) + " mm"
+                : "Uncalibrated preset"),
         ),
       );
       r.append(
@@ -849,6 +887,13 @@
       "Reset to the synthetic example",
       "A branching harness with two moving grips, four models and a simulated reference.",
       () => safe(async () => mount(await resource("example.json"))),
+    );
+    choice(
+      box,
+      "compare",
+      "Investigate a hidden support",
+      "Can three earlier motions distinguish free space, a plane and a sphere? Compare with a MuJoCo simulation.",
+      () => safe(async () => mount(await resource("fixture.json"))),
     );
     choice(
       box,
@@ -1306,6 +1351,71 @@
       );
     }
     block.append(safety);
+    const confidence = node("section");
+    confidence.append(
+      node("h3", "If the models are wrong"),
+      node(
+        "p",
+        "Allow each target distance to be off by 4 mm and move 10% of the weight to any model. Keep uniform ±6 mm sensor noise and up to 12 mm bias.",
+      ),
+    );
+    const strict = displayed.conservative;
+    if (!strict)
+      confidence.append(
+        node("strong", "Skip the extra trial"),
+        node(
+          "p",
+          "No reading justifies changing the original move under these assumptions.",
+        ),
+      );
+    else {
+      const { mark, frame: f, axis, action, threshold, yes, no, gain } = strict;
+      confidence.append(
+        node(
+          "strong",
+          action.title + " → measure P" + mark + " on " + "XYZ"[axis],
+        ),
+        node(
+          "p",
+          "Read at " +
+            (f * dt()).toFixed(2) +
+            " s. Reset before the next move. Above " +
+            threshold.toFixed(3) +
+            " mm choose " +
+            plans[yes].title +
+            ". Otherwise choose " +
+            plans[no].title +
+            ".",
+        ),
+        node(
+          "p",
+          "Conditional lower bound on expected saving " +
+            gain.toFixed(2) +
+            " mm. Larger errors or an unlisted world invalidate it. Trial cost is excluded.",
+        ),
+        button("Export guarded plan", () =>
+          download(
+            {
+              format: "realityforge.policy/1",
+              marker: mark,
+              frame: f,
+              axis: "xyz"[axis],
+              threshold_mm: threshold,
+              bias_mm: 12,
+              uniform_half_width_mm: 6,
+              loss_error_mm: 4,
+              contamination: 0.1,
+              probe: F.experiment(doc, action.settings).trial,
+              above: F.experiment(doc, plans[yes].settings).trial,
+              otherwise: F.experiment(doc, plans[no].settings).trial,
+            },
+            "json",
+            "guarded",
+          ),
+        ),
+      );
+    }
+    block.append(confidence);
   }
   $("optimize").onclick = () => safe(plan);
   $("open").onclick = chooseFile;
@@ -1433,7 +1543,7 @@
     activePlan = null;
     simulate();
   };
-  for (const k of ["ground", "obstacle", "self", "release"])
+  for (const k of ["ground", "obstacle", "self", "release", "forceSupport"])
     $(k).onchange = (e) => commit({ [k]: e.target.checked });
   for (const k of ["grip", "program", "profile"])
     $(k).onchange = (e) =>
@@ -1498,11 +1608,12 @@
     return name.endsWith("json") ? res.json() : res.arrayBuffer();
   }
   async function start() {
-    const [cpu, blood] = await Promise.all([
+    const [cpu, blood, probe] = await Promise.all([
       resource("solver.wasm"),
       resource("decision.wasm"),
+      resource("probe.wasm"),
     ]);
-    await F.init(cpu, blood);
+    await F.init(cpu, blood, probe);
     let data;
     try {
       data = await resource("session.json");

@@ -29,11 +29,67 @@
   const check = (v, message) => {
     if (!v) throw Error(message);
   };
-  let cpu, decision;
-  async function init(mechanics, blood) {
+  let cpu, decision, bounds;
+  async function init(mechanics, blood, probe) {
+    bounds = probe
+      ? (await WebAssembly.instantiate(probe)).instance.exports
+      : null;
     cpu = (await WebAssembly.instantiate(mechanics)).instance.exports;
     decision = (await WebAssembly.instantiate(blood)).instance.exports;
     if (decision.__wasm_call_ctors) decision.__wasm_call_ctors();
+  }
+
+  function safeguard(
+    w,
+    loss,
+    x,
+    noise = 6,
+    bias = 12,
+    error = 4,
+    contamination = 0.1,
+  ) {
+    check(bounds, "Load the protected planner runtime.");
+    check(
+      w.length > 0 &&
+        w.length <= 32 &&
+        loss.length > 0 &&
+        loss.length <= 64 &&
+        x.length > 0 &&
+        x.length <= 50000 &&
+        [w, ...loss, ...x].every((v) => isRow(v, w.length)),
+      "Mismatched planning inputs",
+    );
+    const values = [w, loss.flat(), x.flat(), Array(6).fill(0)];
+    let end = (Number(bounds.__heap_base.value) + 7) & ~7;
+    const offsets = values.map((v) => {
+      const base = end;
+      end += v.length * 8;
+      return base;
+    });
+    if (end > bounds.memory.buffer.byteLength)
+      bounds.memory.grow(
+        Math.ceil((end - bounds.memory.buffer.byteLength) / 65536),
+      );
+    values.forEach((v, i) =>
+      new Float64Array(bounds.memory.buffer, offsets[i], v.length).set(v),
+    );
+    const status = bounds.rf_protect(
+      w.length,
+      loss.length,
+      x.length,
+      noise,
+      bias,
+      error,
+      contamination,
+      ...offsets,
+    );
+    check(status === 0, "Invalid ambiguity bounds");
+    const [gain, index, threshold, no, yes, base] = new Float64Array(
+      bounds.memory.buffer,
+      offsets[3],
+      6,
+    );
+    return { gain, index, threshold, no, yes, base };
   }
 
   function validateTrial(t) {
@@ -355,7 +411,7 @@
     const q = h.map((p) =>
       c.length === 4
         ? [sub(p[2], p[1]), sub(p[1], p[0]), sub(p[3], p[2])]
-        : p.slice(1).map((a) => sub(a, p[0])),
+        : p.slice(1).map((a, j) => sub(a, p[j])),
     );
     const newPins = u[0].flatMap((a, i) => (a[0] && !c.includes(i) ? [i] : []));
     const dist = indices(n, (i) => (newPins.includes(i) ? 0 : 3));
@@ -582,6 +638,7 @@
     pair,
     check,
     init,
+    safeguard,
     validate,
     simulate,
     blood,

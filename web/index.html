@@ -112,10 +112,16 @@
           <section>
             <h3>Environment</h3>
             <div id="environment"></div>
+            <div id="fixtureControls" hidden>
+              <p>Supports vary by hypothesis. Choose one model to see its assumed fixture.</p>
+              <label class="check"><input id="forceSupport" type="checkbox"> Override all supports</label>
+            </div>
+            <div id="surfaceControls">
             <label class="check"><input id="ground" type="checkbox"> Contact plane</label>
             <div id="table" hidden></div>
             <label class="check"><input id="obstacle" type="checkbox"> Spherical obstacle</label>
             <div id="sphere" hidden></div>
+            </div>
             <div id="surface" hidden></div>
             <label class="check"><input id="self" type="checkbox"> Self-contact</label>
             <p>Contacts are discrete in time. Rapid passes can be missed. Grips override obstacles.</p>

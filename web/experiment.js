@@ -45,6 +45,7 @@
       span: 0,
       section: 1,
       gravity: s[3],
+      forceSupport: false,
       ground: s[4] > -999,
       floor: s[4] > -999 ? s[4] : h - 0.05,
       obstacle: s[7] > 0,
@@ -82,13 +83,18 @@
       c.pins.length ||
       c.program !== "record"
     );
+    const override = d.world.family !== "support" || c.forceSupport;
     const env =
-      ["gravity", "ground", "obstacle", "self", "friction"].some(
-        (k) => c[k] !== base[k],
-      ) ||
-      (c.ground && c.floor !== base.floor) ||
-      (c.obstacle &&
-        ["radius", "ballX", "ballY", "ballZ"].some((k) => c[k] !== base[k]));
+      !!c.forceSupport ||
+      ["gravity", "self", "friction"].some((k) => c[k] !== base[k]) ||
+      (override &&
+        (c.ground !== base.ground ||
+          c.obstacle !== base.obstacle ||
+          (c.ground && c.floor !== base.floor) ||
+          (c.obstacle &&
+            ["radius", "ballX", "ballY", "ballZ"].some(
+              (k) => c[k] !== base[k],
+            ))));
     const model =
       ["length", "section", "bend", "drag"].some((k) => c[k] !== 1) ||
       !!c.evidence;
@@ -121,17 +127,19 @@
     });
     return { ...t, driver };
   }
-  function tune(m, c, t) {
+  function tune(m, c, t, keepSupport) {
     const s = [...m.settings],
       visible = t.start[0].length;
     s[2] = clip(s[2] * c.drag, 0, 1000);
     s[3] = c.gravity;
-    s[4] = c.ground ? c.floor : -1000;
+    if (!keepSupport) s[4] = c.ground ? c.floor : -1000;
     s[5] = c.friction;
-    s[7] = c.obstacle ? c.radius : 0;
-    s[8] = c.ballX;
-    s[9] = c.ballY;
-    s[10] = c.ballZ;
+    if (!keepSupport) {
+      s[7] = c.obstacle ? c.radius : 0;
+      s[8] = c.ballX;
+      s[9] = c.ballY;
+      s[10] = c.ballZ;
+    }
     s[11] = Number(c.self);
     const [a, b] = edges(t.chains)[c.span];
     const hidden = m.links
@@ -156,12 +164,21 @@
     const change = changed(d, c);
     const trial = change.action ? makeTrial(d.trial, c) : d.trial;
     const single = select && Number.isInteger(c.member);
-    const members = d.world.members.map((m, i) => ({
+    const members = d.world.members.map((m) => ({
       ...m,
-      model: change.edited ? tune(m.model, c, d.trial) : m.model,
+      ...(c.forceSupport ? { surface: "user", support_fit_mm: undefined } : {}),
+      model: change.edited
+        ? tune(
+            m.model,
+            c,
+            d.trial,
+            d.world.family === "support" && !c.forceSupport,
+          )
+        : m.model,
     }));
     const world = {
       ...d.world,
+      family: c.forceSupport ? "mechanics" : d.world.family,
       members: single ? [members[c.member]] : members,
       weights: single ? [1] : c.weights,
     };
@@ -176,6 +193,7 @@
       label: d.label,
       source: {
         label: d.source?.label,
+        support_uncertain: !c.forceSupport && d.source?.support_uncertain,
         calibration_count: d.source?.calibration_count,
         sha256: d.source?.sha256,
         kind: change.simulation ? "intervention" : d.source?.kind,
@@ -353,11 +371,23 @@
       }
     }
     const robust = protectedReading(weights, cost, coordinates, noise);
+    const guard = F.safeguard(
+      weights,
+      cost,
+      coordinates.map((c) => c.read),
+    );
+    check(
+      guard.base === decision.index,
+      "Planner tie disagreement. Recheck model weights.",
+    );
+    const conservative =
+      guard.index < 0 ? null : { ...guard, ...coordinates[guard.index] };
     return {
       plans,
       rank,
       probe,
       robust,
+      conservative,
       decision,
       goal,
       removed,

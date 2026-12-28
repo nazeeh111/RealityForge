@@ -1,0 +1,55 @@
+# Hidden support experiment
+
+## Scope and hypotheses
+
+**Simulation only.** An independently integrated articulated cable moves over a hidden support. Can a model that chooses among fixtures by fitting three actions predict six different actions better than models that always assume the same fixture? Does a single binary measurement help choose a move? The first question has a decision rule below. The second is descriptive. A third control asks whether moving an unused obstacle out of reach in a fixed simulator gives the same answer as switching its constraints off.
+
+The original recorded data lack collision labels. This experiment creates measurable synthetic events in a second solver. It cannot validate collision forces on an actual cable. The target solver uses full rigid-link rotations and joint springs. The predictors only use positions, span constraints and vector bending. They share gravity, starting geometry, boundary programs and rough prior knowledge of possible fixtures. They do not share trajectory integration or contact code.
+
+Before testing, only development seed 371, one structural specification crossed with four fixtures, may be simulated. The development run can inform the design and is excluded from all reported test averages. In particular, the bundled ball example is development data. Publish the [method lock](../experiments/lock.json) before generating seed 409977. The lock includes the reference, programs, identification, planning, scoring and this protocol, and refers transitively to the initial freeze. Do not change a method after a test simulation. Archive and disclose any necessary correction.
+
+## Reference instrument
+
+Use MuJoCo 3.1.6 and generate twelve cables in order with NumPy's default generator under seed 409977. The exact formulas and sampling ranges are in [fixture_data.py](../experiments/fixture_data.py). Vary length, sag, lateral curvature, mass density, bending stiffness and its gradient, rotational damping, radius, friction and actual fixture geometry. A cable has 12 rigid capsules and 13 landmark positions. The joints have ball rotations and rotational springs. The left span is translated at fixed orientation and the other endpoint is connected to a moving target. A 100 Hz clock drives 20 simulation steps per sample. Each reset supplies two equal poses before simulated release. The recording contains 161 samples. The subsequent 159 are predicted without resets.
+
+Cross each specimen with free space, a plane, a sphere and a short horizontal capsule called the rail. Only the first three families are in the primary support menu. The rail is a mismatch challenge. Treat all four runs of one specimen as dependent. There are 48 scenes, 432 simulated action recordings and 288 evaluation sequences. The support remains fixed in a scene but contact can begin and end within an action. Self-collision between capsules is disabled. Grippers are idealized.
+
+Supply only the initial poses, ordered tree and the commanded trajectories for the left pair and last endpoint. The right connection is compliant. Check the actual displacement of this endpoint from the command and invalidate the test above 5 mm. Use the commanded endpoint in the input and calibration boundary. Score only interior landmarks 2 through 11, counting from zero. Compare reference contact at each sample, defined by total support normal force above 0.005 N at any substep, with any predicted contact correction on the plane or sphere during that sample. This is event detection, with approximate timing. No force prediction.
+
+## Fitting and scoring
+
+Use a stationary hold, a downward press and a lateral press for calibration. Six other complete motion programs are reserved. They combine lifting, translating, changing separation and asymmetric dipping. Save the calibrations with anonymous fixture IDs separately from the evaluation arrays and force traces. The predictor reads the calibration motions and masked driver files. Every specimen's forecast, policies and receipts must be present and sealed before scoring.
+
+Assume a possible plane at height 0.153 m and a sphere centered at (0, 0, 0.116) m with radius 0.050 m. Assume an effective cable radius of 4 mm and friction coefficient of 0.4. These are uncertain nominal fixtures. Actual reference parameters are withheld. Use the starting lengths and reference bend, axial rate 3 million per second squared, two substeps and twelve sweeps. Candidate bend rates use six logarithmically spaced values from 100 to 32,000 per second squared.
+
+- Fixed support menus always include either no fixture, a plane, a sphere, or both together. Each can adjust the damping rate among 1, 2.4 and 5 per second.
+- The switching menu uses a damping rate of 2.4 and chooses no fixture, a plane or a sphere. The fixed-graph equivalence control always includes both primitives but moves unused ones down to z = −2 m. Test its trajectories against the switching menu and report the maximum coordinate discrepancy.
+- Every menu has 18 slots. Score by equally averaged free-point distance over the three calibration actions, using the two starts only for initialization. The physical prediction uses the best single slot. Also report an average of the best four and a learned correction of that average. The indifference band is 1 mm and the weight scale is the greater of 1 mm and 10% of best error. Compare to a causal delay regression and yaw transport. The learned methods train on two clips, select on the third and refit on all three as in the [first study](protocol.md). Identical forward trajectories are cached. The lab option which keeps a representative from every fixture uses a separate six-member selection for exploration.
+
+The primary outcome for a method averages 3D position error in mm over free markers and times, then the six actions, then the three in-menu conditions, then twelve specimens. The primary candidate is the single switching winner. Select its strongest single fixed-geometry competitor by average error, ties in the order above. A useful gain requires at least **3 mm and 15%**, wins on at least nine specimens, a positive lower endpoint of the paired 95% interval, and pooled frame-level contact F1 no more than 0.05 below the competitor. Resample twelve specimen blocks 10,000 times with seed 409978. Reselect the best fixed geometry on each draw. Use percentile endpoints. F1 is twice the true positives divided by twice the true positives plus false positives and false negatives. Undefined F1 counts as zero for the gate. Report counts, timing among jointly detected events and the out-of-menu rail separately. Missing, unstable or mispaired simulations invalidate the run. Preserve the failed case and report the reason. No silent exclusions.
+
+The primary question concerns the *set of responses* available to a method. Equal results from the fixed-graph control would refute a need to rewrite a graph for these fixture changes. The experiment cannot establish a fundamental advantage over a fixed model with an equally expressive parameterization.
+
+## Choosing a diagnostic interaction
+
+For a separate decision task reset the cable before both the probe and the subsequent move. Before reading any calibration labels, give equal weight to the 18 models in the switching menu. At each of three markers (4, 6, 8), place targets at lateral offsets ±65 mm and absolute heights 90, 155 or 235 mm, holding the original x coordinate. For each of these 18 goals choose one of the six withheld moves. Loss is average distance over the last 20 frames. Regret subtracts the best of the six moves in the reference engine for the specific specimen and fixture.
+
+A probe can read one coordinate of marker 3, 6 or 9 at frame 65, 105 or 145 of one calibration action. This gives 81 possibilities. A comparator with adjustable threshold returns one bit and has independent uniform noise within ±6 mm. Integrate this noise analytically. Compare no probe, uniform random coordinate with prior mean threshold, maximum spread with prior mean threshold, optimal expected value, worst-case additive readout bias up to 12 mm per model, and the guarded rule below. Also compare a move selected using three complete calibration motions and the four-member mean, which has strictly more information. Report results under known supports and on the rail regardless of sign. A zero-cost probe and perfect mechanical reset are idealizations. The decision objective omits load, damage and actuator limits.
+
+The **guarded rule** permits ±4 mm error in each nonnegative action cost and replaces the prior w by 0.9w + 0.1q for an arbitrary probability vector q over the same models. This retains 90% of each existing weight. Compare with the nominal best fixed move under the same uncertain losses. For each branch that retains the fixed move the excess cost is exactly zero. For every other move the adversary raises its cost by 4 mm and lowers the fixed move's cost by up to 4 mm. For an ordered pair of moves it chooses the signed readout bias that makes the more costly branch more probable in each world. Between probability saturation points, each world's excess is affine in threshold. The worst excess is 90% of the prior average plus 10% of the largest excess. Its minimum can occur at a knot or where two upper-envelope lines cross. [The C++ implementation](../native/probe.cpp) checks both. Keep the original action unless the best worst-case excess is negative beyond the numerical tolerance of 10⁻¹¹ mm. The constant comparator uses the native accumulator in slot order. Recheck each selected policy against that same action under both signed bias endpoints before saving. This matters when two nominal costs tie. This is a bound under explicit assumptions. The reference engine can violate them. The bound concerns an expectation over admissible mixtures. It does not apply separately to a specific support, specimen, or real experiment. The summary lists the prior-only calculations separately from reference-engine regret. In the trial table, repeated quantities with the prefix `prior_` have identical values across the four supports for a given specimen and target.
+
+## Reproduce
+
+Set `MUJOCO` to a local directory with `include/mujoco/mujoco.h` and a `lib` directory. Tested against [MuJoCo 3.1.6](https://github.com/google-deepmind/mujoco/releases/tag/3.1.6). Run from the repository root. Use a new work folder for a different binary.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+make
+make -f native/experimental.mk all build/fixture MUJOCO="$MUJOCO"
+make test
+python3 -m experiments.fixture_run generate --jobs 3
+python3 -m experiments.fixture_run predict --jobs 3
+python3 -m experiments.fixture_run score
+```
+
+For the development demonstration run the same three Python commands with `--dev`. The development files use a separate directory. Then try [identifying the fixture](supports.md). The solver and checkpoint files stay local. The repository includes the synthetic example and tabulated outcomes.

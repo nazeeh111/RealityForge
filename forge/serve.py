@@ -19,6 +19,7 @@ def assets():
         "*.wasm",
         "fonts/*.woff2",
         "example.json",
+        "fixture.json",
         "index.html",
     ):
         for path in WEB.glob(pattern):

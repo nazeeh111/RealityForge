@@ -8,7 +8,13 @@ const html = fs.readFileSync("RealityForge.html", "utf8");
 const files = JSON.parse(html.match(/window\.RF_FILES=({[^;]+});/)[1]);
 const load = (name) => Buffer.from(files[name], "base64");
 async function run() {
-  for (const n of ["solver.wasm", "decision.wasm", "example.json"])
+  for (const n of [
+    "solver.wasm",
+    "decision.wasm",
+    "probe.wasm",
+    "example.json",
+    "fixture.json",
+  ])
     assert.deepEqual(load(n), fs.readFileSync("web/" + n));
   for (const n of [
     "kernel.js",
@@ -19,7 +25,52 @@ async function run() {
   ])
     assert(html.includes(fs.readFileSync("web/" + n, "utf8")));
   assert(!html.includes('src="kernel.js"'));
-  await F.init(load("solver.wasm"), load("decision.wasm"));
+  await F.init(load("solver.wasm"), load("decision.wasm"), load("probe.wasm"));
+  const proof = F.safeguard(
+    [
+      0.1633265778240902, 0.48564907696225734, 0.17862730261595675,
+      0.1723970425976957,
+    ],
+    [
+      [86, 46, 85, 7],
+      [51, 64, 33, 41],
+      [37, 44, 38, 91],
+      [7, 73, 63, 37],
+    ],
+    [[55, 88, 50, 44]],
+    10,
+    3,
+    3,
+    0.35,
+  );
+  assert(Math.abs(proof.gain - 1.1469172094758069) < 1e-10);
+  assert(Math.abs(proof.threshold - 42.26315789473684) < 1e-10);
+  const lab = F.validate(JSON.parse(load("fixture.json")));
+  const params = F.defaults(lab);
+  const move = F.experiment(lab, { ...params, x: 20 });
+  assert.deepEqual(
+    lab.world.members.map((m) => m.model.settings),
+    move.world.members.map((m) => m.model.settings),
+  );
+  const changed = F.experiment(lab, {
+    ...params,
+    forceSupport: true,
+    ground: false,
+    obstacle: false,
+  });
+  assert(
+    changed.world.members.every(
+      (m) => m.model.settings[4] === -1000 && m.model.settings[7] === 0,
+    ),
+  );
+  assert(
+    F.errors(lab.trial, F.replay(lab).mean, F.replay(changed).mean).mean > 0.5,
+  );
+  assert(Object.keys(lab.world.members).length === 6);
+  const second = F.plan(lab, params, 6);
+  assert(
+    (second.conservative?.gain || 0) <= (second.robust?.value || 0) + 1e-6,
+  );
   const d = F.validate(JSON.parse(load("example.json"))),
     t = d.trial;
   const c = F.defaults(d);

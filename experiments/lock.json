@@ -1,0 +1,13 @@
+{
+  "benchmarks/lock.json": "80397432adf33863b09fdcf626a0033d8acb1e1c37f521bd1362784934d79306",
+  "docs/fixture.md": "a9cf741113c27f9802365fb64ea06eb919e1e2e2162db73d1b654c5c2bc320a3",
+  "examples/mujoco/fixture.cpp": "a0835581636b60e685f6ebe63105aa502836aefd18cfb7e3d7e61d298f7bc3a2",
+  "experiments/fixture_data.py": "fa503bd1112e8636d3595374e9823ac24f4784838cec4c03aad12d1233373fab",
+  "experiments/fixture_decision.py": "fb8cebf27fade8967c043d7193b8e37e14b0abcf81569b800b8735cee7e65386",
+  "experiments/fixture_run.py": "e8bd8ae3937e61a7208178fd4c68f489a91896d6a1798ab9bacb07ac8edd89cc",
+  "experiments/fixture_score.py": "3ca43865f418da7f338ecc6106c75c0f9c8dee480b7d0e4cd18afc32d773a2eb",
+  "forge/certify.py": "2e93c833596d18f0a541aab25e3448e54e717cc55a8de34c28d79c95a3aea2ea",
+  "forge/support.py": "2c4199173164818434dfe1495e14a997dda48f8268b172de4b2f41d482fd8b19",
+  "native/experimental.mk": "3640075b063d355d6dd5fa9f1c992b1001cd3ae361e28aa971f3cc2c0c565d8d",
+  "native/probe.cpp": "b2052a6888b300d572badfd61606d26fe10cf3ab11e4d31b9645af7c04632e3c"
+}

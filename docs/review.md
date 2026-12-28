@@ -51,3 +51,11 @@ These were bounded, fresh-context reviews by separate AI agents. They were given
 **T2. Cascading failures.** A failed stationary solve originally removed a usable driven trajectory. A fault-injection test now verifies that every independent prediction survives bit-for-bit when either the stationary controls or the catenary alone fail. Unexpected programming errors stop the run.
 
 **T3. Numerical balance.** Algebraic load balance left a question about finite integration. The [synthetic sweep](../results/simulation/held.json) compares 14 and 15 nodes, both attachment conditions and both rates over 150 held frames. Average balanced drift was 3.31 mm at four substeps and 12 sweeps, larger than the 2 mm test margin. Eight substeps and 24 sweeps lowered the mean to 0.34 mm and the peak below 0.87 mm. The final frozen transfer design uses the finer setting uniformly.
+
+## Cross-engine decision review
+
+**D1. Comparator tie.** A nominal tie between two actions could change the reference action through floating-point summation. The reviewer's 18-world example reproduced locally. A policy could appear to save 1.2 mm against one action and lose 1.4 mm against the other. The comparison now retains the native reference throughout, verifies the chosen branches independently before export, and rejects disagreements in the editor. A forced tie is part of the [decision tests](../tests/test_decisions.py).
+
+**D2. Scope of the bound.** The model-prior calculation is separate from measured simulation regret. The bound applies to expected cost for mixtures retaining 90% of each prior weight, with independent per-model error intervals, one uniformly noisy comparator, a perfect reset, and no trial cost. A particular world can fare worse. An unmodeled fixture can invalidate the assumptions.
+
+**D3. Missing forces.** The scorer now explicitly rejects nonfinite or negative contact-force magnitudes before converting them to binary contact events. The test injects a missing reading and verifies behavior exactly at the 5 mN threshold.

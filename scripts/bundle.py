@@ -29,7 +29,13 @@ def bundle(session=None):
     )
     payload = {
         name: encoded(WEB / name)
-        for name in ["solver.wasm", "decision.wasm", "example.json"]
+        for name in [
+            "solver.wasm",
+            "decision.wasm",
+            "probe.wasm",
+            "example.json",
+            "fixture.json",
+        ]
     }
     if session:
         payload["session.json"] = encoded(session)
