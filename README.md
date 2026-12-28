@@ -18,6 +18,8 @@ Turn a tracked cable into an editable experiment. Import a straight cable or bra
 
 Try **Open → Reach a target shape** for two synthetic depth reconstructions. In **Plan**, change the grip displacement limit and compare 50 or fewer paths. Turn on the violet static fit to see what the geometry alone allows. The [geometry check](docs/shape-planning.md) can be verified independently. Use [your own aligned depth and mask](docs/depth.md) for a real static pose. Treat every inferred centerline and simulated response as a hypothesis.
 
+With one 3D reading per frame, try **Open → Cycle between markers**. Switch between **Grips only** and **Cycle**. The violet ring shows the last sample received. Export the program, open it and attach the separate measurement log. The [frame-by-frame C++ receiver](docs/cycle.md) can run without any future grip commands or observations in its model file.
+
 To test an extra observation, choose **Open → Choose a tracking point**. Toggle the two estimates for the same synthetic motion and inspect the held-out calibration errors at possible sensor locations. The [instrument guide](docs/observer.md) shows how to repeat the experiment on your own double fork.
 
 ## Score a real recording

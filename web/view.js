@@ -617,6 +617,11 @@
         if (w > 350)
           this.tag(p, "P" + sel, "#105967", p[0] > w * 0.64 ? -64 : 26, 23);
       }
+      if (s.sample) {
+        const p = this.px(s.sample);
+        this.circle(p, 10, null, "#fff", 5);
+        this.circle(p, 10, null, "#7041ab", 2.8);
+      }
       if (this.drag?.edit) {
         const p = this.px(add(s.pose[this.drag.hit], this.drag.delta));
         this.line(this.points[this.drag.hit], p, "#175968", 2, [4, 4]);

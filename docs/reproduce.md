@@ -13,6 +13,8 @@ The [branched sensor comparison](branches.md) was locked at [6ce8fe2](https://gi
 
 For a check without downloading external data, run `python3 -m scripts.check_tables`. It verifies six method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
 
+The [one-channel study](sweep.md) uses [revision e4894ef](https://github.com/nazeeh111/RealityForge/commit/e4894ef3c97bf9c9e6331708c1582af712068fa4). Only trajectory identifiers were available when setting aside the additional motions. The same eleven physical specimens were studied previously. For the [streaming receiver](cycle.md) also run `make -f native/stream.mk` before `make test`.
+
 ## One real forecast
 
 Use `python3 -m scripts.real_lab` after setup for a private standalone example on the DLO2 trajectory. It calls the smoke procedure, then reopens the raw source, verifies the recorded positions against the masked input, recomputes the score and trigger, compares four truncated replays, and checks the output CSV. Use a fresh `--run work/new-name` if inputs or code have changed. The following commands show the separate low-level steps.
@@ -137,6 +139,7 @@ node tests/controls.cjs
 node tests/import.cjs
 node tests/observer.cjs
 node tests/reach.cjs
+node tests/scan.cjs
 python3 -m forge.reach web/shape.json tests/fixtures/shape-check.json
 node tests/bindings.cjs work/recording.json
 node tests/kernel.cjs work/recording.json

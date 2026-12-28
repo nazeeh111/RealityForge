@@ -22,6 +22,7 @@ def assets():
         "fixture.json",
         "monitor.json",
         "shape.json",
+        "scan.json",
         "index.html",
     ):
         for path in WEB.glob(pattern):

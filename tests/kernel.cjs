@@ -2,6 +2,7 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const F = require("../web/kernel.js");
 require("../web/reach.js");
+require("../web/scan.js");
 require("../web/measure.js");
 (async () => {
   await F.init(

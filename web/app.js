@@ -115,7 +115,19 @@
 
   const optimal = () => c.member === "hybrid" && result.hybrid;
   const archive = () => F.archive(doc, c);
-  const tracePoints = () => archive() || optimal() || result.mean;
+  const tracePoints = () =>
+    c.member === "scan" ? result.scan : archive() || optimal() || result.mean;
+  function attachReadings(d, group) {
+    if (d.scan && (d.observation || d.stream)) {
+      group.scan = F.scanEstimate(
+        d.trial,
+        d.scan,
+        d.world.rest,
+        group.hybrid,
+        F.scanPackets(d),
+      );
+    }
+  }
   function studyCenter() {
     const t = doc.trial,
       m = doc.monitor;
@@ -137,11 +149,146 @@
         )[0] ?? m.score_ids[0]
     );
   }
+  $("scanLog").onchange = async (e) => {
+    const file = e.target.files?.[0],
+      original = doc;
+    e.target.value = "";
+    if (!file) return;
+    try {
+      check(file.size <= 512000, "Supply a schedule under 500 KiB.");
+      const input = await file.text();
+      check(
+        doc === original && doc.scan && !F.changed(doc, c).edited,
+        "Restore the unedited sensor program before adding a log.",
+      );
+      const stream = F.scanLog(doc, input);
+      mount({ ...doc, stream });
+      notice(
+        "Loaded the addressed readings. Confirm clock and marker ID alignment.",
+      );
+    } catch (err) {
+      notice(err.message, true);
+    }
+  };
+  function scanPanel(el) {
+    const key = doc.scan;
+    el.append(node("h3", "One reading per frame"));
+    const on = (doc.observation || doc.stream) && !F.changed(doc, c).edited;
+    if (!doc.observation && !F.changed(doc, c).edited) {
+      el.append(
+        button(
+          doc.stream ? "Replace sensor log" : "Attach sensor log",
+          () => $("scanLog").click(),
+          "wide",
+        ),
+      );
+      el.append(
+        node(
+          "p",
+          "Use this program’s schedule and units. Check the marker IDs and clock independently. Replacing the log resets the view.",
+        ),
+      );
+    }
+    if (on) {
+      const pair = node("div", null, "sitePair");
+      for (const [label, id, y] of [
+        ["Grips only", "hybrid", result.hybrid],
+        ["Cycle", "scan", result.scan],
+      ]) {
+        const b = button(label, () => commit({ member: id }), "site");
+        b.setAttribute("aria-pressed", String(c.member === id));
+        if (doc.observation) {
+          const err = F.errors(doc.trial, y, doc.observation, key.score_ids);
+          b.append(node("strong", fmt(err.mean) + " mm"));
+        }
+        pair.append(b);
+      }
+      el.append(pair);
+    }
+    el.append(
+      node(
+        "p",
+        on && doc.stream
+          ? doc.observation
+            ? "Independent score mask. Readings come from a separate log. Instrument independence is unverified."
+            : "One-channel log loaded. No full observation is attached."
+          : on
+            ? "Mean error at " +
+              key.score_ids.length +
+              " other points. Each marker reading arrives one frame late. The reference always shows the full pose."
+            : doc.observation || doc.stream
+              ? "Restore the original motion and model to use the measured stream."
+              : "Input program only. Use the separate CSV log to estimate the unsensed points.",
+      ),
+    );
+    const order = node("div", null, "slots");
+    for (const j of key.sites) {
+      const b = button("P" + j, () => pick(j), "slot");
+      b.setAttribute("aria-label", "Select sampling point " + j);
+      order.append(b);
+    }
+    el.append(order);
+    const display = node("p");
+    display.id = "slotStatus";
+    el.append(display);
+    el.append(
+      button(
+        "Measurement rules",
+        () => {
+          const p = modal("One XYZ reading per frame");
+          p.append(
+            node(
+              "p",
+              "Two complete poses initialize the model. At 100 Hz the sensor cycles in the order shown, beginning at frame 2. The violet ring marks the last reading at its previous position. Predictions never use full later poses.",
+            ),
+            node(
+              "p",
+              "The highlighted marker and every other sensor address stay out of the error curve, even in the grip-only comparison. Distinct time lags supply an estimate between visits. In Inspect, only the first-hit rule can use the sensor without seeing future readings.",
+            ),
+            node(
+              "p",
+              "Existing dense tracks can simulate packet access. No instrument switching speed, missing data, noise robustness or physical response to a new grip motion has been verified. Editing restores the mechanical simulator.",
+            ),
+          );
+        },
+        "link",
+      ),
+    );
+    slotButtons = order;
+    slotStatus = display;
+  }
+
+  let slotButtons = null,
+    slotStatus = null;
+  const observing = () =>
+    c.member === "scan" || (archive() && c.member === "saved_sensor");
+  function currentSample() {
+    if (!doc.scan || !slotButtons) return null;
+    const pos = frame - 3,
+      sites = doc.scan.sites;
+    const index = c.member === "scan" && pos >= 0 ? pos % sites.length : -1;
+    for (const [i, k] of Array.from(slotButtons.children).entries())
+      k.setAttribute("aria-current", String(i === index));
+    slotStatus.textContent =
+      index >= 0
+        ? "P" + sites[index] + " · frame " + (frame - 1) + " · 10 ms delay"
+        : c.member === "scan"
+          ? "Waiting for the first delayed observation."
+          : "No additional readings in use.";
+    return index < 0
+      ? null
+      : doc.stream
+        ? doc.stream[pos]
+        : doc.observation[frame - 1][sites[index]];
+  }
+
   function sensorPanel() {
     const el = $("sitePanel"),
       m = doc.monitor;
-    el.hidden = !m;
+    el.hidden = !m && !doc.scan;
+    slotButtons = slotStatus = null;
     el.replaceChildren();
+    if (doc.scan) return scanPanel(el);
     if (!m) return;
     const h = node("div", null, "spread");
     h.append(
@@ -276,6 +423,12 @@
           "% weight",
       ]),
     );
+    if (
+      doc.scan &&
+      (doc.observation || doc.stream) &&
+      !F.changed(doc, c).edited
+    )
+      list.unshift(["scan", "One reading per frame"]);
     if (doc.monitor && !F.changed(doc, c).edited)
       list.unshift(
         ["saved_open", "Saved · anchors only"],
@@ -287,6 +440,7 @@
     const incoming =
       d.format === "realityforge.capture/1" ? F.fromCapture(d) : F.validate(d);
     const newResult = F.replay(incoming);
+    attachReadings(incoming, newResult);
     stop();
     cancelAnimationFrame(queue);
     queue = 0;
@@ -313,7 +467,11 @@
         : t.chains[0][Math.floor(t.chains[0].length / 2)];
     if (t.driver[1][selected][0])
       selected = t.driver[1].findIndex((a) => !a[0]);
-    selected = doc.monitor ? studyCenter() : Math.max(0, selected);
+    selected = doc.scan
+      ? F.scanMarker(doc)
+      : doc.monitor
+        ? studyCenter()
+        : Math.max(0, selected);
     frame = pos = Math.floor(total() * 0.42);
     $("scrub").max = total() - 1;
     set("name", doc.label || "Imported cable");
@@ -537,7 +695,9 @@
     activePlan = null;
     if (
       F.changed(doc, c).edited &&
-      (c.member === "hybrid" || String(c.member).startsWith("saved_"))
+      (c.member === "hybrid" ||
+        c.member === "scan" ||
+        String(c.member).startsWith("saved_"))
     ) {
       c.member = "mean";
       if (doc.monitor)
@@ -559,6 +719,7 @@
         all.world.drift = doc.world.drift;
       F.validate(all);
       const group = F.replay(all);
+      if (!F.changed(doc, c).edited) attachReadings(doc, group);
       job = all;
       result = group;
       if (Number.isInteger(c.member)) result.mean = result.runs[c.member].xyz;
@@ -890,16 +1051,19 @@
     const kind = Number.isInteger(c.member)
       ? doc.world.members[c.member]
       : null;
-    const about = archive()
-      ? "Stored estimate. Edits switch to three separate mechanical models fitted to the starting poses."
-      : kind
-        ? describe(kind)
-        : optimal()
-          ? doc.world.drift
-            ? "Subtract drift under a held drive. Edits switch to mechanics. Inside neighbors remain scored."
-            : "Mechanics plus a learned correction. Editing switches to the mechanical models."
-          : doc.world.members.length +
-            " weighted models. Adjust the constraints to compare their responses.";
+    const about =
+      c.member === "scan"
+        ? "Mechanical prediction plus a correction learned from eight motions. Editing stops the sensor replay."
+        : archive()
+          ? "Stored estimate. Edits switch to three separate mechanical models fitted to the starting poses."
+          : kind
+            ? describe(kind)
+            : optimal()
+              ? doc.world.drift
+                ? "Subtract drift under a held drive. Edits switch to mechanics. Inside neighbors remain scored."
+                : "Mechanics plus a learned correction. Editing switches to the mechanical models."
+              : doc.world.members.length +
+                " weighted models. Adjust the constraints to compare their responses.";
     const hint =
       comparing && !c.forceSupport
         ? " Supports are hypotheses. Select one to inspect contacts."
@@ -942,18 +1106,22 @@
         job.trial,
         y,
         doc.observation,
-        doc.monitor?.score_ids,
+        doc.scan?.score_ids ?? doc.monitor?.score_ids,
       ).trace;
       set("metricName", isSim() ? "Frame gap" : "Frame error");
       set("mean", fmt(average(trace.slice(2))) + " mm mean");
-      foot = doc.monitor
-        ? (isSim() ? "Synthetic. " : "Tracked data. ") +
-          "Only interior points count. Forks, tips, grips and starting poses are excluded."
-        : isSim()
-          ? "Simulated reference. The gap uses free landmarks only."
-          : isKnown && !change.edited
-            ? "Mean 3D distance at free landmarks. The two starting frames are excluded."
-            : "Free landmarks only. The comparison is descriptive after editing or fitting.";
+      foot = doc.scan
+        ? (isSim() ? "Synthetic. " : "") +
+          (c.member === "scan" ? "10 ms delayed stream. " : "") +
+          "Only points outside the grip and sensor sets count."
+        : doc.monitor
+          ? (isSim() ? "Synthetic. " : "Tracked data. ") +
+            "Only interior points count. Forks, tips, grips and starting poses are excluded."
+          : isSim()
+            ? "Simulated reference. The gap uses free landmarks only."
+            : isKnown && !change.edited
+              ? "Mean 3D distance at free landmarks. The two starting frames are excluded."
+              : "Free landmarks only. The comparison is descriptive after editing or fitting.";
     } else {
       trace = y.map((p, k) =>
         average(p.map((v, i) => 1000 * norm(sub(v, y[0][i])))),
@@ -962,7 +1130,9 @@
       set("mean", fmt(Math.max(...trace)) + " mm peak");
       foot = doc.observation
         ? "Simulated intervention. The original path is context only. No recorded error is available."
-        : "Forecast only. No matching observations are attached.";
+        : c.member === "scan"
+          ? "One-point stream only. No independent error score is available."
+          : "Forecast only. No matching observations are attached.";
     }
     set("comparison", foot);
     $("comparison").classList.toggle("warn", !comparable);
@@ -1011,6 +1181,7 @@
     view.scene = {
       pose: physical ? run.full[frame] : prediction,
       ref: obs,
+      sample: currentSample(),
       relaxed: relaxedPose(),
       inferredTube: doc.source?.kind === "depth",
       links,
@@ -1030,31 +1201,36 @@
     };
     view.draw();
     const change = F.changed(doc, c);
-    const warning = doc.shape_goal
-      ? relaxedPose()
-        ? "Violet · static fit   /   Amber · goal"
-        : "Amber · target shape"
-      : change.simulation
-        ? "Simulation · New conditions"
-        : omit
-          ? "Multiple support hypotheses"
-          : flags?.some((x) => x & 14)
-            ? "Model contact"
-            : "";
+    const warning =
+      c.member === "scan" && frame >= 3
+        ? "Violet · previous reading"
+        : doc.shape_goal
+          ? relaxedPose()
+            ? "Violet · static fit   /   Amber · goal"
+            : "Amber · target shape"
+          : change.simulation
+            ? "Simulation · New conditions"
+            : omit
+              ? "Multiple support hypotheses"
+              : flags?.some((x) => x & 14)
+                ? "Model contact"
+                : "";
     set("callout", warning);
     set(
       "point-kind",
       (driven.includes(selected)
         ? "Driven"
-        : archive() &&
-            c.member === "saved_sensor" &&
-            selected === doc.monitor.point
-          ? "Sensor · 1 frame late"
-          : doc.monitor && !doc.monitor.score_ids.includes(selected)
-            ? "Unscored marker"
-            : !t.observed[1][selected]
-              ? "Generated"
-              : "Free marker") + " · mm",
+        : doc.scan?.sites.includes(selected)
+          ? "Sensor site · unscored"
+          : archive() &&
+              c.member === "saved_sensor" &&
+              selected === doc.monitor.point
+            ? "Sensor · 1 frame late"
+            : doc.monitor && !doc.monitor.score_ids.includes(selected)
+              ? "Unscored marker"
+              : !t.observed[1][selected]
+                ? "Generated"
+                : "Free marker") + " · mm",
     );
     const coordinates = $("coordinates");
     const row = (values) => {
@@ -1308,6 +1484,13 @@
     );
     choice(
       box,
+      "target",
+      "Cycle between markers",
+      "Read one point every 10 ms on a simulated cable. Compare the other points with a grip-only estimate.",
+      () => safe(async () => mount(await resource("scan.json"))),
+    );
+    choice(
+      box,
       "compare",
       "Reach a target shape",
       "Two synthetic depth views. Try a new grip path and check whether the goal is reachable.",
@@ -1362,6 +1545,30 @@
   }
   function exports() {
     const b = modal("Export experiment");
+    if (doc.scan && !F.changed(doc, c).edited) {
+      choice(
+        b,
+        "down",
+        "Sensor program",
+        "Grip paths, first two poses and filter coefficients. Supply readings separately with python3 -m forge.scan replay.",
+        () => download(F.scanProgram(doc), "json", "program"),
+      );
+      choice(
+        b,
+        "chart",
+        "Empty measurement schedule",
+        "Frame numbers and marker IDs. Fill the XYZ columns in metres.",
+        () => download(F.scanCSV(doc, false), "csv", "schedule"),
+      );
+      if (doc.observation || doc.stream)
+        choice(
+          b,
+          "chart",
+          "One-channel sensor log",
+          "Private readings in capture order. Keep this CSV separate from the full observed motion.",
+          () => download(F.scanCSV(doc, true), "csv", "stream"),
+        );
+    }
     if (archive()) {
       choice(
         b,
@@ -1379,7 +1586,7 @@
           " through the penultimate frame. Add --sensor to replay the assisted estimate.",
         () => download(F.sensorCSV(doc), "csv", "reading"),
       );
-    } else
+    } else if (c.member !== "scan")
       choice(
         b,
         "down",
@@ -1453,12 +1660,18 @@
     const el = node("section");
     pane.append(el);
     el.append(node("h2", "Camera timing"));
-    const canonical = doc.monitor ? studyCenter() : F.referenceMarker(t);
+    const canonical = doc.scan
+      ? F.scanMarker(doc)
+      : doc.monitor
+        ? studyCenter()
+        : F.referenceMarker(t);
     if (canonical !== selected && !t.driver[1][canonical][0])
       el.append(
         button("Use study marker P" + canonical, () => pick(canonical), "link"),
       );
     try {
+      if (doc.scan && !doc.scan.score_ids.includes(selected))
+        throw Error("Choose a marker outside the grip and sensor sets.");
       if (doc.monitor && !doc.monitor.score_ids.includes(selected))
         throw Error(
           "Choose an interior landmark. Junctions, anchors and tips are excluded here.",
@@ -1500,7 +1713,7 @@
           ".",
       ),
     );
-    if (archive() && c.member === "saved_sensor") {
+    if (observing()) {
       el.append(
         node(
           "p",
@@ -1525,8 +1738,13 @@
         ),
       );
     el.append(
-      archive() && c.member === "saved_sensor"
-        ? node("p", "Choose Anchors in Model to export an advance schedule.")
+      observing()
+        ? node(
+            "p",
+            doc.scan
+              ? "Choose Grips only in Model for an advance schedule."
+              : "Choose Anchors in Model to export an advance schedule.",
+          )
         : button("Export camera plan", () =>
             download(
               {
@@ -2068,6 +2286,10 @@
         check(
           member === "mean" ||
             !!F.archive(data.document, data.settings) ||
+            (member === "scan" &&
+              data.document.scan &&
+              (data.document.observation || data.document.stream) &&
+              !F.changed(data.document, data.settings).edited) ||
             (member === "hybrid" &&
               (data.document.world.correction || data.document.world.drift) &&
               !F.changed(data.document, data.settings).edited) ||

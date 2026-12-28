@@ -6,6 +6,7 @@ const fs = require("node:fs"),
 const { createCanvas, GlobalFonts } = require("@napi-rs/canvas");
 const F = require("../web/kernel.js");
 require("../web/reach.js");
+require("../web/scan.js");
 require("../web/experiment.js");
 global.window = { Forge: F, devicePixelRatio: 1 };
 global.ResizeObserver = class {
@@ -29,7 +30,16 @@ async function main() {
     dir = process.argv[3] || "work/view";
   fs.mkdirSync(dir, { recursive: true });
   const r = F.replay(doc);
-  const xyz = doc.monitor?.assisted || r.hybrid || r.mean;
+  const xyz =
+    doc.scan && doc.observation
+      ? F.scanEstimate(
+          t,
+          doc.scan,
+          doc.world.rest,
+          r.hybrid,
+          F.scanPackets(doc),
+        )
+      : doc.monitor?.assisted || r.hybrid || r.mean;
   const driven = t.driver[1].flatMap((a, i) => (a[0] ? [i] : []));
   const frame = Math.floor(0.42 * xyz.length);
   const show = {
@@ -68,6 +78,8 @@ async function main() {
     view.fit(t, xyz, doc.shape_goal);
     view.scene = {
       pose: xyz[frame],
+      sample:
+        doc.scan && doc.observation ? F.scanPackets(doc)[frame - 3] : null,
       inferredTube: doc.source?.kind === "depth",
       relaxed,
       ref: doc.observation?.[frame] ?? doc.shape_goal,

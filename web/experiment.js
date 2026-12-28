@@ -37,11 +37,14 @@
       m = p[trunk[Math.floor(trunk.length / 2)]];
     const s = d.world.members[0].model.settings;
     return {
-      member: d.monitor
-        ? "saved_open"
-        : d.world.correction || d.world.drift
-          ? "hybrid"
-          : "mean",
+      member:
+        d.scan && (d.observation || d.stream)
+          ? "scan"
+          : d.monitor
+            ? "saved_open"
+            : d.world.correction || d.world.drift
+              ? "hybrid"
+              : "mean",
       weights: [...d.world.weights],
       bend: 1,
       drag: 1,
@@ -181,6 +184,8 @@
         : null;
   }
   function experiment(d, c, select = true) {
+    if (select && c.member === "scan")
+      throw Error("Export the sensor program and its log separately.");
     if (select && archive(d, c))
       throw Error(
         "Export the observer fit, or choose an editable mechanical model.",

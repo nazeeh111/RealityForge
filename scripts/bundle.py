@@ -37,6 +37,7 @@ def bundle(session=None):
             "fixture.json",
             "monitor.json",
             "shape.json",
+            "scan.json",
         ]
     }
     if session:
@@ -54,6 +55,7 @@ def bundle(session=None):
         "experiment.js",
         "measure.js",
         "reach.js",
+        "scan.js",
         "app.js",
     ]:
         code = (WEB / name).read_text()

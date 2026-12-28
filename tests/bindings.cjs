@@ -4,6 +4,7 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const F = require("../web/kernel.js");
 require("../web/reach.js");
+require("../web/scan.js");
 require("../web/experiment.js");
 require("../web/measure.js");
 
@@ -43,6 +44,9 @@ class Control {
   }
   get id() {
     return this.key;
+  }
+  get children() {
+    return this.contents.filter((v) => v instanceof Control);
   }
   get textContent() {
     return this.contents
@@ -229,6 +233,68 @@ async function run() {
   assert.equal($("metricName").textContent, "Displacement");
   assert.equal($("member").value, "mean");
   check();
+  await load("Cycle between markers", /reading per frame/i);
+  assert.equal($("member").value, "scan");
+  assert(scene.sample);
+  const active = $("mean").textContent;
+  $("rewind").click();
+  assert(!scene.sample);
+  $("scrub").oninput({ target: { value: "4" } });
+  assert.match($("slotStatus").textContent, /10 ms delay/);
+  tab("inspect");
+  assert.match($("inspect").textContent, /Retrospective/);
+  assert.doesNotMatch($("inspect").textContent, /Export camera plan/);
+  tab("model");
+  hit("sitePanel", "Grips only");
+  assert.notEqual($("mean").textContent, active);
+  assert(!scene.sample);
+  hit("sitePanel", "Cycle");
+  assert.equal($("mean").textContent, active);
+  $("export").click();
+  hit("dialogBody", "Sensor program");
+  assert.equal(files.at(-1)[0], "program.json");
+  $("export").click();
+  hit("dialogBody", "sensor log");
+  assert.equal(files.at(-1)[0], "stream.csv");
+  $("s-bend").value = "1.3";
+  $("s-bend").oninput();
+  flush();
+  $("s-bend").onchange();
+  assert(!scene.sample);
+  assert.equal($("member").value, "mean");
+  $("undo").click();
+  assert.equal($("member").value, "scan");
+  assert(scene.sample);
+  check();
+  const scanSource = JSON.parse(Buffer.from(packed["scan.json"], "base64"));
+  const program = JSON.stringify(F.scanProgram(scanSource));
+  const log = F.scanCSV(scanSource, true);
+  await $("file").onchange({
+    target: {
+      value: "program.json",
+      files: [
+        {
+          name: "program.json",
+          size: program.length,
+          text: async () => program,
+        },
+      ],
+    },
+  });
+  assert.equal($("member").value, "hybrid");
+  assert(!scene.ref);
+  assert.match($("sitePanel").textContent, /Attach sensor log/);
+  await $("scanLog").onchange({
+    target: {
+      value: "stream.csv",
+      files: [{ name: "stream.csv", size: log.length, text: async () => log }],
+    },
+  });
+  check();
+  assert.equal($("member").value, "scan");
+  assert(!scene.ref && scene.sample);
+  assert.match($("comparison").textContent, /No independent error/);
+  assert.match($("sitePanel").textContent, /Replace sensor log/);
   await load("Reach a target shape", /reconstructed shape/i);
   tab("plan");
   assert.equal($("metricName").textContent, "To goal");
@@ -297,10 +363,24 @@ async function run() {
           );
       }
       if (d.monitor) assert.equal($("member").value, "saved_open");
-      if (d.world.correction || d.world.drift)
+      if (d.scan && d.observation) {
+        assert.equal($("member").value, "scan");
+        assert(scene.sample);
+      } else if (d.world.correction || d.world.drift)
         assert.equal($("member").value, "hybrid");
     }
-    assert(scene?.ref);
+    if (name.endsWith(".csv")) assert(scene.ref);
+    else {
+      const original = JSON.parse(data);
+      assert.deepEqual(
+        scene.ref,
+        original.observation?.[Number($("scrub").value)] ?? original.shape_goal,
+      );
+      if (!original.observation && !original.shape_goal) {
+        assert.equal($("metricName").textContent, "Displacement");
+        assert.match($("comparison").textContent, /Forecast only/);
+      }
+    }
     check();
   }
   console.log("Editor bindings passed. Input files:", process.argv.length - 2);

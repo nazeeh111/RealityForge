@@ -266,6 +266,10 @@
       F.validateTarget(d);
     }
     if (d.monitor) validateMonitor(d);
+    if (d.scan) {
+      check(F.checkScan, "Load the scan module to replay sensor data.");
+      F.checkScan(d);
+    }
     return d;
   }
   function validateMonitor(d) {
@@ -1015,6 +1019,10 @@
     combine,
     errors,
     monitorProgram,
+    project,
+    basis,
+    local,
+    world,
     sensorCSV,
     fromCapture,
     metricCSV,

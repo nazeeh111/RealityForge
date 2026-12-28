@@ -1220,3 +1220,24 @@ dialog a {
 #reachCurrent {
   margin-top: 12px;
 }
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.slots .slot {
+  flex: 1;
+  padding: 0 6px;
+  color: #624b86;
+}
+.slots .slot[aria-current="true"] {
+  background: #7041ab;
+  border-color: #7041ab;
+  color: #fff;
+}
+#slotStatus {
+  font-variant-numeric: tabular-nums;
+  min-height: 2em;
+  margin-block: 7px;
+}
