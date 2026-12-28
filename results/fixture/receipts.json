@@ -1,0 +1,8258 @@
+[
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.48641999999999985,
+        "wall_s": 27.00981454199973
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.690954,
+        "wall_s": 276.24744645899955
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.3827770000000004,
+        "wall_s": 169.1584368749991
+      }
+    },
+    "files": {
+      "scene0": "40a881db1f4b3cfd3f098d5418b863571243cc6b96269f5ec9a57bfbb33e904e",
+      "scene1": "603e8b17ba25589902f49565e6c392ccad37d4888b77bbe7d4f805fe9e13a015",
+      "scene2": "70e78a7ec499009f4b2b753b35d261747ab40e282c66ba9dc6e1f6f44b53b0ba",
+      "scene3": "7b5257c5956acbe942e946c77cd788099cadf7f4e4ac5e10ccf3d1d96089b35b",
+      "unfitted": "db8acdf1715e4b66c1033e46f867730acee554dfb85f1904f11272867c87a6cd"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 12.653748036515317,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            6.045902216303228,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 15.822552881470571,
+          "selected": [
+            17,
+            11,
+            5,
+            4
+          ],
+          "validation": [
+            7.337547515226359,
+            "contrast",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 7.796302378412761,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            8.241434341717277,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.27875837738879766,
+            0.27875837738879766,
+            0.27875837738879766,
+            0.16372486783360704
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 7.865982069677153,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            8.377787132427056,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.5972683173891106,
+            0.3175873296587217,
+            0.06521686798717691,
+            0.01992748496499083
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 16.143010626845427,
+          "selected": [
+            4,
+            10,
+            16,
+            17
+          ],
+          "validation": [
+            4.205192714662257,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 7.865982069677153,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            8.377787132427056,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.5972683173891106,
+            0.3175873296587217,
+            0.06521686798717691,
+            0.01992748496499083
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 12.446458041597177,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            1.9793772121410287,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 15.630288253746526,
+          "selected": [
+            11,
+            17,
+            5,
+            16
+          ],
+          "validation": [
+            3.3709877088549725,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 3.5985231314300603,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            0.6455920707946158,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.3029802412959066,
+            0.3029802412959066,
+            0.3029802412959066,
+            0.0910592761122802
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 3.6722378095780055,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.6565148391753752,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.760445135761944,
+            0.2063199412182415,
+            0.02649042378696163,
+            0.006744499232852846
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 15.068298696198253,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            3.022311794906249,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 3.6722378095780055,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.6565148391753752,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.760445135761944,
+            0.2063199412182415,
+            0.02649042378696163,
+            0.006744499232852846
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 6.43955312730155,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            4.081593095180261,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.27581786372045675,
+            0.27581786372045675,
+            0.27581786372045675,
+            0.17254640883862973
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 9.45277450897193,
+          "selected": [
+            5,
+            11,
+            17,
+            9
+          ],
+          "validation": [
+            8.940616607751446,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 10.76885700176854,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            12.681560008281629,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.29965888858588685,
+            0.29965888858588685,
+            0.29965888858588685,
+            0.10102333424233943
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 6.477386568106572,
+          "selected": [
+            17,
+            16,
+            11,
+            10
+          ],
+          "validation": [
+            4.068459229198023,
+            "state",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.5690236674313721,
+            0.29904881956277035,
+            0.07958723948164184,
+            0.05234027352421576
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 9.300684755460914,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            12.379332039247641,
+            "contrast",
+            false,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 6.477386568106572,
+          "selected": [
+            17,
+            16,
+            11,
+            10
+          ],
+          "validation": [
+            4.068459229198023,
+            "state",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.5690236674313721,
+            0.29904881956277035,
+            0.07958723948164184,
+            0.05234027352421576
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 12.496907796810811,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            14.380670563777851,
+            "state",
+            false,
+            1.0
+          ],
+          "weights": [
+            0.31340462764041505,
+            0.31340462764041505,
+            0.31340462764041505,
+            0.059786117078754815
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 9.070211146466592,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            6.777571313845467,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.27247933135915825,
+            0.27247933135915825,
+            0.27247933135915825,
+            0.1825620059225252
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 20.172300739741807,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            20.705432653251705,
+            "driver",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.28067855738620373,
+            0.28067855738620373,
+            0.28067855738620373,
+            0.1579643278413888
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 10.145536310080926,
+          "selected": [
+            11,
+            10,
+            17,
+            9
+          ],
+          "validation": [
+            8.875448165117898,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.4157730425373922,
+            0.4157730425373922,
+            0.10578347746998433,
+            0.06267043745523108
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 9.930661349610014,
+          "selected": [
+            17,
+            11,
+            16,
+            10
+          ],
+          "validation": [
+            7.758539973219001,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 10.145536310080926,
+          "selected": [
+            11,
+            10,
+            17,
+            9
+          ],
+          "validation": [
+            8.875448165117898,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.4157730425373922,
+            0.4157730425373922,
+            0.10578347746998433,
+            0.06267043745523108
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        }
+      }
+    },
+    "input": "943eb218cb32c7c8b1e51f73794a37c7c4ecb0f0fd4de8416028bdf1e6fe6c6b",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "8709e4ccebc84baa64419fdf573a2dda6aaeff5e7bdc4bc2acdd15a88f0a25ed"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.4927220000000001,
+        "wall_s": 26.68096350000087
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.687062,
+        "wall_s": 257.44719824899767
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.385305,
+        "wall_s": 170.4011970420015
+      }
+    },
+    "files": {
+      "scene0": "66eecef5dff583a4908560feeb790c3292daf3879ef812875a664707cac2d2be",
+      "scene1": "dc2712fad556a9a956f94b2345d4cee641da31b49c22006108178847db0c4e36",
+      "scene2": "83458d2dd5607fd1a340350c8548e369a3536de73624bfd1f000dd5397aeaa23",
+      "scene3": "a3903e6b0f55b2a0fe24e012108cba6db0d39c5d4d9f211ecd8ec25b9074810b",
+      "unfitted": "720ae2a398b95901b2e266363970c1b0249de0d373185674bc0f116538cde9b2"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 9.725219626370631,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            1.8892747069255416,
+            "contrast",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 14.57512251379743,
+          "selected": [
+            0,
+            5,
+            6,
+            11
+          ],
+          "validation": [
+            4.37684689880186,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 2.1109709514849713,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            0.8510846949925468,
+            "state",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 2.1238501004468886,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.9490512549211625,
+            "state",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.3540458999271918,
+            0.3540458999271918,
+            0.19275748187621508,
+            0.09915071826940128
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 14.398355524993264,
+          "selected": [
+            1,
+            0,
+            7,
+            6
+          ],
+          "validation": [
+            2.889944824027961,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 316.97863849222284,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 2.1238501004468886,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.9490512549211625,
+            "state",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.3540458999271918,
+            0.3540458999271918,
+            0.19275748187621508,
+            0.09915071826940128
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 9.72604031340344,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            1.9925446382116876,
+            "contrast",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 14.575768292779813,
+          "selected": [
+            0,
+            5,
+            6,
+            11
+          ],
+          "validation": [
+            4.435158634119181,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 2.1016623769511447,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            0.8041722659595932,
+            "state",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 2.114545986688882,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.910257068617762,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.35365332311565045,
+            0.35365332311565045,
+            0.19345433169022022,
+            0.0992390220784788
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 14.398676926026582,
+          "selected": [
+            1,
+            0,
+            7,
+            6
+          ],
+          "validation": [
+            2.9150695005124665,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 316.97863849222284,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 2.114545986688882,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.910257068617762,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.35365332311565045,
+            0.35365332311565045,
+            0.19345433169022022,
+            0.0992390220784788
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 10.532858963814244,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            11.440735902275021,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.281599287144692,
+            0.281599287144692,
+            0.281599287144692,
+            0.15520213856592405
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 9.489053269820753,
+          "selected": [
+            5,
+            11,
+            9,
+            17
+          ],
+          "validation": [
+            7.613770319721514,
+            "state",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 13.22684016377364,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            14.88482036010217,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 8.658258496752822,
+          "selected": [
+            10,
+            11,
+            9,
+            17
+          ],
+          "validation": [
+            7.560545693372262,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.2940515477090477,
+            0.2940515477090477,
+            0.2940515477090477,
+            0.11784535687285701
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 10095.317511683093,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 8.658258496752822,
+          "selected": [
+            10,
+            17,
+            16,
+            11
+          ],
+          "validation": [
+            9.543652068592905,
+            "state",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 8.658258496752822,
+          "selected": [
+            10,
+            11,
+            9,
+            17
+          ],
+          "validation": [
+            7.560545693372262,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.2940515477090477,
+            0.2940515477090477,
+            0.2940515477090477,
+            0.11784535687285701
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "plane"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 4.956066494940457,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            2.0805090347608775,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 8.9972744506642,
+          "selected": [
+            5,
+            11,
+            17,
+            15
+          ],
+          "validation": [
+            9.939564343278205,
+            "state",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.2927309370822733,
+            0.2927309370822733,
+            0.2927309370822733,
+            0.12180718875318004
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 10.25333378492057,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            14.249221067572702,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 4.983135730798348,
+          "selected": [
+            17,
+            16,
+            15,
+            14
+          ],
+          "validation": [
+            2.0227186122741916,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.32167760734777245,
+            0.32167760734777245,
+            0.2683766965840223,
+            0.08826808872043289
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 10.590466799565673,
+          "selected": [
+            4,
+            10,
+            2,
+            16
+          ],
+          "validation": [
+            12.085265305163945,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25347282707515006,
+            0.25347282707515006,
+            0.25347282707515006,
+            0.23958151877454978
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 4.983135730798348,
+          "selected": [
+            17,
+            16,
+            15,
+            14
+          ],
+          "validation": [
+            2.0227186122741916,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.32167760734777245,
+            0.32167760734777245,
+            0.2683766965840223,
+            0.08826808872043289
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        }
+      }
+    },
+    "input": "5cd8414a8ef54bb4309570387ed748a8cdf00b9e158acaba77a5c0dae666fc80",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "1e68217e5fd38d423483d29bb20db9b7e978b177091eab0727154c4c0492642c"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.48781300000000005,
+        "wall_s": 28.157981750000545
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.790842,
+        "wall_s": 260.90668045899656
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.3205159999999996,
+        "wall_s": 157.87784958300108
+      }
+    },
+    "files": {
+      "scene0": "dfbeaa48ba48752f052f60c5cbb731473a5d72c5fee7c8c70cf24b0925eb1b94",
+      "scene1": "b2b0e620300c23eeb06386aa24e2ac9d17f8282a33f075d3557216c24b703122",
+      "scene2": "8bb7835c0d4ea26dc4e0bcf80f2b3289cddd22e0be1af950648c3008b0f651bb",
+      "scene3": "dfbeaa48ba48752f052f60c5cbb731473a5d72c5fee7c8c70cf24b0925eb1b94",
+      "unfitted": "1549f3cea78b0b15969973c0b4d5ecf0b44c82c9d684644757eb276be11551bb"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 7.500602970923612,
+          "selected": [
+            6,
+            0,
+            7,
+            1
+          ],
+          "validation": [
+            2.1960707517960123,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 9.935821273513445,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            3.187380837380151,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 1.7250859639782503,
+          "selected": [
+            11,
+            17,
+            5,
+            10
+          ],
+          "validation": [
+            0.8394728101202714,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 1.7250859639782503,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.045724578130247,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.27523722235396064,
+            0.27523722235396064,
+            0.27523722235396064,
+            0.17428833293811807
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 8.553630287282763,
+          "selected": [
+            5,
+            11,
+            17,
+            1
+          ],
+          "validation": [
+            3.545429184539538,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25365837772321653,
+            0.25365837772321653,
+            0.25365837772321653,
+            0.23902486683035032
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 1.7250859639782503,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.045724578130247,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.27523722235396064,
+            0.27523722235396064,
+            0.27523722235396064,
+            0.17428833293811807
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 8.942468899007883,
+          "selected": [
+            11,
+            5,
+            17,
+            10
+          ],
+          "validation": [
+            9.195844089278632,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 6.835502909365874,
+          "selected": [
+            9,
+            3,
+            15,
+            8
+          ],
+          "validation": [
+            5.60221148681181,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 3184.857364427977,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 13.710254347483,
+          "selected": [
+            11,
+            5,
+            17,
+            10
+          ],
+          "validation": [
+            15.090408938785444,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 7.571357523062203,
+          "selected": [
+            9,
+            11,
+            8,
+            17
+          ],
+          "validation": [
+            5.220114226541068,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.2710051269270607,
+            0.2710051269270607,
+            0.2710051269270607,
+            0.18698461921881793
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 3184.857364427977,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 7.571357523062203,
+          "selected": [
+            9,
+            3,
+            15,
+            17
+          ],
+          "validation": [
+            5.498501519789176,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 3184.857364427977,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 7.571357523062203,
+          "selected": [
+            9,
+            11,
+            8,
+            17
+          ],
+          "validation": [
+            5.220114226541068,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.2710051269270607,
+            0.2710051269270607,
+            0.2710051269270607,
+            0.18698461921881793
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 3184.857364427977,
+            "surface": "plane"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 3.3494427204527457,
+          "selected": [
+            11,
+            17,
+            5,
+            10
+          ],
+          "validation": [
+            1.9488810765621416,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 7.138562877964539,
+          "selected": [
+            2,
+            8,
+            3,
+            9
+          ],
+          "validation": [
+            6.541348756046244,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 1004.7545726038321,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 7.683353872487195,
+          "selected": [
+            11,
+            17,
+            5,
+            10
+          ],
+          "validation": [
+            10.024603324222557,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 3.3494427204527457,
+          "selected": [
+            17,
+            16,
+            15,
+            14
+          ],
+          "validation": [
+            2.3074845370142056,
+            "contrast",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 7.201653338014677,
+          "selected": [
+            2,
+            8,
+            3,
+            9
+          ],
+          "validation": [
+            7.305944537872244,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 1004.7545726038321,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 3.3494427204527457,
+          "selected": [
+            17,
+            16,
+            15,
+            14
+          ],
+          "validation": [
+            2.3074845370142056,
+            "contrast",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 7.500602970923612,
+          "selected": [
+            6,
+            0,
+            7,
+            1
+          ],
+          "validation": [
+            2.1960707517960123,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 9.935821273513445,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            3.187380837380151,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 1.7250859639782503,
+          "selected": [
+            11,
+            17,
+            5,
+            10
+          ],
+          "validation": [
+            0.8394728101202714,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 1.7250859639782503,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.045724578130247,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.27523722235396064,
+            0.27523722235396064,
+            0.27523722235396064,
+            0.17428833293811807
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 8.553630287282763,
+          "selected": [
+            5,
+            11,
+            17,
+            1
+          ],
+          "validation": [
+            3.545429184539538,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25365837772321653,
+            0.25365837772321653,
+            0.25365837772321653,
+            0.23902486683035032
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 1.7250859639782503,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.045724578130247,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.27523722235396064,
+            0.27523722235396064,
+            0.27523722235396064,
+            0.17428833293811807
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      }
+    },
+    "input": "dd4de659278070f23f0704673722e7ab6e38d74d3d82f118be88f3476a606551",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "84702ba45dcfde5632d7567e8c3d7340aa6d6a96704ae28e56590cd50b117702"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.48554099999999956,
+        "wall_s": 26.988565749999907
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.839836000000002,
+        "wall_s": 276.06176779100133
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.397755,
+        "wall_s": 160.53547483299917
+      }
+    },
+    "files": {
+      "scene0": "bea066b741cc5a6c40dbff47ed68fbd539764329096d339af51add9e1835f260",
+      "scene1": "7db1bddd608e0d2f7e66a05e82f2592afb23d0d9c6d3cf31c446acb5502f2454",
+      "scene2": "c2a10ab35e9ab54c0eb559abdcd9126073e997c6d8d3da40d9f68187097b4f81",
+      "scene3": "aecc60034574d69900e02e21e72046781782423cc38a056b7ebafb0ed11b039f",
+      "unfitted": "51554781ad9e002b1aaf9c415f29466f0187f06a1c8734d3627a2400c380d82a"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 7.189320042399239,
+          "selected": [
+            5,
+            11,
+            17,
+            1
+          ],
+          "validation": [
+            6.729676756600936,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.2672713466674822,
+            0.2672713466674822,
+            0.2672713466674822,
+            0.19818595999755342
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 5.545038570365059,
+          "selected": [
+            3,
+            9,
+            4,
+            10
+          ],
+          "validation": [
+            3.7706000114229083,
+            "contrast",
+            false,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 3184.857364427977,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 9.197916576740484,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            9.665394493997582,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 5.337590909015705,
+          "selected": [
+            11,
+            9,
+            10,
+            17
+          ],
+          "validation": [
+            3.5544730103010376,
+            "contrast",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.29258682574264067,
+            0.29258682574264067,
+            0.29258682574264067,
+            0.12223952277207811
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 5.281823570711996,
+          "selected": [
+            5,
+            11,
+            3,
+            16
+          ],
+          "validation": [
+            3.84283570782811,
+            "contrast",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 5.337590909015705,
+          "selected": [
+            11,
+            9,
+            10,
+            17
+          ],
+          "validation": [
+            3.5544730103010376,
+            "contrast",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.29258682574264067,
+            0.29258682574264067,
+            0.29258682574264067,
+            0.12223952277207811
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 7.8359495743052205,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            1.6433476007885517,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 10.42718795827321,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            2.0938673080691803,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 1.9905125128805354,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            0.859034877259321,
+            "driver",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 2.0031690932501496,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.0321483511150549,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.28371516199066427,
+            0.28371516199066427,
+            0.26696481688372836,
+            0.16560485913494305
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 9.491822543623835,
+          "selected": [
+            5,
+            11,
+            17,
+            1
+          ],
+          "validation": [
+            3.190042009861789,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 2.0031690932501496,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.0321483511150549,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.28371516199066427,
+            0.28371516199066427,
+            0.26696481688372836,
+            0.16560485913494305
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 7.835729253594233,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            1.6375717839094366,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 10.427127116121914,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            2.0943303338694825,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 1.990404789258477,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            0.8637433299224605,
+            "driver",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 2.0031232659759515,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.0363266721246882,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.28372327198857694,
+            0.28372327198857694,
+            0.2669456755124961,
+            0.16560778051035002
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 9.49363285900447,
+          "selected": [
+            5,
+            11,
+            17,
+            1
+          ],
+          "validation": [
+            3.1879706002723727,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 2.0031232659759515,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.0363266721246882,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.28372327198857694,
+            0.28372327198857694,
+            0.2669456755124961,
+            0.16560778051035002
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 3.8843694772920974,
+          "selected": [
+            11,
+            5,
+            17,
+            4
+          ],
+          "validation": [
+            3.062440447391587,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 7.500052575833668,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            7.604392709152802,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 9.154561834781642,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            13.026425268541685,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 3.8843694772920974,
+          "selected": [
+            17,
+            16,
+            15,
+            14
+          ],
+          "validation": [
+            2.9022813675650156,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.2854853880263669,
+            0.2854853880263669,
+            0.2854853880263669,
+            0.1435438359208992
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 8.067960197907123,
+          "selected": [
+            5,
+            11,
+            17,
+            2
+          ],
+          "validation": [
+            8.926355074424272,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 3.8843694772920974,
+          "selected": [
+            17,
+            16,
+            15,
+            14
+          ],
+          "validation": [
+            2.9022813675650156,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.2854853880263669,
+            0.2854853880263669,
+            0.2854853880263669,
+            0.1435438359208992
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        }
+      }
+    },
+    "input": "a7a0d27de07cb0f2c483f03d4b834dda6913422fca72fb7667179f4ed3ad56ba",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "04259074a6787932a18a33d20f9282c8b3478babfd2da77a77f781e219360c8c"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.4621530000000007,
+        "wall_s": 25.145553582999128
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.771040000000001,
+        "wall_s": 265.67075608399864
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.360564,
+        "wall_s": 161.96825083300064
+      }
+    },
+    "files": {
+      "scene0": "2c9a7fb1657a44c860bd781ac0dd9318a41f0cf6463d80f9a51b793d30734ecc",
+      "scene1": "2c9a7fb1657a44c860bd781ac0dd9318a41f0cf6463d80f9a51b793d30734ecc",
+      "scene2": "52e3a8adc0c2dca1e86ec41d7509a611db3654f56dc3a8f7d288d123e05d7809",
+      "scene3": "1a8198690e17e6c661706a4865d90d7a8e270f72e857d2211787ec9002f2e471",
+      "unfitted": "ce3f817f1a5f9cc4ccb16dcdfe96174006e1bd332bb46e146243e37d2f38c0c5"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 7.867343801454701,
+          "selected": [
+            6,
+            0,
+            12,
+            7
+          ],
+          "validation": [
+            2.6918726568828593,
+            "contrast",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 11.169859340634316,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            3.461427692956597,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 1.1922341478217686,
+          "selected": [
+            17,
+            11,
+            5,
+            10
+          ],
+          "validation": [
+            0.7125509962237474,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 1.1964806878422847,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.8822596597550493,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.2847086852466427,
+            0.2847086852466427,
+            0.2705414239722225,
+            0.16004120553449208
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 10.818807485556746,
+          "selected": [
+            1,
+            0,
+            7,
+            6
+          ],
+          "validation": [
+            3.2479065745520024,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 316.97863849222284,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 1.1964806878422847,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.8822596597550493,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.2847086852466427,
+            0.2847086852466427,
+            0.2705414239722225,
+            0.16004120553449208
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 7.867343801454701,
+          "selected": [
+            6,
+            0,
+            12,
+            7
+          ],
+          "validation": [
+            2.6918726568828593,
+            "contrast",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 11.169859340634316,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            3.461427692956597,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 1.1922341478217686,
+          "selected": [
+            17,
+            11,
+            5,
+            10
+          ],
+          "validation": [
+            0.7125509962237474,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 1.1964806878422847,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.8822596597550493,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.2847086852466427,
+            0.2847086852466427,
+            0.2705414239722225,
+            0.16004120553449208
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 10.818807485556746,
+          "selected": [
+            1,
+            0,
+            7,
+            6
+          ],
+          "validation": [
+            3.2479065745520024,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 316.97863849222284,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 1.1964806878422847,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.8822596597550493,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.2847086852466427,
+            0.2847086852466427,
+            0.2705414239722225,
+            0.16004120553449208
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 7.017125611099694,
+          "selected": [
+            11,
+            17,
+            5,
+            7
+          ],
+          "validation": [
+            8.560992316737103,
+            "contrast",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 5.095216282930097,
+          "selected": [
+            9,
+            15,
+            3,
+            8
+          ],
+          "validation": [
+            5.073855904550566,
+            "contrast",
+            false,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 3184.857364427977,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 9.366167438597978,
+          "selected": [
+            11,
+            17,
+            5,
+            10
+          ],
+          "validation": [
+            10.187381860907653,
+            "driver",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 4.506933758099322,
+          "selected": [
+            9,
+            8,
+            7,
+            6
+          ],
+          "validation": [
+            4.603505672733789,
+            "contrast",
+            false,
+            1.0
+          ],
+          "weights": [
+            0.27329283688384676,
+            0.27329283688384676,
+            0.26597580715899627,
+            0.1874385190733103
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 3184.857364427977,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 4.472459772345389,
+          "selected": [
+            3,
+            9,
+            8,
+            2
+          ],
+          "validation": [
+            4.520167099942677,
+            "contrast",
+            false,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 3184.857364427977,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 4.506933758099322,
+          "selected": [
+            9,
+            8,
+            7,
+            6
+          ],
+          "validation": [
+            4.603505672733789,
+            "contrast",
+            false,
+            1.0
+          ],
+          "weights": [
+            0.27329283688384676,
+            0.27329283688384676,
+            0.26597580715899627,
+            0.1874385190733103
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 3184.857364427977,
+            "surface": "plane"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 3.925758210115075,
+          "selected": [
+            10,
+            4,
+            16,
+            9
+          ],
+          "validation": [
+            2.952328001225743,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 9.417010992413841,
+          "selected": [
+            2,
+            8,
+            9,
+            3
+          ],
+          "validation": [
+            7.749802945146291,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 1004.7545726038321,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 9.103193094483819,
+          "selected": [
+            17,
+            11,
+            5,
+            10
+          ],
+          "validation": [
+            12.738678278422261,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 3.925758210115075,
+          "selected": [
+            16,
+            15,
+            17,
+            14
+          ],
+          "validation": [
+            2.813272688428189,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.28590278463056606,
+            0.28590278463056606,
+            0.28590278463056606,
+            0.14229164610830175
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 9.644770670336422,
+          "selected": [
+            2,
+            8,
+            3,
+            1
+          ],
+          "validation": [
+            9.065113208330548,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 1004.7545726038321,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 3.925758210115075,
+          "selected": [
+            16,
+            15,
+            17,
+            14
+          ],
+          "validation": [
+            2.813272688428189,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.28590278463056606,
+            0.28590278463056606,
+            0.28590278463056606,
+            0.14229164610830175
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        }
+      }
+    },
+    "input": "d9363ca13e4fc626f09be7ccf76391de0ca9ab5899d11c59dc3a9b52dbf23c53",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "d626b5468222ebb6a0b3a00933d1ae4b72f113276dcb69eb3efb55d4a343c361"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.5036289999999983,
+        "wall_s": 29.187726541000302
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.792973,
+        "wall_s": 280.5801402499983
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.379733999999999,
+        "wall_s": 165.77916241599996
+      }
+    },
+    "files": {
+      "scene0": "b83705054e9883232b4f737373c1d62b7b8dd99350ee23a3408a7730efa0625a",
+      "scene1": "2e2b879c0b019e574135ccc4a98eff7685feee531167b6e31350565785bd93e9",
+      "scene2": "26021e0066880e4ef0d5e663e80944fb1956dbc313f440cf751e3cf34d3bbf87",
+      "scene3": "e1b82de21b9f10e0f5935c2c26b9f7bee81200adcc275fae969f920723083e6f",
+      "unfitted": "9bd6e65054be12957ac6d4d2a618b99dfed8a35ece9dd469d7fa7a8273bc377d"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 6.4226188005036535,
+          "selected": [
+            4,
+            10,
+            16,
+            11
+          ],
+          "validation": [
+            4.202510911853922,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.3044186061571354,
+            0.3044186061571354,
+            0.3044186061571354,
+            0.08674418152859394
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 10.13520481155428,
+          "selected": [
+            4,
+            10,
+            16,
+            5
+          ],
+          "validation": [
+            12.343952317841673,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 9.376878534707002,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            11.0416713163504,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.2740440825993729,
+            0.2740440825993729,
+            0.2740440825993729,
+            0.17786775220188125
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 6.918634760411753,
+          "selected": [
+            16,
+            17,
+            5,
+            15
+          ],
+          "validation": [
+            3.9263646248368747,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.539321968181931,
+            0.25236798813938494,
+            0.12399791413448469,
+            0.08431212954419923
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 10.748325995813511,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            13.794638229153886,
+            "state",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 6.918634760411753,
+          "selected": [
+            16,
+            17,
+            5,
+            15
+          ],
+          "validation": [
+            3.9263646248368747,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.539321968181931,
+            0.25236798813938494,
+            0.12399791413448469,
+            0.08431212954419923
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 11.107516595880346,
+          "selected": [
+            4,
+            10,
+            5,
+            11
+          ],
+          "validation": [
+            3.718980742663649,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 13.307358968062621,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            4.272717570974237,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.2639940709711281,
+            0.2639940709711281,
+            0.2639940709711281,
+            0.20801778708661572
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 3.315827360972881,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            1.9181018965418943,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.28602625506386775,
+            0.28602625506386775,
+            0.28602625506386775,
+            0.14192123480839672
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 3.3249464410222687,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.8293029602549156,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.6277893271902962,
+            0.30470472342569593,
+            0.051915433173957616,
+            0.015590516210050235
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 11.931947973374838,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            4.14981791766812,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.2880579417888805,
+            0.2880579417888805,
+            0.2880579417888805,
+            0.1358261746333584
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 3.3249464410222687,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.8293029602549156,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.6277893271902962,
+            0.30470472342569593,
+            0.051915433173957616,
+            0.015590516210050235
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 10.776924402110238,
+          "selected": [
+            4,
+            10,
+            16,
+            11
+          ],
+          "validation": [
+            2.2315022713989205,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 13.430445785285997,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            2.568273337434761,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25103543524727623,
+            0.25103543524727623,
+            0.25103543524727623,
+            0.2468936942581713
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 2.3943241333997682,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            0.5930857700411454,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.2846718289114477,
+            0.2846718289114477,
+            0.2846718289114477,
+            0.14598451326565687
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 2.4032497514087354,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.6125270815431207,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.6224179279877597,
+            0.3122318037527134,
+            0.05138701666652761,
+            0.013963251592999286
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 12.03056837960672,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            3.720070284437878,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.28461390678664783,
+            0.28461390678664783,
+            0.28461390678664783,
+            0.14615827964005654
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 2.4032497514087354,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.6125270815431207,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.6224179279877597,
+            0.3122318037527134,
+            0.05138701666652761,
+            0.013963251592999286
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 13.823955227832625,
+          "selected": [
+            5,
+            11,
+            17,
+            16
+          ],
+          "validation": [
+            14.218289681629825,
+            "contrast",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.323025405323692,
+            0.323025405323692,
+            0.323025405323692,
+            0.030923784028924036
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 12.440043266822398,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            9.688149073652758,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.3148499364307293,
+            0.3148499364307293,
+            0.3148499364307293,
+            0.055450190707812194
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 20.090061371957624,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            19.38713446732929,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.26809309009308685,
+            0.26809309009308685,
+            0.26809309009308685,
+            0.1957207297207394
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 12.690157336589643,
+          "selected": [
+            11,
+            17,
+            10,
+            9
+          ],
+          "validation": [
+            10.07458911936628,
+            "state",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.39334184376368103,
+            0.3469341650782765,
+            0.2143102959137459,
+            0.04541369524429651
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 12.668739056811836,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            9.011007465892707,
+            "state",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.2798290789964275,
+            0.2798290789964275,
+            0.2798290789964275,
+            0.16051276301071743
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 12.690157336589643,
+          "selected": [
+            11,
+            17,
+            10,
+            9
+          ],
+          "validation": [
+            10.07458911936628,
+            "state",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.39334184376368103,
+            0.3469341650782765,
+            0.2143102959137459,
+            0.04541369524429651
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        }
+      }
+    },
+    "input": "d28133cce0e056b14f9a34053084f4bc317d599137ff13fceacb7f42c2b108f1",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "b9c12196f56c27cfc49a6666fac3c9e8431b959c48a79351b393de343a123fc1"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.4683899999999994,
+        "wall_s": 23.702462500001275
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.570679999999999,
+        "wall_s": 273.0588846670016
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.3907489999999996,
+        "wall_s": 172.77851774999908
+      }
+    },
+    "files": {
+      "scene0": "3fce8870a153978f53ee06a125b1216bf84b3713d062d905bcb4128d51e5d78e",
+      "scene1": "e11b874638568fdf26c4bd414a2052f51e66e4bad8327080aaa36a12bd75391c",
+      "scene2": "2a53574b5f21a5c17e208680a2c67159e6eaccbdc78ff92935592b6d534ebb0b",
+      "scene3": "fca2eafc45e4ba82aa6ab12593467efbc5b0643a13f98fe843c7ae02438723ac",
+      "unfitted": "3179990943cc4ac820c9cca82e0758779a5b5979d104c7fa3bdd50eefee346ec"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 8.049005176047345,
+          "selected": [
+            5,
+            11,
+            17,
+            10
+          ],
+          "validation": [
+            9.543210948032257,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.2630848609185272,
+            0.2630848609185272,
+            0.2630848609185272,
+            0.21074541724441856
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 7.890706466268576,
+          "selected": [
+            5,
+            11,
+            17,
+            3
+          ],
+          "validation": [
+            7.488155633998524,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25992952470750175,
+            0.25992952470750175,
+            0.25992952470750175,
+            0.22021142587749476
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 11.418434974872552,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            9.760735202655034,
+            "driver",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.2587489327885488,
+            0.2587489327885488,
+            0.2587489327885488,
+            0.22375320163435367
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 6.980734342413451,
+          "selected": [
+            11,
+            17,
+            10,
+            16
+          ],
+          "validation": [
+            6.781072357114966,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.3304551482533225,
+            0.2983865255245175,
+            0.28020246802053966,
+            0.09095585820162037
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 6.911435589259944,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            7.7383703515173465,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.2515660112555369,
+            0.2515660112555369,
+            0.2515660112555369,
+            0.24530196623338926
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 6.980734342413451,
+          "selected": [
+            11,
+            17,
+            10,
+            16
+          ],
+          "validation": [
+            6.781072357114966,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.3304551482533225,
+            0.2983865255245175,
+            0.28020246802053966,
+            0.09095585820162037
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 5.504984009079014,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            2.8727387546586667,
+            "contrast",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 8.575321977836488,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            10.715179297794197,
+            "contrast",
+            false,
+            0.1
+          ],
+          "weights": [
+            0.2950154741159865,
+            0.2950154741159865,
+            0.2950154741159865,
+            0.11495357765204049
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 11.492146937358699,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            13.929331160682292,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.2615961194935241,
+            0.2615961194935241,
+            0.2615961194935241,
+            0.2152116415194276
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 5.5226315058517015,
+          "selected": [
+            17,
+            16,
+            15,
+            14
+          ],
+          "validation": [
+            2.9565704985878942,
+            "contrast",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.38687332044034417,
+            0.38687332044034417,
+            0.19345847338304573,
+            0.03279488573626588
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 9.498499740192669,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            13.41765202318988,
+            "state",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.2665369004012329,
+            0.2665369004012329,
+            0.2665369004012329,
+            0.2003892987963013
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 5.5226315058517015,
+          "selected": [
+            17,
+            16,
+            15,
+            14
+          ],
+          "validation": [
+            2.9565704985878942,
+            "contrast",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.38687332044034417,
+            0.38687332044034417,
+            0.19345847338304573,
+            0.03279488573626588
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 10.182126847259676,
+          "selected": [
+            4,
+            10,
+            17,
+            16
+          ],
+          "validation": [
+            1.8695568610309645,
+            "contrast",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 13.260142053894425,
+          "selected": [
+            5,
+            11,
+            17,
+            0
+          ],
+          "validation": [
+            3.189763291889811,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 3.0809787374675484,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            0.8226220214873186,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.2677213240055864,
+            0.2677213240055864,
+            0.2677213240055864,
+            0.1968360279832408
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 3.0987929382384745,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.8772183257901847,
+            "state",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.49845496996390176,
+            0.35937415703895953,
+            0.10025109454212587,
+            0.041919778455012977
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 12.413637136817053,
+          "selected": [
+            5,
+            11,
+            17,
+            2
+          ],
+          "validation": [
+            4.662982060074936,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.2684234639211788,
+            0.2684234639211788,
+            0.2684234639211788,
+            0.19472960823646368
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 3.0987929382384745,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.8772183257901847,
+            "state",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.49845496996390176,
+            0.35937415703895953,
+            0.10025109454212587,
+            0.041919778455012977
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 10.186066808995015,
+          "selected": [
+            4,
+            10,
+            17,
+            11
+          ],
+          "validation": [
+            1.6608020944173922,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 13.269168109854148,
+          "selected": [
+            5,
+            11,
+            17,
+            0
+          ],
+          "validation": [
+            2.901165528688503,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 3.2483707234900816,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            1.2103228914134752,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.2675363695085759,
+            0.2675363695085759,
+            0.2675363695085759,
+            0.19739089147427225
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 3.2663727663523416,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.3374594720150235,
+            "state",
+            false,
+            0.1
+          ],
+          "weights": [
+            0.4964762544678894,
+            0.35931289120606763,
+            0.10133559664927196,
+            0.04287525767677099
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 12.41615513374729,
+          "selected": [
+            5,
+            11,
+            17,
+            2
+          ],
+          "validation": [
+            4.3934133870916625,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.26807718866258085,
+            0.26807718866258085,
+            0.26807718866258085,
+            0.19576843401225738
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 3.2663727663523416,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.3374594720150235,
+            "state",
+            false,
+            0.1
+          ],
+          "weights": [
+            0.4964762544678894,
+            0.35931289120606763,
+            0.10133559664927196,
+            0.04287525767677099
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      }
+    },
+    "input": "c38b1bbe1614110e3d628be9dd1a6e2517c705d9e45fd8ae835ff52003f37ca1",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "018c63874f1e703c8d7be21ca6ed1bdede41739b7278361b2238160b816cb980"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.46889499999999984,
+        "wall_s": 24.293445499999507
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.642649000000006,
+        "wall_s": 262.8942375419974
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.3912179999999985,
+        "wall_s": 160.39093220799987
+      }
+    },
+    "files": {
+      "scene0": "8b93715b98a8895f0d818016dd03e3719351aafd72b1db41d0d1e9ea88356b25",
+      "scene1": "c1094ed1823aa5c70568532844a1565e8b95b23a84bf0b9f5bf396682c3f3762",
+      "scene2": "31ab8d131ba604c7a22e5ba0fbfdcec4464b6f82fe08e287035b48fb9a8044c6",
+      "scene3": "151764f642b48ac3af3e895623056a767e480c45d5f0ad0a654882a9b23d66e6",
+      "unfitted": "6866adc643ee0078813ec1246f266cd496fa9dfb0a2838b57f3f8e1dd8991486"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 12.125987744394587,
+          "selected": [
+            11,
+            17,
+            5,
+            4
+          ],
+          "validation": [
+            1.958086318408256,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 14.195172873592623,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            2.4743916825559755,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.26413840233247,
+            0.26413840233247,
+            0.26413840233247,
+            0.20758479300258995
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 3.670285398017875,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            0.655579620356961,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.31526084868049,
+            0.31526084868049,
+            0.31526084868049,
+            0.05421745395853009
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 3.674019988255657,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.6851149361020188,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.8433350658510907,
+            0.14504810141632735,
+            0.009891222707179095,
+            0.0017256100254028992
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 12.962645845991384,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            3.0996847510320573,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.28903167484896736,
+            0.28903167484896736,
+            0.28903167484896736,
+            0.1329049754530979
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 3.674019988255657,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.6851149361020188,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.8433350658510907,
+            0.14504810141632735,
+            0.009891222707179095,
+            0.0017256100254028992
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 11.800383903250983,
+          "selected": [
+            11,
+            5,
+            17,
+            10
+          ],
+          "validation": [
+            4.78731988337195,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.25310740150018163,
+            0.25310740150018163,
+            0.25310740150018163,
+            0.24067779549945512
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 13.853379311231578,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            5.690090846532982,
+            "state",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.2817692627824836,
+            0.2817692627824836,
+            0.2817692627824836,
+            0.15469221165254912
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 5.638862690207607,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            3.2646179285683825,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.3151969861803058,
+            0.3151969861803058,
+            0.3151969861803058,
+            0.05440904145908268
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 5.643235519862491,
+          "selected": [
+            5,
+            4,
+            3,
+            17
+          ],
+          "validation": [
+            3.062842021603891,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.839619418882071,
+            0.14504562681217165,
+            0.01050034493807697,
+            0.004834609367680339
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 12.383277977671597,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            5.506916318199429,
+            "state",
+            false,
+            0.1
+          ],
+          "weights": [
+            0.303566212992395,
+            0.303566212992395,
+            0.303566212992395,
+            0.08930136102281508
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 5.643235519862491,
+          "selected": [
+            5,
+            4,
+            3,
+            17
+          ],
+          "validation": [
+            3.062842021603891,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.839619418882071,
+            0.14504562681217165,
+            0.01050034493807697,
+            0.004834609367680339
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 6.729536672010553,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            4.269517341927061,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 8.820964968998187,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            8.826078920489662,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.3006781406132959,
+            0.3006781406132959,
+            0.3006781406132959,
+            0.09796557816011235
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 9.857436911255888,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            11.091660808311218,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.3136557564689405,
+            0.3136557564689405,
+            0.3136557564689405,
+            0.05903273059317847
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 6.739116237884956,
+          "selected": [
+            17,
+            16,
+            11,
+            5
+          ],
+          "validation": [
+            4.120273774912435,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.4143742516752886,
+            0.41048894952814347,
+            0.1255638043404633,
+            0.049572994456104684
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 8.92345313399861,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            8.098529058883768,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.2576772336387249,
+            0.2576772336387249,
+            0.2576772336387249,
+            0.22696829908382532
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 6.739116237884956,
+          "selected": [
+            17,
+            16,
+            11,
+            5
+          ],
+          "validation": [
+            4.120273774912435,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.4143742516752886,
+            0.41048894952814347,
+            0.1255638043404633,
+            0.049572994456104684
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 9.909979188781447,
+          "selected": [
+            5,
+            11,
+            17,
+            16
+          ],
+          "validation": [
+            11.244342789904307,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.327918359006508,
+            0.327918359006508,
+            0.327918359006508,
+            0.01624492298047603
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 8.193617348234042,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            6.471246291495139,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.3217145812745518,
+            0.3217145812745518,
+            0.3217145812745518,
+            0.034856256176344566
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 16.351138066441532,
+          "selected": [
+            11,
+            5,
+            17,
+            10
+          ],
+          "validation": [
+            14.937699557526678,
+            "driver",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.2937154838351538,
+            0.2937154838351538,
+            0.2937154838351538,
+            0.11885354849453877
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 7.723305950484067,
+          "selected": [
+            11,
+            17,
+            10,
+            9
+          ],
+          "validation": [
+            6.090851124394904,
+            "contrast",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.6578884446649544,
+            0.1968108398904424,
+            0.13677302887817902,
+            0.00852768656642413
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 7.6908469032648314,
+          "selected": [
+            5,
+            11,
+            17,
+            4
+          ],
+          "validation": [
+            5.882699476587026,
+            "state",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.3112986330520843,
+            0.3112986330520843,
+            0.3112986330520843,
+            0.06610410084374713
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 7.723305950484067,
+          "selected": [
+            11,
+            17,
+            10,
+            9
+          ],
+          "validation": [
+            6.090851124394904,
+            "contrast",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.6578884446649544,
+            0.1968108398904424,
+            0.13677302887817902,
+            0.00852768656642413
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        }
+      }
+    },
+    "input": "8fb537f320453569a2d04485fe2179bfc3b6c99814a8d18268e3febee6f68341",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "cb94478fac4b3a3b5433c89a449994f52ff366bc134b55ae9c4bb178c56ce8b6"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.49425000000000097,
+        "wall_s": 29.85003166700153
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.582234000000003,
+        "wall_s": 272.12746225000046
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.3424419999999984,
+        "wall_s": 159.24151625000013
+      }
+    },
+    "files": {
+      "scene0": "d0409b32e669380839bd0bf81ccbbdbe4a83b8ee444d5bb428ffdcd9105b5d93",
+      "scene1": "e6ce3dddb5acecd7e53f21ff1636a015923dc1fe193dc14b8005d98c996ca6b1",
+      "scene2": "d83ac38a7de2581b122132aa063a59d8a197bed7242116081eccaed644328686",
+      "scene3": "af8a4fe017a8ed70a62c0622e8e57c63bd094ae1f523bd50106d9a3f34ba028f",
+      "unfitted": "927f5586ec8f5a424bd412a438173a31a507418b6a54e4c70de5b31d4a2bd430"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 8.588870037038165,
+          "selected": [
+            17,
+            5,
+            11,
+            16
+          ],
+          "validation": [
+            3.8346056819257766,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.32225158116949604,
+            0.32225158116949604,
+            0.32225158116949604,
+            0.0332452564915119
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 12.348362763979182,
+          "selected": [
+            5,
+            11,
+            17,
+            3
+          ],
+          "validation": [
+            16.53619729585083,
+            "state",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.27665623327003963,
+            0.27665623327003963,
+            0.27665623327003963,
+            0.1700313001898812
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 14.903404437646145,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            17.24299574865792,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.29559767243022045,
+            0.29559767243022045,
+            0.29559767243022045,
+            0.11320698270933875
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 8.614520529908697,
+          "selected": [
+            17,
+            11,
+            16,
+            10
+          ],
+          "validation": [
+            6.154622611940808,
+            "state",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.708720935965067,
+            0.22143727479707156,
+            0.05814212528473406,
+            0.011699663953127246
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 10.768375049240918,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            16.542005957731668,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.3127547303829832,
+            0.3127547303829832,
+            0.3127547303829832,
+            0.06173580885105052
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 8.614520529908697,
+          "selected": [
+            17,
+            11,
+            16,
+            10
+          ],
+          "validation": [
+            6.154622611940808,
+            "state",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.708720935965067,
+            0.22143727479707156,
+            0.05814212528473406,
+            0.011699663953127246
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 13.451804470991997,
+          "selected": [
+            16,
+            10,
+            17,
+            4
+          ],
+          "validation": [
+            2.858507595179679,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 17.584151900900114,
+          "selected": [
+            11,
+            17,
+            5,
+            10
+          ],
+          "validation": [
+            3.841917923784593,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 3.36932387644627,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            0.5669549033022482,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.3116138557119199,
+            0.3116138557119199,
+            0.3116138557119199,
+            0.0651584328642402
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 3.4602678162802754,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.5539163239665722,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.8302400570716508,
+            0.15527596607445265,
+            0.01225342069304021,
+            0.0022305561608562626
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 16.82625141534778,
+          "selected": [
+            17,
+            11,
+            5,
+            10
+          ],
+          "validation": [
+            3.315691083936168,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 3.4602678162802754,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.5539163239665722,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.8302400570716508,
+            0.15527596607445265,
+            0.01225342069304021,
+            0.0022305561608562626
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 14.600060159101567,
+          "selected": [
+            16,
+            10,
+            4,
+            17
+          ],
+          "validation": [
+            7.902574499902409,
+            "contrast",
+            false,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 18.728215211648706,
+          "selected": [
+            17,
+            11,
+            5,
+            4
+          ],
+          "validation": [
+            5.1791366255328715,
+            "contrast",
+            false,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 5.748080679525381,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            6.543380463257036,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.28053360330138294,
+            0.28053360330138294,
+            0.28053360330138294,
+            0.15839919009585118
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 5.832811695634015,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            6.713529730505466,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.62155940284458,
+            0.3114225261452816,
+            0.05412966141257346,
+            0.01288840959756491
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 18.435568173084288,
+          "selected": [
+            8,
+            2,
+            14,
+            4
+          ],
+          "validation": [
+            5.648144266209147,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 1004.7545726038321,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 5.832811695634015,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            6.713529730505466,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.62155940284458,
+            0.3114225261452816,
+            0.05412966141257346,
+            0.01288840959756491
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 15.28213946691308,
+          "selected": [
+            5,
+            17,
+            11,
+            16
+          ],
+          "validation": [
+            15.735860194288184,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.31611965136315245,
+            0.31611965136315245,
+            0.31611965136315245,
+            0.051641045910542645
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 11.368036173152646,
+          "selected": [
+            17,
+            11,
+            5,
+            15
+          ],
+          "validation": [
+            4.988070025815414,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.3095873263067101,
+            0.3095873263067101,
+            0.3095873263067101,
+            0.0712380210798698
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 19.868517394764353,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            12.595435145457081,
+            "driver",
+            false,
+            1.0
+          ],
+          "weights": [
+            0.28737922946732125,
+            0.28737922946732125,
+            0.28737922946732125,
+            0.13786231159803627
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 7.588602688557842,
+          "selected": [
+            11,
+            10,
+            9,
+            17
+          ],
+          "validation": [
+            5.309247386745963,
+            "driver",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.9659824113751553,
+            0.026514017624477335,
+            0.006334735239953809,
+            0.0011688357604135728
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 7.553412588118161,
+          "selected": [
+            5,
+            11,
+            17,
+            16
+          ],
+          "validation": [
+            5.315017658030278,
+            "driver",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.32878907283154996,
+            0.32878907283154996,
+            0.32878907283154996,
+            0.013632781505350203
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 7.588602688557842,
+          "selected": [
+            11,
+            10,
+            9,
+            17
+          ],
+          "validation": [
+            5.309247386745963,
+            "driver",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.9659824113751553,
+            0.026514017624477335,
+            0.006334735239953809,
+            0.0011688357604135728
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        }
+      }
+    },
+    "input": "45132867b0763a195553ca848c8d22f49262924ba087bc9a1ef5b750920a73ac",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "c8ef7d57770d52e522b97929144d32af591b6f894072049429083b1aa1ced37b"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.48288400000000564,
+        "wall_s": 25.93469333399844
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.649425000000001,
+        "wall_s": 255.0367580410002
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.386618000000002,
+        "wall_s": 156.40657170799932
+      }
+    },
+    "files": {
+      "scene0": "639d014379022b875a96cdd5ea724cbd8b72c50cbc6b77fa57438eb480a68c1b",
+      "scene1": "c0887e49bf148787816b92f644f616e0637e75283473caf0c5a70bda36abdb58",
+      "scene2": "639d014379022b875a96cdd5ea724cbd8b72c50cbc6b77fa57438eb480a68c1b",
+      "scene3": "9c6ef36325aa774c5175c70aa33084b83569b73ab52bf7e6abb04204180dfda8",
+      "unfitted": "42e6a117282c1a34562dc758d62790993f1916befeacf868c9ed859f28b6c1fb"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 9.518562703297057,
+          "selected": [
+            6,
+            0,
+            7,
+            1
+          ],
+          "validation": [
+            3.93674726950201,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 16.102788920855595,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            8.219104257557015,
+            "contrast",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 1.8059609862356387,
+          "selected": [
+            11,
+            5,
+            17,
+            10
+          ],
+          "validation": [
+            0.8589432526356531,
+            "driver",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 1.8059609862356387,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.0760901017651998,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.26442507997796477,
+            0.26442507997796477,
+            0.26442507997796477,
+            0.20672476006610568
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 16.05622044852534,
+          "selected": [
+            0,
+            1,
+            6,
+            7
+          ],
+          "validation": [
+            7.586301251881278,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 1.8059609862356387,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.0760901017651998,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.26442507997796477,
+            0.26442507997796477,
+            0.26442507997796477,
+            0.20672476006610568
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 4.337444950203142,
+          "selected": [
+            10,
+            16,
+            4,
+            9
+          ],
+          "validation": [
+            3.9426614547279506,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 10.79891325045241,
+          "selected": [
+            0,
+            6,
+            2,
+            1
+          ],
+          "validation": [
+            12.888530781999599,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 9.954533909094128,
+          "selected": [
+            11,
+            5,
+            17,
+            10
+          ],
+          "validation": [
+            13.865392966799336,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 4.337444950203142,
+          "selected": [
+            16,
+            15,
+            14,
+            17
+          ],
+          "validation": [
+            3.1484779123976403,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 10.914143416254575,
+          "selected": [
+            0,
+            2,
+            1,
+            6
+          ],
+          "validation": [
+            14.001098033500014,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 4.337444950203142,
+          "selected": [
+            16,
+            15,
+            14,
+            17
+          ],
+          "validation": [
+            3.1484779123976403,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 9.518562703297057,
+          "selected": [
+            6,
+            0,
+            7,
+            1
+          ],
+          "validation": [
+            3.93674726950201,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 16.102788920855595,
+          "selected": [
+            0,
+            6,
+            1,
+            7
+          ],
+          "validation": [
+            8.219104257557015,
+            "contrast",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 1.8059609862356387,
+          "selected": [
+            11,
+            5,
+            17,
+            10
+          ],
+          "validation": [
+            0.8589432526356531,
+            "driver",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 1.8059609862356387,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.0760901017651998,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.26442507997796477,
+            0.26442507997796477,
+            0.26442507997796477,
+            0.20672476006610568
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 16.05622044852534,
+          "selected": [
+            0,
+            1,
+            6,
+            7
+          ],
+          "validation": [
+            7.586301251881278,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 1.8059609862356387,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.0760901017651998,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.26442507997796477,
+            0.26442507997796477,
+            0.26442507997796477,
+            0.20672476006610568
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 14.322213635846992,
+          "selected": [
+            17,
+            11,
+            10,
+            4
+          ],
+          "validation": [
+            17.012751629767667,
+            "contrast",
+            false,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 9.003909431933772,
+          "selected": [
+            3,
+            9,
+            15,
+            8
+          ],
+          "validation": [
+            9.02567475950336,
+            "contrast",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 3184.857364427977,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 21.01737123916763,
+          "selected": [
+            11,
+            5,
+            17,
+            10
+          ],
+          "validation": [
+            24.371806264622148,
+            "driver",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 9.133227538154403,
+          "selected": [
+            9,
+            8,
+            7,
+            6
+          ],
+          "validation": [
+            9.03704903833076,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.3050751345573676,
+            0.3050751345573676,
+            0.2237272269593952,
+            0.16612250392586952
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 3184.857364427977,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 9.096633376009414,
+          "selected": [
+            3,
+            9,
+            15,
+            8
+          ],
+          "validation": [
+            8.32167262955269,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 3184.857364427977,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 9.133227538154403,
+          "selected": [
+            9,
+            8,
+            7,
+            6
+          ],
+          "validation": [
+            9.03704903833076,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.3050751345573676,
+            0.3050751345573676,
+            0.2237272269593952,
+            0.16612250392586952
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 3184.857364427977,
+            "surface": "plane"
+          }
+        }
+      }
+    },
+    "input": "94c9ee834a68ed0c2d58d52ff7dbc3aa8440ba1a051c0b29d4438a25a3f276b8",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "04387e016b7465a691da7ecb6206c69f370e33178570268bee133e5f12ace65f"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.48675999999999675,
+        "wall_s": 28.884607709000193
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.535385000000005,
+        "wall_s": 251.727109999998
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.3509610000000016,
+        "wall_s": 163.45603554099944
+      }
+    },
+    "files": {
+      "scene0": "8d07fa519d776371a33e7e73d53ecc9a60431d582dc975bc92a1fb43d9285a47",
+      "scene1": "40f3940c303ddea2dfe2c563090de4cbc6ced907c00cb5bbf8609c2229fc79d1",
+      "scene2": "6cb66a71fc5525cb1c1a91b0f56e3a8264fcaa259cd548666753325276203dce",
+      "scene3": "192066552f19cb2c41e7ece48829050dde04ad3799d35463be033ab3183dbbea",
+      "unfitted": "ab73518876db4062ada8d04b45b7a98318d0a3549624dbe0f6387f4091a89584"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 12.135722742749829,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            11.685046279523164,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.27758563663097785,
+            0.27758563663097785,
+            0.27758563663097785,
+            0.16724309010706642
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 9.653809389744518,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            8.744687937685322,
+            "driver",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.2705187808930837,
+            0.2705187808930837,
+            0.2705187808930837,
+            0.18844365732074897
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 15.43814900454079,
+          "selected": [
+            17,
+            11,
+            5,
+            10
+          ],
+          "validation": [
+            14.642863189152923,
+            "driver",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 10.471572725268159,
+          "selected": [
+            10,
+            11,
+            9,
+            17
+          ],
+          "validation": [
+            8.250828351176692,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.2998861406872736,
+            0.2721360526177879,
+            0.2714564146837924,
+            0.1565213920111462
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 10095.317511683093,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 10.459973113543093,
+          "selected": [
+            4,
+            10,
+            16,
+            15
+          ],
+          "validation": [
+            7.525120546586339,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.250984147530898,
+            0.250984147530898,
+            0.250984147530898,
+            0.24704755740730608
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 10.471572725268159,
+          "selected": [
+            10,
+            11,
+            9,
+            17
+          ],
+          "validation": [
+            8.250828351176692,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.2998861406872736,
+            0.2721360526177879,
+            0.2714564146837924,
+            0.1565213920111462
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "plane"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 7.2169449880478185,
+          "selected": [
+            6,
+            0,
+            12,
+            7
+          ],
+          "validation": [
+            1.6945190128925414,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 8.93616116575157,
+          "selected": [
+            6,
+            0,
+            7,
+            8
+          ],
+          "validation": [
+            2.5212895078864497,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 1.4461112860279615,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            0.7512983432755681,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 1.4528950899328976,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.8782354683121482,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.2923364872422698,
+            0.2923364872422698,
+            0.26063812296067856,
+            0.15468890255478177
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 7.552932451151439,
+          "selected": [
+            5,
+            11,
+            17,
+            8
+          ],
+          "validation": [
+            3.1258352586545946,
+            "contrast",
+            false,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 1.4528950899328976,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            0.8782354683121482,
+            "contrast",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.2923364872422698,
+            0.2923364872422698,
+            0.26063812296067856,
+            0.15468890255478177
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 8.309996071784374,
+          "selected": [
+            10,
+            4,
+            16,
+            11
+          ],
+          "validation": [
+            6.313980249856951,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 8.616097972023056,
+          "selected": [
+            4,
+            10,
+            16,
+            3
+          ],
+          "validation": [
+            4.809919339286357,
+            "contrast",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.26746367448386793,
+            0.26746367448386793,
+            0.26746367448386793,
+            0.19760897654839615
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 9.068588897996177,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            10.630823299519006,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 8.309996071784374,
+          "selected": [
+            16,
+            17,
+            15,
+            11
+          ],
+          "validation": [
+            3.7128432643067804,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        },
+        "plane": {
+          "fit_mm": 8.907782511457938,
+          "selected": [
+            5,
+            11,
+            17,
+            10
+          ],
+          "validation": [
+            5.938221683934887,
+            "contrast",
+            false,
+            100.0
+          ],
+          "weights": [
+            0.272428464177467,
+            0.272428464177467,
+            0.272428464177467,
+            0.182714607467599
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 8.309996071784374,
+          "selected": [
+            16,
+            17,
+            15,
+            11
+          ],
+          "validation": [
+            3.7128432643067804,
+            "contrast",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 10095.317511683093,
+            "surface": "ball"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 7.215341951669964,
+          "selected": [
+            6,
+            0,
+            12,
+            7
+          ],
+          "validation": [
+            2.250219013256662,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 8.93805086294599,
+          "selected": [
+            6,
+            0,
+            7,
+            8
+          ],
+          "validation": [
+            2.436995153062654,
+            "state",
+            true,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 100.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 1.8005800476448044,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            1.4622673882079504,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 1.806804367922698,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.764904597575382,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.2684895831270067,
+            0.2684895831270067,
+            0.2684895831270067,
+            0.19453125061897977
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 7.567029123915478,
+          "selected": [
+            5,
+            11,
+            17,
+            8
+          ],
+          "validation": [
+            2.9638385899549546,
+            "contrast",
+            false,
+            0.1
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 1.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 1.806804367922698,
+          "selected": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "validation": [
+            1.764904597575382,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.2684895831270067,
+            0.2684895831270067,
+            0.2684895831270067,
+            0.19453125061897977
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      }
+    },
+    "input": "c6a67e40b295587c32cba0d86c3dc31cb8f2f774624d2f28f24f6d8d11ef8970",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "eca91d2a624b77d2bb5f705e244c723c3b57be212c342f3fdd5d1d0f1d941dd0"
+  },
+  {
+    "cost": {
+      "decision": {
+        "calls": 1,
+        "cpu_s": 0.462927999999998,
+        "wall_s": 25.23940062499969
+      },
+      "fit_and_predict": {
+        "calls": 4,
+        "cpu_s": 5.627064000000011,
+        "wall_s": 265.5792600419991
+      },
+      "physics": {
+        "calls": 1,
+        "cpu_s": 3.368666000000001,
+        "wall_s": 157.7147055000005
+      }
+    },
+    "files": {
+      "scene0": "13a822dd66178cd066709f59e4e92cf2426b22c2ac66f50e9c10d92a69753580",
+      "scene1": "21fb85dd5b48dabc5e6e7d8e427c68825b559d1df1135bb75bb47abc1740497f",
+      "scene2": "a184697c451bb1f230b50992521a9faa397a4d3709dbdc5448f7bc430b70c0ea",
+      "scene3": "9cf87ef42f9e7bd2412023bdf5a38e6c68f1f697b2d728712fca25d38f5b03cb",
+      "unfitted": "8036a3f4ff610f58478f6554fdd6ae5f75f9e6419157bf4f6fbdfdd7c079fdad"
+    },
+    "fits": {
+      "scene0": {
+        "ball": {
+          "fit_mm": 9.7912250584557,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            4.104344739422903,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.3261412188806448,
+            0.3261412188806448,
+            0.3261412188806448,
+            0.02157634335806564
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 10.05932671283343,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            8.417309196073226,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.31721553113149975,
+            0.31721553113149975,
+            0.31721553113149975,
+            0.04835340660550067
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 11.939832722137815,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            10.497080971824584,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.31373361750454637,
+            0.31373361750454637,
+            0.31373361750454637,
+            0.05879914748636095
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 9.124878530216423,
+          "selected": [
+            11,
+            17,
+            5,
+            10
+          ],
+          "validation": [
+            4.109832838403072,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.44005606065043495,
+            0.44005606065043495,
+            0.06514616212265538,
+            0.054741716576474815
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 9.050237259593963,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            8.503721480197894,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.3161846304123004,
+            0.3161846304123004,
+            0.3161846304123004,
+            0.051446108763098894
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 9.124878530216423,
+          "selected": [
+            11,
+            17,
+            5,
+            10
+          ],
+          "validation": [
+            4.109832838403072,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.44005606065043495,
+            0.44005606065043495,
+            0.06514616212265538,
+            0.054741716576474815
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        }
+      },
+      "scene1": {
+        "ball": {
+          "fit_mm": 9.239242801076513,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            6.9173140230493235,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.3145401529206486,
+            0.3145401529206486,
+            0.3145401529206486,
+            0.05637954123805425
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 9.507344455454243,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            6.301779198134987,
+            "contrast",
+            true,
+            10.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 9.927227177590838,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            11.224212923506183,
+            "driver",
+            true,
+            100.0
+          ],
+          "weights": [
+            0.31179586537163223,
+            0.31179586537163223,
+            0.31179586537163223,
+            0.06461240388510328
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 9.287407452505857,
+          "selected": [
+            11,
+            17,
+            5,
+            10
+          ],
+          "validation": [
+            5.143045107361937,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 9.219791771777347,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            5.777924185784402,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 9.287407452505857,
+          "selected": [
+            11,
+            17,
+            5,
+            10
+          ],
+          "validation": [
+            5.143045107361937,
+            "contrast",
+            true,
+            1.0
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        }
+      },
+      "scene2": {
+        "ball": {
+          "fit_mm": 11.362124117418,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            1.7283982223967025,
+            "contrast",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 11.63022577179573,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            1.8253790109045038,
+            "state",
+            false,
+            0.01
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 4.904629540066474,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            0.6259135463190169,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.3194947498383714,
+            0.3194947498383714,
+            0.3194947498383714,
+            0.04151575048488583
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 5.0017543188484765,
+          "selected": [
+            5,
+            4,
+            11,
+            3
+          ],
+          "validation": [
+            0.6382327427220953,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.88156590208386,
+            0.10208295055668447,
+            0.010594542308122972,
+            0.005756605051332521
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "plane": {
+          "fit_mm": 10.349110887545407,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            1.6391607339315575,
+            "contrast",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.27952905830273045,
+            0.27952905830273045,
+            0.27952905830273045,
+            0.16141282509180863
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 5.0017543188484765,
+          "selected": [
+            5,
+            4,
+            11,
+            3
+          ],
+          "validation": [
+            0.6382327427220953,
+            "state",
+            true,
+            0.01
+          ],
+          "weights": [
+            0.88156590208386,
+            0.10208295055668447,
+            0.010594542308122972,
+            0.005756605051332521
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        }
+      },
+      "scene3": {
+        "ball": {
+          "fit_mm": 13.447764544310113,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            11.404525571318889,
+            "driver",
+            false,
+            1.0
+          ],
+          "weights": [
+            0.32624227509831694,
+            0.32624227509831694,
+            0.32624227509831694,
+            0.02127317470504922
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "ball"
+          }
+        },
+        "both": {
+          "fit_mm": 11.318822791740244,
+          "selected": [
+            17,
+            5,
+            11,
+            16
+          ],
+          "validation": [
+            5.821899097973762,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.3236333748431848,
+            0.3236333748431848,
+            0.3236333748431848,
+            0.029099875470445697
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "both"
+          }
+        },
+        "none": {
+          "fit_mm": 18.514914008804364,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            11.234692128886236,
+            "driver",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.29943236407319684,
+            0.29943236407319684,
+            0.29943236407319684,
+            0.1017029077804095
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "none"
+          }
+        },
+        "parked": {
+          "fit_mm": 10.747513815976893,
+          "selected": [
+            11,
+            17,
+            10,
+            9
+          ],
+          "validation": [
+            5.94342928521123,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.7715683390101008,
+            0.15290959545783664,
+            0.0723380040190444,
+            0.0031840615130181112
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": true,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "plane": {
+          "fit_mm": 10.646225036416043,
+          "selected": [
+            17,
+            11,
+            5,
+            16
+          ],
+          "validation": [
+            5.142453772776649,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.32001160949483826,
+            0.32001160949483826,
+            0.32001160949483826,
+            0.039965171515485204
+          ],
+          "winner": {
+            "drag": 5.0,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        },
+        "switch": {
+          "fit_mm": 10.747513815976893,
+          "selected": [
+            11,
+            17,
+            10,
+            9
+          ],
+          "validation": [
+            5.94342928521123,
+            "state",
+            false,
+            10.0
+          ],
+          "weights": [
+            0.7715683390101008,
+            0.15290959545783664,
+            0.0723380040190444,
+            0.0031840615130181112
+          ],
+          "winner": {
+            "drag": 2.4,
+            "parked": false,
+            "rate": 32000.0,
+            "surface": "plane"
+          }
+        }
+      }
+    },
+    "input": "9178c04476541b6a3f9ed7caea5d480d1921917fa58cef31356bf630c8a2237d",
+    "lock": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+    "parked_gap_m": 0.0,
+    "policies": "d121c693b3a07a43d87588be8bd8e9e8d779ea21a40f77fd9a51b44515df061e"
+  }
+]

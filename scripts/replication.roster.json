@@ -1,0 +1,354 @@
+[
+  {
+    "blob": "6b408e18b83b407a96dad428529bd0e158c268d7",
+    "chunk": 1,
+    "clip": 1,
+    "key": "repeat-001-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_1/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "5e066863a478b0ea93333022f793d63373e2a806",
+    "chunk": 2,
+    "clip": 0,
+    "key": "repeat-002-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_2/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "dcec1d6d31695e9ea64d064e5d5f6beca22d4225",
+    "chunk": 2,
+    "clip": 1,
+    "key": "repeat-002-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_2/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "e669de483ae4da523b129b282bfd2c6530fcdb34",
+    "chunk": 2,
+    "clip": 2,
+    "key": "repeat-002-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_2/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "eab023d20a555bf54709a893df8e16704e8a7967",
+    "chunk": 3,
+    "clip": 0,
+    "key": "repeat-003-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_3/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "b013e2f2c80b20c3932ba389a2bb351f3d1586f4",
+    "chunk": 3,
+    "clip": 1,
+    "key": "repeat-003-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_3/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "db35ba418d6551ba7e06f4dcbac1fa317f326645",
+    "chunk": 4,
+    "clip": 0,
+    "key": "repeat-004-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_4/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "d22b41914b2c17faa035d3e92253f020a49f40a3",
+    "chunk": 4,
+    "clip": 1,
+    "key": "repeat-004-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_4/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "90ea023138624d12ed0df69236b6f549ae9eb1c4",
+    "chunk": 4,
+    "clip": 2,
+    "key": "repeat-004-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_4/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "bc626b5514b8555514e2c4b436ad9381e707272c",
+    "chunk": 5,
+    "clip": 0,
+    "key": "repeat-005-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_5/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "b3fe6fb04662e770da8b8a789b6bebc3575e4059",
+    "chunk": 5,
+    "clip": 1,
+    "key": "repeat-005-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_5/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "95167c83da2d788216c761c20ee6943a6ae7cf08",
+    "chunk": 6,
+    "clip": 0,
+    "key": "repeat-006-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_6/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "c41fad23c9b2dfd365676a9dc0960d5b9e9c6f34",
+    "chunk": 6,
+    "clip": 1,
+    "key": "repeat-006-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_6/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "d5a6d9b29d8ccf329b353cd170244a8c72125900",
+    "chunk": 6,
+    "clip": 2,
+    "key": "repeat-006-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_6/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "52273bd3a3ae090e176069e3d52fb9929f3f262e",
+    "chunk": 7,
+    "clip": 0,
+    "key": "repeat-007-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_7/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "612cbc33b399702701a9fc179345614646401adb",
+    "chunk": 7,
+    "clip": 1,
+    "key": "repeat-007-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_7/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "104a0e9d09af1c7619ecd1e747ff225b05589fbb",
+    "chunk": 8,
+    "clip": 0,
+    "key": "repeat-008-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_8/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "4403f3b73d7784600295989c89364093d9be5bb3",
+    "chunk": 8,
+    "clip": 1,
+    "key": "repeat-008-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_8/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "244ac6c81c41b70e9a08927e33478c705ae1d92e",
+    "chunk": 8,
+    "clip": 2,
+    "key": "repeat-008-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_8/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "db49a1c5fe314e32320ca7b8ff1cb97acb525998",
+    "chunk": 9,
+    "clip": 1,
+    "key": "repeat-009-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_9/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "af1b920a4b1010f5322cd4511c5101b8914edbd9",
+    "chunk": 9,
+    "clip": 2,
+    "key": "repeat-009-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_9/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "a5d733ffac89699f857b956994bbfa6801d2fde4",
+    "chunk": 10,
+    "clip": 0,
+    "key": "repeat-010-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_10/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "e77f21fd598e00c16e3d3b8f7f557345715668f0",
+    "chunk": 10,
+    "clip": 1,
+    "key": "repeat-010-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_10/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "12e9b7a5bcbc7d6881fba844ba681072e2adb07a",
+    "chunk": 10,
+    "clip": 2,
+    "key": "repeat-010-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_10/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "200c7778486c74674ab65cf399b998657002e458",
+    "chunk": 11,
+    "clip": 0,
+    "key": "repeat-011-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_11/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "6f14dba1a4a1f87883484a982d8dea5b9c9235f0",
+    "chunk": 11,
+    "clip": 1,
+    "key": "repeat-011-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_11/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "e5957fa48bc6c2df5f5efc0757aaa7a33a7237d3",
+    "chunk": 11,
+    "clip": 2,
+    "key": "repeat-011-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_11/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "2f5aa0c1009bade868419aafce15af5692beb66d",
+    "chunk": 12,
+    "clip": 0,
+    "key": "repeat-012-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_12/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "ea035e7f1d64e7eccfea97116bfea9f6259eff9e",
+    "chunk": 12,
+    "clip": 1,
+    "key": "repeat-012-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_12/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "1647531e07fd7fb26d7c77844b9dbddcba54f0d5",
+    "chunk": 12,
+    "clip": 2,
+    "key": "repeat-012-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_12/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "2f767e5c0934798fbe2c41c405c2776f99b05251",
+    "chunk": 13,
+    "clip": 0,
+    "key": "repeat-013-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_13/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "23a528660ddf710174761785630fdd4ad0f2e39a",
+    "chunk": 13,
+    "clip": 2,
+    "key": "repeat-013-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_13/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "67fc87b1c81cc6cc1dbf75890483bc47f2a812e5",
+    "chunk": 14,
+    "clip": 0,
+    "key": "repeat-014-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_14/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "9ba5953276d3682457ecc7ec3611ae6e620379ad",
+    "chunk": 14,
+    "clip": 1,
+    "key": "repeat-014-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_14/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "d25c951be53955db693a9ae60c06dfdbb19212e5",
+    "chunk": 14,
+    "clip": 2,
+    "key": "repeat-014-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_14/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "db8a01b19d7970702ee9ff8bf072c31847e28123",
+    "chunk": 15,
+    "clip": 1,
+    "key": "repeat-015-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_15/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "ca7ea3b192da87c415789cec6555d283cea57961",
+    "chunk": 16,
+    "clip": 0,
+    "key": "repeat-016-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_16/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "fe36ba54091db9f3dc875be8e01ae1dc83e1c9c0",
+    "chunk": 16,
+    "clip": 1,
+    "key": "repeat-016-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_16/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "083ba01eff76387ee75ad70bf5b11f2ff60b14f5",
+    "chunk": 16,
+    "clip": 2,
+    "key": "repeat-016-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_16/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "ae544efa765d95f0acd3c7ba5bfaf8747d063b27",
+    "chunk": 17,
+    "clip": 0,
+    "key": "repeat-017-000",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_17/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "79fd8632589aeb44ba15679fa53d5bc85902a397",
+    "chunk": 17,
+    "clip": 1,
+    "key": "repeat-017-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_17/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "8d8b20f931edae211aa09db256319d0556799e4d",
+    "chunk": 17,
+    "clip": 2,
+    "key": "repeat-017-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_17/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "dacc00a35d1bb401bab1569f02f70137c07f75c4",
+    "chunk": 18,
+    "clip": 1,
+    "key": "repeat-018-001",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_18/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "694352ca1a5199398154bbfcbefcb6f4617af531",
+    "chunk": 18,
+    "clip": 2,
+    "key": "repeat-018-002",
+    "object": "wire",
+    "path": "datasets/wire/2sec/chunk_18/clip_2/3d_keypoints.npz"
+  }
+]

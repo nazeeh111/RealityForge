@@ -1,0 +1,11 @@
+{
+  "gain_mm": -6.079866341951515,
+  "gaps_mm": {
+    "rope": -3.899791925568824,
+    "wire": -8.2599407583342
+  },
+  "passed": false,
+  "primary": "mixed_transfer",
+  "strongest": "cross_memory_both_gated",
+  "trigger_change_mm": 2.11660034424039
+}

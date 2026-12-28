@@ -1,0 +1,127 @@
+# Reproduce the cable experiments
+
+Use a fresh clone on a local disk. From its root, start with a C++17 compiler, Make, Git and Python 3.11 or 3.12. No CUDA device is required. The core runs with NumPy. Install Pillow for PNG capture. The neural benchmark and optional upstream replays have additional requirements below. The recorded and simulated studies are separate experiments, each with a Git commit preceding its own evaluation.
+
+| Evidence | Protocol | Pre-outcome revision |
+|---|---|---|
+| 100 Hz motion capture | [Specimens, adaptation, trials and decision](protocol.md) | [9a943c5](https://github.com/nazeeh111/RealityForge/commit/9a943c5d43c621afa1f03bb57a0f00f099342af6) |
+| 30 Hz markerless estimates | [Endpoint transfer](markerless.md) | [8566e68](https://github.com/nazeeh111/RealityForge/commit/8566e683e4a6d39acdb1f5a8d63339dd812a212f) |
+| MuJoCo interventions | [Contact and one-bit decisions](fixture.md) | [68f5739](https://github.com/nazeeh111/RealityForge/commit/68f5739a488f374edbb63df763a04e815aa5c953) |
+
+## One real forecast
+
+```sh
+git clone https://github.com/nazeeh111/RealityForge.git
+cd RealityForge
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+make
+make -f native/experimental.mk
+make test
+python3 -m benchmarks.run smoke --run work/smoke
+python3 -m forge.lab study work/smoke --out work/recording.json
+python3 -m forge.lab replay work/smoke/quick/DLO2/000.world.json --out work/forecast.csv
+```
+
+Open `RealityForge.html`, select **Open** and choose `work/recording.json`. The held-out DLO2 clip 000 should score about 15.0665 mm. The scheduled frame is 72 and its extra distance is about 1.6965 mm. Expect small floating-point differences across compilers and numerical libraries. A run directory belongs to one split. Reusing a completed run validates its receipts. Use a different directory to repeat an experiment independently. The CSV and session writers use exclusive creation, so choose new output names on a repeat.
+
+The smoke test uses the same roster and primary method as the main study. It only forecasts and scores the first clip. It also prepares the object's other inputs for consistency checks. All external material stays in `work/`. Check the [release audit](audit.md) before fetching. Do not give arbitrary pickles or checkpoints to the training adapters. User data use CSV, PNG or JSON.
+
+## Matched recorded test
+
+Allow several GB for source checkouts and results. Use the same numerical environment throughout the native run. Development data may be used to design a **new** experiment before collecting its own targets. Public results here are known. Re-running the split constitutes reproduction, not a new blind test.
+
+```sh
+python3 -m benchmarks.run fetch
+python3 -m benchmarks.run prepare --lane dev --objects BDLO2 --run work/dev
+python3 -m benchmarks.check_causality work/dev
+python3 -m benchmarks.transfer work/rebuilt-prior.json
+python3 -m benchmarks.run prepare --lane test --run work/full
+python3 -m benchmarks.run predict --lane test --run work/full --portable
+```
+
+The proposal prior in `benchmarks/prior.json` was fitted to the four development objects. The rebuild command writes a separate copy for inspection. The predictor uses the committed one. Test stages check the [locked implementation](../benchmarks/lock.json). Do not add any Python files in `benchmarks/` when reproducing it. `--portable` retains all 169 numerical worlds for paired playback. Use a different run folder if your earlier prediction omitted this flag.
+
+For the complete decision use PyTorch, tested here on the CPU. The temporal convolution trains from scratch without downloading a model. An installation with the required PyTorch build can use a separate interpreter pointed at this same checkout. The example assumes it is accessible as `python3`.
+
+```sh
+python3 -m pip install torch
+python3 -m scripts.prefix_checks tcn --run work/dev
+python3 -m benchmarks.run neural --lane test --run work/full
+python3 -m benchmarks.run score --lane test --run work/full --include neural
+python3 -m forge.lab study work/full --object BDLO3 --clip 029 --out work/middle.json
+```
+
+The last example is a hard changed-grasp case. The standard output path for a scored run is `work/full/scores`. For a numerical comparison without the neural model, omit `--include neural` and skip its two commands. That subset cannot establish a pass against every prespecified rival. To reproduce the complete tables including the separately trained DEFT reference, use the optional steps below.
+
+## Optional upstream replays
+
+Use an isolated Python 3.12 environment with PyTorch and SciPy. The reference scripts execute code from verified upstream revisions. Review the pinned code and use a disposable environment with no sensitive material. The authors' own environments remain documented with [DEFORM](https://github.com/roahmlab/DEFORM/blob/b73b8b8ecc033caefa693fab7898741d4e6dbeff/requirements.txt) and [DEFT](https://github.com/roahmlab/DEFT/blob/fe66a24058fc3e7ae8bf7a95a89a547775bea620/environment.yml). This narrower path was used to avoid compiling GPU operators, optional visualization and robotics packages. Missing sparse Cholesky support in Theseus is expected on this path. Both adapters use its dense solver.
+
+```sh
+python3 -m pip install torch scipy tqdm packaging jinja2 requests psutil fsspec pyparsing scikit-learn
+python3 -m scripts.upstream deft deform
+sources=$(python3 -m scripts.upstream deft deform --check --paths)
+export PYTHONPATH="$PWD:$sources"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -m scripts.prefix_checks deft --run work/dev
+for specimen in BDLO1 BDLO3 BDLO5 BDLO6
+do
+  python3 -m benchmarks.run reference --minimal --lane test --run work/full --objects "$specimen"
+  python3 -m benchmarks.run solo --minimal --lane test --run work/full --objects "$specimen"
+done
+python3 -m benchmarks.run score --lane test --run work/full --include neural reference
+```
+
+The setup fetches [Theseus 0.2.3](https://github.com/facebookresearch/theseus/tree/c8583de41824613fb135ee9bad0e930ded6be404) with its torchlie source, the rotation functions and data types from [PyTorch3D 0.7.7](https://github.com/facebookresearch/pytorch3d/tree/89653419d0973396f3eff1a381ba09a07fffc2ed), and [PyTorch Geometric 2.4.0](https://github.com/pyg-team/pytorch_geometric/tree/f97f3e1aa31fc6ed18ad7cdf7c137856b097e61c) for the optional DEFORM run. No external source is vendored. The DEFT adapter skips unused plotting, serialized dataset loaders, URDF and Numba functions. It runs the original tensor predictor on two poses and imposed positions in one batch per layout. The isolated replay checks the first sequence per batch. Model initialization and checkpoint loading use more information than the matched methods. See [the differences](audit.md).
+
+The additional straight-cable test below was designed after looking at the main outcomes. It zeros the random graph readout in the absence of trained DEFORM weights. Its calibrated correction is local to this project.
+
+```sh
+python3 -m scripts.deform_reference check
+python3 -m scripts.deform_reference predict --run work/full
+python3 -m scripts.deform_reference score --run work/full --out work/deform-extra.json
+```
+
+## Simulation and numerical diagnostics
+
+```sh
+python3 -m benchmarks.probes work/development.json
+python3 -m benchmarks.stress work/invalid-radius.json
+python3 -m scripts.stress_corrected work/corrected-friction.json
+python3 -m scripts.held_check
+```
+
+The second command preserves the original coding error for audit. It writes random values intended for friction into the radius. Its output is invalid for the proposed test. The next command holds bead radius at 4 mm and changes friction, with the same random draws. It is exploratory. The fourth regenerates the synthetic equilibrium sweep at `results/simulation/held.json`. No recorded data are used here. Follow the [fixture protocol](fixture.md) for interventions in the other physics engine and the [endpoint protocol](markerless.md) for the second set of observations.
+
+## Reading the tables
+
+- `sequences.csv` reports every trajectory-method pair. `objects.csv` averages the clips within a specimen and grip type. `averages.csv` gives equal weight to contributing specimens. The DEFT reference covers only the branched subset.
+- `mm` is mean Euclidean position error. `rmse_mm` takes the square root of mean squared 3D error. `edge_mm` measures changes in segment vectors. `length_mm` compares scalar link lengths. `response_mm` measures error in motion over 100 ms. `boundary_deg` is a free-side angle at a known imposed point.
+- `trigger_mm` measures excess distance from selecting a camera time after seeing a full predicted program. `online_mm` uses the first predicted hit and otherwise the last frame. A breach is a virtual crossing. The `coverage` field describes a calibrated mechanical spread, and `xz_iou` measures overlap in one schematic projection.
+- `receipts.json` contains inputs, forecast hashes, costs and fitting information. `sources.json` records the source identities and overlap audit. `decision.json` contains the joint verdict, bootstrap interval and leave-one-out sensitivity. The separately calculated [analysis](../results/recorded/analysis.json) has additional descriptive intervals. The [per-clip table](../results/recorded/sequences.csv) can be examined without any downloads.
+
+## Web builds
+
+Use the shipped HTML or serve the app locally with `python3 -m forge.serve`. For a private standalone session use `python3 scripts/bundle.py --session work/recording.json --out work/lab.html`. The public bundle is deterministic and uses synthetic data only. Do not distribute private session bundles.
+
+```sh
+node tests/kernel.cjs
+node tests/controls.cjs
+node tests/kernel.cjs work/recording.json
+```
+
+The tests use Node with WebAssembly and structured cloning. To regenerate the scene preview use `node tests/view.cjs` with the optional `@napi-rs/canvas` package available. A C++ WebAssembly rebuild requires Clang with the wasm32 backend and wasm-ld. The native and browser planning kernels can be rebuilt with Blood 0.0.25, Clang and wasm-ld.
+
+```sh
+make wasm WASM_CXX=clang++
+make -f native/experimental.mk wasm WASM_CXX=clang++
+make plan BLOOD=/absolute/path/to/blood WASM_CC=clang WASM_LD=wasm-ld
+python3 scripts/bundle.py
+make test
+node tests/controls.cjs
+```
+
+The native Blood parity test skips when its optional library is absent. The web tests execute the distributed Blood and C++ binaries. Changes to the numerical methods after these public evaluations require a new protocol and fresh evidence.

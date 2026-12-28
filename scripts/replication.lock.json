@@ -1,0 +1,7 @@
+{
+  "docs/replication.md": "98254e704c3eb6429d28932a3a50967fae3ad092e81eececb25bc90e07a66768",
+  "results/markerless/means.csv": "e8e398e58cd8ed0784260c928699fa3d3bf9bd17f15fd636795c5552d9a354c4",
+  "scripts/markerless.lock.json": "6226bbbd038b0e4807e5835eedd0d7e8c14d916b68033a2df087e076da9e4925",
+  "scripts/replication.py": "a14763de4c3460cefe453edf7a4cfa3cae92538b6a86504c69777270fdbb3998",
+  "scripts/replication.roster.json": "0d8b5b987169e9bca2d4031beca67592a9eb1f78589febac3f423318160f306e"
+}

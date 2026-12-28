@@ -1,0 +1,286 @@
+{
+  "parent": {
+    "fit": {
+      "cpu_s": 0.033765000000000045,
+      "wall_s": 0.23086199999943346
+    },
+    "pooled_examples_parent": {
+      "cpu_s": 0.10086899999999999,
+      "wall_s": 216.71762366699932
+    }
+  },
+  "predict": {
+    "attach/heads": {
+      "cpu_s": 4.548606000000031,
+      "wall_s": 92.08332034497744
+    },
+    "attach/physics": {
+      "cpu_s": 47.39938299999976,
+      "wall_s": 1878.7607392409782
+    },
+    "balance/heads": {
+      "cpu_s": 4.998058000000013,
+      "wall_s": 91.69070625698623
+    },
+    "balance/physics": {
+      "cpu_s": 97.41451799999987,
+      "wall_s": 3789.078856910989
+    },
+    "clamp/heads": {
+      "cpu_s": 4.8811010000000925,
+      "wall_s": 94.43408271401495
+    },
+    "clamp/physics": {
+      "cpu_s": 90.01002000000017,
+      "wall_s": 3624.046522675999
+    },
+    "cross_balance_both/heads": {
+      "cpu_s": 4.135544999999974,
+      "wall_s": 161.29386624200833
+    },
+    "cross_balance_both/physics": {
+      "cpu_s": 0.3220610000001032,
+      "wall_s": 13.677224323011615
+    },
+    "cross_balance_clamp/heads": {
+      "cpu_s": 3.9584449999999864,
+      "wall_s": 137.9415011730016
+    },
+    "cross_balance_clamp/physics": {
+      "cpu_s": 0.2926509999997733,
+      "wall_s": 7.532956164993266
+    },
+    "cross_balance_pin/heads": {
+      "cpu_s": 4.13326199999978,
+      "wall_s": 170.3034647919876
+    },
+    "cross_balance_pin/physics": {
+      "cpu_s": 0.29055299999991124,
+      "wall_s": 11.882893415989201
+    },
+    "cross_both_clamp/heads": {
+      "cpu_s": 4.022515000000059,
+      "wall_s": 145.90555212502295
+    },
+    "cross_both_clamp/physics": {
+      "cpu_s": 0.3223820000000148,
+      "wall_s": 13.234893093996106
+    },
+    "cross_both_pin/heads": {
+      "cpu_s": 4.044289000000097,
+      "wall_s": 120.51319453701035
+    },
+    "cross_both_pin/physics": {
+      "cpu_s": 0.3854150000001102,
+      "wall_s": 13.667400328004987
+    },
+    "cross_memory_both/heads": {
+      "cpu_s": 4.095790999999723,
+      "wall_s": 160.3706652419969
+    },
+    "cross_memory_both/physics": {
+      "cpu_s": 0.3140299999999434,
+      "wall_s": 12.409395498987578
+    },
+    "cross_memory_clamp/heads": {
+      "cpu_s": 4.122225000000088,
+      "wall_s": 164.7675309209826
+    },
+    "cross_memory_clamp/physics": {
+      "cpu_s": 0.298090999999979,
+      "wall_s": 13.705554117004795
+    },
+    "cross_memory_pin/heads": {
+      "cpu_s": 4.037670999999812,
+      "wall_s": 156.13941369998975
+    },
+    "cross_memory_pin/physics": {
+      "cpu_s": 0.2973929999999698,
+      "wall_s": 12.78368412299369
+    },
+    "delay": {
+      "cpu_s": 2.5805429999999925,
+      "wall_s": 32.687265711999316
+    },
+    "memory/heads": {
+      "cpu_s": 4.942347999999994,
+      "wall_s": 96.90617694998946
+    },
+    "memory/physics": {
+      "cpu_s": 98.87709699999995,
+      "wall_s": 3895.929673422018
+    },
+    "mixed/heads": {
+      "cpu_s": 4.964716999999684,
+      "wall_s": 103.54678246899857
+    },
+    "mixed/physics": {
+      "cpu_s": 95.87740999999993,
+      "wall_s": 3773.802467574985
+    },
+    "pin/heads": {
+      "cpu_s": 4.877248000000051,
+      "wall_s": 96.58486878600706
+    },
+    "pin/physics": {
+      "cpu_s": 98.51907500000002,
+      "wall_s": 3921.2818155320037
+    },
+    "reconstruct": {
+      "cpu_s": 0.5387360000000375,
+      "wall_s": 6.667375868000818
+    },
+    "shape": {
+      "cpu_s": 0.4889340000002156,
+      "wall_s": 8.588384099001814
+    },
+    "simple": {
+      "cpu_s": 1.13454499999976,
+      "wall_s": 13.73326116399312
+    },
+    "socket/heads": {
+      "cpu_s": 4.899071000000019,
+      "wall_s": 104.75898640902142
+    },
+    "socket/physics": {
+      "cpu_s": 89.76605099999995,
+      "wall_s": 3586.4057161650007
+    },
+    "total": {
+      "cpu_s": 707.7793620000002,
+      "wall_s": 26790.31873295202
+    }
+  },
+  "prepare": {
+    "prepare": {
+      "cpu_s": 1.771897,
+      "wall_s": 14.976105040999755
+    }
+  },
+  "train": {
+    "attach/features": {
+      "cpu_s": 0.09216899999999884,
+      "wall_s": 1.405017372999282
+    },
+    "attach/physics": {
+      "cpu_s": 1.9378889999999986,
+      "wall_s": 60.99599375000071
+    },
+    "balance/features": {
+      "cpu_s": 0.0848900000000008,
+      "wall_s": 1.443579665003199
+    },
+    "balance/physics": {
+      "cpu_s": 3.9956090000000017,
+      "wall_s": 126.11438175100011
+    },
+    "clamp/features": {
+      "cpu_s": 0.08202899999999991,
+      "wall_s": 1.5185037910005121
+    },
+    "clamp/physics": {
+      "cpu_s": 3.6555280000000003,
+      "wall_s": 109.75832108400027
+    },
+    "cross_balance_both/features": {
+      "cpu_s": 0.049935000000001395,
+      "wall_s": 0.4576514150021467
+    },
+    "cross_balance_both/physics": {
+      "cpu_s": 0.011207000000000633,
+      "wall_s": 0.24946850100241136
+    },
+    "cross_balance_clamp/features": {
+      "cpu_s": 0.04109500000000166,
+      "wall_s": 0.8747348349997992
+    },
+    "cross_balance_clamp/physics": {
+      "cpu_s": 0.011209000000000469,
+      "wall_s": 0.09044883399928949
+    },
+    "cross_balance_pin/features": {
+      "cpu_s": 0.04414900000000088,
+      "wall_s": 0.6211399170006189
+    },
+    "cross_balance_pin/physics": {
+      "cpu_s": 0.012021999999999533,
+      "wall_s": 0.3869263750011669
+    },
+    "cross_both_clamp/features": {
+      "cpu_s": 0.047096999999999944,
+      "wall_s": 1.4190841669978909
+    },
+    "cross_both_clamp/physics": {
+      "cpu_s": 0.012026999999999788,
+      "wall_s": 0.022622458002842905
+    },
+    "cross_both_pin/features": {
+      "cpu_s": 0.05235599999999807,
+      "wall_s": 1.5212981240001682
+    },
+    "cross_both_pin/physics": {
+      "cpu_s": 0.013738000000000472,
+      "wall_s": 0.4264558759987267
+    },
+    "cross_memory_both/features": {
+      "cpu_s": 0.048573999999999895,
+      "wall_s": 0.9383332070019605
+    },
+    "cross_memory_both/physics": {
+      "cpu_s": 0.011438000000001836,
+      "wall_s": 0.3957280430022365
+    },
+    "cross_memory_clamp/features": {
+      "cpu_s": 0.0424159999999989,
+      "wall_s": 0.8736039559980782
+    },
+    "cross_memory_clamp/physics": {
+      "cpu_s": 0.01174000000000186,
+      "wall_s": 0.3709990419993119
+    },
+    "cross_memory_pin/features": {
+      "cpu_s": 0.04784999999999995,
+      "wall_s": 0.8980010430013863
+    },
+    "cross_memory_pin/physics": {
+      "cpu_s": 0.010660999999998477,
+      "wall_s": 0.04091587299899402
+    },
+    "delay": {
+      "cpu_s": 0.07425699999999996,
+      "wall_s": 0.7991605850002088
+    },
+    "memory/features": {
+      "cpu_s": 0.08922700000000194,
+      "wall_s": 1.0169042920006177
+    },
+    "memory/physics": {
+      "cpu_s": 4.091668000000001,
+      "wall_s": 133.05291224900247
+    },
+    "mixed/features": {
+      "cpu_s": 0.07788900000000143,
+      "wall_s": 1.178519168002822
+    },
+    "mixed/physics": {
+      "cpu_s": 3.914448000000001,
+      "wall_s": 133.3829931650007
+    },
+    "pin/features": {
+      "cpu_s": 0.07557300000000056,
+      "wall_s": 0.43002328800048417
+    },
+    "pin/physics": {
+      "cpu_s": 4.099625000000001,
+      "wall_s": 126.56518833600057
+    },
+    "socket/features": {
+      "cpu_s": 0.0775860000000006,
+      "wall_s": 1.4277634580002996
+    },
+    "socket/physics": {
+      "cpu_s": 3.654487999999999,
+      "wall_s": 117.14883083499899
+    }
+  }
+}
