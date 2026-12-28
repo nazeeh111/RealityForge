@@ -31,7 +31,7 @@ python3 -m forge.lab study work/smoke --out work/recording.json
 
 The smoke test fetches a pinned [DEFORM](https://github.com/roahmlab/DEFORM) checkout, reconstructs DLO2 from eight calibration motions and predicts one held-out interaction. Expect about **15.07 mm** average free-marker error over 498 steps for this specific clip. Open `work/recording.json` in the lab via **Open → Open a local file**. For a local server use `python3 -m forge.serve --study work/smoke` on a trusted device.
 
-For your own data, see [stereo and metric capture](docs/capture.md) and [worlds, sessions and MuJoCo](docs/exports.md). A single capture gives uncalibrated alternatives. Fit separate calibration trials to refine them.
+You can also open a [metric CSV](docs/capture.md) directly. Specify the coordinate units, list each chain of markers, and choose which marker positions drive the experiment. Use [stereo capture](docs/capture.md), [calibration and MuJoCo export](docs/exports.md), or [support identification](docs/supports.md) for more control. An independent lab can use the [prospective validation protocol](docs/validation.md) to separate the observation holder from the forecaster.
 
 ## What did better?
 
@@ -48,7 +48,16 @@ The [precommitted comparison](https://github.com/nazeeh111/RealityForge/commit/9
 
 Changing the representation helped mechanics alone on all seven objects. **The revised hybrid missed the success criteria.** It beat the strongest fixed hybrid on two objects. Moving a grip gave 51.39 mm for the revised hybrid, worse than a rigid transport heuristic. This is a conditional motion benchmark. Grip paths can reflect cable forces. The data do not establish collision accuracy, unique material parameters or the consequences of an unrecorded robot command.
 
-The [endpoint transfer test](docs/markerless.md) uses two starts and only two driven points in a separate markerless corpus. See the [independent review findings and fixes](docs/review.md).
+### What changed under other conditions?
+
+| Test | What happened |
+|---|---|
+| [Tracked rope and wire](docs/markerless.md) | Across 325 windows, the prespecified transfer model scored 24.68 mm. A simpler model averaging two grip assumptions had the lowest mean at 18.60 mm. |
+| [Reserved wire motions](results/replication) | That earlier winner ranked 13th of 82 on the next 44 windows. Fixing the tangent gave 23.06 mm against 24.07 mm for the mixture. These windows can share a specimen. |
+| [Hidden supports in MuJoCo](docs/fixture.md) | Across 12 simulated specimens, choosing the fixture cut error from 10.59 to 9.01 mm. The gain missed the 3 mm threshold. Keeping all obstacles and moving unused ones away reproduced the same trajectories. |
+| [Action choice](results/fixture/summary.json) | A guarded measurement policy cost 5.06 mm in excess target distance against 3.71 mm without a measurement. Simulated model errors often exceeded the assumed bounds. Treat probe recommendations as experiments. |
+
+No comparison met all its prespecified success criteria. The [error decomposition](results/exploratory/diagnostics.json) examines why the rankings changed. See the [release and compute audit](docs/audit.md), [independent review findings and fixes](docs/review.md) and [reproduction guide](docs/reproduce.md). Run `python3 -m scripts.check_tables` to recompute all four decisions from the included numbers with NumPy alone.
 
 Inspect the [split](docs/split.md), [protocol](docs/protocol.md), [decision](results/recorded/decision.json), [object scores](results/recorded/objects.csv), [all trials](results/recorded/sequences.csv) and [simulation results](results/simulation). The first simulated stress test changed radius by mistake. Its output is archived as invalid. The corrected friction study is exploratory.
 
@@ -56,4 +65,4 @@ Inspect the [split](docs/split.md), [protocol](docs/protocol.md), [decision](res
 
 The [C++ solver](native/solver.cpp) runs natively and in WebAssembly. The [Blood decision kernel](native/decision/risk.blood) ranks actions and nominal binary probes. Python handles capture, identification and benchmarks. The [editor](web) also implements the bounded-bias decision rule. Optional comparisons use PyTorch. The project does not need a GPU or a generative service.
 
-Original code is [MIT licensed](LICENSE). IBM Plex fonts retain the [Open Font License](web/fonts/OFL.txt). See [compiler notices](web/licenses) for the Blood runtime. The [DEFORM](https://github.com/roahmlab/DEFORM) and [DEFT](https://github.com/roahmlab/DEFT) recordings, models and code remain with their respective owners. Neither upstream repository at the studied revision gives a general redistribution license. This project distributes original code, a synthetic example and evaluation statistics. Keep recordings, fitted worlds and checkpoints in the ignored `work/` folder.
+Original code is [MIT licensed](LICENSE). IBM Plex fonts retain the [Open Font License](web/fonts/OFL.txt). See [compiler notices](web/licenses) for the Blood runtime. The [DEFORM](https://github.com/roahmlab/DEFORM), [DEFT](https://github.com/roahmlab/DEFT) and [TrackDeform3D](https://github.com/roahmlab/trackDeform3D-core-tracking) recordings, models and code remain with their respective owners. No general redistribution license was found in those repositories at the studied revisions. This project distributes original code, a synthetic example and evaluation statistics. Keep recordings, fitted worlds and checkpoints in the ignored `work/` folder.

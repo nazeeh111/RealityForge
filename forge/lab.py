@@ -35,7 +35,13 @@ def replay(doc):
     models = [Model.parse(q["model"]) for q in w["members"]]
     if not 1 <= len(models) <= 12:
         raise ValueError("Invalid world count")
-    forecasts = np.stack([solve(m, t)[0] for m in models])
+    from .endpoint_lab import boundary, correct
+
+    if w.get("drift") and w.get("correction"):
+        raise ValueError("Choose a single correction method")
+    forecasts = np.stack(
+        [solve(m, boundary(t, row))[0] for m, row in zip(models, w["members"])]
+    )
     weights = np.asarray(w["weights"], dtype=float)
     if (
         weights.shape != (len(models),)
@@ -44,6 +50,8 @@ def replay(doc):
     ):
         raise ValueError("Invalid mixture weights")
     y = np.einsum("b,btij->tij", weights, forecasts)
+    if w.get("drift"):
+        y = correct(t, forecasts, models, w, weights)
     if w.get("correction"):
         r = w["correction"]
         learner = Ridge(

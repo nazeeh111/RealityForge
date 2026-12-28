@@ -481,10 +481,88 @@
     return result;
   }
 
+  // A tangent-constrained member predicts the adjacent point by
+  // translating its initial offset. It remains free in the scoring mask.
+  function guided(t, m) {
+    if (!m.tangent) return t;
+    const n = t.start[0].length;
+    check(
+      t.chains.length === 1 && n >= 5 && t.chains[0].every((x, i) => x === i),
+      "Use a single ordered chain for endpoint hypotheses",
+    );
+    const driver = t.driver.map((row, f) => {
+      const q = [...row];
+      for (const [i, j] of [
+        [0, 1],
+        [n - 1, n - 2],
+      ]) {
+        if (row[i][0] && !row[j][0])
+          q[j] = [
+            1,
+            ...(f < 2
+              ? t.start[f][j]
+              : add(row[i].slice(1), sub(t.start[1][j], t.start[1][i]))),
+          ];
+      }
+      return q;
+    });
+    return { ...t, driver };
+  }
+  function subtractDrift(t, w, x) {
+    check(
+      w.drift === "cross_memory_both_gated" && !w.correction,
+      "Unknown drift correction.",
+    );
+    const p = t.start[1],
+      n = p.length,
+      T = t.driver.length;
+    check(
+      t.driver.every((row) =>
+        row.every((q, i) => q[0] === Number(i === 0 || i === n - 1)),
+      ),
+      "The stationary correction requires both endpoints only.",
+    );
+    const lengths = p.slice(1).map((a, i) => norm(sub(a, p[i])));
+    const length = lengths.reduce((x, y) => x + y, 0);
+    const v = p
+      .map((a, i) => norm(sub(a, t.start[0][i])) / t.dt)
+      .sort((a, b) => a - b);
+    const speed = (v[Math.floor(n / 2)] + v[Math.floor((n - 1) / 2)]) * 0.5;
+    const fixed = {
+      ...t,
+      start: [p, p],
+      observed: [t.observed[1], t.observed[1]],
+      driver: Array(T).fill(t.driver[1]),
+    };
+    const reference = combine(
+      w.weights,
+      w.members.map((m) => simulate(m.model, guided(fixed, m)).xyz),
+    );
+    const first = basis(sub(p[n - 1], p[0]));
+    const y = x.map((row, f) => {
+      if (f < 2) return structuredClone(t.start[f]);
+      const end = t.driver[f][n - 1].slice(1),
+        left = t.driver[f][0].slice(1);
+      const movement = 0.5 * (norm(sub(left, p[0])) + norm(sub(end, p[n - 1])));
+      const r = basis(sub(end, left));
+      const gate = Math.exp(
+        -((speed / 0.18) ** 2) - (movement / (0.38 * length)) ** 2,
+      );
+      return row.map((z, i) =>
+        i === 0 || i === n - 1
+          ? z
+          : add(
+              z,
+              mul(world(local(sub(p[i], reference[f][i]), first), r), gate),
+            ),
+      );
+    });
+    return project(y, t, lengths);
+  }
   function replay(doc) {
     const t = doc.trial,
       w = doc.world;
-    const runs = w.members.map((m) => simulate(m.model, t));
+    const runs = w.members.map((m) => simulate(m.model, guided(t, m)));
     const group = runs.map((r) => r.xyz);
     const mean = combine(w.weights, group);
     // Preserve measured coordinates bit for bit, even when alternatives
@@ -501,9 +579,11 @@
     return {
       runs,
       mean,
-      hybrid: w.correction
-        ? correct(mean, group, t, w.correction, w.rest)
-        : null,
+      hybrid: w.drift
+        ? subtractDrift(t, w, mean)
+        : w.correction
+          ? correct(mean, group, t, w.correction, w.rest)
+          : null,
     };
   }
   function fromCapture(d) {
@@ -545,24 +625,47 @@
     });
     const mean = average(mass),
       frame = basis(sub(pose[chains[0].at(-1)], pose[chains[0][0]]));
-    const members = [
-      [2000, 2, 0],
-      [14000, 3, 0.55],
-      [480, 1.5, 0],
-      [5000, 5, 0.8],
-    ].map(([bend, drag, memory], j) => {
+    // The endpoint model is defined for a single ordered path, two
+    // measured endpoints and a 30 Hz clock. The nearby tangent remains
+    // a forecast. No interior observation after the second sample enters.
+    const endpoint =
+      chains.length === 1 &&
+      n >= 5 &&
+      grips.length === 2 &&
+      grips[0] === 0 &&
+      grips[1] === n - 1 &&
+      chains[0].every((v, i) => v === i) &&
+      Math.abs(dt - 1 / 30) < 1e-6;
+    check(
+      es.every(([a, b]) => length(a, b) >= 0.001 && length(a, b) <= 3),
+      "Check scale and marker order. Expected 1 mm to 3 m per span.",
+    );
+    const candidates = endpoint
+      ? [
+          [800, 2.4, 1],
+          [14000, 2.4, 1],
+          [800, 2.4, 1],
+          [14000, 2.4, 1],
+        ]
+      : [
+          [2000, 2, 0],
+          [14000, 3, 0.55],
+          [480, 1.5, 0],
+          [5000, 5, 0.8],
+        ];
+    const members = candidates.map(([bend, drag, memory], j) => {
       const links = es.map(([a, b]) => [
         a,
         b,
-        length(a, b),
+        endpoint ? norm(sub(pose[b], pose[a])) : length(a, b),
         3e6,
-        Number(j === 2),
+        Number(!endpoint && j === 2),
       ]);
       const bends = [];
       for (const path of chains)
         for (let k = 1; k < path.length - 1; k++) {
           const [a, b, c] = path.slice(k - 1, k + 2);
-          if (j === 2 && grips.includes(b)) continue;
+          if (!endpoint && j === 2 && grips.includes(b)) continue;
           const l = length(a, b),
             r = length(b, c),
             u = l / (l + r);
@@ -580,20 +683,40 @@
           ]);
         }
       return {
+        ...(endpoint ? { tangent: j >= 2 } : {}),
         law: {
           bend,
           drag,
           memory,
-          material: j === 2 ? "cord" : memory ? "set" : "straight",
+          material: !endpoint && j === 2 ? "cord" : memory ? "set" : "straight",
           geometry: "pose",
-          contact: j === 2 ? "pivot" : "elastic",
+          contact: endpoint
+            ? j >= 2
+              ? "translated tangent"
+              : "point"
+            : j === 2
+              ? "pivot"
+              : "elastic",
           joint: "hinge",
         },
         model: {
           links,
           bends,
           mass: mass.map((x) => clip(x / mean, 0.3, 2.5)),
-          settings: [1, 10, drag, 9.81, -1000, 0.4, 0.004, 0, 0, 0, 0, 0],
+          settings: [
+            endpoint ? 8 : 1,
+            endpoint ? 24 : 10,
+            drag,
+            9.81,
+            -1000,
+            0.4,
+            0.004,
+            0,
+            0,
+            0,
+            0,
+            0,
+          ],
           latent: null,
         },
       };
@@ -604,7 +727,12 @@
       units: "m",
       up: "z",
       trial: t,
-      world: { family: "prefix", members, weights: [0.25, 0.25, 0.25, 0.25] },
+      world: {
+        family: endpoint ? "endpoints" : "prefix",
+        ...(endpoint ? { drift: "cross_memory_both_gated" } : {}),
+        members,
+        weights: [0.25, 0.25, 0.25, 0.25],
+      },
       observation: xyz,
       source: {
         ...d.source,
@@ -614,6 +742,103 @@
     });
   }
 
+  function metricCSV(text) {
+    const lines = text
+      .replace(/^\uFEFF/, "")
+      .trimEnd()
+      .split(/\r?\n/);
+    check(
+      lines.length >= 4 && lines.length <= 3001,
+      "Supply a CSV header and 3–3,000 complete rows.",
+    );
+    const fields = lines
+        .shift()
+        .split(",")
+        .map((q) => q.trim()),
+      n = (fields.length - 1) / 3;
+    check(
+      fields[0] === "time_s" &&
+        Number.isInteger(n) &&
+        n >= 3 &&
+        n <= 96 &&
+        n * lines.length <= 150000,
+      "Expected time_s and three columns per point, with 3–96 points.",
+    );
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < 3; j++)
+        check(
+          fields[3 * i + j + 1] === i + "." + "xyz"[j],
+          "Use the order time_s,0.x,0.y,0.z,1.x,1.y,1.z,…",
+        );
+    const times = [];
+    const xyz = lines.map((line, k) => {
+      const a = line.split(",").map((v) => v.trim());
+      check(
+        a.length === fields.length &&
+          a.every(
+            (v) =>
+              /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(v) &&
+              Number.isFinite(Number(v)),
+          ),
+        "Missing or invalid number on row " + (k + 2) + ".",
+      );
+      const vals = a.map(Number);
+      times.push(vals[0]);
+      return indices(n, (i) => vals.slice(i * 3 + 1, i * 3 + 4));
+    });
+    const steps = times
+      .slice(1)
+      .map((v, i) => v - times[i])
+      .sort((a, b) => a - b);
+    const dt =
+      (steps[Math.floor(steps.length / 2)] +
+        steps[Math.floor((steps.length - 1) / 2)]) *
+      0.5;
+    check(
+      dt >= 0.0001 &&
+        dt <= 0.1 &&
+        steps.every((x) => Math.abs(x - dt) <= Math.max(1e-6, 0.005 * dt)),
+      "Use a uniform clock in seconds. Check for missing or repeated frames.",
+    );
+    return { dt, xyz, n };
+  }
+  function toCapture(input, name, chains, grips, scale) {
+    check(scale === 1 || scale === 0.001, "Choose metres or millimetres.");
+    const ids = (str) =>
+      str.split(",").map((token) => {
+        check(
+          /^\d+$/.test(token.trim()),
+          "List zero-based IDs separated by commas.",
+        );
+        return Number(token);
+      });
+    const paths = chains
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter((s) => s.length)
+      .map(ids);
+    const xyz = input.xyz.map((p) => p.map((v) => mul(v, scale)));
+    check(
+      xyz.every((p) => p.every((v) => v.every((k) => Math.abs(k) <= 100))),
+      "Check the units. Positions exceed 100 m.",
+    );
+    return {
+      format: "realityforge.capture/1",
+      units: "m",
+      up: "z",
+      dt: input.dt,
+      xyz,
+      chains: paths,
+      grips: ids(grips),
+      label: name.trim() || "Imported trial",
+      source: {
+        kind: "import",
+        label: "Local metric CSV",
+        measurement: "Imported XYZ positions",
+        assumptions: "Uniform sampling, Z up, fixed landmark identity",
+      },
+    };
+  }
   function errors(t, x, truth) {
     const trace = x.map((row, k) => {
       const free = row.flatMap((p, i) =>
@@ -643,8 +868,11 @@
     simulate,
     blood,
     replay,
+    guided,
     combine,
     errors,
     fromCapture,
+    metricCSV,
+    toCapture,
   });
 })(typeof module !== "undefined" ? module.exports : (window.Forge = {}));

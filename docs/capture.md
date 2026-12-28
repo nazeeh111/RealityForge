@@ -23,6 +23,12 @@ Each metric CSV row is one frame. Coordinates are metres with z up. Times are se
 time_s,0.x,0.y,0.z,1.x,1.y,1.z,2.x,2.y,2.z,3.x,3.y,3.z,4.x,4.y,4.z,5.x,5.y,5.z
 ```
 
+In the standalone lab choose **Open → Open a local file** and select the CSV. Choose metres or millimetres. Enter `0,1,2,3,4` on the first line and `2,5` on the second for this example. Enter `0,1,3,4` for **Imposed point IDs**. Opening the reconstruction uses only two full poses plus the imposed paths for the simulation. All other positions remain available for synchronized comparison. A scale error can produce plausible motion and invalidate the scores. Check a known distance independently.
+
+A single ordered chain of at least five markers sampled at 30 Hz with both endpoint IDs imposed in ascending order uses the [two-attachment model](replication.md). Its tangent hypothesis translates each inner neighbor along with its endpoint. The neighbors are still scored. This model placed 13th on the reserved wire actions. A good score on one collection does not ensure the same ranking on a new cable. Other CSV layouts use uncalibrated presets. For a matched Python replay of that endpoint model, convert the CSV to a metric capture, then run `python3 -m forge.endpoint_lab --capture take.json --out comparison.json` on at least seven frames.
+
+The Python converter expects metres. For the fork above use
+
 ```sh
 python3 -m forge.capture fork.json take.csv --out take.json
 ```

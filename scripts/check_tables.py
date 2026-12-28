@@ -11,12 +11,13 @@ import math
 
 import numpy as np
 
-from benchmarks.io import freeze_files, read
+from benchmarks.io import digest, freeze_files, read
 from benchmarks.predict import DEFAULT_METHODS, PRIMARY, RIVALS
 from experiments.fixture_run import LOCK as FIXTURE_LOCK
 from experiments.fixture_run import freeze
 from forge.endpoint import METHODS
 from forge.sources import ROOT, TEST
+from scripts import replication as repeat
 from scripts.markerless import LOCK as CAMERA_LOCK
 from scripts.markerless import ROSTER as CAMERA_ROSTER
 from scripts.markerless import frozen
@@ -29,6 +30,7 @@ def validate_files():
         freeze_files() != read(ROOT / "benchmarks/lock.json")
         or frozen() != read(CAMERA_LOCK)
         or freeze() != read(FIXTURE_LOCK)
+        or repeat.freeze() != read(repeat.LOCK)
     ):
         raise ValueError("Changed source or protocol")
     if not set(TEST).issubset(read(ROOT / "benchmarks/roster.json")):
@@ -211,6 +213,98 @@ def camera():
     )
 
 
+def replication():
+    root = BASE / "replication"
+    rows = keymap(table(root / "sequences.csv"), ("key", "method"))
+    roster = read(repeat.ROSTER)
+    evidence = read(root / "integrity.json")
+    refs = keymap(evidence["observed"], ("key",))
+    means = keymap(table(root / "means.csv"), ("method",))
+    expected = {(i["key"], m) for i in roster for m in METHODS}
+    keys = {i["key"] for i in roster}
+    if len(roster) != 44 or expected != rows.keys() or len(means) != len(METHODS):
+        raise ValueError("Incomplete replication scores")
+    if (
+        evidence["replication"] != digest(repeat.LOCK)
+        or evidence["seal"]["lock"] != digest(CAMERA_LOCK)
+        or evidence["seal"]["receipts"].keys() != keys
+        or len(refs) != len(keys)
+    ):
+        raise ValueError("Different replication inventory")
+    if any(r.get("failure") for r in rows.values()):
+        raise ValueError("Unexpected replication failures")
+    overlap = 0
+    for item in roster:
+        k = item["key"]
+        ref = refs[k,]
+        if any(item[col] != ref[col] for col in item):
+            raise ValueError("Source mismatch")
+        overlap += ref["overlap_original"]
+        for m in METHODS:
+            r = rows[k, m]
+            if int(r["chunk"]) != item["chunk"] or int(r["frames"]) != ref["frames"]:
+                raise ValueError("Chunk or horizon mismatch")
+
+    def vec(m, metric="mm"):
+        return np.array([float(rows[r["key"], m][metric]) for r in roster])
+
+    for m in METHODS:
+        if int(means[m,]["failures"]):
+            raise ValueError("Unexpected reported failure")
+        for metric in means[m,]:
+            if metric not in ("method", "failures"):
+                close(vec(m, metric).mean(), means[m,][metric], atol=1.0e-10)
+    losses = {m: vec(m).mean() for m in METHODS}
+    candidate = "cross_memory_both_gated"
+    single = min(("cross_memory_pin_gated", "cross_memory_clamp_gated"), key=losses.get)
+    other = min((m for m in METHODS if m != candidate), key=losses.get)
+    rank = 1 + sum(x < losses[candidate] for x in losses.values())
+    diff = vec(single) - vec(candidate)
+    lag = vec(candidate, "trigger_mm").mean() - vec(single, "trigger_mm").mean()
+    chunks = np.array([i["chunk"] for i in roster])
+    gains = {str(a): diff[chunks == a].mean() for a in np.unique(chunks)}
+    wins = sum(i > 0 for i in gains.values())
+    gap = losses[candidate] - losses[other]
+    ok = bool(
+        overlap == 0
+        and diff.mean() >= max(2, 0.1 * losses[single])
+        and wins > len(gains) / 2
+        and lag <= 2
+        and gap <= 2
+    )
+    d = read(root / "decision.json")
+    if (
+        d["candidate"],
+        d["single"],
+        d["strongest_alternative"],
+        d["rank"],
+        d["shared_windows"],
+        d["passed"],
+    ) != (candidate, single, other, rank, overlap, ok):
+        raise ValueError("Replication decision mismatch")
+    if len(gains) != 18 or gains.keys() != d["chunks"].keys():
+        raise ValueError("Missing replication chunks")
+    for k, v in gains.items():
+        close(v, d["chunks"][k])
+    close(diff.mean(), d["improvement_mm"])
+    close(gap, d["vs_best_extra_mm"])
+    close(lag, d["trigger_increase_mm"])
+    print(
+        "Reserved wire",
+        len(keys),
+        "clips,",
+        len(rows),
+        "scores, rank",
+        rank,
+        "wins",
+        wins,
+        "of",
+        len(gains),
+        "pass",
+        ok,
+    )
+
+
 def fixture():
     from experiments.fixture_score import analyze
 
@@ -272,4 +366,5 @@ if __name__ == "__main__":
     validate_files()
     recorded()
     camera()
+    replication()
     fixture()

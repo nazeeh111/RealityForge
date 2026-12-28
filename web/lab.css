@@ -1121,3 +1121,35 @@ dialog a {
 .panel section button.wide + button.wide {
   margin-top: 7px;
 }
+
+.dataField {
+  display: block;
+  font-weight: 500;
+  margin-block: 14px;
+  color: var(--ink);
+}
+.dataField textarea,
+.dataField input,
+.dataField select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  color: var(--ink);
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-height: 36px;
+}
+.dataField textarea {
+  line-height: 1.45;
+  resize: vertical;
+}
+.warning {
+  color: #863c18;
+  line-height: 1.5;
+}
+#dialogBody > button.wide + button.wide {
+  margin-top: 9px;
+}

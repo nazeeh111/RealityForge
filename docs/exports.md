@@ -41,6 +41,8 @@ python3 -m scripts.mujoco_check web/example.json work/branch.csv
 
 Lengths become spatial spring tendons. Three fixed tendons per bend implement its vector components. The default mass scale of 0.01 kg per unit is an assumption. Rates scale with mass. Elective `--member` is zero-based. A fixed imposed set is required. Contact is bead-based and the player excludes segment self-contact and learned corrections. Explicit spring forces, constraint enforcement and time integration differ from the native numerical scheme.
 
+For an endpoint model, `--member 2` uses a generated tangent. Pass the same index to `scripts.mujoco_check`. The XML imposes the generated positions on the inner neighbors, and that check measures agreement at all four imposed points separately from the remaining free ones. The recorded comparison always scores both inner neighbors. An export of member 2 for markerless wire window `wire-000-002` gave a mean inter-simulator difference of 1.76 mm over the remaining points.
+
 With MuJoCo 3.1.6, the first member of the 321-frame example and the 500-frame DLO2 trial 000 both replayed with initial poses and grips matching within a nanometre. Mean free-point distances between simulators were 4.18 and 22.94 mm, including the two starting frames. These are portability checks. Only the native replay preserves the calibrated numerical model.
 
 ## Inspect a camera decision

@@ -37,7 +37,7 @@
       m = p[trunk[Math.floor(trunk.length / 2)]];
     const s = d.world.members[0].model.settings;
     return {
-      member: d.world.correction ? "hybrid" : "mean",
+      member: d.world.correction || d.world.drift ? "hybrid" : "mean",
       weights: [...d.world.weights],
       bend: 1,
       drag: 1,
@@ -182,8 +182,10 @@
       members: single ? [members[c.member]] : members,
       weights: single ? [1] : c.weights,
     };
-    if (!select || change.edited || c.member !== "hybrid")
+    if (!select || change.edited || c.member !== "hybrid") {
       delete world.correction;
+      delete world.drift;
+    }
     return {
       format: "realityforge.world/1",
       units: "m",
@@ -321,7 +323,7 @@
       }
       F.validate(job);
       const paths = job.world.members.map(
-        (m) => simulate(m.model, job.trial).xyz,
+        (m) => simulate(m.model, F.guided(job.trial, m)).xyz,
       );
       const loss = paths.map((q) =>
         average(

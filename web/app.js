@@ -164,6 +164,7 @@
   function modelLabels() {
     const list = [["mean", "Weighted mechanics"]];
     if (doc.world.correction) list.unshift(["hybrid", "Calibrated hybrid"]);
+    if (doc.world.drift) list.unshift(["hybrid", "Corrected for drift"]);
     doc.world.members.forEach((m, i) =>
       list.push([
         i,
@@ -216,9 +217,11 @@
         ? "Simulation"
         : doc.source?.kind === "recorded"
           ? "Motion capture"
-          : doc.observation
-            ? "Imported"
-            : "Prediction",
+          : doc.source?.kind === "markerless"
+            ? "Tracked"
+            : doc.observation
+              ? "Imported"
+              : "Prediction",
     );
     $("origin").classList.toggle("live", doc.source?.kind === "recorded");
     set(
@@ -403,6 +406,8 @@
       const all = F.experiment(doc, c, false);
       if (!F.changed(doc, c).edited && doc.world.correction)
         all.world.correction = doc.world.correction;
+      if (!F.changed(doc, c).edited && doc.world.drift)
+        all.world.drift = doc.world.drift;
       F.validate(all);
       const group = F.replay(all);
       job = all;
@@ -538,7 +543,9 @@
     const about = kind
       ? describe(kind)
       : optimal()
-        ? "Mechanics plus a learned correction. Editing switches to the mechanical models."
+        ? doc.world.drift
+          ? "Subtract drift under a held drive. Edits switch to mechanics. Inside neighbors remain scored."
+          : "Mechanics plus a learned correction. Editing switches to the mechanical models."
         : doc.world.members.length +
           " weighted models. Adjust the constraints to compare their responses.";
     const hint =
@@ -750,6 +757,13 @@
   }
   function describe(m) {
     const q = m.law || {};
+    if (typeof m.tangent === "boolean")
+      return (
+        (m.tangent ? "Fixed tangent" : "Free tangent") +
+        " · bend rate " +
+        fmt(q.bend) +
+        " s⁻²"
+      );
     if (m.surface && m.surface !== "user") {
       const what =
         {
@@ -847,7 +861,9 @@
               ? "Calibration fit " + fmt(m.support_fit_mm) + " mm"
               : Number.isFinite(m.validation_mm)
                 ? "Selection error " + fmt(m.validation_mm) + " mm"
-                : "Uncalibrated preset"),
+                : typeof m.tangent === "boolean"
+                  ? "Endpoint hypothesis"
+                  : "Uncalibrated preset"),
         ),
       );
       r.append(
@@ -878,7 +894,7 @@
       box,
       "folder",
       "Open a local file",
-      "World, saved session, or metric capture (.json). Files stay on this device.",
+      "World, saved session, metric capture (.json) or tracked points (.csv). Files stay local.",
       () => $("file").click(),
     );
     choice(
@@ -912,7 +928,7 @@
       ),
       node(
         "p",
-        "Convert a metric track or two rectified views with the included Python tools. Open the resulting JSON here. Two frames initialize the model. Additional calibration experiments can change your model selection.",
+        "Open a CSV with time_s,0.x,0.y,0.z,… or use the Python tools to triangulate rectified views. Open the resulting JSON here. Two frames initialize the model. Additional calibration experiments can change your model selection.",
       ),
       node(
         "code",
@@ -1208,6 +1224,13 @@
     block.replaceChildren();
     const list = node("section");
     list.append(
+      node(
+        "p",
+        "Probe caution. In a separate MuJoCo test, doing no probe had lower average regret than each decision-based probe. Verify the reset and error assumptions.",
+        "warning",
+      ),
+    );
+    list.append(
       node("h2", rank.title + " · " + fmt(decision.risk) + " mm"),
       node(
         "p",
@@ -1462,12 +1485,106 @@
       ),
     );
   };
+  function setupCSV(file, text) {
+    const data = F.metricCSV(text);
+    const box = modal("Reconstruct cable");
+    box.append(
+      node(
+        "p",
+        data.n +
+          " points · " +
+          data.xyz.length +
+          " frames · " +
+          (1 / data.dt).toFixed(1) +
+          " Hz. Use a stable origin with Z up.",
+      ),
+    );
+    function field(title, type, value) {
+      const label = node("label", title, "dataField"),
+        el = node(type);
+      el.value = value;
+      label.append(el);
+      box.append(label);
+      return el;
+    }
+    const title = field(
+      "Trial name",
+      "input",
+      file.name.replace(/\.csv$/i, ""),
+    );
+    const units = field("Position units", "select", "");
+    for (const [v, name] of [
+      [1, "Metres"],
+      [0.001, "Millimetres"],
+    ]) {
+      const option = node("option", name);
+      option.value = v;
+      units.append(option);
+    }
+    const paths = field(
+      "Trunk and branches",
+      "textarea",
+      data.xyz[0].map((_, i) => i).join(", "),
+    );
+    paths.rows = 3;
+    box.append(
+      node(
+        "p",
+        "One chain per line. Each branch starts with its attachment ID on an earlier chain.",
+      ),
+    );
+    const gr = field("Imposed point IDs", "input", "0, " + (data.n - 1));
+    box.append(
+      node(
+        "p",
+        "The first two frames initialize the model. Only the grip paths drive it. Confirm the index order and units before comparing.",
+      ),
+    );
+    const message = node("p", "", "warning");
+    message.setAttribute("role", "alert");
+    const capture = () =>
+      F.toCapture(
+        data,
+        title.value,
+        paths.value,
+        gr.value,
+        Number(units.value),
+      );
+    box.append(
+      message,
+      button(
+        "Open reconstruction",
+        () => {
+          try {
+            mount(capture());
+            $("modal").close();
+          } catch (error) {
+            message.textContent = error.message;
+          }
+        },
+        "primary wide",
+      ),
+      button("Save converted capture", () => {
+        try {
+          const c = capture();
+          F.fromCapture(c);
+          download(c, "json", "capture");
+        } catch (error) {
+          message.textContent = error.message;
+        }
+      }),
+    );
+  }
   $("file").onchange = async (e) => {
     const file = e.target.files[0];
     e.target.value = "";
     if (!file) return;
     try {
-      check(file.size <= 32 * 1024 * 1024, "Choose a JSON file under 32 MiB");
+      check(file.size <= 32 * 1024 * 1024, "Choose a file under 32 MiB");
+      if (/\.csv$/i.test(file.name)) {
+        setupCSV(file, await file.text());
+        return;
+      }
       const data = JSON.parse(await file.text());
       if (data.format === "realityforge.session/1") {
         F.validate(data.document);
@@ -1475,7 +1592,7 @@
         check(
           member === "mean" ||
             (member === "hybrid" &&
-              data.document.world.correction &&
+              (data.document.world.correction || data.document.world.drift) &&
               !F.changed(data.document, data.settings).edited) ||
             (Number.isInteger(member) &&
               member >= 0 &&

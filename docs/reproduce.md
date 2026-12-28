@@ -7,6 +7,9 @@ Use a fresh clone on a local disk. From its root, start with a C++17 compiler, M
 | 100 Hz motion capture | [Specimens, adaptation, trials and decision](protocol.md) | [9a943c5](https://github.com/nazeeh111/RealityForge/commit/9a943c5d43c621afa1f03bb57a0f00f099342af6) |
 | 30 Hz markerless estimates | [Endpoint transfer](markerless.md) | [8566e68](https://github.com/nazeeh111/RealityForge/commit/8566e683e4a6d39acdb1f5a8d63339dd812a212f) |
 | MuJoCo interventions | [Contact and one-bit decisions](fixture.md) | [68f5739](https://github.com/nazeeh111/RealityForge/commit/68f5739a488f374edbb63df763a04e815aa5c953) |
+| Reserved wire actions | [Endpoint repeat](replication.md) | [2cb5838](https://github.com/nazeeh111/RealityForge/commit/2cb583836e967086b26ed9eb2d26f6091b790a5f) |
+
+For a check without downloading external data, run `python3 -m scripts.check_tables`. It verifies four method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
 
 ## One real forecast
 
@@ -96,6 +99,23 @@ python3 -m scripts.held_check
 
 The second command preserves the original coding error for audit. It writes random values intended for friction into the radius. Its output is invalid for the proposed test. The next command holds bead radius at 4 mm and changes friction, with the same random draws. It is exploratory. The fourth regenerates the synthetic equilibrium sweep at `results/simulation/held.json`. No recorded data are used here. Follow the [fixture protocol](fixture.md) for interventions in the other physics engine and the [endpoint protocol](markerless.md) for the second set of observations.
 
+## Reserved wire actions
+
+Complete the [markerless experiment](markerless.md) first. Preserve the training heads and the sparse checkout. The [reserved protocol](replication.md) fixes its own candidate based on the earlier ranking. The original score command in that immutable protocol stops while writing a NumPy rank. Use this sequence including the [output-only correction](../results/replication/README.md#scorer-correction).
+
+```sh
+python3 -m scripts.replication prepare
+python3 -m scripts.replication predict --jobs 3
+python3 -m scripts.score_replication
+python3 -m forge.endpoint_lab --run work/markerless --key rope-000-000 --out work/rope.json
+python3 -m forge.endpoint_lab --run work/replication --key repeat-001-001 --out work/wire.json
+node tests/import.cjs work/rope.json work/wire.json
+```
+
+The corrected report goes into `work/replication/checked-scores`. The last three commands compare portable reconstructions with sealed forecasts, then test the browser computation directly using Node. They need no network access once the data are local.
+
+After the full recorded and fixture runs, regenerate the [exploratory analysis](../results/exploratory/diagnostics.json) with `python3 -m scripts.diagnostics --recorded work/full --fixture work/fixture --out work/diagnostics.json`. This decomposition uses scored outcomes to explain errors. It cannot be used to make fresh forecasts on those outcomes.
+
 ## Reading the tables
 
 - `sequences.csv` reports every trajectory-method pair. `objects.csv` averages the clips within a specimen and grip type. `averages.csv` gives equal weight to contributing specimens. The DEFT reference covers only the branched subset.
@@ -110,6 +130,7 @@ Use the shipped HTML or serve the app locally with `python3 -m forge.serve`. For
 ```sh
 node tests/kernel.cjs
 node tests/controls.cjs
+node tests/import.cjs
 node tests/kernel.cjs work/recording.json
 ```
 

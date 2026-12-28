@@ -6,13 +6,14 @@ from pathlib import Path
 
 import numpy as np
 
+from forge.endpoint_lab import boundary
 from forge.world import Model, Trial, solve
 
 
 def verify(world, csv, member=0):
     a = np.loadtxt(csv, delimiter=",", skiprows=1)
     d = json.loads(world.read_text())
-    t = Trial.parse(d["trial"])
+    t = boundary(Trial.parse(d["trial"]), d["world"]["members"][member])
     y = a[:, 1:].reshape(-1, t.start.shape[1], 3)
     m = Model.parse(d["world"]["members"][member]["model"])
     z = solve(m, t)[0]

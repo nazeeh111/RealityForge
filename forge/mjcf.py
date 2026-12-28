@@ -29,7 +29,9 @@ def export(doc, index=0, mass_kg=0.01):
         raise ValueError("Expected a z-up metric world")
     if not 0 < mass_kg < 10:
         raise ValueError("Choose a positive mass scale in kg")
-    t = Trial.parse(doc["trial"])
+    from .endpoint_lab import boundary
+
+    t = boundary(Trial.parse(doc["trial"]), doc["world"]["members"][index])
     if not np.all(t.driver[:, :, 0] == t.driver[0, :, 0]):
         raise ValueError(
             "Changing grip sets require the native replay. MJCF supports fixed sets."
