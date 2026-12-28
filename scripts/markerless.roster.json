@@ -1,0 +1,2602 @@
+[
+  {
+    "blob": "e863965c8500cf590c1b07874a34ccdeaec59c99",
+    "chunk": 0,
+    "clip": 0,
+    "key": "rope-000-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "9d329669f8255ec2d65bf4512971dc381d984cd2",
+    "chunk": 0,
+    "clip": 1,
+    "key": "rope-000-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "ef3a60c6cb5ee9d36db161e3ff0134956c00e6f8",
+    "chunk": 0,
+    "clip": 2,
+    "key": "rope-000-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "833310e712c6026c40d35bf8360077b8b3f53b86",
+    "chunk": 0,
+    "clip": 3,
+    "key": "rope-000-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "9dea0a3d31d7b8bb3e56b3929ca6b6f012ccb76a",
+    "chunk": 0,
+    "clip": 4,
+    "key": "rope-000-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "09941f6e45effd18dfb29fa4453332cdaea089f9",
+    "chunk": 0,
+    "clip": 5,
+    "key": "rope-000-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "228d33bb754270e69c16dae03e3c42ff8c270024",
+    "chunk": 0,
+    "clip": 6,
+    "key": "rope-000-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "8073fd3f06f09880c61358e007db7a389850eb1e",
+    "chunk": 0,
+    "clip": 7,
+    "key": "rope-000-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "acccf250b1d523d17d76088276d9c3a3cb4a7754",
+    "chunk": 0,
+    "clip": 8,
+    "key": "rope-000-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "c53bae2962003113bcfedbd72bffcc429a689b47",
+    "chunk": 0,
+    "clip": 9,
+    "key": "rope-000-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "457a7f4f1c18d7bf93aa3bda762fe811c0de08d4",
+    "chunk": 0,
+    "clip": 10,
+    "key": "rope-000-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "b48be8e48d0db7db04399d594d850348110be6c4",
+    "chunk": 0,
+    "clip": 11,
+    "key": "rope-000-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_0/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "4f8c34bfb20fd49297162fa2078186228202aca3",
+    "chunk": 1,
+    "clip": 0,
+    "key": "rope-001-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "4fa0940436d28b3727123e81e9a803a55ed781e5",
+    "chunk": 1,
+    "clip": 1,
+    "key": "rope-001-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "a0d29a5eb9193beebc0cc6be48e415cf3a9847d6",
+    "chunk": 1,
+    "clip": 2,
+    "key": "rope-001-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "8024f8c0c5a0572567d7b771ad3f2fce5136b476",
+    "chunk": 1,
+    "clip": 3,
+    "key": "rope-001-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "a828c4831a20d5b07aa8f3a1eb09b1f2239f4c5c",
+    "chunk": 1,
+    "clip": 4,
+    "key": "rope-001-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "f27215c938d1d0e5a4699e9ace92d679e659c690",
+    "chunk": 1,
+    "clip": 5,
+    "key": "rope-001-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "7f168027aa06b617a369841cf7c1e5da189d3427",
+    "chunk": 1,
+    "clip": 6,
+    "key": "rope-001-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "b118e1902c667bdda5e362c2b37a7d457e35889d",
+    "chunk": 1,
+    "clip": 7,
+    "key": "rope-001-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "1b3c884bf0e16c73bd01519df811194519419e5b",
+    "chunk": 1,
+    "clip": 8,
+    "key": "rope-001-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "cfb19e1b4acbbae7e31fcb0d2cc769b60ea98c64",
+    "chunk": 1,
+    "clip": 9,
+    "key": "rope-001-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "158cfb1b8546760cb4342e69816133d5f0355410",
+    "chunk": 1,
+    "clip": 10,
+    "key": "rope-001-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "3c7c4c4974bb58f59b5ee4c67e8dd2497716853a",
+    "chunk": 1,
+    "clip": 11,
+    "key": "rope-001-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_1/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "3f4e5105bb594a780d8eb2208dce19529cd4d6df",
+    "chunk": 2,
+    "clip": 0,
+    "key": "rope-002-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "fd462cfaa9b6e88517bc40446ed18894e8190d35",
+    "chunk": 2,
+    "clip": 1,
+    "key": "rope-002-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "0b8153081945c20f045e1a9dc1a7720bc8c3c248",
+    "chunk": 2,
+    "clip": 2,
+    "key": "rope-002-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "bf356ea98eede2f560037e3a2c45950cdc6246bf",
+    "chunk": 2,
+    "clip": 3,
+    "key": "rope-002-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "de750044c1e71ad131979b0b7b18db23392e33ad",
+    "chunk": 2,
+    "clip": 4,
+    "key": "rope-002-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "98cd140e49673199c48fdab789f3907409e213fb",
+    "chunk": 2,
+    "clip": 5,
+    "key": "rope-002-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "334284377daa94e73a2a777937af6002278413a3",
+    "chunk": 2,
+    "clip": 6,
+    "key": "rope-002-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "bbddce60c264fa5374c7d1f64c0132c36445aa35",
+    "chunk": 2,
+    "clip": 7,
+    "key": "rope-002-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "161be8baa6a676730fa7092813f7762d6de7427b",
+    "chunk": 2,
+    "clip": 8,
+    "key": "rope-002-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "714216e0ef4f29257fbcfa24355d55ada5a98f5c",
+    "chunk": 2,
+    "clip": 9,
+    "key": "rope-002-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "abb33de42874c7a70b428ada6cdf05ca70f54f6b",
+    "chunk": 2,
+    "clip": 10,
+    "key": "rope-002-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "d70896964a1deba8dd0a1bdd51c8226c2cf5931a",
+    "chunk": 2,
+    "clip": 11,
+    "key": "rope-002-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_2/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "b187a6a7ae077fb9fd8af5a7fada73c6977879cb",
+    "chunk": 3,
+    "clip": 0,
+    "key": "rope-003-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "b5c82868d3e2762308fdfd5b7ff8cb41fd0a5e7f",
+    "chunk": 3,
+    "clip": 1,
+    "key": "rope-003-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "cab588f5b5be7d841ff0c9ad03ac13eb111a2058",
+    "chunk": 3,
+    "clip": 2,
+    "key": "rope-003-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "e37253025addfdab2d29657b3831f0f45c794a1a",
+    "chunk": 3,
+    "clip": 3,
+    "key": "rope-003-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "8abf444f3de06465a0860a311a7a7daa6361848a",
+    "chunk": 3,
+    "clip": 4,
+    "key": "rope-003-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "9ffa281d562ff26407ce890f8c24d6a3713de52b",
+    "chunk": 3,
+    "clip": 5,
+    "key": "rope-003-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "36619782097c81b7762150b265cddf4e6f17138a",
+    "chunk": 3,
+    "clip": 6,
+    "key": "rope-003-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "131e229819a6708cc910fe3f350c501cb576e2b0",
+    "chunk": 3,
+    "clip": 7,
+    "key": "rope-003-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "af348cbd91e8b65cf75c064afed3ff925da8faae",
+    "chunk": 3,
+    "clip": 8,
+    "key": "rope-003-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "94853f6354831a96867ea3f3de3b4f4e3bf47f30",
+    "chunk": 3,
+    "clip": 9,
+    "key": "rope-003-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "e1278d0821930ddd41c6fc07dc834cb8610aed6c",
+    "chunk": 3,
+    "clip": 10,
+    "key": "rope-003-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "69d680ebd10a0366b0f194d346f7acfc92b61521",
+    "chunk": 3,
+    "clip": 11,
+    "key": "rope-003-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_3/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "ff601166fa5dbe5f313b7cebc524cd167bac7dd2",
+    "chunk": 4,
+    "clip": 0,
+    "key": "rope-004-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "ead02a3f985b30d36b579380785356746c627571",
+    "chunk": 4,
+    "clip": 1,
+    "key": "rope-004-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "d50679dd4a5682fced1eef4c737dfc2e3cb587d7",
+    "chunk": 4,
+    "clip": 2,
+    "key": "rope-004-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "58f42b51d801743dd746489d8c854eb69ae846f7",
+    "chunk": 4,
+    "clip": 3,
+    "key": "rope-004-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "729dba8043bfd4c522e8e8f825227795b7f201b1",
+    "chunk": 4,
+    "clip": 4,
+    "key": "rope-004-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "f98e798016b65489832d0363392c37cf100436c2",
+    "chunk": 4,
+    "clip": 5,
+    "key": "rope-004-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "fd37157578eedb050ec138d751975c5ede81b322",
+    "chunk": 4,
+    "clip": 6,
+    "key": "rope-004-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "9806a2a8baafbb9132dc8e65ab52756585ef8abf",
+    "chunk": 4,
+    "clip": 7,
+    "key": "rope-004-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "40466cf37e6346584b9b6aa27fe437a28a8f0c2a",
+    "chunk": 4,
+    "clip": 8,
+    "key": "rope-004-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "4736ff182b55d3b70588095d86c38abdc18d9832",
+    "chunk": 4,
+    "clip": 9,
+    "key": "rope-004-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "f7322c9f9292a69ac92d91561e735be586ba7a7c",
+    "chunk": 4,
+    "clip": 10,
+    "key": "rope-004-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "bb49ddf539a276abbc9debee441ac5f3194102e5",
+    "chunk": 4,
+    "clip": 11,
+    "key": "rope-004-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_4/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "1d0c1f082fd386e7929aac1635514bacdae36163",
+    "chunk": 5,
+    "clip": 0,
+    "key": "rope-005-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "8bd6e6cfaf880af911b2ea575516e64c099585ff",
+    "chunk": 5,
+    "clip": 1,
+    "key": "rope-005-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "cfe5534436f3f827bf5c8c1bd6ae73a7b3226678",
+    "chunk": 5,
+    "clip": 2,
+    "key": "rope-005-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "7320da3d6f4a0785429600a1a7b5b2f8e3c1bd02",
+    "chunk": 5,
+    "clip": 3,
+    "key": "rope-005-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "13e17a9d0ef403c2fdebfeaf400e3805fa718d71",
+    "chunk": 5,
+    "clip": 4,
+    "key": "rope-005-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "b62531cc4297c57001c2f76eee5645c0b9b5912d",
+    "chunk": 5,
+    "clip": 5,
+    "key": "rope-005-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "f3fce20fec5ed338f6f428ce0af21fd1dd45630c",
+    "chunk": 5,
+    "clip": 6,
+    "key": "rope-005-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "89c5d0ccf0976bb08d2eb890a23fb887f711a034",
+    "chunk": 5,
+    "clip": 7,
+    "key": "rope-005-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "f10171724ac90f8dfd6a17a643bde10a65c73f2a",
+    "chunk": 5,
+    "clip": 8,
+    "key": "rope-005-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "edb6a82ae45ef2de50b1c1bbbb420a7289ebe368",
+    "chunk": 5,
+    "clip": 9,
+    "key": "rope-005-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "a76b65f6cb45829a68154c66e6cbbe6ff0cd0035",
+    "chunk": 5,
+    "clip": 10,
+    "key": "rope-005-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "954504ac60fef071fb76570685e8347548751ccc",
+    "chunk": 5,
+    "clip": 11,
+    "key": "rope-005-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_5/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "ff711e2a5553f6a18c7c0c3c19a131e2016c4b25",
+    "chunk": 6,
+    "clip": 0,
+    "key": "rope-006-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "9e7af71897d43abdb238ed1a9e59b193d6b5435d",
+    "chunk": 6,
+    "clip": 1,
+    "key": "rope-006-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "1efe05d6d3036697cccad1bbe67c29303d7bebe7",
+    "chunk": 6,
+    "clip": 2,
+    "key": "rope-006-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "97ecb39cc04cf52402fd2ab6a25248232d9a72b4",
+    "chunk": 6,
+    "clip": 3,
+    "key": "rope-006-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "778acb5135c577ea09e7f0e5e215ad5edae44156",
+    "chunk": 6,
+    "clip": 4,
+    "key": "rope-006-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "14435d0eabc36825072acfdb4593b83d40846ba0",
+    "chunk": 6,
+    "clip": 5,
+    "key": "rope-006-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "f5c6789c7b3a9591dbfe443e84bf90768b0572c0",
+    "chunk": 6,
+    "clip": 6,
+    "key": "rope-006-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "112a438ff7689956c5bcb101be600b4f834650f7",
+    "chunk": 6,
+    "clip": 7,
+    "key": "rope-006-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "5227847d09b5b4aae3268aaf1358a4b7a0e4a39c",
+    "chunk": 6,
+    "clip": 8,
+    "key": "rope-006-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "19ee168ab1e1abd732321c7d913e228f0b65c184",
+    "chunk": 6,
+    "clip": 9,
+    "key": "rope-006-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "72480d00820fc1530cf5202a0089ade919c2b47e",
+    "chunk": 6,
+    "clip": 10,
+    "key": "rope-006-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "ea2d18db6b1f48d79eb05667d53c23e09c7c3631",
+    "chunk": 6,
+    "clip": 11,
+    "key": "rope-006-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_6/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "b7e70d10690a70a7e021e87720270466126cc604",
+    "chunk": 7,
+    "clip": 0,
+    "key": "rope-007-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "2e2f07cc2b503f7a55862f4655c27d9115f647c5",
+    "chunk": 7,
+    "clip": 1,
+    "key": "rope-007-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "45023e3a3ad383c054b93500fdef9f4e8d2d4263",
+    "chunk": 7,
+    "clip": 2,
+    "key": "rope-007-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "b14a466e5405596582d4b58dfc1f8c6fe33b3dd5",
+    "chunk": 7,
+    "clip": 3,
+    "key": "rope-007-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "81650d5f288e0b9901feba2499729f3b371646b4",
+    "chunk": 7,
+    "clip": 4,
+    "key": "rope-007-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "57fb116c3178b3a231a067b8a178e6daaed4f8c8",
+    "chunk": 7,
+    "clip": 5,
+    "key": "rope-007-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "bc0ccfeaaa32a70abed3c4004e998daf2f34438e",
+    "chunk": 7,
+    "clip": 6,
+    "key": "rope-007-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "10e60ec4058653c613a2a6935d325fd8de6a659b",
+    "chunk": 7,
+    "clip": 7,
+    "key": "rope-007-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "77dffe7804571568e62d21f506f2c99f77ff5903",
+    "chunk": 7,
+    "clip": 8,
+    "key": "rope-007-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "4bcd408f25cccf268082a9a162ab368e07e9607f",
+    "chunk": 7,
+    "clip": 9,
+    "key": "rope-007-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "df91d9a12dbdd8c927c1372365744615348f8bc1",
+    "chunk": 7,
+    "clip": 10,
+    "key": "rope-007-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "6f57316787e54627fc1792c1ea8e2121ef3656fc",
+    "chunk": 7,
+    "clip": 11,
+    "key": "rope-007-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_7/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "4adefa3b878fd3c761f6dde6b48fe4a7c75285c3",
+    "chunk": 8,
+    "clip": 0,
+    "key": "rope-008-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "e4508d018a17f22021986d399fc9e46f3c5c661a",
+    "chunk": 8,
+    "clip": 1,
+    "key": "rope-008-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "b32725207cdd7f8670f1cf4548b8fd625db16973",
+    "chunk": 8,
+    "clip": 2,
+    "key": "rope-008-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "b8a13dd9b1be589d024da603937eae11ea95cf9f",
+    "chunk": 8,
+    "clip": 3,
+    "key": "rope-008-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "1620c29922d4eee3e0cae298caca13789343e745",
+    "chunk": 8,
+    "clip": 4,
+    "key": "rope-008-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "01075a6c08066c30f8e10d2b6cfcc2683cce3853",
+    "chunk": 8,
+    "clip": 5,
+    "key": "rope-008-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "50299146db63351af299fbea5ed99bccc101c06f",
+    "chunk": 8,
+    "clip": 6,
+    "key": "rope-008-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "532f511eaf7f6aa3504eeada5445429954d27b0b",
+    "chunk": 8,
+    "clip": 7,
+    "key": "rope-008-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "b06bf09bbb63fa29ff386f7eda072b70a122c706",
+    "chunk": 8,
+    "clip": 8,
+    "key": "rope-008-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "0eab3a922510ad70e7f86167bd43453cfad140de",
+    "chunk": 8,
+    "clip": 9,
+    "key": "rope-008-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "3a25b38ee0258e2568f8b856c34b699d7e36d2a3",
+    "chunk": 8,
+    "clip": 10,
+    "key": "rope-008-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "c23ff611e574179ce1391d962520da8c0a11f0f7",
+    "chunk": 8,
+    "clip": 11,
+    "key": "rope-008-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_8/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "e3fbfdcc31d9faec04950b976b1691a69f23283f",
+    "chunk": 9,
+    "clip": 0,
+    "key": "rope-009-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "a70dad33832a394351efc81e6a349143040edb19",
+    "chunk": 9,
+    "clip": 1,
+    "key": "rope-009-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "f7a3484ffc75cc2ac0e1b5d1f40b06cd1277e20a",
+    "chunk": 9,
+    "clip": 2,
+    "key": "rope-009-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "dc45bb7e7688d1ecb24e21c08d601bc5c7cfe34c",
+    "chunk": 9,
+    "clip": 3,
+    "key": "rope-009-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "dff79f086a1a2e7bb647be22fdac0b8cac517d25",
+    "chunk": 9,
+    "clip": 4,
+    "key": "rope-009-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "ff72b4fe94259657098a327732f774262d6d7baa",
+    "chunk": 9,
+    "clip": 5,
+    "key": "rope-009-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "630af1ae2dd0ebf667e46ba5556d7af3a48d8d2b",
+    "chunk": 9,
+    "clip": 6,
+    "key": "rope-009-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "fd499bcefe7f1a615e5bfec59b0f41ceb1afdbaf",
+    "chunk": 9,
+    "clip": 7,
+    "key": "rope-009-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "de5013e96b90d3ae4b140138642ad40ed967a686",
+    "chunk": 9,
+    "clip": 8,
+    "key": "rope-009-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "df979d885d344233900c60109daa8728e083b67f",
+    "chunk": 9,
+    "clip": 9,
+    "key": "rope-009-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "55171b37d432483bffa51b0645085c0082843645",
+    "chunk": 9,
+    "clip": 10,
+    "key": "rope-009-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "6210ce715e93beca303f6bbf849868173b9f7d41",
+    "chunk": 9,
+    "clip": 11,
+    "key": "rope-009-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_9/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "6599728a2eb70b132352b2a2a9fe538cedb1a194",
+    "chunk": 10,
+    "clip": 0,
+    "key": "rope-010-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "9ca7f1c2d61d18140835d27592a62ccd17ac63ed",
+    "chunk": 10,
+    "clip": 1,
+    "key": "rope-010-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "046deb5e55e549ff03564c8ab6b633c75518eae0",
+    "chunk": 10,
+    "clip": 2,
+    "key": "rope-010-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "a10da916dd8781e4cae2a288e6e6d6534ba070e7",
+    "chunk": 10,
+    "clip": 3,
+    "key": "rope-010-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "5be38e102a48c075f0bd82109dd857ef262b8821",
+    "chunk": 10,
+    "clip": 4,
+    "key": "rope-010-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "2f827079a979c3c5abb740476d39fd28c079acc6",
+    "chunk": 10,
+    "clip": 5,
+    "key": "rope-010-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "ad40d0cfb15ea8b30c2a8d540387c0b8b3f92792",
+    "chunk": 10,
+    "clip": 6,
+    "key": "rope-010-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "7ac37395b476b50af55edf04b52915185b54865d",
+    "chunk": 10,
+    "clip": 7,
+    "key": "rope-010-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "0403dee9e0c82939c5de570ce874643eb9195f23",
+    "chunk": 10,
+    "clip": 8,
+    "key": "rope-010-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "46a75ec8787b285075e86550b3628619357bd8b1",
+    "chunk": 10,
+    "clip": 9,
+    "key": "rope-010-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "cd2c8b2c35ced40bf1b1f996aa3fb1a771e8d768",
+    "chunk": 10,
+    "clip": 10,
+    "key": "rope-010-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "625393562cad41cfa267b2aca1d2c0d20ca93304",
+    "chunk": 10,
+    "clip": 11,
+    "key": "rope-010-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_10/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "09f410603ad03cca70a6dd4b35e8bdd25f9adc6a",
+    "chunk": 11,
+    "clip": 0,
+    "key": "rope-011-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "f40c392f4060dd00ec30ea83e0b98a259f8525fb",
+    "chunk": 11,
+    "clip": 1,
+    "key": "rope-011-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "b12ed5648e1d04b81f54602ace6334eb4e7042af",
+    "chunk": 11,
+    "clip": 2,
+    "key": "rope-011-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "c2561972fff8ec24eee2c0000d6ed41716a239bc",
+    "chunk": 11,
+    "clip": 3,
+    "key": "rope-011-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "11360a1df91a100b9b3332855e76dde3b5426508",
+    "chunk": 11,
+    "clip": 4,
+    "key": "rope-011-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "c1ada9cec53158c882525120e8e0cc512124a5d6",
+    "chunk": 11,
+    "clip": 5,
+    "key": "rope-011-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "5889e10d113aa95a974f2aacf7e230bb6125c181",
+    "chunk": 11,
+    "clip": 6,
+    "key": "rope-011-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "388228ad67479297f3a9036c1902b1fa03e15f9b",
+    "chunk": 11,
+    "clip": 7,
+    "key": "rope-011-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "9b30ad88641341db1cd6c352dfa8dfbcd70fe085",
+    "chunk": 11,
+    "clip": 8,
+    "key": "rope-011-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "c34aafd09bbce496bc64932222e85bccfde568d1",
+    "chunk": 11,
+    "clip": 9,
+    "key": "rope-011-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "85dd84bb3762d3eb681a0ce220a09a310d0a4730",
+    "chunk": 11,
+    "clip": 10,
+    "key": "rope-011-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "d567e1b53f5f0f41484d67de5fcf4b67bc613920",
+    "chunk": 11,
+    "clip": 11,
+    "key": "rope-011-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_11/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "b431576d5871f8bdc7403527df58839ccab10485",
+    "chunk": 12,
+    "clip": 0,
+    "key": "rope-012-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "07e4126a120bb9c6e9254674a0d37d312f990e32",
+    "chunk": 12,
+    "clip": 1,
+    "key": "rope-012-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "9db19ea9c03bd5ccd9589303072a67ab458741c7",
+    "chunk": 12,
+    "clip": 2,
+    "key": "rope-012-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "30d65ca64484a2a3347a7ed32b50fb4596ed2029",
+    "chunk": 12,
+    "clip": 3,
+    "key": "rope-012-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "10275d1416af98df87bbeeaff9bf738c5d53ed25",
+    "chunk": 12,
+    "clip": 4,
+    "key": "rope-012-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "622a8ac9dc0a427cd4abde203d9dce4bedb9e67f",
+    "chunk": 12,
+    "clip": 5,
+    "key": "rope-012-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "7aa66a07f08752c732298e5eae5b5f3559f422b2",
+    "chunk": 12,
+    "clip": 6,
+    "key": "rope-012-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "04d0381ca8c8384faa6e8dffc4a815a598ce7cd2",
+    "chunk": 12,
+    "clip": 7,
+    "key": "rope-012-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "530762da7eabb26ba4c1e020a24a4faa70639dfe",
+    "chunk": 12,
+    "clip": 8,
+    "key": "rope-012-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "027d2cbbe29b43258b51289bc8a8cc31cd294f13",
+    "chunk": 12,
+    "clip": 10,
+    "key": "rope-012-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "d62d64dd6dee7655988b6eeb45f3f8c78c1863a2",
+    "chunk": 12,
+    "clip": 11,
+    "key": "rope-012-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_12/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "d6c60ec149d717fe0006292a2ffc1c109ea0d68d",
+    "chunk": 13,
+    "clip": 0,
+    "key": "rope-013-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "64304ba266bb33c85306b0cd42a0bd31ff502378",
+    "chunk": 13,
+    "clip": 1,
+    "key": "rope-013-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "ab0bfedc6bbe700152e4e2234596b434723ad053",
+    "chunk": 13,
+    "clip": 2,
+    "key": "rope-013-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "d189e4f8c6025d5852bebb499297a4db95b6676d",
+    "chunk": 13,
+    "clip": 3,
+    "key": "rope-013-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "8ca92a3ee32fbefe201b594630d8478ca8af1885",
+    "chunk": 13,
+    "clip": 4,
+    "key": "rope-013-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "1da359b97cf26237f9b333d7d411287ee6a4be8c",
+    "chunk": 13,
+    "clip": 5,
+    "key": "rope-013-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "bbff884fcc3f49048edc7d9c4fe4c54a4ed6d775",
+    "chunk": 13,
+    "clip": 6,
+    "key": "rope-013-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "fcad76ff8b440aa73809f2463576455f61f4cbb6",
+    "chunk": 13,
+    "clip": 7,
+    "key": "rope-013-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "578147cef83b031be358b4c2cf845fedf4e51332",
+    "chunk": 13,
+    "clip": 8,
+    "key": "rope-013-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "a99bac4f663455d79ff79aac6cd89e92a730826f",
+    "chunk": 13,
+    "clip": 9,
+    "key": "rope-013-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "df092babba94cb77f34de554e2b19d0f9f613571",
+    "chunk": 13,
+    "clip": 10,
+    "key": "rope-013-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "cc2cb1e0c25e1b0f82ebebcd74f9a09e73616117",
+    "chunk": 13,
+    "clip": 11,
+    "key": "rope-013-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_13/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "88bc68f5e6dc3b4d2591335a9c8a7ffcfe8a93c6",
+    "chunk": 14,
+    "clip": 0,
+    "key": "rope-014-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "4e64fb01731c4c3b723635947e352ea54d3429d8",
+    "chunk": 14,
+    "clip": 1,
+    "key": "rope-014-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "75afc5d5a8df44ff2caaaf56ea1927b2a20850cb",
+    "chunk": 14,
+    "clip": 2,
+    "key": "rope-014-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "a86c3d1488e517f0453d36bd618e360af355175f",
+    "chunk": 14,
+    "clip": 3,
+    "key": "rope-014-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "4bb12fc7647e4894e933d5515d4c1a67e154f358",
+    "chunk": 14,
+    "clip": 4,
+    "key": "rope-014-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "455e16272b03be61c6ce9feef0f9caf2efc2b390",
+    "chunk": 14,
+    "clip": 5,
+    "key": "rope-014-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "299170d436ef563f8eb7da42d97d63de3dd3dc7b",
+    "chunk": 14,
+    "clip": 6,
+    "key": "rope-014-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "9ab5facda6294961b13bca22bbad6bc04e098616",
+    "chunk": 14,
+    "clip": 7,
+    "key": "rope-014-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "5e2607b822cb58c74f31374a215bedd024f59eff",
+    "chunk": 14,
+    "clip": 8,
+    "key": "rope-014-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "5757cbd8fd8705511a4fe65909dc5a8845423531",
+    "chunk": 14,
+    "clip": 9,
+    "key": "rope-014-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "e82d94b292f4af6800a9e16b63754464c4f47004",
+    "chunk": 14,
+    "clip": 10,
+    "key": "rope-014-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "d266fe14398b7bcea17fecd694cb9db7f1fb6a42",
+    "chunk": 14,
+    "clip": 11,
+    "key": "rope-014-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_14/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "937dfe078fee6ea46367e04e78ce8c8a24e502a2",
+    "chunk": 16,
+    "clip": 0,
+    "key": "rope-016-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "d51f098ef2c031f6ec31cabc987edc65eafceb6f",
+    "chunk": 16,
+    "clip": 1,
+    "key": "rope-016-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "fe77cfffb763cc737d5ae6e8301b7c14012b544c",
+    "chunk": 16,
+    "clip": 2,
+    "key": "rope-016-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "2e43e68d311068ec147c7a807d762886b3dd32c6",
+    "chunk": 16,
+    "clip": 3,
+    "key": "rope-016-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "e0d0c38ba894881b9084ee5ceb313fcaf0fcbff6",
+    "chunk": 16,
+    "clip": 4,
+    "key": "rope-016-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "eaa4e27d519b68c65d5a0c1da214e92b6726aebd",
+    "chunk": 16,
+    "clip": 5,
+    "key": "rope-016-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "2d317e26c79f1d99213f5a1df5aedc81571086c5",
+    "chunk": 16,
+    "clip": 6,
+    "key": "rope-016-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "e96ff7d25dd68831687a46ddf0335ed86cc2cc3e",
+    "chunk": 16,
+    "clip": 7,
+    "key": "rope-016-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "552753a6e0d5be7edbe093d12f5b6d99e432f8cf",
+    "chunk": 16,
+    "clip": 8,
+    "key": "rope-016-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "ecca360813b3ba6bf434821a57e24483a0343a3c",
+    "chunk": 16,
+    "clip": 9,
+    "key": "rope-016-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "0dee642c0ea2e986bdb25fdef5c29994b8122a2f",
+    "chunk": 16,
+    "clip": 10,
+    "key": "rope-016-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "5d3caa9bd73dc3159826d4bba67a0cccd4e9dcc1",
+    "chunk": 16,
+    "clip": 11,
+    "key": "rope-016-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_16/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "b6842f28f3c4ed11ae9670fc123ab83d8b4a5b06",
+    "chunk": 17,
+    "clip": 0,
+    "key": "rope-017-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "f75cee5434b52be694d58d63a8e1006f8601eae6",
+    "chunk": 17,
+    "clip": 1,
+    "key": "rope-017-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "d47401f95584a5d4efca093a5ad5ecf690934cc4",
+    "chunk": 17,
+    "clip": 2,
+    "key": "rope-017-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "7a355f8ad49c72825bfdd7b87a3b08f525a2b407",
+    "chunk": 17,
+    "clip": 3,
+    "key": "rope-017-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "bbf7f19dfc7cf131906ddb4d63340c68f2cb8960",
+    "chunk": 17,
+    "clip": 4,
+    "key": "rope-017-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "b1dd86798707965fb899e8105764e70b4d10a1a6",
+    "chunk": 17,
+    "clip": 5,
+    "key": "rope-017-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "f3622e812b9ad8590761edd36110a87bac27be3d",
+    "chunk": 17,
+    "clip": 6,
+    "key": "rope-017-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "281bb7a2ed67daeb60fe3df93b65625afdaab9f9",
+    "chunk": 17,
+    "clip": 7,
+    "key": "rope-017-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "3faa58995ca2d24539839d3734f9e958ab726f70",
+    "chunk": 17,
+    "clip": 8,
+    "key": "rope-017-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "05605eac2c6df271be68ad6bf654903f40dfa35c",
+    "chunk": 17,
+    "clip": 9,
+    "key": "rope-017-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "e9644f958743a6abc90f83c07130f60bd3ade93d",
+    "chunk": 17,
+    "clip": 10,
+    "key": "rope-017-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "92be3a4cf0e0774e725c979a1677f9cf04f6be5e",
+    "chunk": 17,
+    "clip": 11,
+    "key": "rope-017-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_17/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "3d1ca52fd5aecbeae7fbefb2b24698143af8a6d5",
+    "chunk": 18,
+    "clip": 0,
+    "key": "rope-018-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "efdefab4bebe5fcacd0ae3a86fe724ed977b85e4",
+    "chunk": 18,
+    "clip": 1,
+    "key": "rope-018-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "3e667c08e683a4a0e2da27ac1d50eae0253431d0",
+    "chunk": 18,
+    "clip": 2,
+    "key": "rope-018-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "a1d8a5eade32c62a2737282588b8a9f9fd9ed391",
+    "chunk": 18,
+    "clip": 3,
+    "key": "rope-018-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "cba1fec80afcce33d4576f00f1cd15ce9ad97c53",
+    "chunk": 18,
+    "clip": 4,
+    "key": "rope-018-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "9eaa101a0ef509044ddf6198fef40af7b25ee97b",
+    "chunk": 18,
+    "clip": 5,
+    "key": "rope-018-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "0d497ab2fb8a3d996deaba608d30f9c1fe8469ff",
+    "chunk": 18,
+    "clip": 6,
+    "key": "rope-018-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "490dc15f1a1a0931fd1e8dec2ec3e1f1d8b8c1ba",
+    "chunk": 18,
+    "clip": 7,
+    "key": "rope-018-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "45fad7c649db34eeb5215b362351471d52119945",
+    "chunk": 18,
+    "clip": 8,
+    "key": "rope-018-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "0cd577116fac454dfcb105bd343601ca2881ecb0",
+    "chunk": 18,
+    "clip": 9,
+    "key": "rope-018-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "10ed58a4d5b1f85b15e573415e57ed9122294a02",
+    "chunk": 18,
+    "clip": 10,
+    "key": "rope-018-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "40b7108263920b444bd4727782a7a5fc0d7d37e7",
+    "chunk": 18,
+    "clip": 11,
+    "key": "rope-018-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_18/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "238e88c2985fa4f0397087c910d42a69b436fb7a",
+    "chunk": 19,
+    "clip": 0,
+    "key": "rope-019-000",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "4e94c9f739bb19854e31bea9204ff83e896ebfce",
+    "chunk": 19,
+    "clip": 1,
+    "key": "rope-019-001",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "f32246f36f15ca461d95c99056306236aead69f3",
+    "chunk": 19,
+    "clip": 2,
+    "key": "rope-019-002",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "980ad1ab58022e6dacdf5aac87d0c410aa7d428c",
+    "chunk": 19,
+    "clip": 3,
+    "key": "rope-019-003",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "0de8b1e27dc50995976ef7313267b8215a9a5981",
+    "chunk": 19,
+    "clip": 4,
+    "key": "rope-019-004",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_4/3d_keypoints.npz"
+  },
+  {
+    "blob": "e9d76ea9b9e2294f4f5cbf22ffe3d36f53f3ba35",
+    "chunk": 19,
+    "clip": 5,
+    "key": "rope-019-005",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_5/3d_keypoints.npz"
+  },
+  {
+    "blob": "6f2741d25545b2ddb88d6fdfe31492d650a98484",
+    "chunk": 19,
+    "clip": 6,
+    "key": "rope-019-006",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_6/3d_keypoints.npz"
+  },
+  {
+    "blob": "23535884d1595756f8f28930e74b89f02577778f",
+    "chunk": 19,
+    "clip": 7,
+    "key": "rope-019-007",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_7/3d_keypoints.npz"
+  },
+  {
+    "blob": "4857ea501f6e337b22d285465f920ee167289ddf",
+    "chunk": 19,
+    "clip": 8,
+    "key": "rope-019-008",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_8/3d_keypoints.npz"
+  },
+  {
+    "blob": "8c5e9bc1e40eb761600fc12285c1dd0e028579ab",
+    "chunk": 19,
+    "clip": 9,
+    "key": "rope-019-009",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_9/3d_keypoints.npz"
+  },
+  {
+    "blob": "53ec2e03548c289226621a40098091c8ca05ffa1",
+    "chunk": 19,
+    "clip": 10,
+    "key": "rope-019-010",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_10/3d_keypoints.npz"
+  },
+  {
+    "blob": "8b5ad70ae19439da2262459523a49946c99c0128",
+    "chunk": 19,
+    "clip": 11,
+    "key": "rope-019-011",
+    "object": "rope",
+    "path": "datasets/rope/chunk_19/clip_11/3d_keypoints.npz"
+  },
+  {
+    "blob": "0bb4d9740f5f172ae0487c6df836e6aad0518039",
+    "chunk": 0,
+    "clip": 0,
+    "key": "wire-000-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_0/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "66e074581fceffec18a4eb5e1bf5b5b276f64a8c",
+    "chunk": 0,
+    "clip": 1,
+    "key": "wire-000-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_0/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "97c41113bc6029de11a5595e8ecfe825a51d8ed0",
+    "chunk": 0,
+    "clip": 2,
+    "key": "wire-000-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_0/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "a3f8e38778a0553fc77e945467f50361763a666a",
+    "chunk": 0,
+    "clip": 3,
+    "key": "wire-000-003",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_0/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "f79fa543dbc75a09a3de543c9e6f3f94a822b9a9",
+    "chunk": 1,
+    "clip": 0,
+    "key": "wire-001-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_1/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "29cb4d50514e4ff4929739b99c5130c3a8de8ecf",
+    "chunk": 1,
+    "clip": 1,
+    "key": "wire-001-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_1/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "4ea66c466fc493e7f05e94d60c4b323cfa78000e",
+    "chunk": 1,
+    "clip": 2,
+    "key": "wire-001-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_1/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "381769a863c337b8997208ef29ac0bc8ce8a336d",
+    "chunk": 1,
+    "clip": 3,
+    "key": "wire-001-003",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_1/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "dec60f6a88f90df458923cb61880f32ffdd6b48a",
+    "chunk": 2,
+    "clip": 0,
+    "key": "wire-002-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_2/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "24031c1e38ed20a863c145082e47e3295e3225b8",
+    "chunk": 2,
+    "clip": 1,
+    "key": "wire-002-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_2/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "bccbf9d50da2127753c07eb4eccf672a83b92230",
+    "chunk": 2,
+    "clip": 2,
+    "key": "wire-002-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_2/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "426aad250a27e4defba861891343d84771febc7a",
+    "chunk": 2,
+    "clip": 3,
+    "key": "wire-002-003",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_2/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "d669f171ddfcc48bc2cfe01826ad72959bbc9b92",
+    "chunk": 4,
+    "clip": 1,
+    "key": "wire-004-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_4/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "9b35b4feecbab81da6bfac84150cd26a38bc1a23",
+    "chunk": 4,
+    "clip": 3,
+    "key": "wire-004-003",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_4/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "405e19a72540eb00d8e0eca8dea11993c5958eb3",
+    "chunk": 5,
+    "clip": 0,
+    "key": "wire-005-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_5/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "a7fa69c9de54a5e398554af0eedcaa13782e89b6",
+    "chunk": 5,
+    "clip": 1,
+    "key": "wire-005-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_5/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "fff5900c9cc293180a3ab90c57c10c6114b5d803",
+    "chunk": 5,
+    "clip": 2,
+    "key": "wire-005-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_5/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "2e44b7e284906d149fc6b47ca5d253fdb7c16384",
+    "chunk": 6,
+    "clip": 1,
+    "key": "wire-006-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_6/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "fa4e194b1150f531f55780a1adf9f3289337a0d0",
+    "chunk": 6,
+    "clip": 2,
+    "key": "wire-006-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_6/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "c1aba107ecf09ddbf6f85ca65c252a33c7a199de",
+    "chunk": 7,
+    "clip": 0,
+    "key": "wire-007-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_7/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "a7c70e009fdbae58701d071eb0353364b8fe3f36",
+    "chunk": 7,
+    "clip": 1,
+    "key": "wire-007-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_7/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "75c4e6c660b2cf731ee0a622f853677892678cb8",
+    "chunk": 7,
+    "clip": 2,
+    "key": "wire-007-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_7/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "7350c49bc012442194c87083c17783929ad5e47f",
+    "chunk": 8,
+    "clip": 1,
+    "key": "wire-008-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_8/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "c377c189dd1339d8986b2719c12f7c611beaf3a1",
+    "chunk": 8,
+    "clip": 2,
+    "key": "wire-008-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_8/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "24af7092ec23f2fec47ff3f65a4ef8930504e039",
+    "chunk": 9,
+    "clip": 0,
+    "key": "wire-009-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_9/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "3f0b61541c5838f806ba33a55c6e8459f23bbe2e",
+    "chunk": 9,
+    "clip": 1,
+    "key": "wire-009-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_9/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "f4f315aa68b58f7931b28e752df9f4009e368260",
+    "chunk": 10,
+    "clip": 0,
+    "key": "wire-010-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_10/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "8041473f3661c8678555ce1c2b92bafff5bc6fe7",
+    "chunk": 10,
+    "clip": 1,
+    "key": "wire-010-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_10/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "dfcdf78ada3fde861f5b3f9dc885bb02af7c74c7",
+    "chunk": 10,
+    "clip": 2,
+    "key": "wire-010-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_10/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "e6e3c87e3b1ae28e3a7b49d04bc8ec03b1a044dd",
+    "chunk": 11,
+    "clip": 0,
+    "key": "wire-011-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_11/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "5a2a7b4f65af850793c3351eaaddbad58d5ab4f4",
+    "chunk": 11,
+    "clip": 1,
+    "key": "wire-011-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_11/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "9997dc364e0a6a9319aa42114287366c6fce8525",
+    "chunk": 11,
+    "clip": 2,
+    "key": "wire-011-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_11/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "6b809753900001a2a23a54f7667892b61f2b5fad",
+    "chunk": 12,
+    "clip": 1,
+    "key": "wire-012-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_12/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "ceac5e4288bede35c9200115e04b7bb49ef1e513",
+    "chunk": 12,
+    "clip": 2,
+    "key": "wire-012-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_12/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "d3243d415cf81ef7360995c604fc0d0665d8ec19",
+    "chunk": 13,
+    "clip": 0,
+    "key": "wire-013-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_13/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "46e72ee0f253bc2eb6f3b015c5f72baf6b94a901",
+    "chunk": 13,
+    "clip": 1,
+    "key": "wire-013-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_13/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "317febd28534eb961f7e621c567b2b4b3dea7efb",
+    "chunk": 13,
+    "clip": 2,
+    "key": "wire-013-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_13/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "73b6a5b92ec5fe26664de3bf62f3419b27b24d6f",
+    "chunk": 13,
+    "clip": 3,
+    "key": "wire-013-003",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_13/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "9b57984f857f60b66b2226c03848872016da9139",
+    "chunk": 14,
+    "clip": 0,
+    "key": "wire-014-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_14/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "8f6bd3d116983c84537b1a31c414122551463fd2",
+    "chunk": 14,
+    "clip": 1,
+    "key": "wire-014-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_14/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "b9ed84261208552e270acc095fcb5954602c1230",
+    "chunk": 14,
+    "clip": 2,
+    "key": "wire-014-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_14/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "e2575db15729e893ffc7b22e4af19987b48635dd",
+    "chunk": 15,
+    "clip": 0,
+    "key": "wire-015-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_15/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "6206989206d7a48575102b2ed292ed75e65ad916",
+    "chunk": 15,
+    "clip": 1,
+    "key": "wire-015-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_15/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "a1669e211bd8bdf86210c8e07061c938250bab27",
+    "chunk": 15,
+    "clip": 2,
+    "key": "wire-015-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_15/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "12802d7aaa72c2333b903ed8b634cbf8b446f96a",
+    "chunk": 16,
+    "clip": 0,
+    "key": "wire-016-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_16/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "d0ef5ee2b0462e6f759240374f9a873402fcb430",
+    "chunk": 16,
+    "clip": 1,
+    "key": "wire-016-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_16/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "a6597e40eb407f513a577f523818d696f8df25b5",
+    "chunk": 16,
+    "clip": 2,
+    "key": "wire-016-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_16/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "a9c639dbafca634974110ed0cfff4c281a10c616",
+    "chunk": 17,
+    "clip": 0,
+    "key": "wire-017-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_17/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "cb1afaf7a8b3dec6ff138ec4f3faa5794cf6e40e",
+    "chunk": 17,
+    "clip": 1,
+    "key": "wire-017-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_17/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "7c60f91711331497e726e3d5d870d129edada085",
+    "chunk": 17,
+    "clip": 2,
+    "key": "wire-017-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_17/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "e2f67067300bf401dc3edf91670e14c7227a5c35",
+    "chunk": 18,
+    "clip": 0,
+    "key": "wire-018-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_18/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "66ec6ef8430a0587572555cd700a6cecae4f587b",
+    "chunk": 18,
+    "clip": 1,
+    "key": "wire-018-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_18/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "a7d5603bae1ea5c77f53735b219434650af5a171",
+    "chunk": 18,
+    "clip": 2,
+    "key": "wire-018-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_18/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "414e306741b7bbb493dc6fd6766875c76f64cade",
+    "chunk": 19,
+    "clip": 0,
+    "key": "wire-019-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_19/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "96f26e7beaf7160d092d635b1654373548008f66",
+    "chunk": 19,
+    "clip": 1,
+    "key": "wire-019-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_19/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "23bcb04f8a98d0dcb93fb5fb2cfecba4c0c06c0a",
+    "chunk": 19,
+    "clip": 2,
+    "key": "wire-019-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_19/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "b376760657c81399e71c89b0d910cdce645a8e8d",
+    "chunk": 20,
+    "clip": 0,
+    "key": "wire-020-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_20/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "d837468fac6d87fa2e41d3211669c8ee881e32ed",
+    "chunk": 20,
+    "clip": 1,
+    "key": "wire-020-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_20/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "834462f61c581eae28c029471206c776361fe5a9",
+    "chunk": 20,
+    "clip": 2,
+    "key": "wire-020-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_20/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "38f4c5ac8a51d5893ab8460820960989f5cf6fe7",
+    "chunk": 21,
+    "clip": 1,
+    "key": "wire-021-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_21/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "f82169118955c8b713fc7adce53295bf989499d2",
+    "chunk": 21,
+    "clip": 2,
+    "key": "wire-021-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_21/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "ab2b4df8574a4c97616bf9b6ea1c3e5086a4cf3a",
+    "chunk": 22,
+    "clip": 0,
+    "key": "wire-022-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_22/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "e017055bb0e3a8b676eb43743df30d22affbfbdb",
+    "chunk": 22,
+    "clip": 1,
+    "key": "wire-022-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_22/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "62344156abb53a74504138e6c9fb25b0d0bbe5bc",
+    "chunk": 22,
+    "clip": 2,
+    "key": "wire-022-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_22/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "3f87c08f0c4241f28f048a7143356b5e68f0c31f",
+    "chunk": 23,
+    "clip": 2,
+    "key": "wire-023-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_23/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "8eb86bb7e59cca3d2657cf2df92b25736abb2b20",
+    "chunk": 24,
+    "clip": 0,
+    "key": "wire-024-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_24/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "cc2a625dbc25a6c37ffbb3e0699580a5ccd4049c",
+    "chunk": 24,
+    "clip": 1,
+    "key": "wire-024-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_24/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "232eb35f21e99940cfe731dc9cc2a5cf38628039",
+    "chunk": 24,
+    "clip": 2,
+    "key": "wire-024-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_24/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "5b13f06ebd13726d1b1f0cb680db46a303bc1903",
+    "chunk": 25,
+    "clip": 1,
+    "key": "wire-025-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_25/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "215018a0c2642b5b59ef9f5bff816d14ed27b3a0",
+    "chunk": 25,
+    "clip": 2,
+    "key": "wire-025-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_25/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "beacf97ba270bff07d780579e47c64af4205d14c",
+    "chunk": 26,
+    "clip": 0,
+    "key": "wire-026-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_26/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "d153017bdc1e13b2b36b91bba92eaf1dc72d166e",
+    "chunk": 26,
+    "clip": 1,
+    "key": "wire-026-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_26/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "e552fb1a560bec69db520a9df799bb79e7988c48",
+    "chunk": 27,
+    "clip": 0,
+    "key": "wire-027-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_27/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "1e039d3913d8d0d071e75737cc3430ac8fef6650",
+    "chunk": 27,
+    "clip": 2,
+    "key": "wire-027-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_27/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "38434e1cb5b2c72d8cb0254167d2dc382eccde7c",
+    "chunk": 28,
+    "clip": 1,
+    "key": "wire-028-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_28/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "cbd1efc9d79bf9ea1721d07d1736688b34b9ce62",
+    "chunk": 28,
+    "clip": 2,
+    "key": "wire-028-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_28/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "30d2410d537e934245ee9b6b4ea967ca30f5d526",
+    "chunk": 29,
+    "clip": 1,
+    "key": "wire-029-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_29/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "bc5b448e232c090a3dd43a41851e6deca5800efa",
+    "chunk": 29,
+    "clip": 2,
+    "key": "wire-029-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_29/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "56ac94bd62eb007df1fdcca5ac16b8de741645d0",
+    "chunk": 30,
+    "clip": 0,
+    "key": "wire-030-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_30/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "f50578ab4334a60b3c0c4c8cc33b701c279e9a00",
+    "chunk": 30,
+    "clip": 1,
+    "key": "wire-030-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_30/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "bff36af31d02200b68a537f0af71f9afeffc08f1",
+    "chunk": 30,
+    "clip": 2,
+    "key": "wire-030-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_30/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "949440f575d096c31bb62674efaa1fc71102148b",
+    "chunk": 31,
+    "clip": 1,
+    "key": "wire-031-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_31/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "ca1594c84691ed3f25a77a151d87585f4c1efd71",
+    "chunk": 31,
+    "clip": 2,
+    "key": "wire-031-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_31/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "567d9f265611ab73757d6a17612c1eb809e7cea2",
+    "chunk": 32,
+    "clip": 0,
+    "key": "wire-032-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_32/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "7eff7e4976988c8ca719b17d96c93390bac2755c",
+    "chunk": 32,
+    "clip": 1,
+    "key": "wire-032-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_32/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "582980bc41cfc7e7c05625bbe52c75e05e30aa7f",
+    "chunk": 32,
+    "clip": 2,
+    "key": "wire-032-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_32/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "dfa9b2b814c688e0dcb50d7ef4aa2ce0355f6b18",
+    "chunk": 33,
+    "clip": 1,
+    "key": "wire-033-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_33/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "2dffa6f37d2ceb6e4d30bcea0aba91506097c96e",
+    "chunk": 33,
+    "clip": 2,
+    "key": "wire-033-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_33/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "b4d88fe79d62761ff47951e917f37045d6e02c08",
+    "chunk": 33,
+    "clip": 3,
+    "key": "wire-033-003",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_33/clip_3/3d_keypoints.npz"
+  },
+  {
+    "blob": "e1c488ffb68e14bd7f14952382eaeaf12e8054fa",
+    "chunk": 34,
+    "clip": 0,
+    "key": "wire-034-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_34/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "89dc43743117b18d7fd27417994352bb073ba547",
+    "chunk": 34,
+    "clip": 1,
+    "key": "wire-034-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_34/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "1b983d5db38886cda574ceeb1c7d35d04c036bc3",
+    "chunk": 34,
+    "clip": 2,
+    "key": "wire-034-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_34/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "d753d27b1d7de9e02b17722e1bd92690e321343e",
+    "chunk": 35,
+    "clip": 2,
+    "key": "wire-035-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_35/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "d7d87d377e67dcd61438e36b67d8a8efbe2fca09",
+    "chunk": 36,
+    "clip": 0,
+    "key": "wire-036-000",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_36/clip_0/3d_keypoints.npz"
+  },
+  {
+    "blob": "fe9add9d634e9c7866b0b4f17f70080849b7b773",
+    "chunk": 36,
+    "clip": 1,
+    "key": "wire-036-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_36/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "cb458d21fd91c9b0ee6a54f03939147d3622de04",
+    "chunk": 36,
+    "clip": 2,
+    "key": "wire-036-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_36/clip_2/3d_keypoints.npz"
+  },
+  {
+    "blob": "10ab8df8c280d0d64fe22eeeb4a0e39ccd6bc12e",
+    "chunk": 37,
+    "clip": 1,
+    "key": "wire-037-001",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_37/clip_1/3d_keypoints.npz"
+  },
+  {
+    "blob": "965f33f9b5c0131fad8459e0f49e4ffa3a99a1ef",
+    "chunk": 37,
+    "clip": 2,
+    "key": "wire-037-002",
+    "object": "wire",
+    "path": "datasets/wire/4sec/chunk_37/clip_2/3d_keypoints.npz"
+  }
+]

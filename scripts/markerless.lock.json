@@ -1,0 +1,9 @@
+{
+  "benchmarks/lock.json": "80397432adf33863b09fdcf626a0033d8acb1e1c37f521bd1362784934d79306",
+  "docs/markerless.md": "32c94e6f13f532bc50d5ca5be2dc8a2235ee2c88430d876f77ee8b9cb398e2c8",
+  "forge/balance.py": "ce87cc3ced0299d4d07e60068da8ee896b93d3c411c1935c6597e9ce42ad1547",
+  "forge/endpoint.py": "6f2b5ba0634e0ac862fa852edc041d65ce7c23c06ea299762c0f29e0c664778c",
+  "scripts/marker_train.py": "4f1ca38a4ef7be2f458e3076d6dac1d695dd821aba75b8647f381852dc17d22b",
+  "scripts/markerless.py": "388df1beb1198b9a54d5c95a8aeab36323896965306ee3edf825d94c26a1fddf",
+  "scripts/markerless.roster.json": "92a8be51ba0cdc53c905a9f0759ce51475c5d5efc63de43162faedd1933f6773"
+}

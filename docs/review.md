@@ -1,0 +1,53 @@
+# Independent challenges and resulting changes
+
+These were bounded, fresh-context reviews by separate AI agents. They were given read-only snapshots of selected source files and a scientific brief. None were human referees, external experimentalists or independent replications. The project lead adjudicated each issue. The conclusions below describe what was checked and which limitations remain.
+
+## Experimental design
+
+**E1. Time leakage.** The draft drew the training set before adding the second grasp regime. Selection now considers both regimes first. It applies a gap to matching acquisition names, or an adjacent-ID exclusion for the older source. We compare exact sliding windows separately. See the [partitioner](../benchmarks/split.py), [overlap audit](../benchmarks/audit.py) and [source receipts](../results/recorded/sources.json). IDs do not establish elapsed time. Different acquisition names might refer to related motions. One middle-grasp filename lacks timing.
+
+**E2. Future inputs.** The predictor now opens masked features separately from scoring. We changed the unseen responses on a development sequence, then perturbed later grips at multiple cutoffs. Prefix agreement was checked in the numerical methods. The direct DEFT path also passed a short prefix check. A different set of batch companions changed its output. The [six individual replays](../results/recorded/isolated.json) quantify the full-horizon effect for one clip per configuration. The run used separate files in one workspace with a shared operator. A future blinded laboratory needs separate custody.
+
+**E3. Attribution.** The freeze specifies the common four-member ranking and weight rule, 48 proposals, a development-only proposal bank, the number of solves, a separate start-aware learned baseline, single winners, raw-response features and structural restrictions. A cost in rollouts does not imply the same degree of expressiveness or CPU time. Releasing one physical assumption can alter which other parameters are selected.
+
+**E4. Decision.** The [procedure](protocol.md) names all competitors, object weights, threshold logic, handling of missing rows, trigger rule and reselection within each bootstrap draw. [Tests](../tests/test_integrity.py) include a swapped winner, a dominated mean and missing entries. The public decision file records gains after reselection.
+
+**E5. Planning.** The best predicted instant assumes a full program. Results now include a separate first-hit rule using only the current prefix. Both are camera scheduling tasks. Neither is an experiment in executed robot control.
+
+**E6. Reference provenance.** The adapter verifies the pinned DEFT code, data and weights against the upstream Git tree, loads weights with a restricted loader and never invokes upstream training or evaluation data loaders. It does execute the verified upstream simulator. Review that code before enabling the optional reference.
+
+## Mechanics
+
+**M1. Mesh dependence.** A subdivided span changed a matched socket bend by 9.32 mm in the reviewer's example. The compiler now rebuilds the socket in the actual stencil and passes branch scaling and rest information to inserted nodes. The mesh remains a hypothesis. [Mechanical tests](../tests/test_mechanics.py) cover the changed stencil, damping, substeps and contact. Mesh independence has not been established.
+
+**M2. Changed grip.** The original local law required an adjacent imposed node. The final law works at an isolated interior attachment. The trunk endpoints now define the mechanical orientation independently of which ones are grasped. This cannot measure twist or guarantee a correct attachment model.
+
+**M3. Constitutive interpretation.** Compression can be disabled with a unilateral cord law. Quadratic vector bending, rest fields, attachment laws, bracing and refinement still come from a prescribed menu. A grip-specific rest bend can survive the bulk-material ablation. The experiment makes no claim to infer chemistry or discover arbitrary constitutive equations.
+
+**M4. Reaction loads.** The inverse model now eliminates possible brace reactions alongside axial ones. A gravity-loaded synthetic fork with a known preload tests the distinction. Unmeasured external reactions can remain confounded.
+
+**M5. Hypothesis weights.** Splitting the mass of one candidate between exact duplicates preserves expected value. Assigning an additional equal vote does not. The planner uses normalized weights and tests mass-preserving duplication. Fit scores and duplicate structures can change the weights. The displayed value is conditional on this menu and its error model.
+
+**M6. Spatial contact.** Plane contact uses vertices. The sphere and self-contact routines now examine finite segments, excluding braces and adjacent self-pairs. Tests include sphere contact between endpoints and intersecting spans. The implementation samples time discretely, permits grip overrides and does not estimate impact forces.
+
+## Vision and observation integrity
+
+**V1. Missing data.** A shared omission could have survived pairwise comparison. The full expected roster is now required. Explicit prediction failures incur the declared penalty. Missing primary and scheduling metrics invalidate a comparison.
+
+**V2. Moving masks.** Control changes are valid simulated interventions. The recorded benchmark demands the specified fixed mask for all frames. A test mutates a suffix to reject this leakage route.
+
+**V3. Camera calibration.** The stereo importer checks both calibrated frame sizes and synchronization. A crop followed by resizing can still pass. The [recording protocol](capture.md) requires an independent known length, static scatter checks and unchanged cropping. A synthetic stereo fixture verifies the importer. No physical camera rig was calibrated in this study.
+
+**V4. Generated points.** The portable start includes an observation mask. Additional mesh nodes live separately. The viewer distinguishes generated positions. The occlusion experiment reports the missing point error separately from downstream motion. Color, identity, scale and the tracked graph still rely on a controlled acquisition.
+
+**V5. Visual evidence.** Nine schematic x–z footprints are a separate projection measure with no depth sensitivity along y. A unit test changes y while keeping the footprint fixed. No held-out photographic view synthesis or reconstruction-quality claim is made.
+
+**V6. Linear coordinates.** Contrasts with an included mean can be reconstructed from raw responses and the mean. The matched raw basis tests conditioning, clipping and shrinkage. It guards against interpreting a regression change as new information about physics.
+
+## Endpoint transfer review
+
+**T1. Unequal stiffness grids.** The draft mixed two preload rules and two grasps at rates absent from its controls. Eight additional crossed restrictions now use exactly the same rate slots, prior mass and training rule. Identical slots share the forward solve. The wider grids remain as competitors. Duplicating slots changes effective regularization and cannot supply additional physical data.
+
+**T2. Cascading failures.** A failed stationary solve originally removed a usable driven trajectory. A fault-injection test now verifies that every independent prediction survives bit-for-bit when either the stationary controls or the catenary alone fail. Unexpected programming errors stop the run.
+
+**T3. Numerical balance.** Algebraic load balance left a question about finite integration. The [synthetic sweep](../results/simulation/held.json) compares 14 and 15 nodes, both attachment conditions and both rates over 150 held frames. Average balanced drift was 3.31 mm at four substeps and 12 sweeps, larger than the 2 mm test margin. Eight substeps and 24 sweeps lowered the mean to 0.34 mm and the peak below 0.87 mm. The final frozen transfer design uses the finer setting uniformly.

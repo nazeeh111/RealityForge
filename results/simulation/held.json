@@ -1,0 +1,645 @@
+{
+  "description": "Static synthetic cable, not measurements",
+  "rows": [
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 24.536222137740772,
+      "mean_mm": 11.023449271146493,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 23.61894657651734,
+      "mean_mm": 10.103766074247412,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 24.14294094918318,
+      "mean_mm": 10.06399358470179,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 24.117317616392622,
+      "mean_mm": 10.032050284085088,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 7.284696275236047,
+      "mean_mm": 3.647883297211435,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 1.2207808114850929,
+      "mean_mm": 0.6839267336932848,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 0.6323038471105641,
+      "mean_mm": 0.35967548951847833,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 0.21845712669079737,
+      "mean_mm": 0.11382535054011975,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 17.08521252649977,
+      "mean_mm": 8.040047840475363,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 15.807123152611634,
+      "mean_mm": 6.892347195278728,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 16.273605699068902,
+      "mean_mm": 6.847609399490626,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 16.242358463521313,
+      "mean_mm": 6.8194541360727525,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 7.491409810851523,
+      "mean_mm": 3.4883229926817414,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 1.2194290888327095,
+      "mean_mm": 0.6712684025345953,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 0.6547477584932911,
+      "mean_mm": 0.35209049734507236,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 0.17631062713545492,
+      "mean_mm": 0.11155820238947453,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 18.25314212853892,
+      "mean_mm": 6.836974446660147,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 17.062257770581443,
+      "mean_mm": 6.010169943813405,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 17.50256377410959,
+      "mean_mm": 5.971488170727388,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 17.47050979540246,
+      "mean_mm": 5.944397266952233,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 6.933577146211524,
+      "mean_mm": 2.7997963786785673,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 1.1272120599062672,
+      "mean_mm": 0.530459378189052,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 0.584361016090793,
+      "mean_mm": 0.2842362190083224,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 0.20600870624115783,
+      "mean_mm": 0.08981207018816627,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 7.319643116590984,
+      "mean_mm": 3.1362450949948117,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 5.4764899866989305,
+      "mean_mm": 1.9185436193856056,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 5.693080493849888,
+      "mean_mm": 1.8425156294315113,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 5.654915757502008,
+      "mean_mm": 1.7993958044989058,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 6.232056137686477,
+      "mean_mm": 2.3085138397275093,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 1.203335355168068,
+      "mean_mm": 0.4965091328306543,
+      "nodes": 14,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 0.6932705960600022,
+      "mean_mm": 0.2658705531877863,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 0.1932570072985336,
+      "mean_mm": 0.08498318763440565,
+      "nodes": 14,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 24.93880291248257,
+      "mean_mm": 11.265977673008873,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 23.678690960809597,
+      "mean_mm": 10.102952521106387,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 24.24096293042002,
+      "mean_mm": 10.04609005157885,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 24.20577230074633,
+      "mean_mm": 10.006130265788103,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 8.47869232200819,
+      "mean_mm": 4.209505970324895,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 1.4551483522907236,
+      "mean_mm": 0.8218208124482226,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 0.7906774744364284,
+      "mean_mm": 0.42372359032728485,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 800.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 0.2643422234412335,
+      "mean_mm": 0.1378737300007764,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 17.97292165128394,
+      "mean_mm": 8.538618751214887,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 16.16360459354478,
+      "mean_mm": 7.044740202563611,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 16.594449347278093,
+      "mean_mm": 6.9811750787476,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "memory",
+      "max_mm": 16.555775081572282,
+      "mean_mm": 6.944862782996666,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 8.812084759918605,
+      "mean_mm": 4.071358852273258,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 1.4724031343605886,
+      "mean_mm": 0.8064406655322519,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 0.8099005939737006,
+      "mean_mm": 0.4147472301492922,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 14000.0,
+      "clamp": false,
+      "law": "balance",
+      "max_mm": 0.2245891697967387,
+      "mean_mm": 0.13524704950647518,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 19.19488328734535,
+      "mean_mm": 7.293807924694604,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 17.642764964471585,
+      "mean_mm": 6.244374746768826,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 18.124436339898768,
+      "mean_mm": 6.1899295867373745,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 18.064651655593995,
+      "mean_mm": 6.155306068294523,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 8.10826957995747,
+      "mean_mm": 3.282129798563403,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 1.3957054739222299,
+      "mean_mm": 0.6495458930620687,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 0.7512733847947455,
+      "mean_mm": 0.3404929497761825,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 800.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 0.24946079753146633,
+      "mean_mm": 0.11083017425968598,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 8.717479677725553,
+      "mean_mm": 3.595724072607173,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 5.955581042673235,
+      "mean_mm": 2.1095278566575995,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 6.131949169628446,
+      "mean_mm": 2.0066200513276726,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "memory",
+      "max_mm": 6.081144043900685,
+      "mean_mm": 1.9513967332831572,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 7.612564057831525,
+      "mean_mm": 2.7058926333738875,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 12
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 1.4743516286707108,
+      "mean_mm": 0.6048835606280453,
+      "nodes": 15,
+      "substeps": 4,
+      "sweeps": 48
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 0.8652232515054009,
+      "mean_mm": 0.31800406493653516,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 24
+    },
+    {
+      "bend": 14000.0,
+      "clamp": true,
+      "law": "balance",
+      "max_mm": 0.25245932092806234,
+      "mean_mm": 0.10479945346348983,
+      "nodes": 15,
+      "substeps": 8,
+      "sweeps": 48
+    }
+  ]
+}
