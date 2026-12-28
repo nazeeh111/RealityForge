@@ -9,9 +9,13 @@ Use a fresh clone on a local disk. From its root, start with a C++17 compiler, M
 | MuJoCo interventions | [Contact and one-bit decisions](fixture.md) | [68f5739](https://github.com/nazeeh111/RealityForge/commit/68f5739a488f374edbb63df763a04e815aa5c953) |
 | Reserved wire actions | [Endpoint repeat](replication.md) | [2cb5838](https://github.com/nazeeh111/RealityForge/commit/2cb583836e967086b26ed9eb2d26f6091b790a5f) |
 
+The [branched sensor comparison](branches.md) was locked separately at [6ce8fe2](https://github.com/nazeeh111/RealityForge/commit/6ce8fe2efc742a203fe87382b1a125f261abbae9). Its [observer workflow](observer.md) can also be run on generated or personal captures.
+
 For a check without downloading external data, run `python3 -m scripts.check_tables`. It verifies four method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
 
 ## One real forecast
+
+Use `python3 -m scripts.real_lab` after setup for a private standalone example on the DLO2 trajectory. It calls the smoke procedure, then reopens the raw source, verifies the recorded positions against the masked input, recomputes the score and trigger, compares four truncated replays, and checks the output CSV. Use a fresh `--run work/new-name` if inputs or code have changed. The following commands show the separate low-level steps.
 
 ```sh
 git clone https://github.com/nazeeh111/RealityForge.git
@@ -131,6 +135,8 @@ Use the shipped HTML or serve the app locally with `python3 -m forge.serve`. For
 node tests/kernel.cjs
 node tests/controls.cjs
 node tests/import.cjs
+node tests/observer.cjs
+node tests/bindings.cjs work/recording.json
 node tests/kernel.cjs work/recording.json
 ```
 

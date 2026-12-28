@@ -16,6 +16,8 @@ Turn a tracked cable into an editable experiment. Import a straight cable or bra
 4. In **Inspect**, schedule a camera trigger, compare the choice with the closest observed frame, and check minimum clearance.
 5. Use **Export** for a replayable world, grip paths, forecast CSV or local session. A session contains the observations. A world contains two initial poses and the imposed trajectories. Both can contain sensitive information.
 
+To test an extra observation, choose **Open → Choose a tracking point**. Toggle the two estimates for the same synthetic motion and inspect the held-out calibration errors at possible sensor locations. The [instrument guide](docs/observer.md) shows how to repeat the experiment on your own double fork.
+
 ## Score a real recording
 
 Use Python 3.11 or 3.12, NumPy, Git, Make and a C++17 compiler on macOS or Linux. Check the upstream terms before fetching data. Start in the repository root.
@@ -25,11 +27,10 @@ python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements.txt
 make test
-python3 -m benchmarks.run smoke --run work/smoke
-python3 -m forge.lab study work/smoke --out work/recording.json
+python3 -m scripts.real_lab
 ```
 
-The smoke test fetches a pinned [DEFORM](https://github.com/roahmlab/DEFORM) checkout, reconstructs DLO2 from eight calibration motions and predicts one held-out interaction. Expect about **15.07 mm** average free-marker error over 498 steps for this specific clip. Open `work/recording.json` in the lab via **Open → Open a local file**. For a local server use `python3 -m forge.serve --study work/smoke` on a trusted device.
+The smoke test fetches a pinned [DEFORM](https://github.com/roahmlab/DEFORM) checkout, reconstructs DLO2 from eight calibration motions and predicts one held-out interaction. Expect about **15.07 mm** average free-marker error over 498 steps for this specific clip. Open **`work/real-lab/RealityForge-DLO2.html`** for private playback. The command also saves a prediction CSV, a recording session and an independent check of the score and camera frame. It checks four shortened action prefixes for agreement. Keep this folder local. For a local server use `python3 -m forge.serve --study work/real-lab` on a trusted device.
 
 You can also open a [metric CSV](docs/capture.md) directly. Specify the coordinate units, list each chain of markers, and choose which marker positions drive the experiment. Use [stereo capture](docs/capture.md), [calibration and MuJoCo export](docs/exports.md), or [support identification](docs/supports.md) for more control. An independent lab can use the [prospective validation protocol](docs/validation.md) to separate the observation holder from the forecaster.
 

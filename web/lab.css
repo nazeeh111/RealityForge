@@ -1153,3 +1153,33 @@ dialog a {
 #dialogBody > button.wide + button.wide {
   margin-top: 9px;
 }
+#sitePanel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.sitePair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 9px;
+}
+.sitePair .site {
+  display: block;
+  height: auto;
+  min-height: 58px;
+  text-align: left;
+  line-height: 1.45;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.sitePair .site strong {
+  display: block;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.sitePair .site[aria-pressed="true"] {
+  color: #074d47;
+  background: #dff2ec;
+  border-color: #449a88;
+}

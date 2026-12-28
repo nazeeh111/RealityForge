@@ -37,7 +37,11 @@
       m = p[trunk[Math.floor(trunk.length / 2)]];
     const s = d.world.members[0].model.settings;
     return {
-      member: d.world.correction || d.world.drift ? "hybrid" : "mean",
+      member: d.monitor
+        ? "saved_open"
+        : d.world.correction || d.world.drift
+          ? "hybrid"
+          : "mean",
       weights: [...d.world.weights],
       bend: 1,
       drag: 1,
@@ -160,7 +164,19 @@
     });
     return { ...m, links, bends, settings: s };
   }
+  function archive(d, c) {
+    if (!d?.monitor || changed(d, c).edited) return null;
+    return c.member === "saved_open"
+      ? d.monitor.open
+      : c.member === "saved_sensor"
+        ? d.monitor.assisted
+        : null;
+  }
   function experiment(d, c, select = true) {
+    if (select && archive(d, c))
+      throw Error(
+        "Export the observer fit, or choose an editable mechanical model.",
+      );
     const change = changed(d, c);
     const trial = change.action ? makeTrial(d.trial, c) : d.trial;
     const single = select && Number.isInteger(c.member);
@@ -414,6 +430,7 @@
     actionDefaults,
     changed,
     experiment,
+    archive,
     plan,
     protectedReading,
     update,

@@ -258,7 +258,140 @@
         "Recording and imposed paths do not match",
       );
     }
+    if (d.monitor) validateMonitor(d);
     return d;
+  }
+  function validateMonitor(d) {
+    const t = d.trial,
+      m = d.monitor,
+      n = t.start[0].length;
+    check(
+      d.observation &&
+        !d.world.drift &&
+        !d.world.correction &&
+        Math.abs(t.dt - 1 / 30) <= 1e-6 &&
+        t.driver.length >= 16 &&
+        t.driver.length <= 600,
+      "The two-fork comparison needs a 30 Hz recording and two poses.",
+    );
+    const degree = Array(n).fill(0);
+    for (const [a, b] of edges(t.chains)) {
+      degree[a]++;
+      degree[b]++;
+    }
+    const grips = t.driver[0].flatMap((q, i) => (q[0] ? [i] : []));
+    check(
+      grips.length === 2 &&
+        t.driver.every((row) =>
+          row.every((q, i) => q[0] === Number(grips.includes(i))),
+        ) &&
+        grips.includes(t.chains[0][0]) &&
+        grips.includes(t.chains[0].at(-1)),
+      "Two constant anchors required for this study.",
+    );
+    const targets = degree.flatMap((k, i) => (k === 2 ? [i] : []));
+    check(
+      targets.length > 0 &&
+        m.score_ids.length === targets.length &&
+        targets.every((v, i) => m.score_ids[i] === v) &&
+        m.delay_frames === 1,
+      "Invalid measurement mask.",
+    );
+    const locations = degree.flatMap((k, i) =>
+      k !== 2 && !grips.includes(i) ? [i] : [],
+    );
+    check(
+      [4, 5].includes(locations.length) &&
+        locations.length === m.locations.length &&
+        locations.every((i) =>
+          m.locations.some(
+            (x) =>
+              x.point === i &&
+              Number.isFinite(x.validation_mm) &&
+              x.validation_mm >= 0 &&
+              x.kind === (degree[i] === 1 ? "tip" : "junction"),
+          ),
+        ) &&
+        Number.isInteger(m.slot) &&
+        m.locations[m.slot]?.point === m.point,
+      "Invalid instrument candidates.",
+    );
+    const ngrid = locations.length === 4 ? 21 : 25,
+      width = 60 + 9 * ngrid,
+      mfit = m.fit;
+    const matrix = (x, h, w) =>
+      Array.isArray(x) && x.length === h && x.every((r) => isRow(r, w));
+    check(
+      mfit &&
+        mfit.slot === m.slot &&
+        matrix(mfit.weights, ngrid, 12) &&
+        matrix(mfit.gain, 9, 3 * ngrid) &&
+        isRow(mfit.head.mu, width) &&
+        isRow(mfit.head.std, width) &&
+        mfit.head.std.every((x) => x > 0) &&
+        matrix(mfit.head.coef, width, 3 * ngrid) &&
+        isRow(mfit.head.offset, 3 * ngrid),
+      "Unsupported observer coefficients.",
+    );
+    for (const label of ["open", "assisted"]) {
+      const motion = m[label];
+      check(
+        motion.length === t.driver.length &&
+          motion.every(
+            (row, f) =>
+              row.length === n &&
+              row.every(
+                (p, i) =>
+                  isRow(p, 3) &&
+                  (f >= 2 || norm(sub(p, t.start[f][i])) < 1e-8) &&
+                  (!t.driver[f][i][0] ||
+                    norm(sub(p, t.driver[f][i].slice(1))) < 1e-8),
+              ),
+          ),
+        "Stored estimate does not match the starting poses or anchors.",
+      );
+      const loss = errors(t, motion, d.observation, targets).mean;
+      check(
+        Math.abs(loss - m[label + "_mm"]) < 1e-5,
+        "Comparison error disagrees with the recording.",
+      );
+    }
+  }
+
+  function sensorCSV(doc) {
+    validate(doc);
+    return (
+      [
+        "time_s,x_m,y_m,z_m",
+        ...doc.observation
+          .slice(0, -1)
+          .map((pose, i) =>
+            [i * doc.trial.dt, ...pose[doc.monitor.point]].join(","),
+          ),
+      ].join("\n") + "\n"
+    );
+  }
+
+  function monitorProgram(doc) {
+    validate(doc);
+    const {
+      trial: t,
+      monitor: { fit },
+    } = doc;
+    const {
+      slot,
+      weights,
+      gain,
+      head: { mu, std, coef, offset },
+    } = fit;
+    const { chains, dt, start, driver, frame, observed } = t;
+    return {
+      format: "realityforge.observer-replay/1",
+      units: "m",
+      up: "z",
+      trial: { chains, dt, start, driver, frame, observed },
+      fit: { slot, weights, gain, head: { mu, std, coef, offset } },
+    };
   }
 
   function simulate(m, t) {
@@ -839,10 +972,13 @@
       },
     };
   }
-  function errors(t, x, truth) {
+  function errors(t, x, truth, ids = null) {
+    const subset = ids ? new Set(ids) : null;
     const trace = x.map((row, k) => {
       const free = row.flatMap((p, i) =>
-        t.driver[k][i][0] ? [] : [norm(sub(p, truth[k][i])) * 1000],
+        t.driver[k][i][0] || (subset && !subset.has(i))
+          ? []
+          : [norm(sub(p, truth[k][i])) * 1000],
       );
       return free.length ? average(free) : 0;
     });
@@ -871,6 +1007,8 @@
     guided,
     combine,
     errors,
+    monitorProgram,
+    sensorCSV,
     fromCapture,
     metricCSV,
     toCapture,

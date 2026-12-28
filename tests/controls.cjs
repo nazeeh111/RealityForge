@@ -14,6 +14,7 @@ async function run() {
     "probe.wasm",
     "example.json",
     "fixture.json",
+    "monitor.json",
   ])
     assert.deepEqual(load(n), fs.readFileSync("web/" + n));
   for (const n of [

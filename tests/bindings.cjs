@@ -1,0 +1,261 @@
+// Direct unit tests of the editor bindings. Elements and the scene sink below
+// are inert test doubles. This checks state and control flow, not browser layout.
+const fs = require("node:fs"),
+  assert = require("node:assert/strict");
+const F = require("../web/kernel.js");
+require("../web/experiment.js");
+require("../web/measure.js");
+
+const elements = new Map(),
+  buttons = [],
+  queue = new Map(),
+  files = [];
+let tick = 1,
+  scene;
+global.requestAnimationFrame = (callback) => {
+  queue.set(tick, callback);
+  return tick++;
+};
+global.cancelAnimationFrame = (key) => queue.delete(key);
+global.ResizeObserver = class {
+  observe() {}
+};
+const later = global.setTimeout;
+global.setTimeout = (f, d) => later(f, d).unref();
+
+class Control {
+  constructor(name) {
+    this.tagName = name.toUpperCase();
+    this.value = "";
+    this.contents = [];
+    this.style = {};
+    this.attributes = {};
+    this.dataset = {};
+    this.classList = { toggle() {}, remove() {} };
+    this.open = false;
+    this.clientWidth = 0;
+    this.clientHeight = 0;
+  }
+  set id(k) {
+    this.key = k;
+    elements.set(k, this);
+  }
+  get id() {
+    return this.key;
+  }
+  get textContent() {
+    return this.contents
+      .map((x) => (x instanceof Control ? x.textContent : x))
+      .join("");
+  }
+  set textContent(v) {
+    this.contents = [String(v)];
+  }
+  get innerHTML() {
+    return this.textContent;
+  }
+  set innerHTML(x) {
+    this.contents = [x];
+  }
+  setAttribute(k, v) {
+    this.attributes[k] = String(v);
+  }
+  getAttribute(k) {
+    return this.attributes[k];
+  }
+  append(...x) {
+    this.contents.push(...x);
+    if (this.tagName === "SELECT" && this.contents.length === 1)
+      this.value = this.contents[0].value;
+  }
+  replaceChildren(...x) {
+    this.contents = [...x];
+  }
+  insertAdjacentHTML() {}
+  querySelector(s) {
+    if (s === 'option[value="hybrid"]')
+      return this.contents.find((x) => x.value === "hybrid");
+    throw Error(s);
+  }
+  getContext() {
+    return {};
+  }
+  showModal() {
+    this.open = true;
+  }
+  close() {
+    this.open = false;
+  }
+  click() {
+    if (this.tagName === "A") {
+      files.push([this.download, this.href]);
+      return;
+    }
+    if (!this.disabled) this.onclick?.({ target: this });
+  }
+  *descendants() {
+    for (const v of this.contents)
+      if (v instanceof Control) {
+        yield v;
+        yield* v.descendants();
+      }
+  }
+}
+const source = fs.readFileSync("web/index.html", "utf8");
+for (const [tag, name] of source.matchAll(/<(\w+)\b[^>]*>/g)) {
+  const el = new Control(name);
+  for (const [, attr, v] of tag.matchAll(/([\w-]+)="([^"]*)"/g)) {
+    el.setAttribute(attr, v);
+    if (attr === "id") {
+      assert(!elements.has(v));
+      el.id = v;
+    }
+    if (attr.startsWith("data-")) el.dataset[attr.slice(5)] = v;
+  }
+  if (Object.keys(el.dataset).length) buttons.push(el);
+}
+const $ = (k) => {
+  const el = elements.get(k);
+  assert(el, "Missing HTML ID " + k);
+  return el;
+};
+const tab = (k) => buttons.find((x) => x.dataset.tab === k).click();
+const hit = (id, label) => {
+  const el = [...$(id).descendants()].find(
+    (x) => x.tagName === "BUTTON" && x.textContent.includes(label),
+  );
+  assert(el, "No " + label + " in " + $(id).textContent.slice(0, 125));
+  el.click();
+};
+global.document = {
+  getElementById: $,
+  createElement: (name) => new Control(name),
+  querySelector: (s) => {
+    assert.equal(s, ".scroll");
+    return {};
+  },
+  querySelectorAll: (s) => {
+    const tag = s.match(/^\[data-(\w+)\]$/);
+    assert(tag);
+    return buttons.filter((x) => x.dataset[tag[1]]);
+  },
+};
+F.RigView = class {
+  fit(t) {
+    this.span = 0.75;
+    this.t = t;
+  }
+  home() {}
+  zoomBy() {}
+  draw() {
+    scene = this.scene;
+  }
+};
+const html = fs.readFileSync("RealityForge.html", "utf8");
+const packed = JSON.parse(html.match(/window\.RF_FILES=({[^;]+});/)[1]);
+packed["session.json"] = packed["example.json"];
+global.window = { Forge: F, RF_FILES: packed };
+global.devicePixelRatio = 1;
+const flush = () => {
+  const callbacks = Array.from(queue.values());
+  queue.clear();
+  for (const f of callbacks) f(0);
+};
+const check = () =>
+  assert.notEqual(
+    $("notice").style.background,
+    "#852f21",
+    $("notice").textContent,
+  );
+async function load(label, match) {
+  $("open").click();
+  hit("dialogBody", label);
+  await new Promise(setImmediate);
+  check();
+  assert.match($("name").textContent, match);
+}
+async function run() {
+  require("../web/app.js");
+  for (let i = 0; i < 500 && !scene; i++) {
+    await new Promise((resolve) => later(resolve, 12));
+    check();
+  }
+  assert(scene?.pose && scene?.ref);
+  const frame = scene.pose;
+  $("step").click();
+  assert.notDeepEqual(scene.pose, frame);
+  $("rewind").click();
+  assert.equal(+$("scrub").value, 0);
+  $("scrub").oninput({ target: { value: "27" } });
+  assert.equal(+$("scrub").value, 27);
+  tab("inspect");
+  assert($("inspect").textContent.includes("Extra distance"));
+  tab("model");
+  $("export").click();
+  hit("dialogBody", "Portable simulator");
+  assert.equal(files.at(-1)[0], "model.json");
+  check();
+  await load("hidden support", /./);
+  assert(!$("fixtureControls").hidden);
+  await load("tracking point", /fork/);
+  assert.equal($("member").value, "saved_open");
+  const baseline = $("mean").textContent;
+  hit("sitePanel", "With P");
+  check();
+  assert.equal($("member").value, "saved_sensor");
+  assert.notEqual($("mean").textContent, baseline);
+  tab("inspect");
+  assert.match($("inspect").textContent, /Retrospective/);
+  assert.doesNotMatch($("inspect").textContent, /Export camera plan/);
+  $("export").click();
+  hit("dialogBody", "Replayable observer");
+  assert.equal(files.at(-1)[0], "observer.json");
+  tab("model");
+  $("s-bend").value = "1.3";
+  $("s-bend").oninput();
+  flush();
+  $("s-bend").onchange();
+  assert.equal($("member").value, "mean");
+  assert(!$("undo").disabled);
+  check();
+  $("undo").click();
+  assert.equal($("member").value, "saved_sensor");
+  tab("action");
+  $("s-z").value = "40";
+  $("s-z").oninput();
+  flush();
+  $("s-z").onchange();
+  assert.equal($("metricName").textContent, "Displacement");
+  assert.equal($("member").value, "mean");
+  check();
+  await load("Reset to the synthetic", /harness/i);
+  assert($("sitePanel").hidden);
+  for (const name of process.argv.slice(2)) {
+    const data = fs.readFileSync(name, "utf8");
+    await $("file").onchange({
+      target: {
+        value: name,
+        files: [{ size: data.length, name, text: async () => data }],
+      },
+    });
+    check();
+    if (name.endsWith(".csv")) {
+      assert.match($("dialogTitle").textContent, /Reconstruct cable/);
+      hit("dialogBody", "Open reconstruction");
+      assert(!$("modal").open, $("dialogBody").textContent);
+    } else {
+      const d = JSON.parse(data);
+      assert.equal($("name").textContent, d.label);
+      if (d.monitor) assert.equal($("member").value, "saved_open");
+      if (d.world.correction || d.world.drift)
+        assert.equal($("member").value, "hybrid");
+    }
+    assert(scene?.ref);
+    check();
+  }
+  console.log("Editor bindings passed. Input files:", process.argv.length - 2);
+}
+run().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

@@ -35,6 +35,7 @@ def bundle(session=None):
             "probe.wasm",
             "example.json",
             "fixture.json",
+            "monitor.json",
         ]
     }
     if session:
