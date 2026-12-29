@@ -660,6 +660,8 @@ def repair():
 
 
 if __name__ == "__main__":
+    from scripts.check_sweep import checks as scheduled
+
     validate_files()
     recorded()
     camera()
@@ -669,3 +671,4 @@ if __name__ == "__main__":
     depth()
     geometry_checks()
     repair()
+    scheduled()

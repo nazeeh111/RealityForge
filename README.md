@@ -8,6 +8,8 @@ Turn a tracked cable into an editable experiment. Import a straight cable or bra
 
 *The example is synthetic. Its reference uses finer mechanics with different coefficients. The gripper shapes and connecting tubes are illustrations.*
 
+**The clearest gain came from where we measured.** On 294 additional motions of 11 familiar specimens, cycling one delayed 3D reading among several markers lowered mean position error at never-sampled points from 7.35 to 3.83 mm. All 11 specimens improved against the best fixed sensor site, history and model per specimen in hindsight. Sending all sites together less often gave 3.86 mm. The test subsampled recordings. It does not establish a hardware speedup or a general advantage of changing the physics. [See the comparison, costs and limitations](results/sweep).
+
 ## Try an experiment
 
 1. Press **Space** to play. Drag to orbit, shift-drag to pan and scroll to zoom. Pick a marker to compare its coordinates with the synchronized reference. Turn on **Error lines** or **Alternatives** to see which predictions disagree.
@@ -35,6 +37,8 @@ python3 -m scripts.real_lab
 ```
 
 The smoke test fetches a pinned [DEFORM](https://github.com/roahmlab/DEFORM) checkout, reconstructs DLO2 from eight calibration motions and predicts one held-out interaction. Expect about **15.07 mm** average free-marker error over 498 steps for this specific clip. Open **`work/real-lab/RealityForge-DLO2.html`** for private playback. The command also saves a prediction CSV, a recording session and an independent check of the score and camera frame. It checks four shortened action prefixes for agreement. Keep this folder local. For a local server use `python3 -m forge.serve --study work/real-lab` on a trusted device.
+
+For the interleaved sensor comparison use `python3 -m scripts.one_scan`. It reconstructs the same specimen on another held-out motion. Open `work/one-scan/RealityForge-Cycle.html` to compare grips alone with a stream of 497 delayed readings. Expect **3.20 mm** on the five other points. This score uses a different information budget, marker set and trial from the first example.
 
 You can also open a [metric CSV](docs/capture.md) directly. Specify the coordinate units, list each chain of markers, and choose which marker positions drive the experiment. Use [stereo capture](docs/capture.md), [calibration and MuJoCo export](docs/exports.md), or [support identification](docs/supports.md) for more control. An independent lab can use the [prospective validation protocol](docs/validation.md) to separate the observation holder from the forecaster.
 
@@ -64,7 +68,7 @@ Changing the representation helped mechanics alone on all seven objects. **The r
 | [One extra sensor](results/branches) | On 90 primary double-fork tracks the delayed reading cut position error from 21.99 to 19.94 mm. The 100 ms motion error increased, and one broken graph invalidated a pass. |
 | [Two rope snapshots](docs/shape-planning.md) | The single-view fit lowered median surface discrepancy by 0.485 mm but missed more visible rays. In simulation, a 138.85 mm goal gap remained. The second snapshot supplies a target only. |
 
-No comparison met all its prespecified success criteria. The [error decomposition](results/exploratory/diagnostics.json) examines why the rankings changed. See the [release and compute audit](docs/audit.md), [independent review findings and fixes](docs/review.md) and [reproduction guide](docs/reproduce.md). Run `python3 -m scripts.check_tables` to recompute the six studies’ decisions from the included numbers with NumPy alone.
+The [interleaved sensor test](results/sweep) passed its scheduling criteria. No comparison established the proposed advantage of revising the representation. The [error decomposition](results/exploratory/diagnostics.json) examines why the rankings changed. See the [release and compute audit](docs/audit.md), [independent review findings and fixes](docs/review.md) and [reproduction guide](docs/reproduce.md). Run `python3 -m scripts.check_tables` to recompute the seven studies’ decisions from the included numbers with NumPy alone.
 
 Inspect the [split](docs/split.md), [protocol](docs/protocol.md), [decision](results/recorded/decision.json), [object scores](results/recorded/objects.csv), [all trials](results/recorded/sequences.csv) and [simulation results](results/simulation). The first simulated stress test changed radius by mistake. Its output is archived as invalid. The corrected friction study is exploratory.
 

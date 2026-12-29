@@ -1,0 +1,293 @@
+{
+  "branches": {
+    "BDLO1": {
+      "best_response_static": "revision_wide14",
+      "response_mm": {
+        "best_static_by_specimen": 4.744108471750247,
+        "revision_cycle": 2.096196849221239,
+        "revision_open": 6.578622555559865,
+        "revision_selected": 4.175646730019482,
+        "revision_tied": 2.2651880106071167,
+        "revision_wide14": 4.175646730019482
+      }
+    },
+    "BDLO2": {
+      "best_response_static": "revision_wide13",
+      "response_mm": {
+        "best_static_by_specimen": 6.618773261234162,
+        "revision_cycle": 2.8761062719712647,
+        "revision_open": 9.673343635528596,
+        "revision_selected": 6.618773261234162,
+        "revision_tied": 3.168100282117827,
+        "revision_wide13": 6.618773261234162
+      }
+    },
+    "BDLO3": {
+      "best_response_static": "revision_short15",
+      "response_mm": {
+        "best_static_by_specimen": 3.3596540693231915,
+        "revision_cycle": 1.4969262136355104,
+        "revision_open": 4.731574955919509,
+        "revision_selected": 3.107170436916428,
+        "revision_short15": 3.075376081736716,
+        "revision_tied": 1.6026004490839416
+      }
+    },
+    "BDLO4": {
+      "best_response_static": "revision_short12",
+      "response_mm": {
+        "best_static_by_specimen": 2.821081265439069,
+        "revision_cycle": 2.374993635625714,
+        "revision_open": 4.334684032007182,
+        "revision_selected": 2.8480298211517727,
+        "revision_short12": 2.821081265439069,
+        "revision_tied": 2.4705579899146155
+      }
+    },
+    "BDLO5": {
+      "best_response_static": "revision_wide13",
+      "response_mm": {
+        "best_static_by_specimen": 1.023444319754068,
+        "revision_cycle": 0.8392419335713097,
+        "revision_open": 1.9475283910318917,
+        "revision_selected": 1.023444319754068,
+        "revision_tied": 0.8578801178957801,
+        "revision_wide13": 1.0145736521854072
+      }
+    },
+    "BDLO6": {
+      "best_response_static": "revision_wide6",
+      "response_mm": {
+        "best_static_by_specimen": 1.4517691329073292,
+        "revision_cycle": 1.0451173705565524,
+        "revision_open": 1.5473898740041767,
+        "revision_selected": 1.132601738026266,
+        "revision_tied": 0.8925223948595076,
+        "revision_wide6": 1.132601738026266
+      }
+    }
+  },
+  "burst": {
+    "by_specimen_mm": {
+      "BDLO1": -0.0011801049705417732,
+      "BDLO2": 0.02746231123744014,
+      "BDLO3": 0.005099299382012923,
+      "BDLO4": 0.07459455721109887,
+      "BDLO5": 0.040569881689349385,
+      "BDLO6": 0.006769227246502307,
+      "DLO1": 0.020084021145620135,
+      "DLO2": 0.0788078931562799,
+      "DLO3": 0.021363249455624622,
+      "DLO4": 0.006234286158818492,
+      "DLO5": 0.029357882383763467
+    },
+    "candidate_mm": 3.8282363368204426,
+    "criteria": {
+      "absolute": false,
+      "complete": true,
+      "interval": true,
+      "relative": false,
+      "response": true,
+      "wins": true
+    },
+    "gains": {
+      "edge_mm": -0.0264187373784034,
+      "late_mm": 0.032542186638163724,
+      "mm": 0.02810568219054259,
+      "peak_mm": 0.03909387559060465,
+      "response_mm": 0.04177773205207294,
+      "target_mm": 0.03600351193842354,
+      "trigger_mm": -0.04943643553685979
+    },
+    "interval_mm": [
+      0.013967047926382148,
+      0.04426314257466147
+    ],
+    "passed": false,
+    "reference": "revision_burst",
+    "reference_mm": 3.856342019010985,
+    "wins": 10
+  },
+  "failed_clips": 0,
+  "failures": 0,
+  "hindsight": {
+    "by_specimen_mm": {
+      "BDLO1": 4.360067247500408,
+      "BDLO2": 5.508560834553763,
+      "BDLO3": 3.651855323670033,
+      "BDLO4": 2.7107924054440637,
+      "BDLO5": 1.725825152319304,
+      "BDLO6": 0.7645601884851634,
+      "DLO1": 4.416765749801825,
+      "DLO2": 1.433814980789648,
+      "DLO3": 1.4327713007425933,
+      "DLO4": 4.111757486572433,
+      "DLO5": 4.095988569679342
+    },
+    "candidate_mm": 3.8282363368204426,
+    "criteria": {
+      "absolute": true,
+      "complete": true,
+      "interval": true,
+      "relative": true,
+      "response": true,
+      "wins": true
+    },
+    "gains": {
+      "edge_mm": 1.3868262590553808,
+      "late_mm": 3.6400338325590926,
+      "mm": 3.1102508399598703,
+      "peak_mm": 11.869895224090794,
+      "response_mm": 2.032978520592116,
+      "target_mm": 3.7828275608033453,
+      "trigger_mm": -0.4538319448533453
+    },
+    "interval_mm": [
+      2.2268141868864744,
+      3.971837349948525
+    ],
+    "passed": true,
+    "reference": "best_static_by_clip",
+    "reference_mm": 6.9384871767803125,
+    "wins": 11
+  },
+  "open": {
+    "by_specimen_mm": {
+      "BDLO1": 11.414958189711971,
+      "BDLO2": 12.719352231793462,
+      "BDLO3": 10.89353372486427,
+      "BDLO4": 7.79532491256888,
+      "BDLO5": 5.916987314437833,
+      "BDLO6": 3.6058838245558595,
+      "DLO1": 16.847187617741735,
+      "DLO2": 19.228307914619084,
+      "DLO3": 10.567822314193993,
+      "DLO4": 14.874280491555812,
+      "DLO5": 14.076885223787553
+    },
+    "candidate_mm": 3.8282363368204426,
+    "criteria": {
+      "absolute": true,
+      "complete": true,
+      "interval": true,
+      "relative": true,
+      "response": true,
+      "wins": true
+    },
+    "gains": {
+      "edge_mm": 4.155138057977646,
+      "late_mm": 13.492981007456608,
+      "mm": 11.630956705439132,
+      "peak_mm": 41.635329098721314,
+      "response_mm": 6.7020392316105,
+      "target_mm": 17.351703390547115,
+      "trigger_mm": 1.3251346317119193
+    },
+    "interval_mm": [
+      8.995417688081085,
+      14.21971739610308
+    ],
+    "passed": true,
+    "reference": "revision_open",
+    "reference_mm": 15.459193042259574,
+    "wins": 11
+  },
+  "primary": "revision_cycle",
+  "schedule": {
+    "by_specimen_mm": {
+      "BDLO1": 5.2039705546593025,
+      "BDLO2": 6.400049152899441,
+      "BDLO3": 4.114453828271424,
+      "BDLO4": 2.983354669948856,
+      "BDLO5": 2.205486636865567,
+      "BDLO6": 1.5297863163348233,
+      "DLO1": 4.530090583333549,
+      "DLO2": 1.7781153802297474,
+      "DLO3": 1.5529943571112748,
+      "DLO4": 4.211077593187534,
+      "DLO5": 4.24162706822991
+    },
+    "candidate_mm": 3.8282363368204426,
+    "criteria": {
+      "absolute": true,
+      "complete": true,
+      "interval": true,
+      "relative": true,
+      "response": true,
+      "wins": true
+    },
+    "gains": {
+      "edge_mm": 1.5866978970279055,
+      "late_mm": 3.9136181051433394,
+      "mm": 3.5228187400974025,
+      "peak_mm": 13.283075296610713,
+      "response_mm": 2.1289300192423797,
+      "target_mm": 4.630654824941543,
+      "trigger_mm": -1.1108384380792022
+    },
+    "interval_mm": [
+      2.6350446408786796,
+      4.4306308298293775
+    ],
+    "passed": true,
+    "reference": "best_static_by_specimen",
+    "reference_mm": 7.351055076917845,
+    "wins": 11
+  },
+  "scores": 23940,
+  "single_by_specimen": {
+    "BDLO1": "preload_wide14",
+    "BDLO2": "revision_wide13",
+    "BDLO3": "preload_wide15",
+    "BDLO4": "revision_short12",
+    "BDLO5": "revision_wide16",
+    "BDLO6": "preload_short13",
+    "DLO1": "preload_wide6",
+    "DLO2": "preload_wide6",
+    "DLO3": "preload_short6",
+    "DLO4": "preload_wide6",
+    "DLO5": "revision_wide6"
+  },
+  "structure": {
+    "by_specimen_mm": {
+      "BDLO1": -0.058187770147742235,
+      "BDLO2": 0.9217454293495457,
+      "BDLO3": 0.5227589128268146,
+      "BDLO4": 1.2684325701989554,
+      "BDLO5": 0.014062071176514701,
+      "BDLO6": -0.486378337533073,
+      "DLO1": -0.10221876237398497,
+      "DLO2": -0.04018226868592656,
+      "DLO3": -0.003930547921689342,
+      "DLO4": -0.45643836848576314,
+      "DLO5": 0.13991021385649116
+    },
+    "candidate_mm": 3.8282363368204426,
+    "criteria": {
+      "absolute": false,
+      "complete": true,
+      "interval": false,
+      "relative": false,
+      "response": true,
+      "wins": false
+    },
+    "gains": {
+      "edge_mm": 0.14377556826056956,
+      "late_mm": 0.12064799363480795,
+      "mm": 0.1563248311145584,
+      "peak_mm": 4.4412081622369435,
+      "response_mm": 0.22606408549853033,
+      "target_mm": 0.5506518899072694,
+      "trigger_mm": -1.0617608116732997
+    },
+    "interval_mm": [
+      -0.12959814474247056,
+      0.473586996825658
+    ],
+    "passed": false,
+    "reference": "preload_cycle",
+    "reference_mm": 3.984561167935,
+    "wins": 5
+  },
+  "trajectories": 294
+}
