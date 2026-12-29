@@ -173,6 +173,15 @@
   function scanPanel(el) {
     const key = doc.scan;
     el.append(node("h3", "One reading per frame"));
+    if (key.sensor_sd_mm)
+      el.append(
+        node(
+          "p",
+          "Exploratory fit. Assumed extra sensor noise has a standard deviation of " +
+            key.sensor_sd_mm +
+            " mm per axis. This value was supplied during calibration.",
+        ),
+      );
     const on = (doc.observation || doc.stream) && !F.changed(doc, c).edited;
     if (!doc.observation && !F.changed(doc, c).edited) {
       el.append(

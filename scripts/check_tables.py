@@ -660,6 +660,7 @@ def repair():
 
 
 if __name__ == "__main__":
+    from scripts.check_channel import check as channel
     from scripts.check_sweep import checks as scheduled
 
     validate_files()
@@ -672,3 +673,4 @@ if __name__ == "__main__":
     geometry_checks()
     repair()
     scheduled()
+    channel()

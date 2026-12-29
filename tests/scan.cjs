@@ -22,6 +22,10 @@ async function run() {
   const bad = structuredClone(doc);
   bad.scan.score_ids.push(m.sites[0]);
   assert.throws(() => F.validate(bad));
+  for (const sd of [-1, 101, "3", NaN, true, null])
+    assert.throws(() =>
+      F.validate({ ...doc, scan: { ...m, sensor_sd_mm: sd } }),
+    );
   assert.throws(() => estimate(packets.slice(1)));
   for (const f of [3, 8, 21, 64, 181].filter((f) => f < t.driver.length)) {
     const inputs = structuredClone(packets);

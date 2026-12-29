@@ -4064,6 +4064,13 @@ dialog a {
   "use strict";
   const { add, sub, mul, norm, check, indices, basis, local, world } = F;
   function checkScan(d) {
+    if (d.scan.sensor_sd_mm !== undefined)
+      check(
+        Number.isFinite(d.scan.sensor_sd_mm) &&
+          d.scan.sensor_sd_mm >= 0 &&
+          d.scan.sensor_sd_mm <= 100,
+        "Use a sensor standard deviation between 0 and 100 mm per axis.",
+      );
     const t = d.trial,
       n = t.start[0].length,
       m = d.scan,
@@ -4453,6 +4460,15 @@ dialog a {
   function scanPanel(el) {
     const key = doc.scan;
     el.append(node("h3", "One reading per frame"));
+    if (key.sensor_sd_mm)
+      el.append(
+        node(
+          "p",
+          "Exploratory fit. Assumed extra sensor noise has a standard deviation of " +
+            key.sensor_sd_mm +
+            " mm per axis. This value was supplied during calibration.",
+        ),
+      );
     const on = (doc.observation || doc.stream) && !F.changed(doc, c).edited;
     if (!doc.observation && !F.changed(doc, c).edited) {
       el.append(

@@ -4,6 +4,13 @@
   "use strict";
   const { add, sub, mul, norm, check, indices, basis, local, world } = F;
   function checkScan(d) {
+    if (d.scan.sensor_sd_mm !== undefined)
+      check(
+        Number.isFinite(d.scan.sensor_sd_mm) &&
+          d.scan.sensor_sd_mm >= 0 &&
+          d.scan.sensor_sd_mm <= 100,
+        "Use a sensor standard deviation between 0 and 100 mm per axis.",
+      );
     const t = d.trial,
       n = t.start[0].length,
       m = d.scan,

@@ -1,0 +1,62 @@
+{
+  "cpu_s": {
+    "BDLO1": {
+      "filters_including_check": 0.06657099999999971,
+      "mechanical_fit": 1.8669449999999999,
+      "rollout_and_grading": 7.007543999999999
+    },
+    "BDLO2": {
+      "filters_including_check": 0.0650820000000003,
+      "mechanical_fit": 1.748626999999999,
+      "rollout_and_grading": 4.133215
+    },
+    "BDLO3": {
+      "filters_including_check": 0.064724,
+      "mechanical_fit": 1.6479929999999996,
+      "rollout_and_grading": 9.707799000000001
+    },
+    "BDLO4": {
+      "filters_including_check": 0.05038300000000007,
+      "mechanical_fit": 1.3912730000000018,
+      "rollout_and_grading": 2.1904499999999985
+    },
+    "BDLO5": {
+      "filters_including_check": 0.06948600000000038,
+      "mechanical_fit": 1.714651,
+      "rollout_and_grading": 4.679922
+    },
+    "BDLO6": {
+      "filters_including_check": 0.07921600000000062,
+      "mechanical_fit": 2.098331,
+      "rollout_and_grading": 3.9268269999999994
+    },
+    "DLO1": {
+      "filters_including_check": 0.021459000000000117,
+      "mechanical_fit": 1.235341,
+      "rollout_and_grading": 0.5438470000000013
+    },
+    "DLO2": {
+      "filters_including_check": 0.06868199999999991,
+      "mechanical_fit": 1.132631,
+      "rollout_and_grading": 2.694237
+    },
+    "DLO3": {
+      "filters_including_check": 0.055134000000000016,
+      "mechanical_fit": 1.134518,
+      "rollout_and_grading": 2.9388680000000003
+    },
+    "DLO4": {
+      "filters_including_check": 0.022399000000000058,
+      "mechanical_fit": 1.085566,
+      "rollout_and_grading": 0.8960979999999985
+    },
+    "DLO5": {
+      "filters_including_check": 0.05113000000000012,
+      "mechanical_fit": 1.126156,
+      "rollout_and_grading": 2.381151
+    }
+  },
+  "disturbances": "simulated",
+  "post_hoc": true,
+  "reference": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8"
+}

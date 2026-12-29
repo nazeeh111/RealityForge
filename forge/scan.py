@@ -86,6 +86,9 @@ def program(doc):
     # Program export is independent of every measured position after frame 1.
     t = check(Trial.parse(doc["trial"]))
     scan = doc["scan"]
+    sd = scan.get("sensor_sd_mm", 0.0)
+    if type(sd) not in (float, int) or not 0 <= sd <= 100:
+        raise ValueError("Expected a finite standard deviation of 0–100 mm per axis")
     if not (
         scan["sites"] == list(sites(t))
         and scan["score_ids"] == scored(t).tolist()
@@ -111,7 +114,9 @@ def fingerprint(doc):
     ).hexdigest()
 
 
-def deploy(calibration, trial, base="revision"):
+def deploy(calibration, trial, base="revision", *, sensor_sd_mm=0.0):
+    if not 0 <= sensor_sd_mm <= 100:
+        raise ValueError("Expected a finite standard deviation of 0–100 mm per axis")
     t = check(trial)
     clips = [c.trial() for c in calibration]
     for u in clips:
@@ -127,7 +132,19 @@ def deploy(calibration, trial, base="revision"):
         for u, y in zip(clips, samples, strict=True)
     ):
         raise ValueError("Duplicate calibration motion or repeated target")
-    return make(t, prepare(clips, samples, "personal"), base)
+    system = prepare(clips, samples, "personal")
+    doc = make(t, system, base)
+    if sensor_sd_mm:
+        from .readout import from_world
+
+        sd = sensor_sd_mm / 1000.0
+        gain = from_world(clips, samples, system.models[base], [sd])[sd]
+        doc["scan"]["coef"] = gain.coef.tolist()
+        doc["scan"]["sensor_sd_mm"] = sensor_sd_mm
+        doc["source"]["note"] += (
+            f" Additional noise assumed independent at {sensor_sd_mm:g} mm per axis. Exploratory correction."
+        )
+    return doc
 
 
 def log(doc, path, y=None):
@@ -233,6 +250,12 @@ def main():
                 help="World with two poses and a drive, or capture for retrospective evaluation",
             )
             q.add_argument("--calibrate", nargs=8, required=True, type=Path)
+            q.add_argument(
+                "--sensor-sd-mm",
+                type=float,
+                default=0.0,
+                help="Optional added independent standard deviation per XYZ axis in mm",
+            )
         if name == "study":
             q.add_argument("--run", type=Path, default=DEFAULT / "sweep")
             q.add_argument("--object", required=True)
@@ -264,7 +287,12 @@ def main():
             t = Trial.parse(raw["trial"])
         else:
             p.error("Supply a metric capture or world")
-        doc = deploy([load_capture(z) for z in o.calibrate], t, o.base)
+        doc = deploy(
+            [load_capture(z) for z in o.calibrate],
+            t,
+            o.base,
+            sensor_sd_mm=o.sensor_sd_mm,
+        )
         write(o.out, doc)
         print("Address order", sites(t), "program", fingerprint(doc))
         return

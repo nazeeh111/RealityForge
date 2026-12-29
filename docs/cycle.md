@@ -93,6 +93,12 @@ cmp work/start.rfs work/wire.rfs
 
 Only the ordered four-point layout and one substep are supported by this receiver. It rejects a degenerate horizontal endpoint direction, malformed or out-of-sequence frames, unrecognized sensor addresses and nonfinite positions. Missing or excess measurements stop the replay. Unexpected end of input cannot be detected without an external horizon. Check the exit code, expected frame count and timestamps before using the results. The parser allows ticks through 19,999. The registered tests cover 500 samples only. A 10 ms clock convention does not imply hard real-time performance.
 
+## Optional calibration for noisy readings
+
+The registered rule has no added noise setting. If independent stationary measurements support an added standard deviation per coordinate, `forge.scan fit` and `forge.stream init` accept `--sensor-sd-mm 3` for an assumed 3 mm per axis. This changes the fitted coefficients. Preserve the choice with the program and test it on new motions. Use the same value when rebuilding from the two starting poses. The model assumes independent, mean-zero errors. Calibration drift, clock errors, correlated readings and grip errors fall outside that assumption.
+
+A [post hoc simulation with added noise](../results/exploratory/channel) found that this adjustment reduced mean position error from 7.45 to 6.07 mm at 3 mm injected noise. At 1 mm it slightly worsened the mean. Leave it off when reproducing the original study.
+
 ## Check a private study replay
 
 After the [frozen comparison](sweep.md) has been fully scored, choose a case. The following commands recalibrate the declared base, compare the saved prediction on unsensed points and make a portable HTML session for local review.

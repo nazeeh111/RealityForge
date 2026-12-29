@@ -16,7 +16,7 @@ from forge.scan import deploy, load_capture, program, signal
 from forge.world import Trial, edges
 
 
-def initialize(document, calibration, base="revision"):
+def initialize(document, calibration, base="revision", *, sensor_sd_mm=0.0):
     """Build from a two-pose prefix without accepting any command suffix."""
     if (
         set(document) != {"format", "units", "up", "dt", "chains", "grips", "start"}
@@ -39,7 +39,7 @@ def initialize(document, calibration, base="revision"):
     # hold rows are discarded before export. No measured commands enter.
     hold = np.concatenate([x, np.repeat(x[1:], 48, axis=0)])
     t = Trial.measured(document["chains"], document["grips"], hold)
-    return compile_model(deploy(calibration, t, base))
+    return compile_model(deploy(calibration, t, base, sensor_sd_mm=sensor_sd_mm))
 
 
 def prefix(doc):
@@ -132,10 +132,17 @@ def main():
     p.add_argument("--sensor", type=Path)
     p.add_argument("--calibrate", nargs=8, type=Path)
     p.add_argument("--base", choices=("preload", "revision"))
+    p.add_argument(
+        "--sensor-sd-mm",
+        type=float,
+        help="Optional additive noise standard deviation per axis for init",
+    )
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     d = read(args.program)
-    if args.mode != "init" and (args.calibrate or args.base):
+    if args.mode != "init" and (
+        args.calibrate or args.base or args.sensor_sd_mm is not None
+    ):
         p.error("Only init needs calibration and a base family")
     if args.mode != "frames" and args.sensor:
         p.error("Supply readings only with frames")
@@ -143,7 +150,10 @@ def main():
         if not args.calibrate:
             p.error("Supply eight calibration takes")
         content = initialize(
-            d, [load_capture(x) for x in args.calibrate], args.base or "revision"
+            d,
+            [load_capture(x) for x in args.calibrate],
+            args.base or "revision",
+            sensor_sd_mm=args.sensor_sd_mm or 0.0,
         )
     elif args.mode == "prefix":
         import json
