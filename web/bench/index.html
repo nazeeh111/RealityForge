@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f2f5f5" />
+    <title>RealityForge · Sensor bench</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="identity">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M5 5v12c0 7 6 10 12 10h9M5 10c13 0 8 11 20 11M5 17c12 0 6-11 20-11"
+            stroke="currentColor"
+            fill="none"
+            stroke-linecap="round"
+            stroke-width="3.4"
+          />
+        </svg>
+        <b>RealityForge</b><span>Sensor bench</span>
+      </div>
+      <div class="filetools">
+        <label class="sr" for="format">Export format</label>
+        <select id="format">
+          <option value="forecast">Forecast CSV</option>
+          <option value="angle">Angle CSV</option>
+          <option id="world" value="world">Response model</option>
+        </select>
+        <button id="save">Export ↓</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="overview" aria-label="Run summary">
+        <div>
+          <div class="meta" id="source"></div>
+          <h1>Joint response</h1>
+          <p id="status" aria-live="polite"></p>
+        </div>
+        <dl>
+          <div>
+            <dt>Force error</dt>
+            <dd id="force">—</dd>
+          </div>
+          <div>
+            <dt>Moment error</dt>
+            <dd id="moment">—</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="lab">
+        <section class="instrument" aria-label="Interactive trace viewer">
+          <div class="tools">
+            <div
+              class="switch"
+              id="channels"
+              role="group"
+              aria-label="Displayed component"
+            >
+              <button>Fx</button><button>Fy</button><button>Fz</button>
+              <button>Mx</button><button>My</button><button>Mz</button>
+            </div>
+            <div class="hbox small">
+              <label
+                ><input type="checkbox" id="alternatives" checked />Other
+                fits</label
+              >
+              <button aria-pressed="false" id="zoom">Zoom to 10 s</button>
+            </div>
+          </div>
+          <div class="key">
+            <span id="actual" class="orange"></span
+            ><span id="current" class="teal"></span
+            ><span id="band" class="purple"></span>
+          </div>
+          <canvas
+            id="plot"
+            width="900"
+            height="405"
+            role="img"
+            aria-label="Selected sensor component and nominal bending angle against time. Use the time slider below."
+          ></canvas>
+          <div class="player">
+            <button class="primary" id="play">Play</button>
+            <input
+              id="seek"
+              type="range"
+              min="1000"
+              max="4999"
+              value="3100"
+              step="1"
+              aria-label="Time in the forecast"
+            />
+            <output id="time" for="seek"></output>
+            <select id="speed" aria-label="Playback speed">
+              <option value=".5">0.5×</option>
+              <option value="1">1×</option>
+              <option value="4" selected>4×</option>
+              <option value="10">10×</option>
+            </select>
+          </div>
+          <div class="readline" id="summary"></div>
+        </section>
+        <aside>
+          <h2>Reconstruct</h2>
+          <label for="law">Response model</label>
+          <select id="law">
+            <option value="phase">Replay by phase</option>
+            <option value="bank">Fixed bank of elements</option>
+            <option value="choose">Selected laws</option>
+            <option value="fixed">Single sliding element</option>
+          </select>
+          <p id="lawNote"></p>
+          <label for="plan">Calibration readings</label>
+          <select id="plan"></select>
+          <p id="planNote"></p>
+          <hr />
+          <h2>Change the action</h2>
+          <div class="hbox between">
+            <label for="angle">Angle gain</label
+            ><output id="gain" for="angle">100%</output>
+          </div>
+          <input
+            id="angle"
+            type="range"
+            min="65"
+            max="115"
+            step="1"
+            value="100"
+          />
+          <p id="actionNote"></p>
+          <button id="reset">Restore original</button>
+        </aside>
+      </section>
+
+      <section class="question">
+        <div>
+          <h2>Where would another reading help?</h2>
+          <p id="proposal" aria-live="polite"></p>
+        </div>
+        <button id="reveal" class="primary">Add one reading</button>
+        <button id="undo">Undo</button>
+      </section>
+      <div class="info">
+        <details>
+          <summary>What do the alternative fits mean?</summary>
+          <p>
+            At the selected time, the violet curves give the most and least
+            extreme predictions for this component within one unit of the
+            minimum regularized squared loss. Each curve represents a single fit
+            for the whole forecast. These limits describe changes to fitted
+            gains and offsets. They exclude unmodeled forces and measurement
+            errors. They are not confidence intervals.
+          </p>
+          <p>
+            The proposal tests unselected calibration times on a 0.4 second
+            grid. It ranks them by how much a six-axis reading would reduce that
+            local range. The ranking does not use the candidate values. Adding a
+            reading reveals it from the existing reference, then refits. A
+            narrower range can coincide with larger error. Treat these additions
+            as exploratory.
+          </p>
+        </details>
+        <details>
+          <summary>Evidence, units and export limits</summary>
+          <p id="origin"></p>
+          <p>
+            The input is a theoretical angle. The six-axis transducer includes
+            mounting, tare and transmission effects. This instrument cannot
+            infer local contact force, actual joint shape or safety limits.
+            Moment is expressed in millinewton-metres. Both errors average
+            vector lengths over the same 4,000 steps.
+          </p>
+          <p>
+            Exports use degrees, newtons and newton-metres. Select a history
+            model to export its coefficients for the same mounting, initial
+            history and load. Phase replay recognizes a known program and is
+            unavailable for new drives. Keep the page, CSV files and derived
+            models private.
+          </p>
+        </details>
+      </div>
+      <p id="notice" role="alert"></p>
+    </main>
+    <script src="model.js"></script>
+    <script src="demo.js"></script>
+    <script src="plot.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

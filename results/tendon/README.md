@@ -4,6 +4,8 @@ Three comparisons on this bench **missed their registered criteria**. All eight 
 
 All twelve nominal angle programs matched a circular shift of the first to within 1.1 × 10⁻⁸ degrees. A model can recognize the phase using just two angles. This makes a strong control possible but **rules out a claim of generalization to a new waveform**. The [receipt](receipts.json) reports the worst discrepancy at the operational match and the best circular shift using the entire command for audit only. All load labels matched named source arrays. None of the 66 trial pairs triggered a near-copy flag. The smallest centered RMS differences were 29.07 mN and 0.564 mN·m.
 
+Use the [interactive sensor bench](../../docs/bench.md) to inspect calibration readings, fit alternatives and try a different nominal drive. No recording is embedded in the public example.
+
 ## Holding the schedule fixed
 
 Each method saw the same 16 sensor readings spread across the first 20 seconds, then no further sensor feedback for 4,000 consecutive steps. Errors average the norm of the three component errors at each step. Each run gets equal weight. Moment uses millinewton-metres. The change column concerns force increments over 200 ms.

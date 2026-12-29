@@ -26,6 +26,8 @@ With one 3D reading per frame, try **Open → Cycle between markers**. Switch be
 
 To test an extra observation, choose **Open → Choose a tracking point**. Toggle the two estimates for the same synthetic motion and inspect the held-out calibration errors at possible sensor locations. The [instrument guide](docs/observer.md) shows how to repeat the experiment on your own double fork.
 
+For recorded force and moment measurements, open `web/bench/index.html` for a synthetic demonstration or run `python3 -m scripts.force_lab` for a private 15 g trial. The [sensor bench](docs/bench.md) can show two competing fits, suggest another measurement, replay it and export a model for changed angle programs. It models one transducer on a cable-driven joint. It does not recover the joint’s shape.
+
 ## Score a real recording
 
 Use Python 3.11 or 3.12, NumPy, Git, Make and a C++17 compiler on macOS or Linux. Check the upstream terms before fetching data. Start in the repository root.
