@@ -31,9 +31,10 @@ def covariance(age, durations):
     return transform.T @ (transform * np.repeat(counts, 3)[:, None]) / total
 
 
-def fit_family(trials, residuals, rest, levels):
+def fit_family(trials, residuals, rest, levels, *, plan=None):
     """Minimize expected regularized squared error for specified noise SDs."""
-    plan = Plan(sites(trials[0]))
+    plan = plan or Plan(sites(trials[0]))
+    plan.check(trials[0])
     k = plan.k
     sizes = [len(t.driver) for t in trials]
     levels = tuple(float(v) for v in levels)
@@ -45,7 +46,7 @@ def fit_family(trials, residuals, rest, levels):
         raise ValueError("Mismatched calibration lengths")
     gains = {v: [] for v in levels}
     reg = np.repeat([0.001, 0.0015, 0.0025, 0.0035], k * 3) ** 2
-    for phase in range(k):
+    for phase in range(1 if plan.kind == "static" else k):
         age, ids = plan.phase(phase)
         a = prior(trials[0], age, ids, rest)
         x, targets = training(residuals, age, ids)
@@ -54,6 +55,8 @@ def fit_family(trials, residuals, rest, levels):
         corr = covariance(age, sizes) * len(x)
         for sd, matrices in gains.items():
             matrices.append(np.linalg.solve(gram + sd**2 * corr, rhs))
+    if plan.kind == "static":
+        gains = {v: mats * k for v, mats in gains.items()}
     return {v: Filter(plan, np.array(mats), rest) for v, mats in gains.items()}
 
 
@@ -64,3 +67,58 @@ def from_world(ts, ys, model, levels):
         pred = project(model.learner.predict(t, state), t, model.geometry.rest)
         errors.append(residual(t, pred, y))
     return fit_family(ts, errors, model.geometry.rest, levels)
+
+
+def stationary_sd(x):
+    """Per-axis sample SD pooled over three separately centered axes.
+
+    Positions are rows. Caller must verify stationarity and consistent units.
+    """
+    data = np.asarray(x, dtype=np.float64)
+    if data.ndim != 2 or data.shape[1] != 3 or not 16 <= len(data) <= 1_000_000:
+        raise ValueError("Use 16–1,000,000 stationary XYZ readings")
+    if not np.isfinite(data).all() or abs(data).max() > 100:
+        raise ValueError("Use finite XYZ readings in metres within 100 m")
+    return float(np.sqrt(np.var(data, ddof=1, axis=0).mean()))
+
+
+def main():
+    import argparse
+    import csv
+    import json
+
+    p = argparse.ArgumentParser(
+        description="Estimate per-axis noise from a stationary reference"
+    )
+    p.add_argument("csv", help="A separate hold with header x_m,y_m,z_m")
+    f = p.parse_args()
+    with open(f.csv, newline="", encoding="utf-8-sig") as stream:
+        rows = csv.reader(stream)
+        if next(rows, None) != ["x_m", "y_m", "z_m"]:
+            p.error("Expected x_m,y_m,z_m")
+        data = []
+        for j, row in enumerate(rows):
+            if len(row) != 3 or j >= 1_000_000:
+                p.error("Expected at most one million three-column rows")
+            data.append(list(map(float, row)))
+    sd = stationary_sd(data)
+    v = np.array(data)
+    m = len(v) // 2
+    print(
+        json.dumps(
+            {
+                "samples": len(v),
+                "pooled_sd_mm": 1000 * sd,
+                "axis_sd_mm": (1000 * v.std(axis=0, ddof=1)).tolist(),
+                "shift_between_halves_mm": (
+                    1000 * (v[-m:].mean(0) - v[:m].mean(0))
+                ).tolist(),
+                "assumption": "Check stability, drift, shared reference noise and axis differences before use. This is the total observed variation of the hold.",
+            },
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -110,3 +110,9 @@ python3 -m scripts.stream_check work/sweep.json
 ```
 
 The [pipe test](../scripts/stream_check.py) compares native batch forecasts with the C++ receiver while withholding each next line until it gets the preceding reply. In local development runs on two **previously scored** motions, the 500-sample grip-only and cycling trajectories agreed within $2\times10^{-15}$ m. The median cycling round trips were about 0.096 and 0.176 ms, but the largest were about 293 and 196 ms on a shared machine. These are software timings, excluding sensing, transport to hardware and physical tracking.
+
+### Estimate sensor variation from an independent stationary hold
+
+Collect a separate stationary XYZ trace in the same frame and mounting, with the same measurement settings. Do not include the evaluation trajectory. For `python3 -m forge.readout work/stationary.csv` use a header of `x_m,y_m,z_m` and one row in metres per reading. The command reports a pooled per-axis standard deviation in mm, all three component deviations and the difference in means between the two halves. It subtracts a separate sample mean on each axis and divides the sum of squared deviations by three times the number of rows minus three.
+
+The result is **total** variability in the hold. Supply it as `--sensor-sd-mm` only when the added channel dominates that variability. Motion of the reference, automatic smoothing, drift, latency and shared errors in both systems break the noise assumptions. Use a physically independent reference or repeated colocated measurements to quantify those effects. Keep the unadjusted calibration as a control.
