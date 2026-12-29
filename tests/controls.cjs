@@ -6,6 +6,8 @@ require("../web/reach.js");
 require("../web/scan.js");
 require("../web/experiment.js");
 require("../web/measure.js");
+require("../web/beam.js");
+require("../web/roll.js");
 const html = fs.readFileSync("RealityForge.html", "utf8");
 const files = JSON.parse(html.match(/window\.RF_FILES=({[^;]+});/)[1]);
 const load = (name) => Buffer.from(files[name], "base64");
@@ -19,6 +21,8 @@ async function run() {
     "monitor.json",
     "shape.json",
     "scan.json",
+    "beam.json",
+    "beam.wasm",
   ])
     assert.deepEqual(load(n), fs.readFileSync("web/" + n));
   for (const n of [
@@ -28,6 +32,8 @@ async function run() {
     "reach.js",
     "scan.js",
     "view.js",
+    "beam.js",
+    "roll.js",
     "app.js",
   ])
     assert(html.includes(fs.readFileSync("web/" + n, "utf8")));

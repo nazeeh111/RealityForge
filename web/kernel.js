@@ -29,6 +29,7 @@
   const check = (v, message) => {
     if (!v) throw Error(message);
   };
+  const isBeam = (doc) => doc?.format === "realityforge.equilibrium/1";
   let cpu, decision, bounds;
   async function init(mechanics, blood, probe) {
     bounds = probe
@@ -157,6 +158,7 @@
     }
   }
   function validate(d) {
+    if (isBeam(d)) return F.validateBeam(d);
     check(
       d.format === "realityforge.world/1" && d.units === "m" && d.up === "z",
       "Use a metric RealityForge world or capture",
@@ -704,6 +706,7 @@
     return project(y, t, lengths);
   }
   function replay(doc) {
+    if (isBeam(doc)) return F.beamReplay(doc);
     const t = doc.trial,
       w = doc.world;
     const runs = w.members.map((m) => simulate(m.model, guided(t, m)));
@@ -1012,6 +1015,8 @@
     init,
     safeguard,
     validate,
+    validateTrial,
+    isBeam,
     simulate,
     blood,
     replay,

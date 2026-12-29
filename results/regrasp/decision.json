@@ -1,0 +1,557 @@
+{
+  "learned_residual": {
+    "best": "loaded",
+    "by_group_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": -3.160212199651644,
+      "Jan17_training_hard_bdlo_midpoint_panda2": -4.84056331840996,
+      "Jan17_training_hard_bdlo_midpoint_panda3": -4.638440092730171,
+      "midpoint2_kinovaOnly_part1": 2.3975219524868923,
+      "midpoint2_kinovaOnly_part2": 0.7284146367937758
+    },
+    "by_specimen_mm": {
+      "BDLO1": -4.156027193159739,
+      "BDLO3": 1.3404206525479179
+    },
+    "candidate": "residual_projected",
+    "change": {
+      "boundary_deg": 0.6708763547564489,
+      "down_edge_mm": -0.08448355674019936,
+      "down_mm": 1.4078032703059105,
+      "down_response_mm": 0.09359111638391049,
+      "early_mm": 1.0007035476669826,
+      "edge_mm": 0.37293411106611263,
+      "hidden_mm": 1.164186477025158,
+      "imputation_mm": 0.0,
+      "late_mm": 2.041036085569548,
+      "length_mm": 0.29329699474461635,
+      "max_stretch": 0.00449440037684604,
+      "mm": 1.9586034452362604,
+      "online_mm": -0.17190846391653025,
+      "response_mm": 0.11554240965930584,
+      "tail_mm": 3.7761588395445513,
+      "tips_mm": 1.848229610248211,
+      "trigger_mm": -0.004300501269978163,
+      "worst_mm": 5.909191514900655
+    },
+    "compared_with": [
+      "loaded"
+    ],
+    "criteria": {
+      "absolute": false,
+      "complete": true,
+      "edges": true,
+      "groups": false,
+      "motion": true,
+      "relative": false,
+      "specimens": false
+    },
+    "estimate": 11.115631739838813,
+    "gain_mm": -1.4078032703059105,
+    "hindsight_specimen_mm": {
+      "BDLO1": -4.156027193159739,
+      "BDLO3": 1.3404206525479179
+    },
+    "leave_one_group_out_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": -1.69232183987965,
+      "Jan17_training_hard_bdlo_midpoint_panda2": -1.2794527468214927,
+      "Jan17_training_hard_bdlo_midpoint_panda3": -1.2699710132857884,
+      "midpoint2_kinovaOnly_part1": -1.7138062781829824,
+      "midpoint2_kinovaOnly_part2": -0.879252620336425
+    },
+    "metric": "down_mm",
+    "passed": false,
+    "relative": -0.14501732027138378,
+    "rival": 9.707828469532902
+  },
+  "nonlinearity": {
+    "best": "quadratic",
+    "by_group_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": -0.0792458896907462,
+      "Jan17_training_hard_bdlo_midpoint_panda2": 1.1763242808147885,
+      "Jan17_training_hard_bdlo_midpoint_panda3": 2.026909194685677,
+      "midpoint2_kinovaOnly_part1": 3.387944742299368,
+      "midpoint2_kinovaOnly_part2": 3.2123249976582233
+    },
+    "by_specimen_mm": {
+      "BDLO1": 1.0290569147658264,
+      "BDLO3": 3.276718904026641
+    },
+    "candidate": "loaded",
+    "change": {
+      "boundary_deg": -0.6093738733901062,
+      "down_edge_mm": -1.0663855751789653,
+      "down_mm": -2.1528879093962345,
+      "down_response_mm": -0.22563813046950276,
+      "early_mm": 0.023108051443317734,
+      "edge_mm": -0.8691116093145332,
+      "hidden_mm": -0.40909701633112405,
+      "imputation_mm": 0.0,
+      "late_mm": -4.655276930448377,
+      "length_mm": -0.9705869335915077,
+      "max_stretch": -0.120153200385794,
+      "mm": -1.6761873759104233,
+      "online_mm": -0.08980641173138793,
+      "response_mm": -0.17315077669625722,
+      "tail_mm": 0.0,
+      "tips_mm": -3.2887458796740248,
+      "trigger_mm": 0.2810619340919831,
+      "worst_mm": -12.597340872895394
+    },
+    "compared_with": [
+      "jacobian",
+      "quadratic"
+    ],
+    "criteria": {
+      "absolute": true,
+      "complete": true,
+      "edges": true,
+      "groups": true,
+      "motion": true,
+      "relative": true,
+      "specimens": true
+    },
+    "estimate": 9.707828469532902,
+    "gain_mm": 2.1528879093962345,
+    "hindsight_specimen_mm": {
+      "BDLO1": 1.0290569147658264,
+      "BDLO3": 3.276718904026641
+    },
+    "leave_one_group_out_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": 2.4695458535266823,
+      "Jan17_training_hard_bdlo_midpoint_panda2": 2.1252752782620536,
+      "Jan17_training_hard_bdlo_midpoint_panda3": 1.867787257990562,
+      "midpoint2_kinovaOnly_part1": 2.120690956212023,
+      "midpoint2_kinovaOnly_part2": 2.208500828532596
+    },
+    "metric": "down_mm",
+    "passed": true,
+    "relative": 0.18151415484657354,
+    "rival": 11.860716378929137
+  },
+  "paired": {
+    "best": "end_prior",
+    "by_group_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": 7.070506424980925,
+      "Jan17_training_hard_bdlo_midpoint_panda2": 6.590231147489169,
+      "Jan17_training_hard_bdlo_midpoint_panda3": 5.450242323877163,
+      "midpoint2_kinovaOnly_part1": 4.678421537312515,
+      "midpoint2_kinovaOnly_part2": 7.1276045661436385
+    },
+    "by_specimen_mm": {
+      "BDLO1": 6.35033531253635,
+      "BDLO3": 6.22957078890556
+    },
+    "candidate": "paired",
+    "change": {
+      "boundary_deg": 0.017696364735058978,
+      "down_edge_mm": -1.2438203217095412,
+      "down_mm": -0.5144453878539181,
+      "down_response_mm": -0.007755690050554431,
+      "early_mm": -0.5491420890500658,
+      "edge_mm": -0.750668413933469,
+      "hidden_mm": -5.607190931876506,
+      "imputation_mm": -6.289953050720955,
+      "late_mm": -0.4679587002064274,
+      "length_mm": -0.6330032057944857,
+      "max_stretch": -0.0595180761470748,
+      "mm": -0.39102880791335615,
+      "online_mm": -0.0049179704356348,
+      "response_mm": -0.005667903530766294,
+      "tail_mm": 0.0,
+      "tips_mm": -0.028954359224645287,
+      "trigger_mm": -0.05981515886110644,
+      "worst_mm": -0.923309435099732
+    },
+    "compared_with": [
+      "midpoint",
+      "grip_prior",
+      "end_prior"
+    ],
+    "criteria": {
+      "absolute": true,
+      "complete": true,
+      "groups": true,
+      "relative": true,
+      "specimens": true
+    },
+    "estimate": 11.22502546630856,
+    "gain_mm": 6.289953050720955,
+    "hindsight_specimen_mm": {
+      "BDLO1": 6.35033531253635,
+      "BDLO3": 6.22957078890556
+    },
+    "leave_one_group_out_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": 6.084189875736792,
+      "Jan17_training_hard_bdlo_midpoint_panda2": 6.244972581667302,
+      "Jan17_training_hard_bdlo_midpoint_panda3": 6.547122476052152,
+      "midpoint2_kinovaOnly_part1": 6.738969939339995,
+      "midpoint2_kinovaOnly_part2": 5.5143784249244305
+    },
+    "metric": "imputation_mm",
+    "passed": true,
+    "relative": 0.3591185135971101,
+    "rival": 17.514978517029515
+  },
+  "projection": {
+    "best": "axis_z",
+    "by_group_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": -2.032990583727445,
+      "Jan17_training_hard_bdlo_midpoint_panda2": -1.035489009392787,
+      "Jan17_training_hard_bdlo_midpoint_panda3": -0.3636473917418632,
+      "midpoint2_kinovaOnly_part1": 0.14995103734315052,
+      "midpoint2_kinovaOnly_part2": 0.0892448737496565
+    },
+    "by_specimen_mm": {
+      "BDLO1": -1.153910811823236,
+      "BDLO3": 0.11150380040060526
+    },
+    "candidate": "axis_selected",
+    "change": {
+      "boundary_deg": -0.0031202273930128754,
+      "down_edge_mm": 0.09549498572864845,
+      "down_mm": 0.0746914079178147,
+      "down_response_mm": 0.002087042082477897,
+      "early_mm": 0.05145529056646936,
+      "edge_mm": 0.07196588257971737,
+      "hidden_mm": 0.6761140357621205,
+      "imputation_mm": 0.5212035057113162,
+      "late_mm": 0.0932731445485544,
+      "length_mm": 0.10107886209519168,
+      "max_stretch": 0.011832676652419438,
+      "mm": 0.05891226859201382,
+      "online_mm": 0.0,
+      "response_mm": 0.001552603818143261,
+      "tail_mm": 0.0,
+      "tips_mm": 0.023778869482891096,
+      "trigger_mm": -0.002651724893099505,
+      "worst_mm": 0.18252510680819256
+    },
+    "compared_with": [
+      "axis_x",
+      "axis_y",
+      "axis_z"
+    ],
+    "criteria": {
+      "absolute": false,
+      "complete": true,
+      "groups": false,
+      "relative": false,
+      "specimens": false
+    },
+    "estimate": 9.968350477389972,
+    "gain_mm": -0.5212035057113162,
+    "hindsight_specimen_mm": {
+      "BDLO1": -1.153910811823236,
+      "BDLO3": -0.39409704602132045
+    },
+    "leave_one_group_out_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": -0.27003785659582746,
+      "Jan17_training_hard_bdlo_midpoint_panda2": -0.5434075936670233,
+      "Jan17_training_hard_bdlo_midpoint_panda3": -0.7469930543059924,
+      "midpoint2_kinovaOnly_part1": -0.5323329690367906,
+      "midpoint2_kinovaOnly_part2": -0.5019798872400401
+    },
+    "metric": "imputation_mm",
+    "passed": false,
+    "relative": -0.055170466520084636,
+    "rival": 9.447146971678656
+  },
+  "reference": {
+    "best": "refresh_length_10",
+    "by_group_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": 0.7860458730347091,
+      "Jan17_training_hard_bdlo_midpoint_panda2": 1.0016563153841496,
+      "Jan17_training_hard_bdlo_midpoint_panda3": 1.1277893599526525,
+      "midpoint2_kinovaOnly_part1": -0.7755933371743087,
+      "midpoint2_kinovaOnly_part2": -0.12172061394455547
+    },
+    "by_specimen_mm": {
+      "BDLO1": 0.9691190798274434,
+      "BDLO3": -0.3614739457954652
+    },
+    "candidate": "loaded",
+    "change": {
+      "boundary_deg": -0.3200741729824661,
+      "down_edge_mm": -0.08804306277417062,
+      "down_mm": -0.3038225670159882,
+      "down_response_mm": 0.004580762847098407,
+      "early_mm": -0.2357731611952616,
+      "edge_mm": -0.16269463821802344,
+      "hidden_mm": -0.00950976603308007,
+      "imputation_mm": 0.0,
+      "late_mm": -0.3337822351113928,
+      "length_mm": -0.0033756233675904523,
+      "max_stretch": 0.0015447372141958945,
+      "mm": -0.27654176471612857,
+      "online_mm": 0.021999696951006342,
+      "response_mm": 0.0005472214899864269,
+      "tail_mm": 0.0,
+      "tips_mm": 0.008047811779389846,
+      "trigger_mm": 0.0704170435019269,
+      "worst_mm": -0.019011140359566525
+    },
+    "compared_with": [
+      "earlier_00",
+      "earlier_01",
+      "earlier_02",
+      "earlier_03",
+      "earlier_04",
+      "earlier_05",
+      "earlier_06",
+      "earlier_07",
+      "earlier_08",
+      "earlier_09",
+      "earlier_10",
+      "earlier_11",
+      "refresh_length_00",
+      "refresh_length_01",
+      "refresh_length_02",
+      "refresh_length_03",
+      "refresh_length_04",
+      "refresh_length_05",
+      "refresh_length_06",
+      "refresh_length_07",
+      "refresh_length_08",
+      "refresh_length_09",
+      "refresh_length_10",
+      "refresh_length_11",
+      "refresh_bend_00",
+      "refresh_bend_01",
+      "refresh_bend_02",
+      "refresh_bend_03",
+      "refresh_bend_04",
+      "refresh_bend_05",
+      "refresh_bend_06",
+      "refresh_bend_07",
+      "refresh_bend_08",
+      "refresh_bend_09",
+      "refresh_bend_10",
+      "refresh_bend_11"
+    ],
+    "criteria": {
+      "absolute": false,
+      "complete": true,
+      "edges": true,
+      "groups": false,
+      "motion": true,
+      "relative": false,
+      "specimens": false
+    },
+    "estimate": 9.707828469532902,
+    "gain_mm": 0.3038225670159882,
+    "hindsight_specimen_mm": {
+      "BDLO1": 0.519010853422456,
+      "BDLO3": -0.4011395323967939
+    },
+    "leave_one_group_out_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": 0.3561291975281975,
+      "Jan17_training_hard_bdlo_midpoint_panda2": 0.29772183534910646,
+      "Jan17_training_hard_bdlo_midpoint_panda3": 0.2584882012659282,
+      "midpoint2_kinovaOnly_part1": 0.42369923294144485,
+      "midpoint2_kinovaOnly_part2": 0.09676287132656647
+    },
+    "metric": "down_mm",
+    "passed": false,
+    "relative": 0.030346899418172157,
+    "rival": 10.01165103654889
+  },
+  "side_chain": {
+    "best": "local",
+    "by_group_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": 19.33629934118506,
+      "Jan17_training_hard_bdlo_midpoint_panda2": 12.22734637384901,
+      "Jan17_training_hard_bdlo_midpoint_panda3": 14.009678750480603,
+      "midpoint2_kinovaOnly_part1": 6.4980028603314395,
+      "midpoint2_kinovaOnly_part2": 10.816897710628577
+    },
+    "by_specimen_mm": {
+      "BDLO1": 15.460541044382689,
+      "BDLO3": 9.233302932186294
+    },
+    "candidate": "loaded",
+    "change": {
+      "boundary_deg": 0.0,
+      "down_edge_mm": -2.3294491176835344,
+      "down_mm": -4.58048207099475,
+      "down_response_mm": -0.18961614754509082,
+      "early_mm": -1.1741811857425217,
+      "edge_mm": -1.6353868457687142,
+      "hidden_mm": 0.0,
+      "imputation_mm": 0.0,
+      "late_mm": -6.852690568888889,
+      "length_mm": 0.0,
+      "max_stretch": 0.0,
+      "mm": -3.54995879854628,
+      "online_mm": 3.818921333981301,
+      "response_mm": -0.14565491511196305,
+      "tail_mm": 0.0,
+      "tips_mm": -12.346921988284492,
+      "trigger_mm": -2.5931436369376173,
+      "worst_mm": -30.65164977900794
+    },
+    "compared_with": [
+      "translate",
+      "local",
+      "left",
+      "right"
+    ],
+    "criteria": {
+      "absolute": true,
+      "complete": true,
+      "edges": true,
+      "groups": true,
+      "motion": true,
+      "relative": true,
+      "specimens": true
+    },
+    "estimate": 14.905616624652488,
+    "gain_mm": 12.346921988284492,
+    "hindsight_specimen_mm": {
+      "BDLO1": 15.460541044382689,
+      "BDLO3": 5.218582183324756
+    },
+    "leave_one_group_out_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": 11.239562474912384,
+      "Jan17_training_hard_bdlo_midpoint_panda2": 12.953145989009558,
+      "Jan17_training_hard_bdlo_midpoint_panda3": 12.761454072256516,
+      "midpoint2_kinovaOnly_part1": 13.138719377505634,
+      "midpoint2_kinovaOnly_part2": 10.979271952357063
+    },
+    "metric": "tips_mm",
+    "passed": true,
+    "relative": 0.45305584788432585,
+    "rival": 27.25253861293698
+  },
+  "transfer": {
+    "best": "earlier_10",
+    "by_group_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": 4.1684414305339,
+      "Jan17_training_hard_bdlo_midpoint_panda2": 4.848533087618352,
+      "Jan17_training_hard_bdlo_midpoint_panda3": 5.064302681712558,
+      "midpoint2_kinovaOnly_part1": -0.14766684240894357,
+      "midpoint2_kinovaOnly_part2": 1.4980020445441014
+    },
+    "by_specimen_mm": {
+      "BDLO1": 4.679688701076449,
+      "BDLO3": 0.8945901193279866
+    },
+    "candidate": "loaded",
+    "change": {
+      "boundary_deg": -0.38383788173936795,
+      "down_edge_mm": -2.134757121869047,
+      "down_mm": -2.7871394102022187,
+      "down_response_mm": -0.0012309523322673321,
+      "early_mm": -4.1278736021492355,
+      "edge_mm": -1.8857340972025538,
+      "hidden_mm": -3.0535528202791546,
+      "imputation_mm": 0.0,
+      "late_mm": -2.190362369525328,
+      "length_mm": -2.3641302853927493,
+      "max_stretch": -0.13743741099199946,
+      "mm": -2.3943889021590046,
+      "online_mm": 1.3278507884950699,
+      "response_mm": -0.0045935648338402135,
+      "tail_mm": 0.0,
+      "tips_mm": -1.497390928745297,
+      "trigger_mm": -0.15979455743185733,
+      "worst_mm": -0.8485176244263783
+    },
+    "compared_with": [
+      "rigid",
+      "delay",
+      "delay_projected",
+      "tcn",
+      "tcn_aligned",
+      "cubic",
+      "bend_only",
+      "earlier_00",
+      "earlier_01",
+      "earlier_02",
+      "earlier_03",
+      "earlier_04",
+      "earlier_05",
+      "earlier_06",
+      "earlier_07",
+      "earlier_08",
+      "earlier_09",
+      "earlier_10",
+      "earlier_11",
+      "fixed_best",
+      "fixed_mean",
+      "fixed_hybrid",
+      "preload_best",
+      "preload_mean",
+      "preload_hybrid",
+      "revision_best",
+      "revision_mean",
+      "revision_hybrid",
+      "no_material_best",
+      "no_material_mean",
+      "no_material_hybrid",
+      "preload_reframed",
+      "preload_subtract",
+      "preload_virtual",
+      "preload_virtual_subtract",
+      "revision_reframed",
+      "revision_subtract",
+      "revision_virtual",
+      "revision_virtual_subtract",
+      "fixedframe_lift",
+      "fixedframe_lift_raw",
+      "fixedframe_lift_loaded",
+      "fixedframe_stretch1",
+      "fixedframe_stretch1_raw",
+      "fixedframe_stretch1_loaded",
+      "fixedframe_stretch10",
+      "fixedframe_stretch10_raw",
+      "fixedframe_stretch10_loaded",
+      "fixedframe_moves",
+      "fixedframe_moves_raw",
+      "fixedframe_moves_loaded",
+      "fixedframe_angles",
+      "fixedframe_angles_raw",
+      "fixedframe_angles_loaded",
+      "chord_lift",
+      "chord_lift_raw",
+      "chord_lift_loaded",
+      "chord_stretch1",
+      "chord_stretch1_raw",
+      "chord_stretch1_loaded",
+      "chord_stretch10",
+      "chord_stretch10_raw",
+      "chord_stretch10_loaded",
+      "chord_moves",
+      "chord_moves_raw",
+      "chord_moves_loaded",
+      "chord_angles",
+      "chord_angles_raw",
+      "chord_angles_loaded"
+    ],
+    "criteria": {
+      "absolute": false,
+      "complete": true,
+      "edges": true,
+      "groups": true,
+      "motion": true,
+      "relative": true,
+      "specimens": true
+    },
+    "estimate": 9.707828469532902,
+    "gain_mm": 2.7871394102022187,
+    "hindsight_specimen_mm": {
+      "BDLO1": 4.077541286021086,
+      "BDLO3": 0.8714500648353223
+    },
+    "leave_one_group_out_mm": {
+      "Jan17_training_hard_bdlo_midpoint_panda1_001": 2.9332100589286583,
+      "Jan17_training_hard_bdlo_midpoint_panda2": 2.7554810877256113,
+      "Jan17_training_hard_bdlo_midpoint_panda3": 2.6772497014490444,
+      "midpoint2_kinovaOnly_part1": 3.088845372810276,
+      "midpoint2_kinovaOnly_part2": 2.2660109293337545
+    },
+    "metric": "down_mm",
+    "passed": false,
+    "relative": 0.2230609503784737,
+    "rival": 12.494967879735121
+  }
+}

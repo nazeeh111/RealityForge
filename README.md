@@ -12,6 +12,8 @@ Turn a tracked cable into an editable experiment. Import a straight cable or bra
 
 In a [follow-up simulation](results/exploratory/channel), adding 3 mm of independent noise per coordinate raised that error to 7.45 mm. Accounting for the added noise during fitting reduced it to 6.07 mm. The adjustment slightly hurt at 1 mm. In a [matched stress test](results/exploratory/paired), cycling still helped at 3 mm and lost its advantage at 10 mm. Use `--sensor-sd-mm` only with a separate noise estimate.
 
+**A change of grip exposed a different problem.** On 74 new trajectories of two familiar harnesses, using the loaded starting shape and carrying rotation between the grips reduced error beyond the first free span from 12.495 to 9.708 mm against the best of 69 registered rivals. This missed the prespecified 3 mm margin. In a separate comparison, changing only how branch rotation was carried reduced tip error from 27.25 to 14.91 mm. The [results](results/regrasp) include an overconfident shape prior and a one-bit camera planner that did worse than nominal timing.
+
 ## Try an experiment
 
 1. Press **Space** to play. Drag to orbit, shift-drag to pan and scroll to zoom. Pick a marker to compare its coordinates with the synchronized reference. Turn on **Error lines** or **Alternatives** to see which predictions disagree.
@@ -19,6 +21,8 @@ In a [follow-up simulation](results/exploratory/channel), adding 3 mm of indepen
 3. In **Plan**, select P13 and compare moves. The lab ranks moves by the simulated final distance to a target. It can suggest one measurement, estimate its value and export a two-way decision if the sensor is biased. These choices assume a reset between trials. Only enter a result from a separate matched measurement.
 4. In **Inspect**, schedule a camera trigger, compare the choice with the closest observed frame, and check minimum clearance.
 5. Use **Export** for a replayable world, grip paths, forecast CSV or local session. A session contains the observations. A world contains two initial poses and the imposed trajectories. Both can contain sensitive information.
+
+For a moved grip, try **Open → Change a harness grip**. Switch between the twelve inferred starting shapes, take one extra coordinate, or compare how branch orientation changes the tip. Violet arcs show the effect of unmeasured roll. The [loaded-shape guide](docs/loaded.md) covers real captures with incomplete starting data. Run `make -f native/beam.mk` and `python3 -m scripts.loaded_lab` to build two private replays of one of the reserved interactions.
 
 Try **Open → Reach a target shape** for two synthetic depth reconstructions. In **Plan**, change the grip displacement limit and compare 50 or fewer paths. Turn on the violet static fit to see what the geometry alone allows. The [geometry check](docs/shape-planning.md) can be verified independently. Use [your own aligned depth and mask](docs/depth.md) for a real static pose. Treat every inferred centerline and simulated response as a hypothesis.
 
@@ -73,7 +77,7 @@ Changing the representation helped mechanics alone on all seven objects. **The r
 | [Two rope snapshots](docs/shape-planning.md) | The single-view fit lowered median surface discrepancy by 0.485 mm but missed more visible rays. In simulation, a 138.85 mm goal gap remained. The second snapshot supplies a target only. |
 | [Forces on a cable-driven joint](results/tendon) | Eight heavier-load trials used the same nominal waveform up to phase. Fitting each sensor channel separately scored 26.79 mN against 26.80 mN for partial sharing. Active timing lost to uniform readings. |
 
-The [interleaved sensor test](results/sweep) passed its scheduling criteria. No comparison established the proposed advantage of revising the representation. The [error decomposition](results/exploratory/diagnostics.json) examines why the rankings changed. See the [release and compute audit](docs/audit.md), [independent review findings and fixes](docs/review.md) and [reproduction guide](docs/reproduce.md). Run `python3 -m scripts.check_tables` to recompute the eight studies’ decisions from the included numbers with NumPy alone.
+The [interleaved sensor test](results/sweep) passed its scheduling criteria. No comparison established the proposed advantage of revising the representation. The [error decomposition](results/exploratory/diagnostics.json) examines why the rankings changed. See the [release and compute audit](docs/audit.md), [independent review findings and fixes](docs/review.md) and [reproduction guide](docs/reproduce.md). Run `python3 -m scripts.check_tables` to recompute the nine studies’ decisions from the included numbers with NumPy alone.
 
 Inspect the [split](docs/split.md), [protocol](docs/protocol.md), [decision](results/recorded/decision.json), [object scores](results/recorded/objects.csv), [all trials](results/recorded/sequences.csv) and [simulation results](results/simulation). The first simulated stress test changed radius by mistake. Its output is archived as invalid. The corrected friction study is exploratory.
 

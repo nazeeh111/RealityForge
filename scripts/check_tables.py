@@ -662,6 +662,7 @@ def repair():
 if __name__ == "__main__":
     from scripts.check_channel import check as channel
     from scripts.check_force import check as force
+    from scripts.check_regrasp import check as regrasp
     from scripts.check_sweep import checks as scheduled
     from scripts.force_limits import check as limits
     from scripts.matched_report import check as matched_noise
@@ -680,3 +681,4 @@ if __name__ == "__main__":
     force()
     limits()
     matched_noise()
+    regrasp()

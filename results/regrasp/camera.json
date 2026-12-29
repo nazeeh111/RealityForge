@@ -1,0 +1,140 @@
+{
+  "best": "nominal",
+  "criteria": {
+    "complete": true,
+    "gain": false,
+    "groups": false,
+    "relative": false,
+    "specimens": false,
+    "squared": false
+  },
+  "gain_mm": -0.49736160336868096,
+  "passed": false,
+  "relative": -0.1528313741113433,
+  "stats": {
+    "guard": {
+      "bits": 0,
+      "exceeded": 36,
+      "groups_mm": {
+        "Jan17_training_hard_bdlo_midpoint_panda1_001": 4.120684534146734,
+        "Jan17_training_hard_bdlo_midpoint_panda2": 3.6342373805321735,
+        "Jan17_training_hard_bdlo_midpoint_panda3": 3.175645609528482,
+        "midpoint2_kinovaOnly_part1": 8.224990925018373,
+        "midpoint2_kinovaOnly_part2": 3.071150235518411
+      },
+      "mean": {
+        "bits": 0.0,
+        "mm": 4.302629216120443,
+        "mm2": 744.0577004449913
+      },
+      "mean_bound_over_successes_mm2": 701.995442213418,
+      "precision_mm2": 0.0,
+      "specimens": {
+        "BDLO1": {
+          "bits": 0.0,
+          "mm": 3.6443666105724897,
+          "mm2": 769.1660374082155
+        },
+        "BDLO3": {
+          "bits": 0.0,
+          "mm": 4.960891821668397,
+          "mm2": 718.949363481767
+        }
+      },
+      "tested": 74
+    },
+    "nominal": {
+      "bits": 0,
+      "exceeded": 30,
+      "groups_mm": {
+        "Jan17_training_hard_bdlo_midpoint_panda1_001": 3.8631812579507177,
+        "Jan17_training_hard_bdlo_midpoint_panda2": 4.087159989150199,
+        "Jan17_training_hard_bdlo_midpoint_panda3": 2.793307881540419,
+        "midpoint2_kinovaOnly_part1": 4.5020038958188,
+        "midpoint2_kinovaOnly_part2": 2.0884357298403757
+      },
+      "mean": {
+        "bits": 0.0,
+        "mm": 3.254316113171466,
+        "mm2": 562.6339407543979
+      },
+      "mean_bound_over_successes_mm2": 804.4369688305326,
+      "precision_mm2": 0.0,
+      "specimens": {
+        "BDLO1": {
+          "bits": 0.0,
+          "mm": 3.535221502310468,
+          "mm2": 747.2575870579275
+        },
+        "BDLO3": {
+          "bits": 0.0,
+          "mm": 2.9734107240324645,
+          "mm2": 378.0102944508684
+        }
+      },
+      "tested": 74
+    },
+    "optimized": {
+      "bits": 47,
+      "exceeded": 43,
+      "groups_mm": {
+        "Jan17_training_hard_bdlo_midpoint_panda1_001": 3.7804422883173157,
+        "Jan17_training_hard_bdlo_midpoint_panda2": 4.144751283744966,
+        "Jan17_training_hard_bdlo_midpoint_panda3": 2.9998838368762772,
+        "midpoint2_kinovaOnly_part1": 6.6960555848373255,
+        "midpoint2_kinovaOnly_part2": 2.2929082133536016
+      },
+      "mean": {
+        "bits": 0.6189393939393939,
+        "mm": 3.751677716540147,
+        "mm2": 675.0872283300433
+      },
+      "mean_bound_over_successes_mm2": 114.62553975675242,
+      "precision_mm2": 0.11182609697955971,
+      "specimens": {
+        "BDLO1": {
+          "bits": 0.7045454545454546,
+          "mm": 3.5959598501826604,
+          "mm2": 760.6474979832642
+        },
+        "BDLO3": {
+          "bits": 0.5333333333333333,
+          "mm": 3.907395582897634,
+          "mm2": 589.5269586768225
+        }
+      },
+      "tested": 74
+    },
+    "sign": {
+      "bits": 74,
+      "exceeded": 41,
+      "groups_mm": {
+        "Jan17_training_hard_bdlo_midpoint_panda1_001": 3.997543351939444,
+        "Jan17_training_hard_bdlo_midpoint_panda2": 4.377418552121533,
+        "Jan17_training_hard_bdlo_midpoint_panda3": 3.02238775697841,
+        "midpoint2_kinovaOnly_part1": 7.026452293115667,
+        "midpoint2_kinovaOnly_part2": 3.938585716778436
+      },
+      "mean": {
+        "bits": 1.0,
+        "mm": 4.408673553082983,
+        "mm2": 774.5670073281586
+      },
+      "mean_bound_over_successes_mm2": 326.0391947547536,
+      "precision_mm2": 0.0,
+      "specimens": {
+        "BDLO1": {
+          "bits": 1.0,
+          "mm": 3.7465436447305467,
+          "mm2": 792.5737780839191
+        },
+        "BDLO3": {
+          "bits": 1.0,
+          "mm": 5.07080346143542,
+          "mm2": 756.5602365723981
+        }
+      },
+      "tested": 74
+    }
+  }
+}

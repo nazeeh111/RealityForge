@@ -106,6 +106,7 @@
       panel("action");
     }
   });
+  const loaded = () => F.isBeam(doc);
   const isSim = () =>
     doc.source?.kind === "simulation" || !!doc.source?.synthetic;
   const total = () => doc.trial.driver.length;
@@ -418,7 +419,353 @@
     );
     $(id).value = String(value);
   }
+  // The equilibrium model has different editable parameters and a distinct
+  // information budget. The dynamics controls are hidden in this mode.
+  function beamScore() {
+    const t = job.trial,
+      a = t.frame[0];
+    const ids = t.driver[1].flatMap((v, i) => (i > a + 1 && !v[0] ? [i] : []));
+    return ids.length ? ids : null;
+  }
+  $("loadedStart").onclick = () => safe(() => mount(F.beamFromTrial(doc)));
+  $("hiddenChoice").onchange = (e) =>
+    commit({ choice: Number(e.target.value), measurement: null });
+  $("useScalar").onclick = () =>
+    safe(() => {
+      const text = $("scalarValue").value.trim(),
+        mm = Number(text);
+      check(
+        text && Number.isFinite(mm) && Math.abs(mm) <= 100000,
+        "Enter the projected position in mm.",
+      );
+      commit({ choice: -1, measurement: mm, archived: false });
+    });
+  $("showScalar").onclick = () =>
+    safe(() => {
+      const h = doc.completion;
+      check(
+        doc.observation && h && !F.changed(doc, c).simulation,
+        "Use only the original reference.",
+      );
+      const mm = 1000 * F.dot(h.axis, doc.observation[1][h.index]);
+      $("scalarValue").value = String(mm);
+      commit({ choice: -1, measurement: mm, archived: true });
+    });
+  $("clearScalar").onclick = () => commit({ measurement: null, choice: -1 });
+  function beamPanel() {
+    const h = doc.completion;
+    const translate = c.member === "translate";
+    $("beamRoll").hidden = translate;
+    const tr = result.trace.slice(2);
+    const peak = Math.max(...tr.map((z) => z[3])),
+      step = Math.max(...tr.map((z) => z[2]));
+    const wraps = tr
+      .slice(1)
+      .filter((z, i) => Math.abs(z[4] - tr[i][4]) > Math.PI).length;
+    set(
+      "beamStatus",
+      (translate
+        ? "Translation ignores both roll controls. "
+        : "Alternatives show the two limits of a common roll change. ") +
+        "Peak length change " +
+        fmt(peak * 100) +
+        "%. Last solver step up to " +
+        fmt(step * 1000) +
+        " mm." +
+        (wraps ? " Angle discontinuities at " + wraps + " steps." : "") +
+        (peak > 0.15
+          ? " Large extension. Reduce the move or check scale."
+          : ""),
+    );
+    $("beamStatus").className = peak > 0.15 || wraps ? "warning" : "";
+    if (!h) return;
+    const proj = 1000 * F.dot(h.mean[1], h.axis);
+    set(
+      "missingExplain",
+      "P" +
+        h.index +
+        " (violet diamond) is inferred in both starting poses. The 12 alternatives match the fitted mean and covariance. They do not bound the true position.",
+    );
+    $("hiddenChoice").value = String(c.choice);
+    const read = job.reading;
+    $("scalarUpdate").hidden = !!read;
+    $("clearScalar").hidden = c.measurement === null;
+    $("showScalar").hidden = !doc.observation || F.changed(doc, c).simulation;
+    set(
+      "showScalar",
+      isSim() ? "Use simulated projection" : "Use recorded projection",
+    );
+    set(
+      "coordinateLabel",
+      "P" +
+        h.index +
+        " at frame 1 · position along (" +
+        h.axis.map((v) => v.toFixed(4)).join(", ") +
+        ") in mm",
+    );
+    $("scalarValue").placeholder = proj.toFixed(2);
+    set(
+      "scalarResult",
+      read
+        ? "One input, " +
+            (read.kind === "simulation"
+              ? "simulated"
+              : read.kind === "archived"
+                ? "archived"
+                : "user supplied") +
+            " · " +
+            fmt(read.mm) +
+            " mm. Shift of " +
+            fmt(read.standardized) +
+            " assumed standard deviations. Verify scale and axes."
+        : "Mean prediction " +
+            fmt(proj) +
+            " mm. A 2 mm sensor SD is assumed. The update starts at the mean. In 74 tests the prior was overconfident and measuring Z worked better.",
+    );
+    $("scalarResult").className =
+      read && Math.abs(read.standardized) > 3 ? "warning" : "";
+  }
+  function beamModels() {
+    const b = modal("Branch orientation");
+    b.append(
+      node(
+        "p",
+        "A centerline leaves roll unmeasured. Each alternative turns the side arms around their attachment tangents. The trunk is identical. No collision or material torque is inferred.",
+      ),
+    );
+    const alternatives = [
+      ["distributed", "Interpolate between grips"],
+      ["local", "Shortest local rotation"],
+      ["left", "Carry the near grip orientation"],
+      ["right", "Carry the far grip orientation"],
+      ["translate", "Keep the original offset"],
+    ];
+    for (const [v, title] of alternatives) {
+      const e = F.experiment(doc, { ...c, member: v });
+      let description = "Compute a new forecast";
+      if (doc.observation && !F.changed(doc, c).simulation) {
+        try {
+          const x = F.replay(e).mean;
+          const loss = F.errors(e.trial, x, doc.observation, beamScore()).mean;
+          description = fmt(loss) + " mm · descriptive mean gap";
+        } catch {
+          description = "Unresolved geometry";
+        }
+      }
+      choice(b, "compare", title, description, () => {
+        $("modal").close();
+        commit({ member: v });
+      });
+    }
+    b.append(
+      button("Overlay the two roll limits", () => {
+        show.ensemble = true;
+        layerControls();
+        $("modal").close();
+        renderFrame();
+      }),
+    );
+  }
+  function beamPlan() {
+    const result = F.beamActions(doc, c, selected);
+    const list = node("section");
+    $("advice").replaceChildren(list);
+    list.append(
+      node("h3", "Worst final miss"),
+      node(
+        "p",
+        "Compare " +
+          result.count +
+          " grip translations in mm. Excluded " +
+          (result.count - result.ranked.length) +
+          " for geometry or over 15% terminal strain. Only the end pose is checked, without dynamics, loads or collision checks.",
+        "warning",
+      ),
+    );
+    if (!result.ranked.length)
+      list.append(
+        node(
+          "p",
+          "No tested end pose met the strain check. Revisit the starting lengths.",
+        ),
+      );
+    for (const m of result.ranked.slice(0, 5)) {
+      const box = node("div", null, "rankrow"),
+        b = button(
+          "Try (" + m.offset.join(", ") + ")",
+          () => {
+            commit(m.settings);
+            panel("action");
+            seek(total() - 1);
+          },
+          "link",
+        );
+      box.append(b, node("strong", fmt(m.worst) + " mm"));
+      list.append(box);
+    }
+    if (result.ranked.length)
+      list.append(
+        node(
+          "p",
+          "The lowest maximum uses the selected material and roll interval. Its nominal miss is " +
+            fmt(result.ranked[0].nominal) +
+            " mm. Changing the model can reverse the ranking.",
+        ),
+      );
+  }
+  function cameraPanel(pane, observed) {
+    const el = node("section");
+    pane.append(el);
+    el.append(node("h3", "One-bit camera test"));
+    if (
+      !job.trial.chains.slice(1).some((a) => a.slice(1).includes(selected)) ||
+      c.member === "translate"
+    ) {
+      el.append(
+        node("p", "Select a side-arm point and a rotating branch model."),
+      );
+      return;
+    }
+    el.append(
+      node(
+        "p",
+        "Use nominal timing as the reference. On 74 recorded motions the one-bit policy increased the average miss, and 43 exceeded the assumed bound. This offline test needs the full grip program.",
+        "warning",
+      ),
+    );
+    el.append(
+      button("Design a measurement", () => {
+        const plan = F.rollCamera(job, tracePoints(), selected),
+          p = plan.policy,
+          q = p.query;
+        const when = (k) => (k * dt()).toFixed(2) + " s";
+        const render = (i, out) => {
+          seek(i);
+          if (!observed) {
+            out.textContent =
+              "Selected " + when(i) + ". No matching reference.";
+            return;
+          }
+          const d = 1000 * norm(sub(doc.observation[i][selected], p.goal));
+          out.textContent =
+            (isSim() ? "Simulated" : "Recorded") +
+            " extra distance at " +
+            when(i) +
+            " · " +
+            fmt(Math.max(0, d - observed.oracle_mm)) +
+            " mm.";
+        };
+        el.replaceChildren(
+          node("h3", "One-bit camera test"),
+          node(
+            "p",
+            "Assumed extra roll ±" +
+              c.angleRange.toFixed(1) +
+              "° and reading error up to " +
+              c.readingError.toFixed(1) +
+              " mm. Bounds on excess squared miss (mm²) assume one constant extra roll and a correct trunk. The designed bound failed on 43 of 74 recorded motions.",
+            "warning",
+          ),
+          node(
+            "p",
+            "Nominal " +
+              when(p.nominal.index) +
+              " · " +
+              fmt(p.nominal.bound_mm2) +
+              " mm². Without a reading, the guarded choice gives " +
+              fmt(p.guard.bound_mm2) +
+              " mm².",
+          ),
+        );
+        const feedback = node("p");
+        feedback.setAttribute("role", "status");
+        el.append(
+          button("Guarded · " + when(p.guard.index), () =>
+            render(p.guard.index, feedback),
+          ),
+        );
+        const r = p.optimized;
+        if (r) {
+          const coordinate = 1000 * F.dot(q.axis, q.origin) + r.threshold_mm;
+          el.append(
+            node(
+              "p",
+              "At " +
+                when(q.frame) +
+                " (frame " +
+                q.frame +
+                "), project P" +
+                selected +
+                " onto (" +
+                q.axis.map((v) => v.toFixed(4)).join(", ") +
+                "). Is the coordinate above " +
+                coordinate.toFixed(2) +
+                " mm?",
+            ),
+            node(
+              "p",
+              "With one bit, the model bound is " +
+                fmt(r.bound_mm2) +
+                " mm². Use the export for full precision.",
+            ),
+            button("At or below · " + when(r.low.index), () =>
+              render(r.low.index, feedback),
+            ),
+            button("Above · " + when(r.high.index), () =>
+              render(r.high.index, feedback),
+            ),
+          );
+          if (observed)
+            el.append(
+              button(
+                isSim() ? "Read the simulated bit" : "Read the recorded bit",
+                () => {
+                  const high =
+                    1000 *
+                      F.dot(
+                        q.axis,
+                        sub(doc.observation[q.frame][selected], q.origin),
+                      ) >
+                    r.threshold_mm;
+                  render((high ? r.high : r.low).index, feedback);
+                  feedback.textContent =
+                    (high ? "Above. " : "At or below. ") + feedback.textContent;
+                },
+                "link",
+              ),
+            );
+        } else
+          el.append(
+            node(
+              "p",
+              "No reading recommended. A comparison at this precision cannot improve the worst-case bound.",
+            ),
+          );
+        el.append(
+          feedback,
+          button("Export both decisions", () =>
+            download(plan, "json", "camera-roll"),
+          ),
+        );
+      }),
+    );
+  }
+
   function modelLabels() {
+    if (loaded()) {
+      options(
+        "member",
+        [
+          ["distributed", "Roll between grips"],
+          ["local", "Local tangent only"],
+          ["left", "Orient from near grip"],
+          ["right", "Orient from far grip"],
+          ["translate", "Translate branches only"],
+        ],
+        c.member,
+      );
+      return;
+    }
     const list = [["mean", "Weighted mechanics"]];
     if (doc.world.correction) list.unshift(["hybrid", "Calibrated hybrid"]);
     if (doc.world.drift) list.unshift(["hybrid", "Corrected for drift"]);
@@ -464,7 +811,7 @@
       pred: true,
       ref: !!(doc.observation || doc.shape_goal),
       nodes: true,
-      ensemble: false,
+      ensemble: loaded(),
       clamps: true,
       grid: true,
       diff: false,
@@ -481,6 +828,7 @@
       : doc.monitor
         ? studyCenter()
         : Math.max(0, selected);
+    if (loaded() && t.chains.length > 1) selected = F.referenceMarker(t);
     frame = pos = Math.floor(total() * 0.42);
     $("scrub").max = total() - 1;
     set("name", doc.label || "Imported cable");
@@ -529,8 +877,42 @@
     );
     options(
       "span",
-      edges(t.chains).map(([i, j], k) => [k, "Span P" + i + " – P" + j]),
-      0,
+      edges(t.chains)
+        .map(([i, j], k) => [k, "Span P" + i + " – P" + j])
+        .filter(
+          ([k]) => !loaded() || (k >= t.frame[0] && k < t.chains[0].length - 2),
+        ),
+      c.span,
+    );
+    $("loadedStart").hidden =
+      loaded() ||
+      !F.canLoad(t) ||
+      !!doc.scan ||
+      !!doc.monitor ||
+      !!doc.shape_goal;
+    $("matterSection").hidden = loaded();
+    $("environmentSection").hidden = loaded();
+    $("beamParameters").hidden = !loaded();
+    $("releaseLabel").hidden = loaded();
+    $("release").disabled = loaded();
+    $("pin").hidden = loaded();
+    $("posePanel").hidden = !loaded() || !doc.completion;
+    $("scalarValue").value = "";
+    if (loaded() && doc.completion) {
+      options(
+        "hiddenChoice",
+        [
+          [-1, "Conditional mean"],
+          ...doc.completion.points.map((_, k) => [k, "Hypothesis " + (k + 1)]),
+        ],
+        -1,
+      );
+    }
+    set(
+      "planWarning",
+      loaded()
+        ? "Static end positions from reset. No timing, collision, actuator or load guarantee."
+        : "Simulated from reset. Each move takes 1.6 s or less. Confirm actual reach, clearance and load separately.",
     );
     const count = doc.source?.calibration_count;
     const evidence = $("provenance");
@@ -546,29 +928,41 @@
       ],
       [
         "Calibration",
-        doc.source?.kind === "depth"
-          ? "No motion data"
-          : doc.monitor
-            ? "8 for stored estimates"
-            : count
-              ? count + " experiments"
-              : isSim()
-                ? "Scenario presets"
-                : "Two-frame estimate",
+        loaded()
+          ? doc.completion
+            ? count
+              ? count + " motions for the start"
+              : "Paired starting prior"
+            : "No response fit"
+          : doc.source?.kind === "depth"
+            ? "No motion data"
+            : doc.monitor
+              ? "8 for stored estimates"
+              : count
+                ? count + " experiments"
+                : isSim()
+                  ? "Scenario presets"
+                  : "Two-frame estimate",
       ],
       [
         "Inferred",
-        doc.source?.kind === "depth"
-          ? "Axis, scale from camera and mask"
-          : isSim()
-            ? "Model alternatives"
-            : "Lengths and rest shape",
+        loaded()
+          ? doc.completion
+            ? "Marker P" + doc.completion.index + " and branch frames"
+            : "Span lengths and branch frames"
+          : doc.source?.kind === "depth"
+            ? "Axis, scale from camera and mask"
+            : isSim()
+              ? "Model alternatives"
+              : "Lengths and rest shape",
       ],
       [
         "Assumed",
-        doc.source?.kind === "depth"
-          ? "Virtual grips and zero velocity"
-          : "Gravity, radius and grip behavior",
+        loaded()
+          ? "Loaded pose, rigid arms, no inertia"
+          : doc.source?.kind === "depth"
+            ? "Virtual grips and zero velocity"
+            : "Gravity, radius and grip behavior",
       ],
     ]) {
       const row = node("p");
@@ -646,7 +1040,12 @@
     const match = edges(doc.trial.chains).findIndex(
       ([a, b]) => b === i || (i === 0 && a === 0),
     );
-    if (match >= 0 && c.section === 1) {
+    if (
+      match >= 0 &&
+      c.section === 1 &&
+      (!loaded() ||
+        (match >= doc.trial.frame[0] && match < doc.trial.chains[0].length - 2))
+    ) {
       c.span = match;
       $("span").value = match;
     }
@@ -678,7 +1077,9 @@
         selected +
         " toward a target directly above or below its initial position. Compare grip " +
         String.fromCharCode(65 + c.grip) +
-        " moves in every model." +
+        (loaded()
+          ? " moves under a bounded roll assumption."
+          : " moves in every model.") +
         (doc.monitor
           ? " Planning uses the editable mechanics. The two saved estimates cover only the original motion."
           : ""),
@@ -722,9 +1123,9 @@
     }
     try {
       const all = F.experiment(doc, c, false);
-      if (!F.changed(doc, c).edited && doc.world.correction)
+      if (!F.changed(doc, c).edited && doc.world?.correction)
         all.world.correction = doc.world.correction;
-      if (!F.changed(doc, c).edited && doc.world.drift)
+      if (!F.changed(doc, c).edited && doc.world?.drift)
         all.world.drift = doc.world.drift;
       F.validate(all);
       const group = F.replay(all);
@@ -793,6 +1194,8 @@
     sliders.length = 0;
     for (const box of [
       "material",
+      "beamStiffness",
+      "beamRoll",
       "geometry",
       "segment",
       "environment",
@@ -807,31 +1210,81 @@
     const factor = (x) => x.toFixed(2) + "×",
       mm = (x) => Math.round(x) + " mm",
       pct = (x) => Math.round(100 * x) + "%";
-    slider("material", "bend", "Bend resistance", 0.05, 4, 0.05, factor);
-    slider("material", "drag", "Damping", 0, 4, 0.05, factor);
-    slider("geometry", "length", "Total rest length", 0.8, 1.2, 0.005, pct);
-    slider("segment", "section", "Local rest length", 0.55, 1.5, 0.01, pct);
+    if (loaded()) {
+      const degrees = (x) => Number(x).toFixed(1) + "°";
+      slider(
+        "beamStiffness",
+        "stretch",
+        "Stretch penalty",
+        0,
+        Math.max(500, c.stretch),
+        0.5,
+        (v) => v.toFixed(1),
+      );
+      slider(
+        "beamStiffness",
+        "socket",
+        "Socket penalty",
+        0,
+        Math.max(100, c.socket),
+        0.5,
+        (v) => v.toFixed(1),
+      );
+      slider("beamStiffness", "iterations", "Iterations", 0, 120, 1, (v) =>
+        String(v),
+      );
+      slider("beamRoll", "rollLeft", "Near grip", -180, 180, 0.5, degrees);
+      slider("beamRoll", "rollRight", "Far grip", -180, 180, 0.5, degrees);
+      slider("beamRoll", "angleRange", "Uncertainty ±", 0.5, 80, 0.5, degrees);
+      slider(
+        "beamRoll",
+        "readingError",
+        "Reading bound",
+        0,
+        100,
+        0.5,
+        (v) => v.toFixed(1) + " mm",
+      );
+    } else {
+      slider("material", "bend", "Bend resistance", 0.05, 4, 0.05, factor);
+      slider("material", "drag", "Damping", 0, 4, 0.05, factor);
+    }
     slider(
-      "environment",
-      "gravity",
-      "Gravity",
-      0,
-      24,
-      0.01,
-      (x) => x.toFixed(2) + " m/s²",
+      "geometry",
+      "length",
+      loaded() ? "Moving span lengths" : "Total rest length",
+      0.8,
+      1.2,
+      0.005,
+      pct,
     );
+    slider("segment", "section", "Local rest length", 0.55, 1.5, 0.01, pct);
+    if (!loaded())
+      slider(
+        "environment",
+        "gravity",
+        "Gravity",
+        0,
+        24,
+        0.01,
+        (x) => x.toFixed(2) + " m/s²",
+      );
     const p = doc.trial.start[1],
       r = view.span;
     const lo = (i) => Math.min(...p.map((v) => v[i])) - r,
       hi = (i) => Math.max(...p.map((v) => v[i])) + r;
     const meter = (x) => mm(x * 1000);
-    slider("table", "floor", "Plane height", lo(2), hi(2), 0.001, meter);
-    slider("surface", "friction", "Friction", 0, 1.5, 0.01, (x) =>
-      x.toFixed(2),
-    );
-    slider("sphere", "radius", "Sphere radius", 0.005, 0.25, 0.001, meter);
+    if (!loaded())
+      slider("table", "floor", "Plane height", lo(2), hi(2), 0.001, meter);
+    if (!loaded())
+      slider("surface", "friction", "Friction", 0, 1.5, 0.01, (x) =>
+        x.toFixed(2),
+      );
+    if (!loaded())
+      slider("sphere", "radius", "Sphere radius", 0.005, 0.25, 0.001, meter);
     for (const [i, a] of ["X", "Y", "Z"].entries()) {
-      slider("sphere", "ball" + a, "Center " + a, lo(i), hi(i), 0.001, meter);
+      if (!loaded())
+        slider("sphere", "ball" + a, "Center " + a, lo(i), hi(i), 0.001, meter);
       slider("motion", a.toLowerCase(), a + " offset", -180, 180, 1, mm);
     }
     const seconds = (x) => (x * dt() * (total() - 2)).toFixed(2) + " s";
@@ -1047,7 +1500,7 @@
     options("program", programOptions, c.program);
     for (const k of ["span", "grip", "profile"]) $(k).value = c[k];
     sliders.forEach((fn) => fn());
-    const comparing = doc.world.family === "support";
+    const comparing = doc.world?.family === "support";
     $("fixtureControls").hidden = !comparing;
     $("forceSupport").checked = !!c.forceSupport;
     $("surfaceControls").hidden = comparing && !c.forceSupport;
@@ -1060,8 +1513,9 @@
     const kind = Number.isInteger(c.member)
       ? doc.world.members[c.member]
       : null;
-    const about =
-      c.member === "scan"
+    const about = loaded()
+      ? "Each step starts from the loaded pose. The short tail follows the grip. Forces, inertia and obstacle contact are unknown."
+      : c.member === "scan"
         ? "Mechanical prediction plus a correction learned from eight motions. Editing stops the sensor replay."
         : archive()
           ? "Stored estimate. Edits switch to three separate mechanical models fitted to the starting poses."
@@ -1083,6 +1537,7 @@
         : "";
     set("explanation", about + hint + issue);
     sensorPanel();
+    if (loaded()) beamPanel();
     reachSummary();
     if (doc.source?.kind === "depth") {
       set(
@@ -1115,22 +1570,28 @@
         job.trial,
         y,
         doc.observation,
-        doc.scan?.score_ids ?? doc.monitor?.score_ids,
+        loaded()
+          ? beamScore()
+          : (doc.scan?.score_ids ?? doc.monitor?.score_ids),
       ).trace;
       set("metricName", isSim() ? "Frame gap" : "Frame error");
       set("mean", fmt(average(trace.slice(2))) + " mm mean");
-      foot = doc.scan
+      foot = loaded()
         ? (isSim() ? "Synthetic. " : "") +
-          (c.member === "scan" ? "10 ms delayed stream. " : "") +
-          "Only points outside the grip and sensor sets count."
-        : doc.monitor
-          ? (isSim() ? "Synthetic. " : "Tracked data. ") +
-            "Only interior points count. Forks, tips, grips and starting poses are excluded."
-          : isSim()
-            ? "Simulated reference. The gap uses free landmarks only."
-            : isKnown && !change.edited
-              ? "Mean 3D distance at free landmarks. The two starting frames are excluded."
-              : "Free landmarks only. The comparison is descriptive after editing or fitting.";
+          (change.edited || doc.source?.edited ? "Edited assumptions. " : "") +
+          "Mean gap beyond the first free span. The short tail and both starting poses are excluded."
+        : doc.scan
+          ? (isSim() ? "Synthetic. " : "") +
+            (c.member === "scan" ? "10 ms delayed stream. " : "") +
+            "Only points outside the grip and sensor sets count."
+          : doc.monitor
+            ? (isSim() ? "Synthetic. " : "Tracked data. ") +
+              "Only interior points count. Forks, tips, grips and starting poses are excluded."
+            : isSim()
+              ? "Simulated reference. The gap uses free landmarks only."
+              : isKnown && !change.edited
+                ? "Mean 3D distance at free landmarks. The two starting frames are excluded."
+                : "Free landmarks only. The comparison is descriptive after editing or fitting.";
     } else {
       trace = y.map((p, k) =>
         average(p.map((v, i) => 1000 * norm(sub(v, y[0][i])))),
@@ -1159,14 +1620,16 @@
       n = t.start[0].length;
     const selectedRun = Number.isInteger(c.member) ? c.member : null;
     const run = result.runs[selectedRun ?? 0],
-      settings = job.world.members[selectedRun ?? 0].model.settings;
+      settings = loaded()
+        ? null
+        : job.world.members[selectedRun ?? 0].model.settings;
     const xyz = tracePoints();
     const prediction = xyz[frame],
       obs = doc.observation?.[frame] ?? doc.shape_goal;
     const driven = t.driver[frame].flatMap((q, i) => (q[0] ? [i] : []));
     const physical = selectedRun !== null;
     const omit =
-      job.world.family === "support" &&
+      job.world?.family === "support" &&
       !physical &&
       job.world.members.length > 1;
     const pairs = edges(t.chains);
@@ -1197,15 +1660,20 @@
       edges: pairs,
       driven,
       selected,
-      floor: omit ? -1000 : settings[4],
-      ball: omit ? [0, 0, 0, 0] : settings.slice(7, 11),
-      radius: settings[6],
+      floor: loaded() || omit ? -1000 : settings[4],
+      ball: loaded() || omit ? [0, 0, 0, 0] : settings.slice(7, 11),
+      radius: loaded() ? 0.004 : settings[6],
       bits: flags,
       count: n,
       show,
       trail,
       edit: tab === "action",
       ensemble: result.runs.map((x) => x.xyz[frame]),
+      inferredPoint: loaded() ? doc.completion?.index : null,
+      arcs:
+        loaded() && frame >= 2 && result.runs.length > 1 && show.ensemble
+          ? F.rollArcs(t, prediction, c.angleRange)
+          : null,
       target,
     };
     view.draw();
@@ -1219,11 +1687,13 @@
             : "Amber · target shape"
           : change.simulation
             ? "Simulation · New conditions"
-            : omit
-              ? "Multiple support hypotheses"
-              : flags?.some((x) => x & 14)
-                ? "Model contact"
-                : "";
+            : loaded() && show.ensemble && result.runs.length > 1
+              ? "Roll limits · ±" + c.angleRange.toFixed(1) + "°"
+              : omit
+                ? "Multiple support hypotheses"
+                : flags?.some((x) => x & 14)
+                  ? "Model contact"
+                  : "";
     set("callout", warning);
     set(
       "point-kind",
@@ -1259,7 +1729,7 @@
     );
     const pin = c.pins.includes(selected);
     $("pin").innerHTML = svg("pin") + (pin ? "Free landmark" : "Fix in place");
-    $("pin").disabled = !!doc.trial.driver[1][selected][0];
+    $("pin").disabled = loaded() || !!doc.trial.driver[1][selected][0];
     set("time", (frame * t.dt).toFixed(2));
     $("scrub").value = frame;
     $("scrub").setAttribute(
@@ -1410,6 +1880,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
   function showModels() {
+    if (loaded()) return beamModels();
     const box = modal("Competing explanations");
     box.append(
       node(
@@ -1476,6 +1947,13 @@
       "Reset to the synthetic example",
       "A branching harness with two moving grips, four models and a simulated reference.",
       () => safe(async () => mount(await resource("example.json"))),
+    );
+    choice(
+      box,
+      "compare",
+      "Change a harness grip",
+      "Recover a hidden starting point and compare possible branch rotations in a synthetic recording.",
+      () => safe(async () => mount(await resource("beam.json"))),
     );
     choice(
       box,
@@ -1602,7 +2080,7 @@
         "Portable simulator",
         "Current model, initial poses and imposed paths. Free-marker outcomes are excluded.",
         () => {
-          download(F.experiment(doc, c), "json", "model");
+          download(F.experiment(doc, c), "json", loaded() ? "loaded" : "model");
         },
       );
     choice(
@@ -1799,6 +2277,7 @@
           "No matching recording for this forecast. Test the motion before interpreting the schedule.",
         ),
       );
+    if (loaded()) cameraPanel(pane, observed);
     const live = node("section");
     live.append(
       node("h3", "With no advance schedule"),
@@ -1901,6 +2380,7 @@
   };
   function plan() {
     stop();
+    if (loaded()) return beamPlan();
     activePlan = F.plan(doc, c, selected);
     const { decision, plans, probe, robust, rank, duration, removed } =
       activePlan;
@@ -2184,7 +2664,9 @@
       ),
       node(
         "p",
-        "Model weights reflect the chosen candidates and fit. The mechanisms can agree on observed motion and disagree on a new action.",
+        loaded()
+          ? "A violet diamond marks a missing starting point. Violet arcs show how the tips can move if the assumed roll changes. Errors in the rest of the model can move the tips outside these arcs."
+          : "Model weights reflect the chosen candidates and fit. The mechanisms can agree on observed motion and disagree on a new action.",
       ),
     );
   };
@@ -2293,18 +2775,23 @@
         F.validate(data.document);
         const member = data.settings?.member;
         check(
-          member === "mean" ||
-            !!F.archive(data.document, data.settings) ||
-            (member === "scan" &&
-              data.document.scan &&
-              (data.document.observation || data.document.stream) &&
-              !F.changed(data.document, data.settings).edited) ||
-            (member === "hybrid" &&
-              (data.document.world.correction || data.document.world.drift) &&
-              !F.changed(data.document, data.settings).edited) ||
-            (Number.isInteger(member) &&
-              member >= 0 &&
-              member < data.document.world.members.length),
+          F.isBeam(data.document)
+            ? ["translate", "local", "left", "distributed", "right"].includes(
+                member,
+              )
+            : member === "mean" ||
+                !!F.archive(data.document, data.settings) ||
+                (member === "scan" &&
+                  data.document.scan &&
+                  (data.document.observation || data.document.stream) &&
+                  !F.changed(data.document, data.settings).edited) ||
+                (member === "hybrid" &&
+                  (data.document.world.correction ||
+                    data.document.world.drift) &&
+                  !F.changed(data.document, data.settings).edited) ||
+                (Number.isInteger(member) &&
+                  member >= 0 &&
+                  member < data.document.world.members.length),
           "Unknown active model",
         );
         check(
@@ -2433,12 +2920,13 @@
     return name.endsWith("json") ? res.json() : res.arrayBuffer();
   }
   async function start() {
-    const [cpu, blood, probe] = await Promise.all([
+    const [cpu, blood, probe, beam] = await Promise.all([
       resource("solver.wasm"),
       resource("decision.wasm"),
       resource("probe.wasm"),
+      resource("beam.wasm"),
     ]);
-    await F.init(cpu, blood, probe);
+    await Promise.all([F.init(cpu, blood, probe), F.initBeam(beam)]);
     let data;
     try {
       data = await resource("session.json");

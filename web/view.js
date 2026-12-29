@@ -397,9 +397,49 @@
       const c = this.ctx;
       c.font = '500 11px "IBM Plex Mono",monospace';
       const w = c.measureText(label).width + 14;
-      const x = clip(p[0] + dx, 6, Math.max(6, this.W - w - 6)),
-        y = clip(p[1] + dy, 8, Math.max(8, this.H - 29));
-      const anchor = [x + (dx < 0 ? w : 0), y + 10];
+      // Avoid covering the observed or predicted path, especially when
+      // a moving grip has visible cable on both sides of it.
+      const options = [
+        [dx, dy],
+        [dx, -dy - 21],
+        [dx < 0 ? 30 : -w - 30, dy],
+        [dx < 0 ? 30 : -w - 30, -dy - 21],
+        [-w * 0.5, -58],
+        [-w * 0.5, 34],
+        [dx, dy - 32],
+        [dx, dy + 34],
+      ];
+      let x = 0,
+        y = 0,
+        best = Infinity;
+      for (const [cx, cy] of options) {
+        const left = clip(p[0] + cx, 6, Math.max(6, this.W - w - 6)),
+          top = clip(p[1] + cy, 8, Math.max(8, this.H - 29));
+        const overlap = this.labels.some(
+          ([a, b, r, s]) =>
+            a < left + w + 4 && r > left - 4 && b < top + 25 && s > top - 4,
+        );
+        const covered = this.protected.reduce(
+          (hits, v) =>
+            hits +
+            Number(
+              v[0] > left - 8 &&
+                v[0] < left + w + 8 &&
+                v[1] > top - 8 &&
+                v[1] < top + 29,
+            ),
+          0,
+        );
+        const penalty = covered + 20 * Number(overlap) + 5 * Number(top < 48);
+        if (penalty < best) {
+          best = penalty;
+          x = left;
+          y = top;
+        }
+        if (best === 0) break;
+      }
+      this.labels.push([x, y, x + w, y + 21]);
+      const anchor = [clip(p[0], x, x + w), clip(p[1], y, y + 21)];
       this.line(p, anchor, ink, 0.85);
       c.beginPath();
       c.roundRect(x, y, w, 21, 4);
@@ -466,6 +506,12 @@
       const main = s.pose.map((p) => this.px(p)),
         real = s.ref?.map((p) => this.px(p));
       this.points = main.slice(0, s.count);
+      this.labels = [];
+      this.protected = [...main, ...(s.show.ref && real ? real : [])];
+      for (const [a, b] of s.edges) {
+        this.protected.push(pair(main, a, b));
+        if (s.show.ref && real) this.protected.push(pair(real, a, b));
+      }
       if (s.show.grid || s.floor > -999)
         this.grid(s.floor > -999 ? s.floor : this.bottom, s.floor > -999);
       if (s.ball[0] > 0) {
@@ -491,6 +537,17 @@
           for (const [a, b] of s.edges)
             this.line(group[a], group[b], "rgba(53,109,155,.36)", 2.3);
         }
+      if (s.show.ensemble && s.arcs) {
+        for (const arc of s.arcs) {
+          const u = arc.map((v) => this.px(v));
+          for (let i = 1; i < u.length; i++) {
+            this.line(u[i - 1], u[i], "rgba(105,81,163,.25)", 6);
+            this.line(u[i - 1], u[i], "#6951a3", 1.45);
+          }
+          for (const endpoint of [u[0], u.at(-1)])
+            this.circle(endpoint, 3, "#f6f1ff", "#6951a3", 1.5);
+        }
+      }
       if (s.show.ref && real) {
         for (const [a, b] of s.edges)
           this.line(real[a], real[b], "#b47a25", 2.8, [4, 4]);
@@ -596,6 +653,20 @@
           if (!s.driven.includes(i))
             this.circle(p, 3.2, "#fff9ed", "#aa6d12", 1.7);
         }
+      if (s.inferredPoint != null && s.show.nodes && s.show.pred) {
+        const p = this.points[s.inferredPoint];
+        const ring = [
+          [0, 9],
+          [9, 0],
+          [0, -9],
+          [-9, 0],
+          [0, 9],
+        ].map(([x, y]) => [p[0] + x, p[1] + y]);
+        for (let k = 0; k < 4; k++) {
+          this.line(ring[k], ring[k + 1], "#ffffff", 4.5);
+          this.line(ring[k], ring[k + 1], "#6940a3", 2.1);
+        }
+      }
       if (s.show.clamps)
         grips.forEach((v, i) => {
           const p = this.px(add(v, [0, 0, 0.14 * span]));

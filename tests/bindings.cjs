@@ -7,6 +7,8 @@ require("../web/reach.js");
 require("../web/scan.js");
 require("../web/experiment.js");
 require("../web/measure.js");
+require("../web/beam.js");
+require("../web/roll.js");
 
 const elements = new Map(),
   buttons = [],
@@ -332,6 +334,64 @@ async function run() {
   assert.equal($("program").value, "record");
   assert.equal($("mean").textContent, initial);
   check();
+  await load("Change a harness grip", /missing marker/i);
+  assert.equal($("member").value, "distributed");
+  assert($("pin").hidden && $("release").disabled && !$("posePanel").hidden);
+  assert($("environmentSection").hidden);
+  assert(scene.pose && scene.ref && scene.ensemble.length === 3);
+  assert.match($("comparison").textContent, /short tail/);
+  const beamInitial = scene.pose,
+    baseText = $("mean").textContent;
+  $("hiddenChoice").onchange({ target: { value: "1" } });
+  check();
+  assert.notDeepEqual(scene.pose, beamInitial);
+  $("undo").click();
+  $("showScalar").click();
+  check();
+  assert.match($("scalarResult").textContent, /One input/);
+  assert.notDeepEqual(scene.pose, beamInitial);
+  $("clearScalar").click();
+  assert.equal($("mean").textContent, baseText);
+  $("member").onchange({ target: { value: "translate" } });
+  check();
+  assert($("beamRoll").hidden);
+  assert.notDeepEqual(scene.pose, beamInitial);
+  $("reset").click();
+  for (const [name, value] of [
+    ["s-stretch", "120"],
+    ["s-socket", "22"],
+    ["s-rollLeft", "11"],
+    ["s-length", "1.04"],
+  ]) {
+    const prev = scene.pose;
+    $(name).value = value;
+    $(name).oninput();
+    flush();
+    $(name).onchange();
+    check();
+    assert.notDeepEqual(prev, scene.pose);
+  }
+  $("reset").click();
+  tab("inspect");
+  hit("inspect", "Design a measurement");
+  check();
+  assert.match($("inspect").textContent, /With one bit/);
+  hit("inspect", "Read the simulated bit");
+  assert.match($("inspect").textContent, /extra distance/);
+  hit("inspect", "Export both decisions");
+  assert.equal(files.at(-1)[0], "camera-roll.json");
+  tab("plan");
+  $("optimize").click();
+  check();
+  assert.match($("advice").textContent, /21 grip/);
+  hit("advice", "Try (");
+  check();
+  assert.equal($("metricName").textContent, "Displacement");
+  $("export").click();
+  hit("dialogBody", "Portable simulator");
+  assert.equal(files.at(-1)[0], "loaded.json");
+  $("reset").click();
+  check();
   await load("Reset to the synthetic", /harness/i);
   assert($("sitePanel").hidden);
   for (const name of process.argv.slice(2)) {
@@ -366,6 +426,9 @@ async function run() {
       if (d.scan && d.observation) {
         assert.equal($("member").value, "scan");
         assert(scene.sample);
+      } else if (F.isBeam(d)) {
+        assert.equal($("member").value, d.config.transport);
+        assert($("pin").hidden);
       } else if (d.world.correction || d.world.drift)
         assert.equal($("member").value, "hybrid");
     }

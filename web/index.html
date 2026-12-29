@@ -98,9 +98,33 @@
             <select id="member"></select>
             <p id="explanation"></p>
             <div id="sitePanel" hidden></div>
+            <button id="loadedStart" class="link" hidden>Use the loaded starting shape</button>
             <button id="showWorlds" class="link" data-ico="compare">Compare hypotheses</button>
           </section>
-          <section>
+
+          <section id="posePanel" hidden>
+            <h3>Starting geometry</h3>
+            <p id="missingExplain"></p>
+            <label class="field" for="hiddenChoice">Missing marker</label>
+            <select id="hiddenChoice"></select>
+            <div id="scalarUpdate">
+              <label class="field" id="coordinateLabel" for="scalarValue">Projected position (mm)</label>
+              <input type="number" id="scalarValue" min="-100000" max="100000" step="any" autocomplete="off">
+              <button id="useScalar" class="wide">Apply one coordinate</button>
+              <button id="showScalar" class="link">Use the recorded projection</button>
+            </div>
+            <p id="scalarResult"></p>
+            <button id="clearScalar" class="link" hidden>Remove reading</button>
+          </section>
+          <section id="beamParameters" hidden>
+            <h3>Incremental response</h3>
+            <p>Penalties are relative weights. A high socket weight holds the direction at the near grip.</p>
+            <div id="beamStiffness"></div>
+            <h3>Unmeasured roll</h3>
+            <div id="beamRoll"></div>
+            <p id="beamStatus"></p>
+          </section>
+          <section id="matterSection">
             <div class="spread"><h3>Material</h3><button class="link" id="materialReset">Restore</button></div>
             <div id="material"></div>
           </section>
@@ -110,7 +134,7 @@
             <select id="span" aria-label="Local span"></select>
             <div id="segment"></div>
           </section>
-          <section>
+          <section id="environmentSection">
             <h3>Environment</h3>
             <div id="environment"></div>
             <div id="fixtureControls" hidden>
@@ -141,7 +165,7 @@
           </section>
           <section><h3>Displacement</h3><div id="motion"></div></section>
           <section><h3>Timing</h3><div id="timing"></div>
-            <label class="check"><input type="checkbox" id="release"> Release after motion</label>
+            <label class="check" id="releaseLabel"><input type="checkbox" id="release"> Release after motion</label>
             <button id="clearAction" class="wide">Restore original motion</button>
             <p>New actions are simulations. Grip travel and force limits are unknown.</p>
           </section>
@@ -167,7 +191,7 @@
             <p id="planningPoint"></p>
             <div id="goal"></div>
             <button class="wide primary" id="optimize" data-ico="target">Compare moves</button>
-            <p>Simulated from reset. Each move takes 1.6 s or less. Confirm actual reach, clearance and load separately.</p>
+            <p id="planWarning">Simulated from reset. Each move takes 1.6 s or less. Confirm actual reach, clearance and load separately.</p>
           </section>
           <div id="advice"></div>
         </div>
@@ -183,5 +207,5 @@
 <noscript>JavaScript and WebAssembly are required. Use the Python replay tool for a nonvisual forecast.</noscript>
 <script src="kernel.js"></script>
 <script src="view.js"></script><script src="experiment.js"></script>
-<script src="measure.js"></script><script src="reach.js"></script><script src="scan.js"></script><script src="app.js"></script>
+<script src="measure.js"></script><script src="reach.js"></script><script src="scan.js"></script><script src="beam.js"></script><script src="roll.js"></script><script src="app.js"></script>
 </body></html>

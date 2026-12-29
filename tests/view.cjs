@@ -7,6 +7,7 @@ const { createCanvas, GlobalFonts } = require("@napi-rs/canvas");
 const F = require("../web/kernel.js");
 require("../web/reach.js");
 require("../web/scan.js");
+require("../web/beam.js");
 require("../web/experiment.js");
 global.window = { Forge: F, devicePixelRatio: 1 };
 global.ResizeObserver = class {
@@ -23,6 +24,7 @@ async function main() {
       fs.readFileSync("web/" + id + ".wasm"),
     ),
   );
+  await F.initBeam(fs.readFileSync("web/beam.wasm"));
   const doc = F.validate(
     JSON.parse(fs.readFileSync(process.argv[2] || "web/example.json")),
   );
@@ -45,7 +47,7 @@ async function main() {
   const show = {
     pred: true,
     ref: true,
-    ensemble: false,
+    ensemble: F.isBeam(doc),
     grid: true,
     clamps: true,
     diff: false,
@@ -61,7 +63,8 @@ async function main() {
         ...t.start[1].slice(-2).map((v) => F.add(v, proof.upper_shift_m)),
       ]
     : null;
-  const selected = t.chains.length > 1 ? t.chains[1].at(-1) : 5;
+  const selected =
+    t.chains.length > 1 ? t.chains.at(F.isBeam(doc) ? -1 : 1).at(-1) : 5;
   for (const [w, h] of [
     [880, 570],
     [680, 440],
@@ -89,13 +92,18 @@ async function main() {
       selected,
       floor: -1000,
       ball: [0, 0, 0, 0],
-      radius: doc.world.members[0].model.settings[6],
+      radius: F.isBeam(doc) ? 0.004 : doc.world.members[0].model.settings[6],
       bits: null,
       count: t.start[0].length,
       show,
       trail: null,
       edit: false,
       ensemble: r.runs.map((z) => z.xyz[frame]),
+      inferredPoint: doc.completion?.index,
+      arcs:
+        F.isBeam(doc) && r.runs.length > 1
+          ? F.rollArcs(t, xyz[frame], doc.half_angle_deg)
+          : null,
       target: null,
     };
     for (const mode of ["3d", "front", "top"]) {

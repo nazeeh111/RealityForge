@@ -31,6 +31,7 @@
     return names;
   }
   const defaults = (d) => {
+    if (F.isBeam(d)) return F.beamDefaults(d, actionDefaults());
     const p = d.trial.start[1],
       trunk = d.trial.chains[0],
       h = Math.min(...p.map((v) => v[2])),
@@ -82,6 +83,7 @@
     release: false,
   });
   function changed(d, c) {
+    if (F.isBeam(d)) return F.beamChanged(d, c);
     const base = defaults(d);
     const action = !!(
       c.x ||
@@ -194,6 +196,7 @@
       check(d.shape_goal, "The stored waypoints require a target.");
     const change = changed(d, c);
     const trial = change.action ? makeTrial(d.trial, c) : d.trial;
+    if (F.isBeam(d)) return F.beamProgram(d, c, trial);
     const single = select && Number.isInteger(c.member);
     const members = d.world.members.map((m) => ({
       ...m,

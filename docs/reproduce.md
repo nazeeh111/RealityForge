@@ -11,7 +11,9 @@ Use a fresh clone on a local disk. From its root, start with a C++17 compiler, M
 
 The [branched sensor comparison](branches.md) was locked at [6ce8fe2](https://github.com/nazeeh111/RealityForge/commit/6ce8fe2efc742a203fe87382b1a125f261abbae9). See the [observer workflow](observer.md) and [failure analysis](../results/branches/README.md). The [single-camera depth check](depth.md) was locked separately at [0c77c7e](https://github.com/nazeeh111/RealityForge/commit/0c77c7e296b833418d503ac86901070b80d69c6b). Its [planning extension](shape-planning.md) uses two reconstructed poses and no recorded motion.
 
-For a check without downloading external data, run `python3 -m scripts.check_tables`. It checks the eight studies’ method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
+The [additional grip test](regrasp.md) was frozen at [69cba35](https://github.com/nazeeh111/RealityForge/commit/69cba352d87ded0649922da0efce6cd4dff51473). Use the [individual replay](loaded.md) for a CPU workflow with a concealed starting point, a [conditional camera decision](roll.md) and an editable loaded shape. The full study needs PyTorch. The [pre-outcome review](regrasp-review.md) explains the signed comparisons and failure costs.
+
+For a check without downloading external data, run `python3 -m scripts.check_tables`. It checks the nine studies’ method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
 
 The [one-channel study](sweep.md) uses [revision e4894ef](https://github.com/nazeeh111/RealityForge/commit/e4894ef3c97bf9c9e6331708c1582af712068fa4). The roster for the additional motions used file metadata. Their coordinate arrays were decoded only after the lock was published. The same eleven physical specimens were studied previously. For the short reproduction run `python3 -m scripts.one_scan`. For the [streaming receiver](cycle.md) also run `make -f native/stream.mk` before `make test`.
 
@@ -138,6 +140,7 @@ Use the shipped HTML or serve the app locally with `python3 -m forge.serve`. For
 ```sh
 node tests/kernel.cjs
 node tests/controls.cjs
+node tests/beam.cjs
 node tests/import.cjs
 node tests/observer.cjs
 node tests/reach.cjs
@@ -152,10 +155,12 @@ The tests use Node with WebAssembly and structured cloning. To regenerate the sc
 ```sh
 make wasm WASM_CXX=clang++
 make -f native/experimental.mk wasm WASM_CXX=clang++
+make -f native/beam.mk wasm WASM_CXX=clang++
 make plan BLOOD=/absolute/path/to/blood WASM_CC=clang WASM_LD=wasm-ld
 python3 scripts/bundle.py
 make test
 node tests/controls.cjs
+node tests/beam.cjs
 ```
 
 The native Blood parity test skips when its optional library is absent. The web tests execute the distributed Blood and C++ binaries. Changes to the numerical methods after these public evaluations require a new protocol and fresh evidence.
