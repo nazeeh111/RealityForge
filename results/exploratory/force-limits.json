@@ -1,0 +1,1459 @@
+{
+  "exploratory": true,
+  "oracle_uses_future_outcomes": true,
+  "phase_bound_deg": {
+    "10g_0": 0.04887436718988592,
+    "10g_1": 0.023615448484651885,
+    "10g_2": 0.014449604890137255,
+    "10g_3": 0.03257450711232571,
+    "15g_0": 0.02302310876628127,
+    "15g_1": 0.015336052331117879,
+    "15g_2": 0.0006687096794936362,
+    "15g_3": 0.04391213531361732
+  },
+  "pooled": [
+    {
+      "base": "phase",
+      "oracle_mse_fraction": 0.7522157625566721,
+      "outside_fraction": 0.757125,
+      "rms_error_mN": 30.19011315170142,
+      "rms_excess_mN": 15.028013571547486,
+      "rms_oracle_mN": 26.183997788838887,
+      "rms_width_mN": 9.832672020595895,
+      "schedule": "uniform"
+    },
+    {
+      "base": "phase",
+      "oracle_mse_fraction": 0.6189111312004981,
+      "outside_fraction": 0.7864375,
+      "rms_error_mN": 33.28294971277505,
+      "rms_excess_mN": 20.54636224194429,
+      "rms_oracle_mN": 26.183997788838887,
+      "rms_width_mN": 8.89681401750418,
+      "schedule": "active"
+    },
+    {
+      "base": "phase",
+      "oracle_mse_fraction": 0.02193748751392623,
+      "outside_fraction": 0.719,
+      "rms_error_mN": 176.78381929891404,
+      "rms_excess_mN": 174.83396988487442,
+      "rms_oracle_mN": 26.183997788838887,
+      "rms_width_mN": 67.50853311685312,
+      "schedule": "first"
+    },
+    {
+      "base": "phase",
+      "oracle_mse_fraction": 0.6936538356402057,
+      "outside_fraction": 0.9609583333333334,
+      "rms_error_mN": 31.43869855563264,
+      "rms_excess_mN": 17.40086281383825,
+      "rms_oracle_mN": 26.183997788838887,
+      "rms_width_mN": 1.5804160166996608,
+      "schedule": "dense"
+    },
+    {
+      "base": "bank",
+      "oracle_mse_fraction": 0.6259621406647518,
+      "outside_fraction": 0.7792916666666667,
+      "rms_error_mN": 34.90498519895824,
+      "rms_excess_mN": 21.347412375607288,
+      "rms_oracle_mN": 27.616045636645033,
+      "rms_width_mN": 9.307221521764003,
+      "schedule": "uniform"
+    },
+    {
+      "base": "bank",
+      "oracle_mse_fraction": 0.6158608829345658,
+      "outside_fraction": 0.78021875,
+      "rms_error_mN": 35.19007412017153,
+      "rms_excess_mN": 21.810441077105803,
+      "rms_oracle_mN": 27.616045636645033,
+      "rms_width_mN": 9.143048041403578,
+      "schedule": "active"
+    },
+    {
+      "base": "bank",
+      "oracle_mse_fraction": 0.013992030190977445,
+      "outside_fraction": 0.7048541666666667,
+      "rms_error_mN": 233.4646465976235,
+      "rms_excess_mN": 231.8255707085566,
+      "rms_oracle_mN": 27.616045636645033,
+      "rms_width_mN": 96.88861623004595,
+      "schedule": "first"
+    },
+    {
+      "base": "bank",
+      "oracle_mse_fraction": 0.6454330828846575,
+      "outside_fraction": 0.9614895833333333,
+      "rms_error_mN": 34.374459699472645,
+      "rms_excess_mN": 20.468451407603045,
+      "rms_oracle_mN": 27.616045636645033,
+      "rms_width_mN": 1.5299394598967606,
+      "schedule": "dense"
+    },
+    {
+      "base": "choose",
+      "oracle_mse_fraction": 0.6201987864097644,
+      "outside_fraction": 0.78946875,
+      "rms_error_mN": 37.04067954340308,
+      "rms_excess_mN": 22.827435253794437,
+      "rms_oracle_mN": 29.17053548995805,
+      "rms_width_mN": 9.178596833197897,
+      "schedule": "uniform"
+    },
+    {
+      "base": "choose",
+      "oracle_mse_fraction": 0.6110025082448679,
+      "outside_fraction": 0.7950104166666667,
+      "rms_error_mN": 37.31839052109503,
+      "rms_excess_mN": 23.275354569029744,
+      "rms_oracle_mN": 29.17053548995805,
+      "rms_width_mN": 8.754956016915202,
+      "schedule": "active"
+    },
+    {
+      "base": "choose",
+      "oracle_mse_fraction": 0.021878274173462022,
+      "outside_fraction": 0.6312395833333333,
+      "rms_error_mN": 197.21405885346073,
+      "rms_excess_mN": 195.04477657370208,
+      "rms_oracle_mN": 29.17053548995805,
+      "rms_width_mN": 90.21029625678456,
+      "schedule": "first"
+    },
+    {
+      "base": "choose",
+      "oracle_mse_fraction": 0.6491869698621251,
+      "outside_fraction": 0.9637291666666666,
+      "rms_error_mN": 36.20424577566623,
+      "rms_excess_mN": 21.443583455522155,
+      "rms_oracle_mN": 29.17053548995805,
+      "rms_width_mN": 1.5226756801388586,
+      "schedule": "dense"
+    },
+    {
+      "base": "fixed",
+      "oracle_mse_fraction": 0.7507131528606868,
+      "outside_fraction": 0.78971875,
+      "rms_error_mN": 43.014510079472544,
+      "rms_excess_mN": 21.476557210942776,
+      "rms_oracle_mN": 37.26936500320532,
+      "rms_width_mN": 9.410764889150386,
+      "schedule": "uniform"
+    },
+    {
+      "base": "fixed",
+      "oracle_mse_fraction": 0.6532931948117041,
+      "outside_fraction": 0.8093333333333333,
+      "rms_error_mN": 46.11029770068731,
+      "rms_excess_mN": 27.150579852074294,
+      "rms_oracle_mN": 37.26936500320532,
+      "rms_width_mN": 8.84466017665581,
+      "schedule": "active"
+    },
+    {
+      "base": "fixed",
+      "oracle_mse_fraction": 0.06119325313108554,
+      "outside_fraction": 0.7110520833333334,
+      "rms_error_mN": 150.66078380331086,
+      "rms_excess_mN": 145.9783073216217,
+      "rms_oracle_mN": 37.26936500320532,
+      "rms_width_mN": 88.04944394436166,
+      "schedule": "first"
+    },
+    {
+      "base": "fixed",
+      "oracle_mse_fraction": 0.8274185245119805,
+      "outside_fraction": 0.9629166666666666,
+      "rms_error_mN": 40.97220843398631,
+      "rms_excess_mN": 17.021054497764606,
+      "rms_oracle_mN": 37.26936500320532,
+      "rms_width_mN": 1.56510849294029,
+      "schedule": "dense"
+    }
+  ],
+  "reference": "45599aaba0fbe904b6d27ce4230c251755077b21432f1056d1501ccf09c0e251",
+  "trials": [
+    {
+      "base": "phase",
+      "outside_components": 9131,
+      "rms_error_mN": 26.435042137387395,
+      "rms_excess_mN": 12.817798737585461,
+      "rms_oracle_mN": 23.1195910069404,
+      "rms_width_mN": 8.583506408880924,
+      "schedule": "uniform",
+      "trial": "10g_0"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9101,
+      "rms_error_mN": 25.891357123654895,
+      "rms_excess_mN": 11.655337205608229,
+      "rms_oracle_mN": 23.1195910069404,
+      "rms_width_mN": 8.318837884561908,
+      "schedule": "active",
+      "trial": "10g_0"
+    },
+    {
+      "base": "phase",
+      "outside_components": 10819,
+      "rms_error_mN": 220.62063567981727,
+      "rms_excess_mN": 219.40590101325552,
+      "rms_oracle_mN": 23.1195910069404,
+      "rms_width_mN": 67.86014297682887,
+      "schedule": "first",
+      "trial": "10g_0"
+    },
+    {
+      "base": "phase",
+      "outside_components": 11446,
+      "rms_error_mN": 24.533640244467737,
+      "rms_excess_mN": 8.208776724748182,
+      "rms_oracle_mN": 23.1195910069404,
+      "rms_width_mN": 1.4718806503059543,
+      "schedule": "dense",
+      "trial": "10g_0"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9358,
+      "rms_error_mN": 28.779625258397456,
+      "rms_excess_mN": 17.14499718649084,
+      "rms_oracle_mN": 23.11527420319751,
+      "rms_width_mN": 7.979538857806136,
+      "schedule": "uniform",
+      "trial": "10g_0"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9520,
+      "rms_error_mN": 30.4964212961577,
+      "rms_excess_mN": 19.89260692779433,
+      "rms_oracle_mN": 23.11527420319751,
+      "rms_width_mN": 8.031764708695894,
+      "schedule": "active",
+      "trial": "10g_0"
+    },
+    {
+      "base": "bank",
+      "outside_components": 8754,
+      "rms_error_mN": 383.4868305116619,
+      "rms_excess_mN": 382.7895417515884,
+      "rms_oracle_mN": 23.11527420319751,
+      "rms_width_mN": 43.280310588516905,
+      "schedule": "first",
+      "trial": "10g_0"
+    },
+    {
+      "base": "bank",
+      "outside_components": 11535,
+      "rms_error_mN": 24.171264542510066,
+      "rms_excess_mN": 7.066408429675942,
+      "rms_oracle_mN": 23.11527420319751,
+      "rms_width_mN": 1.1289041818767651,
+      "schedule": "dense",
+      "trial": "10g_0"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9775,
+      "rms_error_mN": 30.42376435966255,
+      "rms_excess_mN": 19.31494915405492,
+      "rms_oracle_mN": 23.50613062561652,
+      "rms_width_mN": 7.9630257549426675,
+      "schedule": "uniform",
+      "trial": "10g_0"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9813,
+      "rms_error_mN": 32.044085155689764,
+      "rms_excess_mN": 21.778090285343016,
+      "rms_oracle_mN": 23.50613062561652,
+      "rms_width_mN": 7.9179739364419435,
+      "schedule": "active",
+      "trial": "10g_0"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9562,
+      "rms_error_mN": 278.47757926471905,
+      "rms_excess_mN": 277.4837364173788,
+      "rms_oracle_mN": 23.50613062561652,
+      "rms_width_mN": 43.47743138160921,
+      "schedule": "first",
+      "trial": "10g_0"
+    },
+    {
+      "base": "choose",
+      "outside_components": 11562,
+      "rms_error_mN": 26.010438519007568,
+      "rms_excess_mN": 11.135741329724091,
+      "rms_oracle_mN": 23.50613062561652,
+      "rms_width_mN": 1.2218335477121827,
+      "schedule": "dense",
+      "trial": "10g_0"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9325,
+      "rms_error_mN": 31.687527612726566,
+      "rms_excess_mN": 11.446826216132628,
+      "rms_oracle_mN": 29.547750773704724,
+      "rms_width_mN": 8.123457084265953,
+      "schedule": "uniform",
+      "trial": "10g_0"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9759,
+      "rms_error_mN": 36.177393920296716,
+      "rms_excess_mN": 20.874248611132177,
+      "rms_oracle_mN": 29.547750773704724,
+      "rms_width_mN": 8.010269698302087,
+      "schedule": "active",
+      "trial": "10g_0"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 8814,
+      "rms_error_mN": 123.27769765805273,
+      "rms_excess_mN": 119.68425612454337,
+      "rms_oracle_mN": 29.547750773704724,
+      "rms_width_mN": 41.40241202042149,
+      "schedule": "first",
+      "trial": "10g_0"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 11506,
+      "rms_error_mN": 30.321587624692434,
+      "rms_excess_mN": 6.806548339425304,
+      "rms_oracle_mN": 29.547750773704724,
+      "rms_width_mN": 1.2471341765454087,
+      "schedule": "dense",
+      "trial": "10g_0"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9057,
+      "rms_error_mN": 29.652886476951448,
+      "rms_excess_mN": 16.52620190696146,
+      "rms_oracle_mN": 24.62068900224592,
+      "rms_width_mN": 9.365258697423782,
+      "schedule": "uniform",
+      "trial": "10g_1"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9286,
+      "rms_error_mN": 31.239536118586216,
+      "rms_excess_mN": 19.228372004908273,
+      "rms_oracle_mN": 24.62068900224592,
+      "rms_width_mN": 8.643049473537735,
+      "schedule": "active",
+      "trial": "10g_1"
+    },
+    {
+      "base": "phase",
+      "outside_components": 8235,
+      "rms_error_mN": 50.88717743688619,
+      "rms_excess_mN": 44.53455400638728,
+      "rms_oracle_mN": 24.62068900224592,
+      "rms_width_mN": 36.138226705704426,
+      "schedule": "first",
+      "trial": "10g_1"
+    },
+    {
+      "base": "phase",
+      "outside_components": 11516,
+      "rms_error_mN": 28.78416652226743,
+      "rms_excess_mN": 14.911402195511606,
+      "rms_oracle_mN": 24.62068900224592,
+      "rms_width_mN": 1.4935360689931652,
+      "schedule": "dense",
+      "trial": "10g_1"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9354,
+      "rms_error_mN": 32.25114260849987,
+      "rms_excess_mN": 17.134817775703176,
+      "rms_oracle_mN": 27.322778397286815,
+      "rms_width_mN": 8.750449321700037,
+      "schedule": "uniform",
+      "trial": "10g_1"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9666,
+      "rms_error_mN": 38.33139814269066,
+      "rms_excess_mN": 26.88423077244775,
+      "rms_oracle_mN": 27.322778397286815,
+      "rms_width_mN": 8.195790606416018,
+      "schedule": "active",
+      "trial": "10g_1"
+    },
+    {
+      "base": "bank",
+      "outside_components": 5927,
+      "rms_error_mN": 54.889685997448936,
+      "rms_excess_mN": 47.606127857149865,
+      "rms_oracle_mN": 27.322778397286815,
+      "rms_width_mN": 79.45437943181064,
+      "schedule": "first",
+      "trial": "10g_1"
+    },
+    {
+      "base": "bank",
+      "outside_components": 11524,
+      "rms_error_mN": 31.59097354192119,
+      "rms_excess_mN": 15.857344985183428,
+      "rms_oracle_mN": 27.322778397286815,
+      "rms_width_mN": 1.357896119338769,
+      "schedule": "dense",
+      "trial": "10g_1"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9195,
+      "rms_error_mN": 32.23758434066604,
+      "rms_excess_mN": 13.933032492178217,
+      "rms_oracle_mN": 29.071161822215895,
+      "rms_width_mN": 8.698059260284554,
+      "schedule": "uniform",
+      "trial": "10g_1"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9502,
+      "rms_error_mN": 36.79857591304929,
+      "rms_excess_mN": 22.56108905915201,
+      "rms_oracle_mN": 29.071161822215895,
+      "rms_width_mN": 8.15198561984257,
+      "schedule": "active",
+      "trial": "10g_1"
+    },
+    {
+      "base": "choose",
+      "outside_components": 5724,
+      "rms_error_mN": 46.01848222348962,
+      "rms_excess_mN": 35.673074670683604,
+      "rms_oracle_mN": 29.071161822215895,
+      "rms_width_mN": 77.74475785248497,
+      "schedule": "first",
+      "trial": "10g_1"
+    },
+    {
+      "base": "choose",
+      "outside_components": 11553,
+      "rms_error_mN": 32.54904644081997,
+      "rms_excess_mN": 14.639261405999731,
+      "rms_oracle_mN": 29.071161822215895,
+      "rms_width_mN": 1.386965286706105,
+      "schedule": "dense",
+      "trial": "10g_1"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9262,
+      "rms_error_mN": 39.4783226320998,
+      "rms_excess_mN": 10.96557328551318,
+      "rms_oracle_mN": 37.92484885090781,
+      "rms_width_mN": 8.826973235045998,
+      "schedule": "uniform",
+      "trial": "10g_1"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9686,
+      "rms_error_mN": 46.75301758767563,
+      "rms_excess_mN": 27.341369628994507,
+      "rms_oracle_mN": 37.92484885090781,
+      "rms_width_mN": 8.248293023601422,
+      "schedule": "active",
+      "trial": "10g_1"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 5561,
+      "rms_error_mN": 62.56140052451232,
+      "rms_excess_mN": 49.755750172459926,
+      "rms_oracle_mN": 37.92484885090781,
+      "rms_width_mN": 77.06354977632536,
+      "schedule": "first",
+      "trial": "10g_1"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 11535,
+      "rms_error_mN": 41.30949736601466,
+      "rms_excess_mN": 16.37621483336642,
+      "rms_oracle_mN": 37.92484885090781,
+      "rms_width_mN": 1.4112067821137135,
+      "schedule": "dense",
+      "trial": "10g_1"
+    },
+    {
+      "base": "phase",
+      "outside_components": 8528,
+      "rms_error_mN": 23.137882202869182,
+      "rms_excess_mN": 8.159787671148932,
+      "rms_oracle_mN": 21.65131538719106,
+      "rms_width_mN": 9.556175086342412,
+      "schedule": "uniform",
+      "trial": "10g_2"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9287,
+      "rms_error_mN": 26.52348223377354,
+      "rms_excess_mN": 15.32043249421135,
+      "rms_oracle_mN": 21.65131538719106,
+      "rms_width_mN": 8.342992235637528,
+      "schedule": "active",
+      "trial": "10g_2"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9119,
+      "rms_error_mN": 96.9226494465418,
+      "rms_excess_mN": 94.47338523489883,
+      "rms_oracle_mN": 21.65131538719106,
+      "rms_width_mN": 40.81011332631311,
+      "schedule": "first",
+      "trial": "10g_2"
+    },
+    {
+      "base": "phase",
+      "outside_components": 11475,
+      "rms_error_mN": 26.13112215496539,
+      "rms_excess_mN": 14.630655729737787,
+      "rms_oracle_mN": 21.65131538719106,
+      "rms_width_mN": 1.440997473412003,
+      "schedule": "dense",
+      "trial": "10g_2"
+    },
+    {
+      "base": "bank",
+      "outside_components": 8975,
+      "rms_error_mN": 26.779209557795365,
+      "rms_excess_mN": 11.271050672897218,
+      "rms_oracle_mN": 24.291757475927966,
+      "rms_width_mN": 9.143917345138936,
+      "schedule": "uniform",
+      "trial": "10g_2"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9194,
+      "rms_error_mN": 27.24088594406318,
+      "rms_excess_mN": 12.327870284366117,
+      "rms_oracle_mN": 24.291757475927966,
+      "rms_width_mN": 8.119802392238688,
+      "schedule": "active",
+      "trial": "10g_2"
+    },
+    {
+      "base": "bank",
+      "outside_components": 8465,
+      "rms_error_mN": 58.370892316388854,
+      "rms_excess_mN": 53.07609243851851,
+      "rms_oracle_mN": 24.291757475927966,
+      "rms_width_mN": 37.249318545322836,
+      "schedule": "first",
+      "trial": "10g_2"
+    },
+    {
+      "base": "bank",
+      "outside_components": 11375,
+      "rms_error_mN": 25.022808449811244,
+      "rms_excess_mN": 6.004286922411601,
+      "rms_oracle_mN": 24.291757475927966,
+      "rms_width_mN": 1.4392505044329222,
+      "schedule": "dense",
+      "trial": "10g_2"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9207,
+      "rms_error_mN": 28.855767330343554,
+      "rms_excess_mN": 10.551183569174997,
+      "rms_oracle_mN": 26.85754704943278,
+      "rms_width_mN": 9.032015918942163,
+      "schedule": "uniform",
+      "trial": "10g_2"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9289,
+      "rms_error_mN": 29.463555237981378,
+      "rms_excess_mN": 12.11500118650781,
+      "rms_oracle_mN": 26.85754704943278,
+      "rms_width_mN": 8.13470631410167,
+      "schedule": "active",
+      "trial": "10g_2"
+    },
+    {
+      "base": "choose",
+      "outside_components": 7816,
+      "rms_error_mN": 40.187132198119116,
+      "rms_excess_mN": 29.89444364420596,
+      "rms_oracle_mN": 26.85754704943278,
+      "rms_width_mN": 30.311616034613753,
+      "schedule": "first",
+      "trial": "10g_2"
+    },
+    {
+      "base": "choose",
+      "outside_components": 11492,
+      "rms_error_mN": 27.845971702039964,
+      "rms_excess_mN": 7.353251424935485,
+      "rms_oracle_mN": 26.85754704943278,
+      "rms_width_mN": 1.4316687663711907,
+      "schedule": "dense",
+      "trial": "10g_2"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9433,
+      "rms_error_mN": 37.35659839409292,
+      "rms_excess_mN": 11.648113536338595,
+      "rms_oracle_mN": 35.49418113750635,
+      "rms_width_mN": 9.371558992663365,
+      "schedule": "uniform",
+      "trial": "10g_2"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9507,
+      "rms_error_mN": 38.20471075857176,
+      "rms_excess_mN": 14.133754969010079,
+      "rms_oracle_mN": 35.49418113750635,
+      "rms_width_mN": 8.376222589697054,
+      "schedule": "active",
+      "trial": "10g_2"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 8857,
+      "rms_error_mN": 50.20601992137163,
+      "rms_excess_mN": 35.50785183199701,
+      "rms_oracle_mN": 35.49418113750635,
+      "rms_width_mN": 27.976219446754147,
+      "schedule": "first",
+      "trial": "10g_2"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 11520,
+      "rms_error_mN": 36.188988823094675,
+      "rms_excess_mN": 7.057337841988258,
+      "rms_oracle_mN": 35.49418113750635,
+      "rms_width_mN": 1.5196826959408996,
+      "schedule": "dense",
+      "trial": "10g_2"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9343,
+      "rms_error_mN": 31.134868459676138,
+      "rms_excess_mN": 16.03767190928629,
+      "rms_oracle_mN": 26.686571786788683,
+      "rms_width_mN": 8.975311021434155,
+      "schedule": "uniform",
+      "trial": "10g_3"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9490,
+      "rms_error_mN": 31.155659245344854,
+      "rms_excess_mN": 16.077997054378926,
+      "rms_oracle_mN": 26.686571786788683,
+      "rms_width_mN": 8.170585858893347,
+      "schedule": "active",
+      "trial": "10g_3"
+    },
+    {
+      "base": "phase",
+      "outside_components": 8281,
+      "rms_error_mN": 161.52938756977636,
+      "rms_excess_mN": 159.30966679688837,
+      "rms_oracle_mN": 26.686571786788683,
+      "rms_width_mN": 55.84300298053266,
+      "schedule": "first",
+      "trial": "10g_3"
+    },
+    {
+      "base": "phase",
+      "outside_components": 11555,
+      "rms_error_mN": 31.58110689116741,
+      "rms_excess_mN": 16.88766409957032,
+      "rms_oracle_mN": 26.686571786788683,
+      "rms_width_mN": 1.3781443102391988,
+      "schedule": "dense",
+      "trial": "10g_3"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9068,
+      "rms_error_mN": 34.05887907848269,
+      "rms_excess_mN": 17.857309109733,
+      "rms_oracle_mN": 29.00213363603018,
+      "rms_width_mN": 9.482481400903415,
+      "schedule": "uniform",
+      "trial": "10g_3"
+    },
+    {
+      "base": "bank",
+      "outside_components": 8537,
+      "rms_error_mN": 33.49425214494524,
+      "rms_excess_mN": 16.755332622989457,
+      "rms_oracle_mN": 29.00213363603018,
+      "rms_width_mN": 10.763700839269141,
+      "schedule": "active",
+      "trial": "10g_3"
+    },
+    {
+      "base": "bank",
+      "outside_components": 10640,
+      "rms_error_mN": 134.07355714599265,
+      "rms_excess_mN": 130.89917864653535,
+      "rms_oracle_mN": 29.00213363603018,
+      "rms_width_mN": 102.5876323719549,
+      "schedule": "first",
+      "trial": "10g_3"
+    },
+    {
+      "base": "bank",
+      "outside_components": 11399,
+      "rms_error_mN": 32.503845914164756,
+      "rms_excess_mN": 14.675702496630695,
+      "rms_oracle_mN": 29.00213363603018,
+      "rms_width_mN": 1.51533536836705,
+      "schedule": "dense",
+      "trial": "10g_3"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9622,
+      "rms_error_mN": 39.20591388532421,
+      "rms_excess_mN": 25.634281343592836,
+      "rms_oracle_mN": 29.66457994951193,
+      "rms_width_mN": 8.702996468079187,
+      "schedule": "uniform",
+      "trial": "10g_3"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9692,
+      "rms_error_mN": 38.97144291035474,
+      "rms_excess_mN": 25.274217276387706,
+      "rms_oracle_mN": 29.66457994951193,
+      "rms_width_mN": 8.801305828444674,
+      "schedule": "active",
+      "trial": "10g_3"
+    },
+    {
+      "base": "choose",
+      "outside_components": 7522,
+      "rms_error_mN": 94.34706629830629,
+      "rms_excess_mN": 89.56216620602716,
+      "rms_oracle_mN": 29.66457994951193,
+      "rms_width_mN": 77.46091490266117,
+      "schedule": "first",
+      "trial": "10g_3"
+    },
+    {
+      "base": "choose",
+      "outside_components": 11634,
+      "rms_error_mN": 38.47566541796942,
+      "rms_excess_mN": 24.502847299335293,
+      "rms_oracle_mN": 29.66457994951193,
+      "rms_width_mN": 1.3981637772890525,
+      "schedule": "dense",
+      "trial": "10g_3"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9338,
+      "rms_error_mN": 41.92279733915926,
+      "rms_excess_mN": 16.32246817701426,
+      "rms_oracle_mN": 38.61473772215187,
+      "rms_width_mN": 8.79939766959082,
+      "schedule": "uniform",
+      "trial": "10g_3"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9610,
+      "rms_error_mN": 47.47628284482138,
+      "rms_excess_mN": 27.620634739464354,
+      "rms_oracle_mN": 38.61473772215187,
+      "rms_width_mN": 8.232520513250845,
+      "schedule": "active",
+      "trial": "10g_3"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9656,
+      "rms_error_mN": 157.22771250147858,
+      "rms_excess_mN": 152.41212421948924,
+      "rms_oracle_mN": 38.61473772215187,
+      "rms_width_mN": 80.05433086437272,
+      "schedule": "first",
+      "trial": "10g_3"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 11579,
+      "rms_error_mN": 43.248457295428764,
+      "rms_excess_mN": 19.476423929560305,
+      "rms_oracle_mN": 38.61473772215187,
+      "rms_width_mN": 1.4196611339849274,
+      "schedule": "dense",
+      "trial": "10g_3"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9031,
+      "rms_error_mN": 28.792198750315197,
+      "rms_excess_mN": 12.026024897165899,
+      "rms_oracle_mN": 26.16037908843062,
+      "rms_width_mN": 10.01455444217523,
+      "schedule": "uniform",
+      "trial": "15g_0"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9904,
+      "rms_error_mN": 36.21010876999221,
+      "rms_excess_mN": 25.036104790567332,
+      "rms_oracle_mN": 26.16037908843062,
+      "rms_width_mN": 8.736833477350409,
+      "schedule": "active",
+      "trial": "15g_0"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9717,
+      "rms_error_mN": 264.7842682759944,
+      "rms_excess_mN": 263.4887915878082,
+      "rms_oracle_mN": 26.16037908843062,
+      "rms_width_mN": 65.6328085216377,
+      "schedule": "first",
+      "trial": "15g_0"
+    },
+    {
+      "base": "phase",
+      "outside_components": 11600,
+      "rms_error_mN": 34.301934782590514,
+      "rms_excess_mN": 22.18687214950982,
+      "rms_oracle_mN": 26.16037908843062,
+      "rms_width_mN": 1.5125143728750539,
+      "schedule": "dense",
+      "trial": "15g_0"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9748,
+      "rms_error_mN": 34.803443392298476,
+      "rms_excess_mN": 23.813367001359648,
+      "rms_oracle_mN": 25.381158839175928,
+      "rms_width_mN": 8.624265498676296,
+      "schedule": "uniform",
+      "trial": "15g_0"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9394,
+      "rms_error_mN": 30.67871037718074,
+      "rms_excess_mN": 17.233109016873893,
+      "rms_oracle_mN": 25.381158839175928,
+      "rms_width_mN": 8.014202609742341,
+      "schedule": "active",
+      "trial": "15g_0"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9199,
+      "rms_error_mN": 225.22373554315382,
+      "rms_excess_mN": 223.78902526261874,
+      "rms_oracle_mN": 25.381158839175928,
+      "rms_width_mN": 43.07036367059648,
+      "schedule": "first",
+      "trial": "15g_0"
+    },
+    {
+      "base": "bank",
+      "outside_components": 11571,
+      "rms_error_mN": 28.752654315171604,
+      "rms_excess_mN": 13.509696745237427,
+      "rms_oracle_mN": 25.381158839175928,
+      "rms_width_mN": 1.2170705664923651,
+      "schedule": "dense",
+      "trial": "15g_0"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9604,
+      "rms_error_mN": 33.35585831135712,
+      "rms_excess_mN": 20.026091346810432,
+      "rms_oracle_mN": 26.675249746844628,
+      "rms_width_mN": 8.499853296315177,
+      "schedule": "uniform",
+      "trial": "15g_0"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9362,
+      "rms_error_mN": 29.817432709319853,
+      "rms_excess_mN": 13.323300804165711,
+      "rms_oracle_mN": 26.675249746844628,
+      "rms_width_mN": 7.901065953315497,
+      "schedule": "active",
+      "trial": "15g_0"
+    },
+    {
+      "base": "choose",
+      "outside_components": 8520,
+      "rms_error_mN": 158.39630404876655,
+      "rms_excess_mN": 156.13398152629284,
+      "rms_oracle_mN": 26.675249746844628,
+      "rms_width_mN": 42.50257638182233,
+      "schedule": "first",
+      "trial": "15g_0"
+    },
+    {
+      "base": "choose",
+      "outside_components": 11555,
+      "rms_error_mN": 29.582628363244876,
+      "rms_excess_mN": 12.78917322665255,
+      "rms_oracle_mN": 26.675249746844628,
+      "rms_width_mN": 1.2880566893117953,
+      "schedule": "dense",
+      "trial": "15g_0"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9307,
+      "rms_error_mN": 34.89386958587686,
+      "rms_excess_mN": 13.123770644974147,
+      "rms_oracle_mN": 32.33185393283684,
+      "rms_width_mN": 8.5496654536086,
+      "schedule": "uniform",
+      "trial": "15g_0"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9553,
+      "rms_error_mN": 35.94736921549065,
+      "rms_excess_mN": 15.71192460459599,
+      "rms_oracle_mN": 32.33185393283684,
+      "rms_width_mN": 7.9716502801418665,
+      "schedule": "active",
+      "trial": "15g_0"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9063,
+      "rms_error_mN": 92.00156935601012,
+      "rms_excess_mN": 86.13326874811176,
+      "rms_oracle_mN": 32.33185393283684,
+      "rms_width_mN": 37.13304953635789,
+      "schedule": "first",
+      "trial": "15g_0"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 11588,
+      "rms_error_mN": 33.94662693026891,
+      "rms_excess_mN": 10.345274341870399,
+      "rms_oracle_mN": 32.33185393283684,
+      "rms_width_mN": 1.2900395493679693,
+      "schedule": "dense",
+      "trial": "15g_0"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9316,
+      "rms_error_mN": 34.57662614207273,
+      "rms_excess_mN": 18.95835681747979,
+      "rms_oracle_mN": 28.915805057957236,
+      "rms_width_mN": 10.853664126787264,
+      "schedule": "uniform",
+      "trial": "15g_1"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9539,
+      "rms_error_mN": 37.041885298825036,
+      "rms_excess_mN": 23.151187536312808,
+      "rms_oracle_mN": 28.915805057957236,
+      "rms_width_mN": 9.448264995308909,
+      "schedule": "active",
+      "trial": "15g_1"
+    },
+    {
+      "base": "phase",
+      "outside_components": 8370,
+      "rms_error_mN": 205.15750752350178,
+      "rms_excess_mN": 203.1095249147757,
+      "rms_oracle_mN": 28.915805057957236,
+      "rms_width_mN": 93.87486702788502,
+      "schedule": "first",
+      "trial": "15g_1"
+    },
+    {
+      "base": "phase",
+      "outside_components": 11554,
+      "rms_error_mN": 32.99416178040169,
+      "rms_excess_mN": 15.889963166777157,
+      "rms_oracle_mN": 28.915805057957236,
+      "rms_width_mN": 1.7307432441380393,
+      "schedule": "dense",
+      "trial": "15g_1"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9508,
+      "rms_error_mN": 37.700115761118575,
+      "rms_excess_mN": 21.503993268320603,
+      "rms_oracle_mN": 30.965739163109944,
+      "rms_width_mN": 9.805694357135181,
+      "schedule": "uniform",
+      "trial": "15g_1"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9568,
+      "rms_error_mN": 38.73667978897431,
+      "rms_excess_mN": 23.273447513330833,
+      "rms_oracle_mN": 30.965739163109944,
+      "rms_width_mN": 9.444763810136882,
+      "schedule": "active",
+      "trial": "15g_1"
+    },
+    {
+      "base": "bank",
+      "outside_components": 5683,
+      "rms_error_mN": 167.0868147306688,
+      "rms_excess_mN": 164.1923465175009,
+      "rms_oracle_mN": 30.965739163109944,
+      "rms_width_mN": 162.04676779039613,
+      "schedule": "first",
+      "trial": "15g_1"
+    },
+    {
+      "base": "bank",
+      "outside_components": 11688,
+      "rms_error_mN": 40.274771384592476,
+      "rms_excess_mN": 25.75228549397945,
+      "rms_oracle_mN": 30.965739163109944,
+      "rms_width_mN": 1.688151970190241,
+      "schedule": "dense",
+      "trial": "15g_1"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9471,
+      "rms_error_mN": 38.35973422137672,
+      "rms_excess_mN": 20.47740071336223,
+      "rms_oracle_mN": 32.43678882933772,
+      "rms_width_mN": 10.037215201806914,
+      "schedule": "uniform",
+      "trial": "15g_1"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9583,
+      "rms_error_mN": 40.59871647684005,
+      "rms_excess_mN": 24.41537445970862,
+      "rms_oracle_mN": 32.43678882933772,
+      "rms_width_mN": 9.547355851403365,
+      "schedule": "active",
+      "trial": "15g_1"
+    },
+    {
+      "base": "choose",
+      "outside_components": 5195,
+      "rms_error_mN": 160.4130666503165,
+      "rms_excess_mN": 157.09935290318614,
+      "rms_oracle_mN": 32.43678882933772,
+      "rms_width_mN": 154.22356458019593,
+      "schedule": "first",
+      "trial": "15g_1"
+    },
+    {
+      "base": "choose",
+      "outside_components": 11621,
+      "rms_error_mN": 44.65133891090282,
+      "rms_excess_mN": 30.685449271230343,
+      "rms_oracle_mN": 32.43678882933772,
+      "rms_width_mN": 1.7645451625582798,
+      "schedule": "dense",
+      "trial": "15g_1"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9843,
+      "rms_error_mN": 46.72503115654846,
+      "rms_excess_mN": 19.388001771070194,
+      "rms_oracle_mN": 42.51275013340581,
+      "rms_width_mN": 10.579774910333322,
+      "schedule": "uniform",
+      "trial": "15g_1"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 10041,
+      "rms_error_mN": 46.65275215109854,
+      "rms_excess_mN": 19.213155892940303,
+      "rms_oracle_mN": 42.51275013340581,
+      "rms_width_mN": 9.975845574115196,
+      "schedule": "active",
+      "trial": "15g_1"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9550,
+      "rms_error_mN": 213.32291393473196,
+      "rms_excess_mN": 209.0438511071294,
+      "rms_oracle_mN": 42.51275013340581,
+      "rms_width_mN": 134.08958445303125,
+      "schedule": "first",
+      "trial": "15g_1"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 11556,
+      "rms_error_mN": 45.81547839643767,
+      "rms_excess_mN": 17.07993374662335,
+      "rms_oracle_mN": 42.51275013340581,
+      "rms_width_mN": 1.8528535882227333,
+      "schedule": "dense",
+      "trial": "15g_1"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9035,
+      "rms_error_mN": 28.86133882904428,
+      "rms_excess_mN": 15.036638309463008,
+      "rms_oracle_mN": 24.634861220540447,
+      "rms_width_mN": 10.489818137679844,
+      "schedule": "uniform",
+      "trial": "15g_2"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9341,
+      "rms_error_mN": 29.5918142604128,
+      "rms_excess_mN": 16.395093286330585,
+      "rms_oracle_mN": 24.634861220540447,
+      "rms_width_mN": 9.538713234003868,
+      "schedule": "active",
+      "trial": "15g_2"
+    },
+    {
+      "base": "phase",
+      "outside_components": 7459,
+      "rms_error_mN": 216.49064097516722,
+      "rms_excess_mN": 215.08445141963062,
+      "rms_oracle_mN": 24.634861220540447,
+      "rms_width_mN": 101.04133360127035,
+      "schedule": "first",
+      "trial": "15g_2"
+    },
+    {
+      "base": "phase",
+      "outside_components": 11593,
+      "rms_error_mN": 30.873954122754412,
+      "rms_excess_mN": 18.609799994053034,
+      "rms_oracle_mN": 24.634861220540447,
+      "rms_width_mN": 1.7375688544068282,
+      "schedule": "dense",
+      "trial": "15g_2"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9452,
+      "rms_error_mN": 39.18164192384758,
+      "rms_excess_mN": 28.884963699129692,
+      "rms_oracle_mN": 26.473759384503285,
+      "rms_width_mN": 9.850205661785383,
+      "schedule": "uniform",
+      "trial": "15g_2"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9646,
+      "rms_error_mN": 41.14789051103047,
+      "rms_excess_mN": 31.50061836788572,
+      "rms_oracle_mN": 26.473759384503285,
+      "rms_width_mN": 9.403506057793301,
+      "schedule": "active",
+      "trial": "15g_2"
+    },
+    {
+      "base": "bank",
+      "outside_components": 7918,
+      "rms_error_mN": 230.45972609341374,
+      "rms_excess_mN": 228.93410714680041,
+      "rms_oracle_mN": 26.473759384503285,
+      "rms_width_mN": 153.2146043854272,
+      "schedule": "first",
+      "trial": "15g_2"
+    },
+    {
+      "base": "bank",
+      "outside_components": 11635,
+      "rms_error_mN": 35.67201803261126,
+      "rms_excess_mN": 23.908846366363505,
+      "rms_oracle_mN": 26.473759384503285,
+      "rms_width_mN": 1.7177486217519056,
+      "schedule": "dense",
+      "trial": "15g_2"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9620,
+      "rms_error_mN": 49.43406310573769,
+      "rms_excess_mN": 40.84542886277523,
+      "rms_oracle_mN": 27.845601738120635,
+      "rms_width_mN": 10.084452634371555,
+      "schedule": "uniform",
+      "trial": "15g_2"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9725,
+      "rms_error_mN": 47.36665817688752,
+      "rms_excess_mN": 38.31739514486967,
+      "rms_oracle_mN": 27.845601738120635,
+      "rms_width_mN": 9.537875068345638,
+      "schedule": "active",
+      "trial": "15g_2"
+    },
+    {
+      "base": "choose",
+      "outside_components": 5286,
+      "rms_error_mN": 204.46125378799113,
+      "rms_excess_mN": 202.55623111718697,
+      "rms_oracle_mN": 27.845601738120635,
+      "rms_width_mN": 151.86669392240884,
+      "schedule": "first",
+      "trial": "15g_2"
+    },
+    {
+      "base": "choose",
+      "outside_components": 11630,
+      "rms_error_mN": 40.3009846389448,
+      "rms_excess_mN": 29.134032105262047,
+      "rms_oracle_mN": 27.845601738120635,
+      "rms_width_mN": 1.7980237013129883,
+      "schedule": "dense",
+      "trial": "15g_2"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9485,
+      "rms_error_mN": 44.08147294471607,
+      "rms_excess_mN": 25.08578693615051,
+      "rms_oracle_mN": 36.247476474505,
+      "rms_width_mN": 10.651279643945974,
+      "schedule": "uniform",
+      "trial": "15g_2"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9627,
+      "rms_error_mN": 45.039243344349615,
+      "rms_excess_mN": 26.733011245681734,
+      "rms_oracle_mN": 36.247476474505,
+      "rms_width_mN": 9.884208788887626,
+      "schedule": "active",
+      "trial": "15g_2"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 6407,
+      "rms_error_mN": 193.43130541835887,
+      "rms_excess_mN": 190.00471142863967,
+      "rms_oracle_mN": 36.247476474505,
+      "rms_width_mN": 157.47515376886685,
+      "schedule": "first",
+      "trial": "15g_2"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 11577,
+      "rms_error_mN": 41.2777355657823,
+      "rms_excess_mN": 19.747706263484258,
+      "rms_oracle_mN": 36.247476474505,
+      "rms_width_mN": 1.866310795303111,
+      "schedule": "dense",
+      "trial": "15g_2"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9243,
+      "rms_error_mN": 36.75848252571724,
+      "rms_excess_mN": 17.759057027391066,
+      "rms_oracle_mN": 32.183876880999456,
+      "rms_width_mN": 10.5858660179315,
+      "schedule": "uniform",
+      "trial": "15g_3"
+    },
+    {
+      "base": "phase",
+      "outside_components": 9550,
+      "rms_error_mN": 44.526935829784264,
+      "rms_excess_mN": 30.770864194858028,
+      "rms_oracle_mN": 32.183876880999456,
+      "rms_width_mN": 9.816721236251983,
+      "schedule": "active",
+      "trial": "15g_3"
+    },
+    {
+      "base": "phase",
+      "outside_components": 7024,
+      "rms_error_mN": 64.82999412368086,
+      "rms_excess_mN": 56.27722636187005,
+      "rms_oracle_mN": 32.183876880999456,
+      "rms_width_mN": 49.34401962741725,
+      "schedule": "first",
+      "trial": "15g_3"
+    },
+    {
+      "base": "phase",
+      "outside_components": 11513,
+      "rms_error_mN": 39.7248794435615,
+      "rms_excess_mN": 23.28656513344473,
+      "rms_oracle_mN": 32.183876880999456,
+      "rms_width_mN": 1.8183956558696874,
+      "schedule": "dense",
+      "trial": "15g_3"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9349,
+      "rms_error_mN": 42.819950157771856,
+      "rms_excess_mN": 27.356605017901714,
+      "rms_oracle_mN": 32.94183196800943,
+      "rms_width_mN": 10.567248894424973,
+      "schedule": "uniform",
+      "trial": "15g_3"
+    },
+    {
+      "base": "bank",
+      "outside_components": 9376,
+      "rms_error_mN": 38.84082154723651,
+      "rms_excess_mN": 20.577782316267687,
+      "rms_oracle_mN": 32.94183196800943,
+      "rms_width_mN": 10.650681300964951,
+      "schedule": "active",
+      "trial": "15g_3"
+    },
+    {
+      "base": "bank",
+      "outside_components": 11080,
+      "rms_error_mN": 364.4620735101959,
+      "rms_excess_mN": 362.97030007142854,
+      "rms_oracle_mN": 32.94183196800943,
+      "rms_width_mN": 58.415646204275674,
+      "schedule": "first",
+      "trial": "15g_3"
+    },
+    {
+      "base": "bank",
+      "outside_components": 11576,
+      "rms_error_mN": 49.66570290894297,
+      "rms_excess_mN": 37.168773883877414,
+      "rms_oracle_mN": 32.94183196800943,
+      "rms_width_mN": 1.9894597321572163,
+      "schedule": "dense",
+      "trial": "15g_3"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9295,
+      "rms_error_mN": 40.170389171532534,
+      "rms_excess_mN": 18.557385553311658,
+      "rms_oracle_mN": 35.62700671706951,
+      "rms_width_mN": 10.143878225671422,
+      "schedule": "uniform",
+      "trial": "15g_3"
+    },
+    {
+      "base": "choose",
+      "outside_components": 9355,
+      "rms_error_mN": 39.906512706846634,
+      "rms_excess_mN": 17.979047494336108,
+      "rms_oracle_mN": 35.62700671706951,
+      "rms_width_mN": 9.790736396555014,
+      "schedule": "active",
+      "trial": "15g_3"
+    },
+    {
+      "base": "choose",
+      "outside_components": 10974,
+      "rms_error_mN": 358.2416744516571,
+      "rms_excess_mN": 356.46572585075955,
+      "rms_oracle_mN": 35.62700671706951,
+      "rms_width_mN": 39.934809312007076,
+      "schedule": "first",
+      "trial": "15g_3"
+    },
+    {
+      "base": "choose",
+      "outside_components": 11471,
+      "rms_error_mN": 44.73452426987539,
+      "rms_excess_mN": 27.053540508294912,
+      "rms_oracle_mN": 35.62700671706951,
+      "rms_width_mN": 1.7668173616562786,
+      "schedule": "dense",
+      "trial": "15g_3"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9820,
+      "rms_error_mN": 61.17453674867334,
+      "rms_excess_mN": 43.11774875859083,
+      "rms_oracle_mN": 43.39566439640967,
+      "rms_width_mN": 10.042921040351839,
+      "schedule": "uniform",
+      "trial": "15g_3"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 9913,
+      "rms_error_mN": 65.60338797062592,
+      "rms_excess_mN": 49.199805129884815,
+      "rms_oracle_mN": 43.39566439640967,
+      "rms_width_mN": 9.743077815474464,
+      "schedule": "active",
+      "trial": "15g_3"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 10353,
+      "rms_error_mN": 209.4044706546356,
+      "rms_excess_mN": 204.85860646246303,
+      "rms_oracle_mN": 43.39566439640967,
+      "rms_width_mN": 54.95468478840987,
+      "schedule": "first",
+      "trial": "15g_3"
+    },
+    {
+      "base": "fixed",
+      "outside_components": 11579,
+      "rms_error_mN": 51.65797807116465,
+      "rms_excess_mN": 28.024328894642753,
+      "rms_oracle_mN": 43.39566439640967,
+      "rms_width_mN": 1.7732486702437975,
+      "schedule": "dense",
+      "trial": "15g_3"
+    }
+  ]
+}

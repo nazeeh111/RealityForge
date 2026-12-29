@@ -661,7 +661,9 @@ def repair():
 
 if __name__ == "__main__":
     from scripts.check_channel import check as channel
+    from scripts.check_force import check as force
     from scripts.check_sweep import checks as scheduled
+    from scripts.force_limits import check as limits
 
     validate_files()
     recorded()
@@ -674,3 +676,5 @@ if __name__ == "__main__":
     repair()
     scheduled()
     channel()
+    force()
+    limits()

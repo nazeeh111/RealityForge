@@ -11,9 +11,11 @@ Use a fresh clone on a local disk. From its root, start with a C++17 compiler, M
 
 The [branched sensor comparison](branches.md) was locked at [6ce8fe2](https://github.com/nazeeh111/RealityForge/commit/6ce8fe2efc742a203fe87382b1a125f261abbae9). See the [observer workflow](observer.md) and [failure analysis](../results/branches/README.md). The [single-camera depth check](depth.md) was locked separately at [0c77c7e](https://github.com/nazeeh111/RealityForge/commit/0c77c7e296b833418d503ac86901070b80d69c6b). Its [planning extension](shape-planning.md) uses two reconstructed poses and no recorded motion.
 
-For a check without downloading external data, run `python3 -m scripts.check_tables`. It verifies seven method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
+For a check without downloading external data, run `python3 -m scripts.check_tables`. It checks the eight studies’ method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
 
 The [one-channel study](sweep.md) uses [revision e4894ef](https://github.com/nazeeh111/RealityForge/commit/e4894ef3c97bf9c9e6331708c1582af712068fa4). The roster for the additional motions used file metadata. Their coordinate arrays were decoded only after the lock was published. The same eleven physical specimens were studied previously. For the short reproduction run `python3 -m scripts.one_scan`. For the [streaming receiver](cycle.md) also run `make -f native/stream.mk` before `make test`.
+
+The [force and moment study](tendon.md) uses a different instrument. The [freeze](https://github.com/nazeeh111/RealityForge/commit/9040c6e50f02f0e63228724e91002c8c016caea0) preceded all target requests. Use the [corrected source reader](tendon-review.md) in the current checkout. See the [bench results](../results/tendon) for calibration budgets and force prediction limits.
 
 ## One real forecast
 
