@@ -1,0 +1,11 @@
+{
+  "docs/elastica.md": "f3d42ced27673669c343420ec43505fd5a7c098c8156c1620f0892c424d2b534",
+  "experiments/elastica/__init__.py": "18d572e838e09976c7f6a568c0da88119286b20279bb70075ab2ab9919203547",
+  "experiments/elastica/check.py": "ae48ed4c7dfe9869165830784ddd8cd8bb533b6d31a1322b9f5b45eabb903f1b",
+  "experiments/elastica/curve.py": "6972d25ac6f31a429b3ac373bc27537b23c22a5c53d7a793180b96479360e1e6",
+  "forge/buckle.py": "6acc22dec8b3e7f96f540a4f0f88f09fb12259e9ae6ea1f28f03f92d19d67531",
+  "forge/planar.py": "b317e23be23984d2c8b19966ae5c45faf223493c8806fd5a1430bc82996b1a2a",
+  "native/buckle.cpp": "a589ed23886d09bbe654be468c24415d2b084e06abe6f9da28bb84888e1e263d",
+  "native/buckle.mk": "1347becf92d0846c6bc92e62f7a7764a42455562511d5746d29d071fb594246b",
+  "native/planar.cpp": "d5c114ef5421b90e38ac76640906c81457f9259be37b5a2f4b02712f740eea63"
+}

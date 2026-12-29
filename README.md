@@ -1,12 +1,21 @@
 # RealityForge
 
-Turn a tracked cable into an editable experiment. Import a straight cable or branching harness, reconstruct its centerline, compare physical explanations, and replay a new grip motion. The lab runs locally on a CPU.
+Build an editable model of a cable or wiring harness from a recording. Change a grip, material, support or initial shape and compare the predicted motion with the original. When several models fit, the lab can suggest where to measure next.
 
-**[Download the standalone lab](https://raw.githubusercontent.com/nazeeh111/RealityForge/main/RealityForge.html)** and open the saved HTML in a recent browser with WebAssembly. You can also open `RealityForge.html` from a clone. The example, simulator, planner and fonts are embedded. No installation, remote inference or account is needed for the example.
+| To try | Save the standalone file | First experiment |
+|---|---|---|
+| A phone video or one cable on a table | **[Cable table](https://raw.githubusercontent.com/nazeeh111/RealityForge/main/CableTable.html)** | **Trace video → Try practice pattern**. Correct a missed bend with one click. |
+| A branching harness in 3D | **[3D laboratory](https://raw.githubusercontent.com/nazeeh111/RealityForge/main/RealityForge.html)** | Drag a grip in **Action**, then compare plans for reaching a marker. |
 
-![Simulation of a two-grip harness. Teal is the prediction and amber is the synthetic reference.](docs/scene.png)
+Open the saved HTML in a recent browser with WebAssembly, or open either file directly from a clone. The examples run locally with no account or installation. Real footage, fitted models and saved projects can contain sensitive data. Keep them private.
 
-*The example is synthetic. Its reference uses finer mechanics with different coefficients. The gripper shapes and connecting tubes are illustrations.*
+![The same 600 mm cable bends two ways. An interior point differs by 298 mm despite identical grip motion.](docs/bending.png)
+
+*Select **Try symmetric compression** in the cable table. Both simulated bends lower the model's energy. The ruler marks a useful point to inspect. Without a measurement the side is unknown.* [Check the mathematics and the failure of a fixed starting guess](results/elastica).
+
+**Start with your own movie.** Use a contrasting cable, a fixed camera and a measured starting distance. Add colored end tags or mark two distinctive grips. Fit the opening movement, inspect tracking warnings and test a new action. [The capture guide](docs/table.md) covers tilted cameras, one additional reading and replayable exports. This workflow assumes slow motion in a plane. A crossing in projection cannot establish physical contact.
+
+## What improved on recordings
 
 **The clearest gain came from where we measured.** On 294 additional motions of 11 familiar specimens, cycling one delayed 3D reading among several markers lowered mean position error at points never sampled after initialization from 7.35 to 3.83 mm. All 11 specimens improved against the best fixed sensor site, history and model per specimen in hindsight. Sending all sites together less often gave 3.86 mm. The test subsampled recordings. It does not establish a hardware speedup or a general advantage of changing the physics. [See the comparison, costs and limitations](results/sweep).
 
@@ -15,6 +24,10 @@ In a [follow-up simulation](results/exploratory/channel), adding 3 mm of indepen
 **A change of grip exposed a different problem.** On 74 new trajectories of two familiar harnesses, using the loaded starting shape and carrying rotation between the grips reduced error beyond the first free span from 12.495 to 9.708 mm against the best of 69 registered rivals. This missed the prespecified 3 mm margin. In a separate comparison, changing only how branch rotation was carried reduced tip error from 27.25 to 14.91 mm. The [results](results/regrasp) include an overconfident shape prior and a one-bit camera planner that did worse than nominal timing.
 
 ## Try an experiment
+
+![Simulation of a two-grip harness. Teal is the predicted motion and amber is the synthetic reference.](docs/scene.png)
+
+*In the 3D lab, the synthetic reference uses finer mechanics with different coefficients. The gripper shapes and connecting tubes are illustrations.*
 
 1. Press **Space** to play. Drag to orbit, shift-drag to pan and scroll to zoom. Pick a marker to compare its coordinates with the synchronized reference. Turn on **Error lines** or **Alternatives** to see which predictions disagree.
 2. In **Model**, change a local rest length, make a branch harder to bend, or pin its tip. In **Action**, drag a grip, prescribe a pull or release it. Add an obstacle, change gravity and scrub back through the response. Edits rerun mechanics and disable the learned correction outside its calibration conditions.
@@ -45,6 +58,8 @@ python3 -m scripts.real_lab
 ```
 
 The smoke test fetches a pinned [DEFORM](https://github.com/roahmlab/DEFORM) checkout, reconstructs DLO2 from eight calibration motions and predicts one held-out interaction. Expect about **15.07 mm** average free-marker error over 498 steps for this specific clip. Open **`work/real-lab/RealityForge-DLO2.html`** for private playback. The command also saves a prediction CSV, a recording session and an independent check of the score and camera frame. It checks four shortened action prefixes for agreement. Keep this folder local. For a local server use `python3 -m forge.serve --study work/real-lab` on a trusted device.
+
+To recover the drives and initial geometry from an actual four-cable movie, use `python3 -m scripts.one_movie --case 20261021_165246` with FFmpeg. The [video example](docs/table.md#replay-a-public-movie-without-its-test-tracks) calibrates from eight prior takes and saves forecasts before reading the separate reference. This is a development example on a specific rig. The [benchmark](docs/video.md) uses a later set of complete motions.
 
 For the interleaved sensor comparison use `python3 -m scripts.one_scan`. It reconstructs the same specimen on another held-out motion. Open `work/one-scan/RealityForge-Cycle.html` to compare grips alone with a stream of 497 delayed readings. Expect **3.20 mm** on the five other points. This score uses a different information budget, marker set and trial from the first example.
 
@@ -85,4 +100,4 @@ Inspect the [split](docs/split.md), [protocol](docs/protocol.md), [decision](res
 
 The [C++ solver](native/solver.cpp) runs natively and in WebAssembly. The [Blood decision kernel](native/decision/risk.blood) ranks actions and nominal binary probes. Python handles capture, identification and benchmarks. The [editor](web) also implements the bounded-bias decision rule. Optional comparisons use PyTorch. The project does not need a GPU or a generative service.
 
-Original code is [MIT licensed](LICENSE). IBM Plex fonts retain the [Open Font License](web/fonts/OFL.txt). See [compiler notices](web/licenses) for the Blood runtime. The [DEFORM](https://github.com/roahmlab/DEFORM), [DEFT](https://github.com/roahmlab/DEFT), [CD-CJME](https://github.com/Li71226006/CD-CJME), [PhysTwin-MPC](https://github.com/Jianghanxiao/PhysTwin-MPC) and [TrackDeform3D](https://github.com/roahmlab/trackDeform3D-core-tracking) recordings, models and code remain with their respective owners. No general redistribution license was found in those repositories at the studied revisions. This project distributes original code, synthetic examples and evaluation statistics. Keep recordings, fitted worlds and checkpoints in the ignored `work/` folder.
+Original code is [MIT licensed](LICENSE). IBM Plex fonts retain the [Open Font License](web/fonts/OFL.txt). See [compiler notices](web/licenses) for the Blood runtime. The [DEFORM](https://github.com/roahmlab/DEFORM), [DEFT](https://github.com/roahmlab/DEFT), [CD-CJME](https://github.com/Li71226006/CD-CJME), [PhysTwin-MPC](https://github.com/Jianghanxiao/PhysTwin-MPC), [TrackDeform3D](https://github.com/roahmlab/trackDeform3D-core-tracking) and [World Models for DLO](https://github.com/ludwigstr/World-Models-for-DLO) recordings, models and code remain with their respective owners. No general redistribution license was found in those repositories at the studied revisions. This project distributes original code, synthetic examples and evaluation statistics. Keep recordings, fitted worlds and checkpoints in the ignored `work/` folder.

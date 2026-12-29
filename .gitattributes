@@ -15,3 +15,5 @@ paper/source.tar.gz binary
 web/shape.json linguist-generated
 web/scan.json linguist-generated
 web/beam.json linguist-generated
+CableTable.html linguist-generated
+web/table/example.js linguist-generated

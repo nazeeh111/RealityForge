@@ -1,0 +1,25 @@
+{
+  "averages": {
+    "branch_rms_mm": 0.2543631351563087,
+    "central_10mm": 0.3205461630344844,
+    "cosine_rms_mm": 0.3936198853841041,
+    "left_rms_mm": 0.2543631429100498,
+    "min_separation_after_mm": 263.78201477460567,
+    "near_10mm": 5.926326440306979,
+    "no_read_lower_bound_mm": 108.61514571432873,
+    "oracle_side_mm": 0.2036667605423847,
+    "ordinary_rms_mm": 95.26001816371075,
+    "right_rms_mm": 0.25436312740256767,
+    "selected_10mm": 0.3205461630344844,
+    "wrong_side_rms_mm": 188.860663199408
+  },
+  "checks": {
+    "better_than_center": false,
+    "better_than_cosine": true,
+    "resolution": true,
+    "single_observation": true,
+    "two_descents": true,
+    "worst_below_half_percent": true
+  },
+  "inputs": 60
+}

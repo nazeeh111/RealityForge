@@ -4,6 +4,7 @@ Use a fresh clone on a local disk. From its root, start with a C++17 compiler, M
 
 | Evidence | Protocol | Pre-outcome revision |
 |---|---|---|
+| Four cables at 4 Hz | [Table models](board.md) and [video-only input](video.md). Seal both before either score | [05265c7](https://github.com/nazeeh111/RealityForge/commit/05265c7504cb529ce161e07511b1290ffdd1c271) |
 | 100 Hz motion capture | [Specimens, adaptation, trials and decision](protocol.md) | [9a943c5](https://github.com/nazeeh111/RealityForge/commit/9a943c5d43c621afa1f03bb57a0f00f099342af6) |
 | 30 Hz markerless estimates | [Endpoint transfer](markerless.md) | [8566e68](https://github.com/nazeeh111/RealityForge/commit/8566e683e4a6d39acdb1f5a8d63339dd812a212f) |
 | MuJoCo interventions | [Contact and one-bit decisions](fixture.md) | [68f5739](https://github.com/nazeeh111/RealityForge/commit/68f5739a488f374edbb63df763a04e815aa5c953) |

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f2f5f4" />
+    <title>RealityForge · Cable table</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="table.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M5 5v12c0 7 6 10 12 10h9M5 10c13 0 8 11 20 11M5 17c12 0 6-11 20-11"
+            stroke="currentColor"
+            fill="none"
+            stroke-linecap="round"
+            stroke-width="3.4"
+          />
+        </svg>
+        <strong>RealityForge</strong><span>Cable table</span>
+      </div>
+      <div class="row files">
+        <button id="newVideo">Trace video</button>
+        <button id="open">Open file</button
+        ><input hidden type="file" id="input" accept=".json,.csv" />
+        <select id="format" aria-label="Export format">
+          <option value="program">Simulation model</option>
+          <option value="prediction">Forecast CSV</option>
+          <option value="capture">Capture CSV</option>
+          <option value="session">Input session</option>
+          <option value="project">Full project · private</option>
+        </select>
+        <button id="save" class="primary">Export ↓</button>
+      </div>
+    </header>
+    <main>
+      <section class="summary">
+        <div class="caption">
+          <div class="before">
+            <span id="badge"></span><span id="length"></span>
+          </div>
+          <h1 id="heading">Cable table</h1>
+          <div id="status" role="status"></div>
+        </div>
+        <dl>
+          <div>
+            <dt id="metricLabel">Mean error</dt>
+            <dd id="error">—</dd>
+          </div>
+          <div>
+            <dt>Closest gap</dt>
+            <dd id="gap">—</dd>
+          </div>
+          <div>
+            <dt>Peak strain</dt>
+            <dd id="stretch">—</dd>
+          </div>
+        </dl>
+      </section>
+      <div id="notice" hidden role="alert"></div>
+      <div class="studio">
+        <section class="instrument" aria-label="Prediction and reference">
+          <div class="bar">
+            <div class="tabs" aria-label="Background" role="group">
+              <button id="grid" aria-pressed="true">Table</button
+              ><button id="video" aria-pressed="false" disabled>Footage</button>
+            </div>
+            <div class="legend">
+              <span class="key">Forecast</span
+              ><label id="showRef" class="key amber"
+                ><input type="checkbox" id="ref" checked />
+                <span id="refName">Reference</span></label
+              ><label id="showOther" class="key violet"
+                ><input type="checkbox" id="other" /> Alternative</label
+              >
+            </div>
+          </div>
+          <div id="scene">
+            <canvas
+              id="field"
+              width="1000"
+              height="710"
+              role="img"
+              aria-label="Projected cable positions. The selected lead has numbered endpoints. Choose a lead with the buttons below, then adjust an end in the controls."
+            ></canvas>
+            <div id="loading" hidden>Loading aligned frame…</div>
+          </div>
+          <div class="readout">
+            <div
+              id="leads"
+              class="tabs"
+              role="group"
+              aria-label="Selected lead"
+            >
+              <button>A</button><button>B</button><button>C</button
+              ><button>D</button>
+            </div>
+            <span id="cursor"></span>
+          </div>
+          <div id="plotBox">
+            <canvas
+              id="timeline"
+              role="img"
+              aria-label="Error or strain over the complete recording. Use the slider below to change the current tick."
+            ></canvas>
+          </div>
+          <div class="timeline">
+            <button id="play" class="primary">Play</button
+            ><input
+              type="range"
+              aria-label="Time"
+              id="seek"
+              value="2"
+              min="0"
+              step="1"
+            />
+            <output id="timeLabel" for="seek"></output>
+            <select id="rate" aria-label="Playback rate">
+              <option value=".5">½×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+          <div id="diagnostic" hidden>
+            <span id="flag"></span><button id="jumpFlag">Next warning</button>
+          </div>
+          <div id="detail"></div>
+        </section>
+        <aside aria-label="Experiment controls">
+          <div class="section">
+            <div class="spread">
+              <h2>Compare</h2>
+              <button id="reset" class="text">Reset</button>
+            </div>
+            <label for="method">Prediction</label
+            ><select id="method"></select>
+            <p class="help" id="explanation"></p>
+            <div class="pills">
+              <button id="worst">Largest error</button
+              ><button id="closest">Closest pair</button>
+            </div>
+            <p id="separation"></p>
+            <div id="buckling" hidden>
+              <h2 id="buckleTitle">Two possible bends</h2>
+              <p id="buckleInfo"></p>
+              <label for="side">Bending assumption</label>
+              <select id="side">
+                <option value="0">Original solver</option>
+                <option value="1">Prefer left</option>
+                <option value="-1">Prefer right</option>
+              </select>
+              <button id="inspectBend" class="width">
+                Inspect the largest difference
+              </button>
+              <p class="help" id="witness"></p>
+            </div>
+            <button id="squeeze" class="text">Try symmetric compression</button>
+          </div>
+          <div class="section">
+            <div id="modelCard" hidden>
+              <h2>Which law fits?</h2>
+              <p class="help" id="fitSummary"></p>
+              <div id="reading">
+                <button class="width" id="planReading">
+                  Find one useful reading
+                </button>
+                <p class="help" id="readingText" role="status"></p>
+                <div id="readingForm" hidden>
+                  <label for="observedOffset">Signed ruler offset · mm</label>
+                  <div class="row">
+                    <input
+                      id="observedOffset"
+                      type="number"
+                      min="-120"
+                      max="120"
+                      step="any"
+                      placeholder="e.g. −5"
+                    /><button id="applyReading">Use reading</button>
+                  </div>
+                  <button id="cancelReading" class="text">Cancel</button>
+                </div>
+                <button id="jumpImpact" hidden>Compare change</button>
+                <button id="clearReading" class="text" hidden>
+                  Remove reading
+                </button>
+              </div>
+              <label for="profile">Candidate and weight</label>
+              <select id="profile"></select>
+              <button id="useProfile" class="width">
+                Simulate with this law
+              </button>
+              <p class="help">
+                Weights rank agreement with four early images. Similar responses
+                can come from different materials. Simulating a selected law
+                applies that assumption from the start.
+              </p>
+            </div>
+            <h2>Starting shape</h2>
+            <div id="shapes">
+              <label for="route">Geometry</label
+              ><select id="route"></select>
+              <p id="hypothesis"></p>
+              <button id="measure" class="width"></button>
+              <p id="pointNote" class="help"></p>
+            </div>
+            <label for="bow" class="spread"
+              >Bend selected lead <output id="bowValue" for="bow"></output
+            ></label>
+            <input
+              id="bow"
+              type="range"
+              min="-80"
+              max="80"
+              step="1"
+              value="0"
+            />
+          </div>
+          <div class="section">
+            <h2>Material &amp; support</h2>
+            <label for="material">Table resistance</label>
+            <select id="material">
+              <option value="viscous">Viscous</option>
+              <option value="slide">Smooth sliding</option>
+              <option value="slider">Stick and slip</option>
+            </select>
+            <label for="drag" class="spread"
+              >Drag coefficient <output id="dragValue" for="drag"></output
+            ></label>
+            <input
+              id="drag"
+              type="range"
+              min="0"
+              max=".25"
+              step=".001"
+              value=".02"
+            />
+            <label for="memory" class="spread"
+              >Retained curvature <output id="memoryValue" for="memory"></output
+            ></label>
+            <input
+              id="memory"
+              type="range"
+              min="0"
+              max="1.5"
+              step=".01"
+              value="1"
+            />
+            <label for="constraint" class="spread"
+              >End restraint
+              <output id="constraintValue" for="constraint"></output
+            ></label>
+            <input
+              id="constraint"
+              type="range"
+              min="0"
+              max="60"
+              step=".1"
+              value="20"
+            />
+            <p class="help">
+              Relative penalties at 4 Hz. No force, collision or depth
+              measurements.
+            </p>
+          </div>
+          <div class="section">
+            <div class="spread">
+              <h2>Change action</h2>
+              <button id="clear" class="text">Clear move</button>
+            </div>
+            <label for="handle">Grip to move</label>
+            <select id="handle">
+              <option value="-1">Shared hub</option>
+              <option value="0">Plug A</option>
+              <option value="1">Plug B</option>
+              <option value="2">Plug C</option>
+              <option value="3">Plug D</option>
+            </select>
+            <label for="dx" class="spread"
+              >Horizontal <output id="dxValue" for="dx"></output
+            ></label>
+            <input
+              id="dx"
+              type="range"
+              min="-120"
+              max="120"
+              step="1"
+              value="0"
+            />
+            <label for="dy" class="spread"
+              >Vertical <output id="dyValue" for="dy"></output
+            ></label>
+            <input
+              id="dy"
+              type="range"
+              min="-120"
+              max="120"
+              step="1"
+              value="0"
+            />
+            <label for="turn" class="spread"
+              >Rotation <output id="turnValue" for="turn"></output
+            ></label>
+            <input
+              id="turn"
+              type="range"
+              min="-90"
+              max="90"
+              step="1"
+              value="0"
+            />
+            <label for="onset" class="spread"
+              >Start move <output id="onsetValue" for="onset"></output
+            ></label>
+            <input
+              id="onset"
+              type="range"
+              min="2"
+              max="99"
+              step="1"
+              value="2"
+            />
+            <p id="moveHelp" class="help">
+              One grip moves over up to two seconds. Editing a move disables
+              comparison to the recording.
+            </p>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>Data, controls and export limits</summary>
+        <p id="source"></p>
+        <p>
+          Open a two-pose simulation model, a saved input session or a 4 Hz CSV.
+          Positions are metres. Number ticks and leads from zero, and nodes from
+          0 through 15. Include all starting points at ticks 0 and 1 and every
+          fixture after that. Provide either all later interior points or none.
+          For an example choose <strong>Capture CSV</strong>.
+        </p>
+        <p>
+          In Table view, drag a grip to change the action. Use the lead buttons
+          to choose which wire to bend. Space plays or pauses. Arrow keys move
+          one tick when focus is outside an input. In Footage view, projected
+          curves are estimates. A crossing in the image need not be a contact.
+        </p>
+        <p>
+          A simulation model contains the two starting poses, fixture program
+          and editable rod settings. Stored historical corrections and optical
+          updates can be exported as forecast CSV only. The input session
+          contains the original measurements without movie frames or interactive
+          edits. A full project restores your changes, readings, frame and
+          embedded footage. Keep real projects and captures private.
+        </p>
+        <button id="restore">Reopen bundled example</button>
+      </details>
+    </main>
+    <dialog id="captureDialog" aria-labelledby="stepName">
+      <div class="spread">
+        <h2 id="stepName">Record one cable</h2>
+        <button id="closeCapture" class="text">Cancel</button>
+      </div>
+      <section id="selectFilm">
+        <p>
+          Use an overhead movie or try the built-in practice pattern. Processing
+          stays on this device.
+        </p>
+        <svg
+          class="tagExample"
+          viewBox="0 0 560 122"
+          aria-label="A dark cable on a light table with red and blue dots on its ends. Measure the distance between centers."
+          role="img"
+        >
+          <rect width="560" height="122" rx="10" fill="#e5ecea" />
+          <g stroke="#7f9698" stroke-width="1" stroke-dasharray="3 3">
+            <path d="M68 62v44M492 62v44" />
+          </g>
+          <path
+            d="M68 63C148 62 165 10 263 23S390 88 492 62"
+            fill="none"
+            stroke="#253235"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <circle cx="68" cy="63" r="12" fill="#dc263b" />
+          <circle cx="492" cy="62" r="12" fill="#2552df" />
+          <path
+            d="M68 95h120m184 0h120m-415 -5l-9 5 9 5m406 -10l9 5-9 5"
+            fill="none"
+            stroke="#416265"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <text
+            x="280"
+            y="100"
+            text-anchor="middle"
+            font-family="IBM Plex Sans, sans-serif"
+            font-size="16"
+            fill="#24474d"
+          >
+            First separation in mm
+          </text>
+        </svg>
+        <ol>
+          <li>
+            Lay one cable flat on a contrasting, plain surface. Put a bright red
+            dot at one end and a blue dot at the other.
+          </li>
+          <li>
+            Measure the distance between dot centers in the opening frame. Keep
+            the camera fixed and square to the table.
+          </li>
+          <li>
+            Record 1–60 seconds. Move slowly with the ends visible. The reader
+            samples the movie every ¼ second.
+          </li>
+        </ol>
+        <div class="actions">
+          <label class="lineCheck featureOption"
+            ><input id="featureMode" type="checkbox" />No colored dots? Mark two
+            distinctive end features in the first frame instead. Experimental
+            tracking may ask for corrections.</label
+          >
+          <button id="chooseFilm" class="primary">Choose local movie</button>
+          <input type="file" id="clipFile" accept="video/*" hidden />
+          <button id="exampleVideo">Try practice pattern</button>
+        </div>
+      </section>
+      <div id="captureData" hidden>
+        <canvas
+          id="preview"
+          width="768"
+          height="436"
+          aria-label="First frame and cable trace. Click a missed bend to guide the route."
+        ></canvas>
+        <progress
+          id="barMeter"
+          max="1"
+          value="0"
+          aria-label="Frames processed"
+        ></progress>
+        <div id="surveyForm" hidden>
+          <div class="clipSettings">
+            <label
+              >Width · mm<input
+                type="number"
+                step="any"
+                min="50"
+                max="8000"
+                id="tableWidth"
+            /></label>
+            <label
+              >Height · mm<input
+                type="number"
+                step="any"
+                min="50"
+                max="8000"
+                id="tableHeight"
+            /></label>
+          </div>
+          <p class="help">
+            Click the corners of a measured rectangular area containing the
+            whole motion. Start at the top left and go clockwise. Keep the same
+            plane and camera for the entire clip.
+          </p>
+          <button class="primary" id="applySurvey">Rectify the table</button>
+          <button id="undoCorner">Undo corner</button>
+          <button id="cancelSurvey">Cancel</button>
+        </div>
+        <div id="clipReview" hidden>
+          <button id="survey" class="text">Correct a tilted camera</button>
+          <div class="clipSettings">
+            <label for="caliper"
+              >First separation · mm<input
+                id="caliper"
+                type="number"
+                min="30"
+                max="5000"
+                step="any"
+                inputmode="decimal"
+                placeholder="Measure between ends"
+            /></label>
+            <label for="brightness"
+              >Contrast<select id="brightness">
+                <option value="dark">Dark cable</option>
+                <option value="light">Light cable</option>
+              </select></label
+            >
+            <button id="undoPoint">Clear guide</button>
+          </div>
+          <label class="lineCheck"
+            ><input type="checkbox" id="fitClip" checked /><span
+              id="fitReason"
+            ></span
+          ></label>
+          <p class="help">
+            Solid teal is the proposed shape. Dashes show a competing route when
+            paths diverge. A click guides the trace. It does not establish
+            hidden depth or crossings.
+          </p>
+          <button id="takeClip" class="primary">Open in lab</button>
+        </div>
+        <button id="startOver" class="text">Start over</button>
+      </div>
+      <p id="progressMsg" role="status" aria-live="polite"></p>
+    </dialog>
+    <script src="example.js"></script>
+    <script src="core.js"></script>
+    <script src="draw.js"></script>
+    <script src="reader.js"></script>
+    <script src="feature.js"></script>
+    <script src="plane.js"></script>
+    <script src="stability.js"></script>
+    <script src="lens.js"></script>
+    <script src="project.js"></script>
+    <script src="capture.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
