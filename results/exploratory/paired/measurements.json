@@ -1,0 +1,375 @@
+{
+  "archive": "12335b22552d565c05b92904db85a64b4ccd0d714d047679c404daa7dcd7c12b",
+  "plan": {
+    "code": {
+      "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+      "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+      "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+      "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+      "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+    },
+    "levels_mm": [
+      1,
+      3,
+      10
+    ],
+    "post_hoc": true,
+    "repeats": 8,
+    "seed": 431298,
+    "smoke": false
+  },
+  "replay": {
+    "BDLO1": {
+      "calibration_cpu_s": 8.081978,
+      "calibration_sd_ratio": [
+        0.9750303740046204,
+        1.0453674527527024,
+        0.9975691557041934,
+        1.0109131241413687,
+        0.9858454844170497,
+        1.0820808778963082,
+        0.9572284106732181,
+        1.0321124691452757
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide14",
+        "preload": "wide14",
+        "revision": "wide14",
+        "transport": "wide6"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "b6aeaf870826a08e0fd0d48047a8d8e16be6920671c468005273ff9ec1b8ce60",
+      "maximum_nominal_gap_m": 2.9802294077008185e-08,
+      "name": "BDLO1",
+      "repeats": 8,
+      "replay_cpu_s": 116.65886799999998,
+      "rows": 48000
+    },
+    "BDLO2": {
+      "calibration_cpu_s": 8.023547,
+      "calibration_sd_ratio": [
+        1.0338090081917435,
+        0.8990120091429806,
+        0.9734996045452575,
+        0.9445108146852971,
+        0.97657124652724,
+        1.023731778927802,
+        1.0027761086604112,
+        0.9937811885826485
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide17",
+        "preload": "wide13",
+        "revision": "wide13",
+        "transport": "wide17"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "6f7fdb5a68677fbceadab91acdcd9bb99df703a72077080d51223ad151b07ecb",
+      "maximum_nominal_gap_m": 2.9802322054628405e-08,
+      "name": "BDLO2",
+      "repeats": 8,
+      "replay_cpu_s": 76.709711,
+      "rows": 31200
+    },
+    "BDLO3": {
+      "calibration_cpu_s": 7.150298,
+      "calibration_sd_ratio": [
+        0.9996218225987502,
+        1.0052324135712538,
+        0.9558515559655292,
+        1.010047514944741,
+        0.995756280218233,
+        0.9931706368170193,
+        1.0515710415509025,
+        1.0189877242723921
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide15",
+        "preload": "wide15",
+        "revision": "wide15",
+        "transport": "wide9"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "73d58d11dcb64ef7adf3f03b333fa8b90501818d841eae019fb121d76e9e0447",
+      "maximum_nominal_gap_m": 2.9802272760726112e-08,
+      "name": "BDLO3",
+      "repeats": 8,
+      "replay_cpu_s": 170.36348400000003,
+      "rows": 76800
+    },
+    "BDLO4": {
+      "calibration_cpu_s": 6.618329999999986,
+      "calibration_sd_ratio": [
+        1.0550789012965684,
+        0.9983219186008903,
+        1.0199577065777752,
+        1.0351075865925954,
+        0.962490341362441,
+        0.9707384839181584,
+        1.0712657205090224,
+        1.0597968889501364
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide12",
+        "preload": "short12",
+        "revision": "wide12",
+        "transport": "wide6"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "2e4943acf789a3ae3dcfd2f215d0d25588a7da4ac3044b3226b1eb6aec65d556",
+      "maximum_nominal_gap_m": 2.9802295076208907e-08,
+      "name": "BDLO4",
+      "repeats": 8,
+      "replay_cpu_s": 42.68787400000002,
+      "rows": 20400
+    },
+    "BDLO5": {
+      "calibration_cpu_s": 7.558224999999999,
+      "calibration_sd_ratio": [
+        0.9713954317515391,
+        0.9842012300066013,
+        1.033328871612773,
+        0.9797157450396567,
+        1.019946599306506,
+        1.0202511595780077,
+        0.9461127842634391,
+        1.0410216374457826
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide13",
+        "preload": "wide16",
+        "revision": "wide16",
+        "transport": "wide13"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "c12e3c061f2fa24553eebc96ea83a3b025ed4a78776de2999209649ba8901041",
+      "maximum_nominal_gap_m": 2.980231506022335e-08,
+      "name": "BDLO5",
+      "repeats": 8,
+      "replay_cpu_s": 82.82034000000002,
+      "rows": 36000
+    },
+    "BDLO6": {
+      "calibration_cpu_s": 9.54187499999999,
+      "calibration_sd_ratio": [
+        1.001244103470701,
+        1.0042079601026115,
+        1.028278376196247,
+        1.0234649137960625,
+        1.0521418768193715,
+        0.9900475614450621,
+        0.9918691535389635,
+        0.9888783073896267
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide19",
+        "preload": "wide6",
+        "revision": "wide6",
+        "transport": "wide9"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "185ff82fb145acf3784f62508c0ef4e026375370fa2d7142dbfe957ca55ba33c",
+      "maximum_nominal_gap_m": 2.9802264434053427e-08,
+      "name": "BDLO6",
+      "repeats": 8,
+      "replay_cpu_s": 80.31644299999999,
+      "rows": 30800
+    },
+    "DLO1": {
+      "calibration_cpu_s": 4.357745999999992,
+      "calibration_sd_ratio": [
+        1.0676245535093662,
+        0.9763057990436784,
+        1.0788589253864165,
+        0.9616326991148305,
+        0.9006917188410474,
+        1.0477706127733037,
+        0.9639888194429906,
+        1.0048813476038168
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide6",
+        "preload": "wide6",
+        "revision": "wide6",
+        "transport": "wide6"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "3bec24a9376b8f5ddc4521debddf3cc32712e2b493101e33c2bf3ba7965b945d",
+      "maximum_nominal_gap_m": 2.980225111137713e-08,
+      "name": "DLO1",
+      "repeats": 8,
+      "replay_cpu_s": 7.246083999999968,
+      "rows": 4000
+    },
+    "DLO2": {
+      "calibration_cpu_s": 4.0703980000000115,
+      "calibration_sd_ratio": [
+        0.9772487988321017,
+        0.9265827413811317,
+        0.9420566604927244,
+        1.0870484877286632,
+        0.8905945474336372,
+        1.0038096870288107,
+        0.919630731128253,
+        1.0343532308749148
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide6",
+        "preload": "wide6",
+        "revision": "wide6",
+        "transport": "wide6"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "a5f8b346676dae0dd4142136300ea8091f913d57e52d69ab002cfe160aa440ec",
+      "maximum_nominal_gap_m": 2.9802310286264344e-08,
+      "name": "DLO2",
+      "repeats": 8,
+      "replay_cpu_s": 36.48945599999999,
+      "rows": 21600
+    },
+    "DLO3": {
+      "calibration_cpu_s": 4.143630000000002,
+      "calibration_sd_ratio": [
+        0.9899594033352267,
+        0.9708590227960212,
+        0.9434350299804908,
+        1.014503020390718,
+        1.0494651146706298,
+        1.0189118116501084,
+        0.9782798397060415,
+        1.018160056004308
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide6",
+        "preload": "wide6",
+        "revision": "wide6",
+        "transport": "wide6"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "05a34f5c7259d5e5b0c80052a2adb0500fb76a45d2815e4c7b73a130e99bd254",
+      "maximum_nominal_gap_m": 2.9802309953197437e-08,
+      "name": "DLO3",
+      "repeats": 8,
+      "replay_cpu_s": 39.35578599999998,
+      "rows": 24000
+    },
+    "DLO4": {
+      "calibration_cpu_s": 4.09708599999999,
+      "calibration_sd_ratio": [
+        1.068121186693239,
+        0.9742479264182502,
+        1.0032413108159124,
+        1.0275209631507085,
+        0.9831727363256254,
+        0.9305335145545248,
+        0.9796429938935401,
+        0.9702694554241275
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide6",
+        "preload": "wide6",
+        "revision": "wide6",
+        "transport": "wide9"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "64be3555d510fba46093c6efd85dddabf9daa02b4b577a3354acc339aa60fe30",
+      "maximum_nominal_gap_m": 5.366798605521694e-08,
+      "name": "DLO4",
+      "repeats": 8,
+      "replay_cpu_s": 11.836896000000053,
+      "rows": 7200
+    },
+    "DLO5": {
+      "calibration_cpu_s": 4.220600999999988,
+      "calibration_sd_ratio": [
+        1.0564546854276908,
+        1.0037189421674586,
+        1.0191245551501305,
+        0.9769101224865283,
+        0.9728314929164315,
+        1.0398595957243497,
+        1.0427766956909401,
+        0.9341435136875768
+      ],
+      "chosen_in_original_calibration": {
+        "delay": "wide6",
+        "preload": "wide6",
+        "revision": "wide6",
+        "transport": "wide6"
+      },
+      "code": {
+        "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+        "native/batch.cpp": "e88f3e367c2206b8c414eeebfb31afd3a1d311e4a1200e75585080dbbc46f92e",
+        "native/batch.mk": "12c4143d5bda395144bb677b2e9a2f52d2974f498612ebaa020b9cbd2a024d2b",
+        "results/sweep/decision.json": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8",
+        "scripts/matched.py": "d3e409300e035cea864ddc56e4380e34074c2c3622b9b25951b83c89813021e3"
+      },
+      "digest": "f166019881b1ff6ecae6ca6b561791d784993bbeb61db5e4f2f59439efd4c187",
+      "maximum_nominal_gap_m": 5.9601405810738584e-08,
+      "name": "DLO5",
+      "repeats": 8,
+      "replay_cpu_s": 32.316716999999926,
+      "rows": 19200
+    }
+  }
+}

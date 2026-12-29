@@ -664,6 +664,7 @@ if __name__ == "__main__":
     from scripts.check_force import check as force
     from scripts.check_sweep import checks as scheduled
     from scripts.force_limits import check as limits
+    from scripts.matched_report import check as matched_noise
 
     validate_files()
     recorded()
@@ -678,3 +679,4 @@ if __name__ == "__main__":
     channel()
     force()
     limits()
+    matched_noise()

@@ -8,9 +8,9 @@ Turn a tracked cable into an editable experiment. Import a straight cable or bra
 
 *The example is synthetic. Its reference uses finer mechanics with different coefficients. The gripper shapes and connecting tubes are illustrations.*
 
-**The clearest gain came from where we measured.** On 294 additional motions of 11 familiar specimens, cycling one delayed 3D reading among several markers lowered mean position error at never-sampled points from 7.35 to 3.83 mm. All 11 specimens improved against the best fixed sensor site, history and model per specimen in hindsight. Sending all sites together less often gave 3.86 mm. The test subsampled recordings. It does not establish a hardware speedup or a general advantage of changing the physics. [See the comparison, costs and limitations](results/sweep).
+**The clearest gain came from where we measured.** On 294 additional motions of 11 familiar specimens, cycling one delayed 3D reading among several markers lowered mean position error at points never sampled after initialization from 7.35 to 3.83 mm. All 11 specimens improved against the best fixed sensor site, history and model per specimen in hindsight. Sending all sites together less often gave 3.86 mm. The test subsampled recordings. It does not establish a hardware speedup or a general advantage of changing the physics. [See the comparison, costs and limitations](results/sweep).
 
-In a [follow-up simulation](results/exploratory/channel), adding 3 mm of independent noise per coordinate raised that error to 7.45 mm. Accounting for the added noise during fitting reduced it to 6.07 mm. The adjustment slightly hurt at 1 mm. Use the optional `--sensor-sd-mm` setting only with a separate noise estimate.
+In a [follow-up simulation](results/exploratory/channel), adding 3 mm of independent noise per coordinate raised that error to 7.45 mm. Accounting for the added noise during fitting reduced it to 6.07 mm. The adjustment slightly hurt at 1 mm. In a [matched stress test](results/exploratory/paired), cycling still helped at 3 mm and lost its advantage at 10 mm. Use `--sensor-sd-mm` only with a separate noise estimate.
 
 ## Try an experiment
 
