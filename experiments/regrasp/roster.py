@@ -49,8 +49,15 @@ def frozen():
         *HERE.glob("*.py"),
         ROSTER,
         ROOT / "benchmarks/lock.json",
+        ROOT / "experiments/sweep/roster.json",
         ROOT / "docs/regrasp-split.md",
         ROOT / "docs/regrasp.md",
+        ROOT / "native/beam.cpp",
+        ROOT / "native/beam.mk",
+        ROOT / "forge/equilibrium.py",
+        ROOT / "forge/partial.py",
+        ROOT / "forge/roll.py",
+        ROOT / "docs/roll.md",
     ]
     return {str(q.relative_to(ROOT)): digest(q) for q in sorted(paths)}
 
