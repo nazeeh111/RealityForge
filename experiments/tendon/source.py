@@ -84,7 +84,7 @@ def numeric(b):
         dims, j = take(body, j, 5)
         name, j = take(body, j, 1)
         values, j = take(body, j, 9)
-        key = name.decode("ascii")
+        key = name.decode("ascii").strip(" ")
         if len(dims) not in (8, 12):
             raise ValueError("Unknown array rank")
         shape = tuple(int(x) for x in np.frombuffer(dims, dtype="<i4"))

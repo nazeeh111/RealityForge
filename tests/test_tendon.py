@@ -1,7 +1,10 @@
 """Causal response, calibration, design and recovery tests with synthetic data."""
 
+import hashlib
+import json
 import struct
 import unittest
+from pathlib import Path
 
 import numpy as np
 
@@ -70,6 +73,25 @@ class Tendon(unittest.TestCase):
         cls.y = cls.data[0, :, :6]
         cls.u = cls.data[0, :, 6]
         cls.matrix = compile_profiles(cls.lib)
+
+    def test_parser_amendment(self):
+        root = Path(__file__).resolve().parents[1]
+        base = root / "experiments/tendon"
+        original = json.loads((base / "lock-initial.json").read_text())
+        current = json.loads((base / "lock.json").read_text())
+        expected = "experiments/tendon/source.py"
+        self.assertEqual(set(current), set(original))
+        self.assertEqual([k for k in current if current[k] != original[k]], [expected])
+        src = (root / expected).read_bytes()
+        self.assertEqual(hashlib.sha256(src).hexdigest(), current[expected])
+        before = src.replace(b'.strip(" ")', b"")
+        self.assertEqual(hashlib.sha256(before).hexdigest(), original[expected])
+        payload = mat5(synthetic(5000))
+        self.assertEqual(len(b" testData"), len(b"synthetic"))
+        renamed = payload.replace(b"synthetic", b" testData", 1)
+        np.testing.assert_array_equal(
+            numeric(renamed)["testData"], numeric(payload)["synthetic"]
+        )
 
     def test_reader(self):
         for a in (synthetic(5000), synthetic(5000)[0]):

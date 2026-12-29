@@ -8,3 +8,9 @@ An independent AI reviewer examined a fixed snapshot of the bench-study methods,
 - **What is the reference for active sensing?** A second random schedule uses the same time grid as the active selector. The random schedules are fixed draws. Any improvement concerns only the listed designs. The revised protocol specifies the windows for the final error and the 95th percentile separately.
 
 The release provides no independent validation of calibration, load orientation or recorded clock timing. This review does not supply those measurements.
+
+## Source-reader correction before forecasting
+
+The [initial freeze](https://github.com/nazeeh111/RealityForge/commit/9040c6e50f02f0e63228724e91002c8c016caea0) preceded access to either higher-load file. The 10 g inputs were prepared. Preparation then failed on the 15 g file's variable name, which begins with a space. The pinned Git blob, type, dimensions and payload size matched. The identifier check ran before constructing the array. No forecast file, score or combined-file audit existed. The [interruption record](../experiments/tendon/preparation-interruption.json) lists all 33 intermediate files by digest. These are the training matrix, four command streams and 28 calibration packets.
+
+Only the reader now trims ASCII spaces from a MATLAB **name** before the identifier and uniqueness checks. The byte, type, shape, identity and finiteness checks remain in force. The [regression test](../tests/test_tendon.py) removes this one expression in memory and recovers the original source hash. It compares the [original](../experiments/tendon/lock-initial.json) and [updated](../experiments/tendon/lock.json) manifests. All other locked files, including both protocol documents, estimator, roster, input budgets and decision code, retain their original bytes. The corrected reader is published before retrying preparation.
