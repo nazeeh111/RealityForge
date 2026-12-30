@@ -660,10 +660,14 @@ def repair():
 
 
 if __name__ == "__main__":
+    from scripts.camera_audit import check as sensitivity
+    from scripts.check_board import check as board
     from scripts.check_channel import check as channel
+    from scripts.check_elastica import verify as elastica
     from scripts.check_force import check as force
     from scripts.check_regrasp import check as regrasp
     from scripts.check_sweep import checks as scheduled
+    from scripts.check_video import check as video
     from scripts.force_limits import check as limits
     from scripts.matched_report import check as matched_noise
 
@@ -682,3 +686,7 @@ if __name__ == "__main__":
     limits()
     matched_noise()
     regrasp()
+    elastica()
+    board()
+    video(board=BASE / "board")
+    sensitivity()

@@ -1089,6 +1089,10 @@ details button {
               <option value="4">4×</option>
             </select>
           </div>
+          <p id="cameraLimit" class="help" hidden>
+            Check all five grips against a measured reference. On this rig,
+            warnings caught only 4% of fixture discrepancies over 5 mm.
+          </p>
           <div id="diagnostic" hidden>
             <span id="flag"></span><button id="jumpFlag">Next warning</button>
           </div>
@@ -6478,6 +6482,7 @@ globalThis.RF_TRACE_WASM="AGFzbQEAAAABKARgAAF/YA1/f39/f39/f39/f39/AX9gB39/f398f3
       else
         details =
           "Drag a grip or use Change action. A solid line is predicted. The thin links show position differences for the selected lead.";
+      $("cameraLimit").hidden = s.edited || s.doc.kind !== "camera";
       $("diagnostic").hidden = s.edited || !s.flagged.length;
       if (!$("diagnostic").hidden) {
         const row =

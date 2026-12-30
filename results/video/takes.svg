@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 828" width="980" height="828" role="img" aria-labelledby="title desc">
+<title id="title">Prediction error on all 25 recorded takes</title>
+<desc id="desc">With the same video inputs, archive correction improves all 25 rod forecasts. The tracked-start comparison has less error in 24 of 25 cases.</desc>
+<rect width="980" height="828" fill="#fcfcf9" />
+<g font-family="Arial, Helvetica, sans-serif" fill="#1a3342">
+<text x="26.0" y="40.0" text-anchor="start" font-size="27" font-weight="700" fill="#263c49">How much does the first observation matter?</text>
+<text x="26.0" y="68.0" text-anchor="start" font-size="17" font-weight="400" fill="#263c49">Mean error over 56 interior points per take, in millimetres. Lower is better.</text>
+<path d="M30.0 93v14" stroke="#293a49" stroke-width="2.5" />
+<text x="44.0" y="105.0" text-anchor="start" font-size="16" font-weight="600" fill="#293a49">Two tracked poses + tracked grips</text>
+<rect x="348.5" y="95.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<text x="367.0" y="105.0" text-anchor="start" font-size="16" font-weight="600" fill="#a8481f">Video, rod alone</text>
+<circle cx="587.0" cy="100" r="5.5" fill="#006859"/>
+<text x="601.0" y="105.0" text-anchor="start" font-size="16" font-weight="600" fill="#006859">Video, rod + archive correction</text>
+<text x="26.0" y="139.0" text-anchor="start" font-size="15" font-weight="600" fill="#263c49">Take</text>
+<path d="M146.0 150V771" stroke="#dbe1de" />
+<text x="146.0" y="139.0" text-anchor="middle" font-size="14" font-weight="400" fill="#263c49">0</text>
+<path d="M266.8 150V771" stroke="#dbe1de" />
+<text x="266.8" y="139.0" text-anchor="middle" font-size="14" font-weight="400" fill="#263c49">20</text>
+<path d="M387.6 150V771" stroke="#dbe1de" />
+<text x="387.6" y="139.0" text-anchor="middle" font-size="14" font-weight="400" fill="#263c49">40</text>
+<path d="M508.4 150V771" stroke="#dbe1de" />
+<text x="508.4" y="139.0" text-anchor="middle" font-size="14" font-weight="400" fill="#263c49">60</text>
+<path d="M629.2 150V771" stroke="#dbe1de" />
+<text x="629.2" y="139.0" text-anchor="middle" font-size="14" font-weight="400" fill="#263c49">80</text>
+<path d="M750.0 150V771" stroke="#dbe1de" />
+<text x="750.0" y="139.0" text-anchor="middle" font-size="14" font-weight="400" fill="#263c49">100</text>
+<text x="854.0" y="139.0" text-anchor="end" font-size="14" font-weight="600" fill="#293a49">Tracked</text>
+<text x="938.0" y="139.0" text-anchor="end" font-size="14" font-weight="600" fill="#006859">Video +</text>
+<path d="M24 150H951" stroke="#b0bebb"/>
+<text x="26.0" y="168.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  170550</text>
+<path d="M252.1 163H237.5" stroke="#96aca8" stroke-width="3"/>
+<rect x="247.6" y="158.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="237.5" cy="163" r="5.5" fill="#006859"/>
+<path d="M225.8 156v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="168.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">13.2</text>
+<text x="938.0" y="168.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">15.2</text>
+<text x="26.0" y="192.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  171620</text>
+<path d="M223.4 187H215.8" stroke="#96aca8" stroke-width="3"/>
+<rect x="218.9" y="182.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="215.8" cy="187" r="5.5" fill="#006859"/>
+<path d="M205.7 180v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="192.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">9.9</text>
+<text x="938.0" y="192.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">11.6</text>
+<text x="26.0" y="216.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  171842</text>
+<path d="M220.0 211H189.8" stroke="#96aca8" stroke-width="3"/>
+<rect x="215.5" y="206.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="189.8" cy="211" r="5.5" fill="#006859"/>
+<path d="M179.1 204v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="216.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">5.5</text>
+<text x="938.0" y="216.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">7.2</text>
+<text x="26.0" y="240.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  172103</text>
+<path d="M234.3 235H196.3" stroke="#96aca8" stroke-width="3"/>
+<rect x="229.8" y="230.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="196.3" cy="235" r="5.5" fill="#006859"/>
+<path d="M190.0 228v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="240.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">7.3</text>
+<text x="938.0" y="240.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">8.3</text>
+<text x="26.0" y="264.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  172318</text>
+<path d="M224.0 259H189.4" stroke="#96aca8" stroke-width="3"/>
+<rect x="219.5" y="254.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="189.4" cy="259" r="5.5" fill="#006859"/>
+<path d="M183.8 252v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="264.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">6.3</text>
+<text x="938.0" y="264.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">7.2</text>
+<text x="26.0" y="288.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  172716</text>
+<path d="M222.7 283H183.6" stroke="#96aca8" stroke-width="3"/>
+<rect x="218.2" y="278.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="183.6" cy="283" r="5.5" fill="#006859"/>
+<path d="M174.5 276v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="288.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">4.7</text>
+<text x="938.0" y="288.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">6.2</text>
+<text x="26.0" y="312.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  172928</text>
+<path d="M226.3 307H192.3" stroke="#96aca8" stroke-width="3"/>
+<rect x="221.8" y="302.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="192.3" cy="307" r="5.5" fill="#006859"/>
+<path d="M186.9 300v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="312.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">6.8</text>
+<text x="938.0" y="312.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">7.7</text>
+<text x="26.0" y="336.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  173234</text>
+<path d="M236.3 331H199.8" stroke="#96aca8" stroke-width="3"/>
+<rect x="231.8" y="326.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="199.8" cy="331" r="5.5" fill="#006859"/>
+<path d="M192.1 324v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="336.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">7.6</text>
+<text x="938.0" y="336.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">8.9</text>
+<text x="26.0" y="360.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  173628</text>
+<path d="M232.7 355H197.7" stroke="#96aca8" stroke-width="3"/>
+<rect x="228.2" y="350.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="197.7" cy="355" r="5.5" fill="#006859"/>
+<path d="M189.1 348v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="360.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">7.1</text>
+<text x="938.0" y="360.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">8.6</text>
+<text x="26.0" y="384.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  173858</text>
+<path d="M215.2 379H179.2" stroke="#96aca8" stroke-width="3"/>
+<rect x="210.7" y="374.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="179.2" cy="379" r="5.5" fill="#006859"/>
+<path d="M173.0 372v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="384.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">4.5</text>
+<text x="938.0" y="384.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">5.5</text>
+<text x="26.0" y="408.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  174117</text>
+<path d="M211.1 403H179.0" stroke="#96aca8" stroke-width="3"/>
+<rect x="206.6" y="398.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="179.0" cy="403" r="5.5" fill="#006859"/>
+<path d="M171.0 396v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="408.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">4.1</text>
+<text x="938.0" y="408.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">5.5</text>
+<text x="26.0" y="432.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  174701</text>
+<path d="M221.7 427H187.7" stroke="#96aca8" stroke-width="3"/>
+<rect x="217.2" y="422.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="187.7" cy="427" r="5.5" fill="#006859"/>
+<path d="M177.2 420v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="432.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">5.2</text>
+<text x="938.0" y="432.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">6.9</text>
+<text x="26.0" y="456.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  175638</text>
+<path d="M262.9 451H243.0" stroke="#96aca8" stroke-width="3"/>
+<rect x="258.4" y="446.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="243.0" cy="451" r="5.5" fill="#006859"/>
+<path d="M228.7 444v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="456.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">13.7</text>
+<text x="938.0" y="456.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">16.1</text>
+<text x="26.0" y="480.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  180139</text>
+<path d="M324.5 475H313.4" stroke="#96aca8" stroke-width="3"/>
+<rect x="320.0" y="470.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="313.4" cy="475" r="5.5" fill="#006859"/>
+<path d="M312.6 468v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="480.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">27.6</text>
+<text x="938.0" y="480.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">27.7</text>
+<text x="26.0" y="504.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  180422</text>
+<path d="M216.9 499H194.5" stroke="#96aca8" stroke-width="3"/>
+<rect x="212.4" y="494.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="194.5" cy="499" r="5.5" fill="#006859"/>
+<path d="M187.8 492v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="504.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">6.9</text>
+<text x="938.0" y="504.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">8.0</text>
+<text x="26.0" y="528.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/21  180646</text>
+<path d="M228.8 523H191.7" stroke="#96aca8" stroke-width="3"/>
+<rect x="224.3" y="518.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="191.7" cy="523" r="5.5" fill="#006859"/>
+<path d="M183.7 516v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="528.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">6.2</text>
+<text x="938.0" y="528.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">7.6</text>
+<path d="M24 544H951" stroke="#b0bebb"/>
+<text x="26.0" y="562.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/26  125511</text>
+<path d="M600.4 557H587.3" stroke="#96aca8" stroke-width="3"/>
+<rect x="595.9" y="552.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="587.3" cy="557" r="5.5" fill="#006859"/>
+<path d="M225.6 550v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="562.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">13.2</text>
+<text x="938.0" y="562.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">73.1</text>
+<text x="26.0" y="586.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/26  130128</text>
+<path d="M563.4 581H552.2" stroke="#96aca8" stroke-width="3"/>
+<rect x="558.9" y="576.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="552.2" cy="581" r="5.5" fill="#006859"/>
+<path d="M243.5 574v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="586.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">16.1</text>
+<text x="938.0" y="586.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">67.3</text>
+<text x="26.0" y="610.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/26  130441</text>
+<path d="M444.6 605H428.5" stroke="#96aca8" stroke-width="3"/>
+<rect x="440.1" y="600.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="428.5" cy="605" r="5.5" fill="#006859"/>
+<path d="M707.3 598v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="610.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">92.9</text>
+<text x="938.0" y="610.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">46.8</text>
+<path d="M24 626H951" stroke="#b0bebb"/>
+<text x="26.0" y="644.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/28  100701</text>
+<path d="M358.8 639H348.1" stroke="#96aca8" stroke-width="3"/>
+<rect x="354.3" y="634.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="348.1" cy="639" r="5.5" fill="#006859"/>
+<path d="M202.2 632v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="644.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">9.3</text>
+<text x="938.0" y="644.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">33.5</text>
+<text x="26.0" y="668.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/28  101001</text>
+<path d="M322.1 663H301.2" stroke="#96aca8" stroke-width="3"/>
+<rect x="317.6" y="658.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="301.2" cy="663" r="5.5" fill="#006859"/>
+<path d="M180.0 656v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="668.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">5.6</text>
+<text x="938.0" y="668.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">25.7</text>
+<text x="26.0" y="692.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/28  101510</text>
+<path d="M243.0 687H225.2" stroke="#96aca8" stroke-width="3"/>
+<rect x="238.5" y="682.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="225.2" cy="687" r="5.5" fill="#006859"/>
+<path d="M192.0 680v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="692.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">7.6</text>
+<text x="938.0" y="692.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">13.1</text>
+<text x="26.0" y="716.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/28  105803</text>
+<path d="M370.7 711H335.6" stroke="#96aca8" stroke-width="3"/>
+<rect x="366.2" y="706.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="335.6" cy="711" r="5.5" fill="#006859"/>
+<path d="M325.8 704v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="716.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">29.8</text>
+<text x="938.0" y="716.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">31.4</text>
+<text x="26.0" y="740.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/28  114103</text>
+<path d="M281.7 735H276.6" stroke="#96aca8" stroke-width="3"/>
+<rect x="277.2" y="730.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="276.6" cy="735" r="5.5" fill="#006859"/>
+<path d="M257.2 728v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="740.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">18.4</text>
+<text x="938.0" y="740.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">21.6</text>
+<text x="26.0" y="764.0" text-anchor="start" font-size="14" font-weight="400" fill="#263c49">10/28  121810</text>
+<path d="M239.1 759H228.5" stroke="#96aca8" stroke-width="3"/>
+<rect x="234.6" y="754.5" width="9" height="9" stroke="#a8481f" stroke-width="2" fill="#fff"/>
+<circle cx="228.5" cy="759" r="5.5" fill="#006859"/>
+<path d="M218.8 752v14" stroke="#293a49" stroke-width="2.5" />
+<text x="854.0" y="764.0" text-anchor="end" font-size="15" font-weight="400" fill="#293a49">12.0</text>
+<text x="938.0" y="764.0" text-anchor="end" font-size="15" font-weight="600" fill="#006859">13.7</text>
+<text x="26.0" y="806.0" text-anchor="start" font-size="15" font-weight="400" fill="#263c49">All takes use one apparatus. The video-only predictor uses eight earlier calibration recordings.</text>
+</g></svg>

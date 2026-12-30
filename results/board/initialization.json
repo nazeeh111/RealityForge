@@ -1,0 +1,26 @@
+{
+  "by_group_mm": {
+    "20261021": 1.3554168835065536,
+    "20261026": 45.669220777462066,
+    "20261028": 15.021808411594217,
+    "all": 9.953007317522253,
+    "later": 25.237612533550166
+  },
+  "checks": {
+    "edges": false,
+    "every_date": false,
+    "mean": false,
+    "one_second": false,
+    "relative": false,
+    "retained": true,
+    "tail": false
+  },
+  "cost_mm": 9.953007317522253,
+  "p90_cost_mm": 39.37283424038853,
+  "pass": false,
+  "reconstruction": "joint",
+  "reconstruction_mm": 23.617954322138857,
+  "reference": "cam_paired",
+  "reference_mm": 13.664947004616604,
+  "worst_cost_mm": 63.13838434623829
+}

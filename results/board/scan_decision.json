@@ -1,0 +1,614 @@
+{
+  "camera": {
+    "active": {
+      "by_group": {
+        "20261021": -1.1378391003479837,
+        "20261026": -0.8817717916084575,
+        "20261028": -0.5682958387291599,
+        "all": -0.9704206405107207,
+        "later": -0.6727878230222579
+      },
+      "candidate": "slow_rod_active",
+      "candidate_mean": 14.414593647471499,
+      "checks": {
+        "absolute": false,
+        "dates": false,
+        "edges": true,
+        "finite": true,
+        "later": false,
+        "relative": false,
+        "response": true,
+        "wins": false
+      },
+      "count": 52,
+      "date_wins": 0,
+      "edge_penalty_mm": 0.2010677293686829,
+      "failures": 0,
+      "fraction": -0.07218150495447219,
+      "median_saving": -0.8275795130913304,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -2.2606590160528777,
+        0.17874608408149228
+      ],
+      "response_penalty_mm": -0.007661480304526069,
+      "rival": "slow_rod_block",
+      "rival_mean": 13.444173006960778,
+      "saving": -0.9704206405107207,
+      "wins": 2
+    },
+    "balanced": {
+      "by_group": {
+        "20261021": -0.009316425374125359,
+        "20261026": -0.7091526591099111,
+        "20261028": -0.09508990672813056,
+        "all": -0.11388240894738111,
+        "later": -0.29977749085539074
+      },
+      "candidate": "slow_rod_balanced",
+      "candidate_mean": 13.558055415908159,
+      "checks": {
+        "absolute": false,
+        "dates": false,
+        "edges": true,
+        "finite": true,
+        "later": false,
+        "relative": false,
+        "response": true,
+        "wins": false
+      },
+      "count": 52,
+      "date_wins": 0,
+      "edge_penalty_mm": 0.017472869318532425,
+      "failures": 0,
+      "fraction": -0.008470763422072746,
+      "median_saving": -0.02617471810569505,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.9418997271660459,
+        0.38663986103795267
+      ],
+      "response_penalty_mm": 0.014059138283418537,
+      "rival": "slow_rod_block",
+      "rival_mean": 13.444173006960778,
+      "saving": -0.11388240894738111,
+      "wins": 11
+    },
+    "batch": {
+      "by_group": {
+        "20261021": 0.02535591438111684,
+        "20261026": -0.14572559551289288,
+        "20261028": -0.11963698688186497,
+        "all": -0.029972163109281524,
+        "later": -0.1283331897588731
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 13.471493167135446,
+      "checks": {
+        "absolute": false,
+        "dates": false,
+        "edges": true,
+        "finite": true,
+        "later": false,
+        "relative": false,
+        "response": true,
+        "wins": false
+      },
+      "count": 4,
+      "date_wins": 1,
+      "edge_penalty_mm": 0.010542948002912667,
+      "failures": 0,
+      "fraction": -0.002229819311393696,
+      "median_saving": 0.015949482474132637,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.9048527014746526,
+        0.41859932729469307
+      ],
+      "response_penalty_mm": -0.47825645086434054,
+      "rival": "rod_batch",
+      "rival_mean": 13.441521004026164,
+      "saving": -0.029972163109281524,
+      "wins": 13
+    },
+    "feedback": {
+      "by_group": {
+        "20261021": 1.344491822381399,
+        "20261026": 0.2761821233015098,
+        "20261028": 1.0313068831021894,
+        "all": 1.1411302730648014,
+        "later": 0.7795986298353021
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 13.471493167135446,
+      "checks": {
+        "absolute": true,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": true
+      },
+      "count": 1,
+      "date_wins": 3,
+      "edge_penalty_mm": -0.25557560810277646,
+      "failures": 0,
+      "fraction": 0.07809208782630231,
+      "median_saving": 1.2862288037496743,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.5946087726798197,
+        2.513771693274988
+      ],
+      "response_penalty_mm": 0.1113681875144037,
+      "rival": "prior",
+      "rival_mean": 14.612623440200247,
+      "saving": 1.1411302730648014,
+      "wins": 23
+    },
+    "fixed": {
+      "by_group": {
+        "20261021": 0.8756774303015264,
+        "20261026": -0.3258241069467047,
+        "20261028": 1.009749274829101,
+        "all": 0.7636744885183564,
+        "later": 0.5645581475704979
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 13.471493167135446,
+      "checks": {
+        "absolute": true,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": true
+      },
+      "count": 48,
+      "date_wins": 2,
+      "edge_penalty_mm": -0.17455508094726913,
+      "failures": 0,
+      "fraction": 0.05364703156236075,
+      "median_saving": 0.7355560061590607,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -1.3029967695499352,
+        2.382457852100046
+      ],
+      "response_penalty_mm": 0.0972089059744281,
+      "rival": "slow_rod_site_9",
+      "rival_mean": 14.235167655653802,
+      "saving": 0.7636744885183564,
+      "wins": 21
+    },
+    "length": {
+      "by_group": {
+        "20261021": 0.008724246683168069,
+        "20261026": 0.2507262903947094,
+        "20261028": 0.06181218330528715,
+        "all": 0.05050559671786026,
+        "later": 0.12478355233509575
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 13.471493167135446,
+      "checks": {
+        "absolute": false,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": true
+      },
+      "count": 1,
+      "date_wins": 3,
+      "edge_penalty_mm": -0.04249672974368046,
+      "failures": 0,
+      "fraction": 0.0037350688755327095,
+      "median_saving": 0.031152595903019886,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.05126566233597529,
+        0.4607684232412854
+      ],
+      "response_penalty_mm": -0.013241223578743355,
+      "rival": "slow_cycle",
+      "rival_mean": 13.521998763853306,
+      "saving": 0.05050559671786026,
+      "wins": 17
+    },
+    "local": {
+      "by_group": {
+        "20261021": 0.08559699620044814,
+        "20261026": -0.3424747272579012,
+        "20261028": 0.25492292705923525,
+        "all": 0.07486661279155626,
+        "later": 0.05579037562019451
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 13.471493167135446,
+      "checks": {
+        "absolute": false,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": false
+      },
+      "count": 4,
+      "date_wins": 2,
+      "edge_penalty_mm": -0.06904380106757113,
+      "failures": 0,
+      "fraction": 0.005526696028145777,
+      "median_saving": 0.06490654151782405,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.6581570571161652,
+        0.7157189122352712
+      ],
+      "response_penalty_mm": 0.028444838259066962,
+      "rival": "slow_rod_local",
+      "rival_mean": 13.546359779927002,
+      "saving": 0.07486661279155626,
+      "wins": 14
+    },
+    "schedule": {
+      "by_group": {
+        "20261021": 0.8756774303015264,
+        "20261026": -0.3258241069467047,
+        "20261028": 1.009749274829101,
+        "all": 0.7636744885183564,
+        "later": 0.5645581475704979
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 13.471493167135446,
+      "checks": {
+        "absolute": true,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": true
+      },
+      "count": 12,
+      "date_wins": 2,
+      "edge_penalty_mm": -0.17455508094726913,
+      "failures": 0,
+      "fraction": 0.05364703156236075,
+      "median_saving": 0.7355560061590607,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -1.3029967695499352,
+        2.382457852100046
+      ],
+      "response_penalty_mm": 0.0972089059744281,
+      "rival": "slow_rod_site_9",
+      "rival_mean": 14.235167655653802,
+      "saving": 0.7636744885183564,
+      "wins": 21
+    },
+    "smoothing": {
+      "by_group": {
+        "20261021": -0.01333864305737098,
+        "20261026": 0.3897579245596319,
+        "20261028": -0.03809791461663181,
+        "all": 0.029090719882447047,
+        "later": 0.1045206984421263
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 13.471493167135446,
+      "checks": {
+        "absolute": false,
+        "dates": false,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": false
+      },
+      "count": 1,
+      "date_wins": 1,
+      "edge_penalty_mm": -0.008105538215668062,
+      "failures": 0,
+      "fraction": 0.002154774943506004,
+      "median_saving": -0.0267900143859352,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.167841568196188,
+        0.6864591127752444
+      ],
+      "response_penalty_mm": -0.7321229807180694,
+      "rival": "rod_cycle",
+      "rival_mean": 13.500583887017893,
+      "saving": 0.029090719882447047,
+      "wins": 11
+    }
+  },
+  "reconstruction": {
+    "batch": {
+      "by_group": {
+        "20261021": 0.0003678945926317567,
+        "20261026": 0.19092103646502778,
+        "20261028": 0.0484031368388429,
+        "all": 0.03476272975640882,
+        "later": 0.09590910338090453
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 23.858822559087024,
+      "checks": {
+        "absolute": false,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": false
+      },
+      "count": 4,
+      "date_wins": 3,
+      "edge_penalty_mm": 0.010060973520939598,
+      "failures": 0,
+      "fraction": 0.0014548980128419858,
+      "median_saving": 0.010213216058644115,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.5286906339247377,
+        0.9375573126923058
+      ],
+      "response_penalty_mm": -0.4645799396351076,
+      "rival": "rod_batch",
+      "rival_mean": 23.893585288843433,
+      "saving": 0.03476272975640882,
+      "wins": 14
+    },
+    "feedback": {
+      "by_group": {
+        "20261021": 1.312515454450871,
+        "20261026": 0.4958483375925624,
+        "20261028": 0.9353913507769605,
+        "all": 1.1240056155461318,
+        "later": 0.7888770130488254
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 23.858822559087024,
+      "checks": {
+        "absolute": true,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": true
+      },
+      "count": 1,
+      "date_wins": 3,
+      "edge_penalty_mm": -0.23335303245601047,
+      "failures": 0,
+      "fraction": 0.044991127813440064,
+      "median_saving": 1.1975068386192564,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.26717447039457554,
+        2.600117213422008
+      ],
+      "response_penalty_mm": 0.11368466914494846,
+      "rival": "prior",
+      "rival_mean": 24.982828174633156,
+      "saving": 1.1240056155461318,
+      "wins": 23
+    },
+    "fixed": {
+      "by_group": {
+        "20261021": 1.051596790721609,
+        "20261026": -0.0013407280449939663,
+        "20261028": 0.8125169041085911,
+        "all": 0.8678651156824948,
+        "later": 0.5412310267240557
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 23.858822559087024,
+      "checks": {
+        "absolute": true,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": true
+      },
+      "count": 48,
+      "date_wins": 2,
+      "edge_penalty_mm": -0.17670602014433356,
+      "failures": 0,
+      "fraction": 0.0350983167295813,
+      "median_saving": 0.6571258396284128,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.33856863860946085,
+        2.4243310245636103
+      ],
+      "response_penalty_mm": 0.1078447314045663,
+      "rival": "slow_site_9",
+      "rival_mean": 24.72668767476952,
+      "saving": 0.8678651156824948,
+      "wins": 21
+    },
+    "length": {
+      "by_group": {
+        "20261021": 0.010827125180163932,
+        "20261026": 0.0671118383042284,
+        "20261028": 0.019780713868119193,
+        "all": 0.019730152040157378,
+        "later": 0.03555775534682226
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 23.858822559087024,
+      "checks": {
+        "absolute": false,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": false
+      },
+      "count": 1,
+      "date_wins": 3,
+      "edge_penalty_mm": -0.0003609363557259826,
+      "failures": 0,
+      "fraction": 0.0008262708497807454,
+      "median_saving": 0.011539301619123421,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.04445127967720097,
+        0.21070905826209696
+      ],
+      "response_penalty_mm": -0.011943396771008086,
+      "rival": "slow_cycle",
+      "rival_mean": 23.87855271112718,
+      "saving": 0.019730152040157378,
+      "wins": 13
+    },
+    "local": {
+      "by_group": {
+        "20261021": 0.08320746866531437,
+        "20261026": -0.7767528311663483,
+        "20261028": 0.08832902800608977,
+        "all": -0.018758593072696783,
+        "later": -0.2000315917180444
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 23.858822559087024,
+      "checks": {
+        "absolute": false,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": false,
+        "relative": false,
+        "response": true,
+        "wins": false
+      },
+      "count": 4,
+      "date_wins": 2,
+      "edge_penalty_mm": -0.05104818636170094,
+      "failures": 0,
+      "fraction": -0.0007868516250391972,
+      "median_saving": -0.09384408956970347,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.9982554089309019,
+        0.7839584830124746
+      ],
+      "response_penalty_mm": -0.5394005387971661,
+      "rival": "rod_local",
+      "rival_mean": 23.840063966014327,
+      "saving": -0.018758593072696783,
+      "wins": 12
+    },
+    "schedule": {
+      "by_group": {
+        "20261021": 1.0544275299668229,
+        "20261026": 0.030108848657661724,
+        "20261028": 0.8035641406239904,
+        "all": 0.8713020747674456,
+        "later": 0.5457457099685428
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 23.858822559087024,
+      "checks": {
+        "absolute": true,
+        "dates": true,
+        "edges": true,
+        "finite": true,
+        "later": true,
+        "relative": false,
+        "response": true,
+        "wins": true
+      },
+      "count": 12,
+      "date_wins": 3,
+      "edge_penalty_mm": -0.19130924191441068,
+      "failures": 0,
+      "fraction": 0.035232417453111856,
+      "median_saving": 0.6613634153331436,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.3380829724224519,
+        2.3941262417228426
+      ],
+      "response_penalty_mm": 0.10930003048379522,
+      "rival": "slow_rod_site_9",
+      "rival_mean": 24.73012463385447,
+      "saving": 0.8713020747674456,
+      "wins": 21
+    },
+    "smoothing": {
+      "by_group": {
+        "20261021": -0.005993135488258972,
+        "20261026": 0.05386920841871756,
+        "20261028": -0.06121187324576027,
+        "all": -0.012062151281220679,
+        "later": -0.022851512690934328
+      },
+      "candidate": "slow_rod_cycle",
+      "candidate_mean": 23.858822559087024,
+      "checks": {
+        "absolute": false,
+        "dates": false,
+        "edges": true,
+        "finite": true,
+        "later": false,
+        "relative": false,
+        "response": true,
+        "wins": false
+      },
+      "count": 1,
+      "date_wins": 1,
+      "edge_penalty_mm": 0.0022071421670606384,
+      "failures": 0,
+      "fraction": -0.0005058192842526465,
+      "median_saving": -0.014905589849335321,
+      "metric": "unread_mm",
+      "pass": false,
+      "range": [
+        -0.3704134631089566,
+        0.21731354141928705
+      ],
+      "response_penalty_mm": -0.7524649810423161,
+      "rival": "rod_cycle",
+      "rival_mean": 23.846760407805803,
+      "saving": -0.012062151281220679,
+      "wins": 11
+    }
+  }
+}

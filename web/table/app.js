@@ -434,6 +434,7 @@
       else
         details =
           "Drag a grip or use Change action. A solid line is predicted. The thin links show position differences for the selected lead.";
+      $("cameraLimit").hidden = s.edited || s.doc.kind !== "camera";
       $("diagnostic").hidden = s.edited || !s.flagged.length;
       if (!$("diagnostic").hidden) {
         const row =

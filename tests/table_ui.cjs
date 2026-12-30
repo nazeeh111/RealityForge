@@ -169,6 +169,7 @@ require("../web/table/app.js");
 flush();
 assert(!$("save").disabled);
 const current = $("error").textContent;
+assert.equal($("cameraLimit").hidden, d.kind !== "camera");
 if (d.observations) assert(current !== "—");
 snap("initial");
 snap("trend", "timeline");

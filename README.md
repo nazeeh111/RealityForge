@@ -25,6 +25,8 @@ In a [follow-up simulation](results/exploratory/channel), adding 3 mm of indepen
 
 **A change of grip exposed a different problem.** On 74 new trajectories of two familiar harnesses, using the loaded starting shape and carrying rotation between the grips reduced error beyond the first free span from 12.495 to 9.708 mm against the best of 69 registered rivals. This missed the prespecified 3 mm margin. In a separate comparison, changing only how branch rotation was carried reduced tip error from 27.25 to 14.91 mm. The [results](results/regrasp) include an overconfident shape prior and a one-bit camera planner that did worse than nominal timing.
 
+**On a profiled table, video and earlier motions worked together.** Using eight prior takes to correct a rod forecast cut average error on all 25 later videos from 23.354 to 19.365 mm. Two tracked starting poses and tracked grips still won on 24 takes. Switching friction laws missed the registered criteria. [See every take](results/video), [compare the physical and learned models](results/board) and inspect failed acquisition and sensing tests on this single apparatus.
+
 ## Try an experiment
 
 ![Simulation of a two-grip harness. Teal is the predicted motion and amber is the synthetic reference.](docs/scene.png)
@@ -94,7 +96,7 @@ Changing the representation helped mechanics alone on all seven objects. **The r
 | [Two rope snapshots](docs/shape-planning.md) | The single-view fit lowered median surface discrepancy by 0.485 mm but missed more visible rays. In simulation, a 138.85 mm goal gap remained. The second snapshot supplies a target only. |
 | [Forces on a cable-driven joint](results/tendon) | Eight heavier-load trials used the same nominal waveform up to phase. Fitting each sensor channel separately scored 26.79 mN against 26.80 mN for partial sharing. Active timing lost to uniform readings. |
 
-The [interleaved sensor test](results/sweep) passed its scheduling criteria. No comparison established the proposed advantage of revising the representation. The [error decomposition](results/exploratory/diagnostics.json) examines why the rankings changed. See the [release and compute audit](docs/audit.md), [independent review findings and fixes](docs/review.md) and [reproduction guide](docs/reproduce.md). Run `python3 -m scripts.check_tables` to recompute the nine studies’ decisions from the included numbers with NumPy alone.
+The [interleaved sensor test](results/sweep) passed its scheduling criteria. No comparison established the proposed advantage of revising the representation. The [error decomposition](results/exploratory/diagnostics.json) examines why the rankings changed. See the [release and compute audit](docs/audit.md), [independent review findings and fixes](docs/review.md) and [reproduction guide](docs/reproduce.md). Run `python3 -m scripts.check_tables` to recompute the eleven studies’ decisions and the separate analytical controls from the included numbers with NumPy alone.
 
 Inspect the [split](docs/split.md), [protocol](docs/protocol.md), [decision](results/recorded/decision.json), [object scores](results/recorded/objects.csv), [all trials](results/recorded/sequences.csv) and [simulation results](results/simulation). The first simulated stress test changed radius by mistake. Its output is archived as invalid. The corrected friction study is exploratory.
 
