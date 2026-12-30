@@ -314,7 +314,7 @@
       const pos = (mm) => F.measurement.mark(v, z, mm);
       const scale = F.dist(pos(0), pos(1));
       const span = Math.min(
-        120,
+        F.rulerLimit,
         Math.max(30, Math.ceil(72 / Math.max(0.01, scale) / 10) * 10),
       );
       const end = pos(span),

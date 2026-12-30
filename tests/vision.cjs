@@ -120,6 +120,24 @@ assert.deepEqual(start.slice(0, 13), doc.paths.fitted.slice(0, 13));
 assert.equal(doc.observations, null);
 assert.equal(K.fromCSV(K.csv(start)).program.ends.length, 24);
 assert.equal(K.session(JSON.parse(JSON.stringify(doc))).kind, "clip");
+const prior = structuredClone(doc);
+delete prior.capture.widthPx;
+delete prior.capture.heightPx;
+assert.equal(K.session(prior).kind, "clip");
+for (const change of [
+  (s) => (s.plane = s.fixture = Array.from({ length: 6 }, () => [0, 0])),
+  (s) => (s.capture.ppm = 1e-18),
+  (s) => (s.fixture[3][0] = 0.1),
+  (s) => (s.capture.difference_mm = -1),
+  (s) => (s.paths.fitted[2][0][5][1] += 4.2),
+  (s) => (s.paths.fitted[14][0][9][1] += 0.01),
+  (s) => (s.identification.ranked[0].loss = 14),
+  (s) => (s.identification.ranked[0].law.hub = 17),
+]) {
+  const broken = JSON.parse(JSON.stringify(doc));
+  change(broken);
+  assert.throws(() => K.session(broken));
+}
 assert.throws(() => K.session({ ...doc, identification: null }));
 assert.throws(() => K.session({ ...doc, observations: start }));
 assert.deepEqual(K.session(p).program, p);

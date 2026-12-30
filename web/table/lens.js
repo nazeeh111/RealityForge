@@ -63,7 +63,7 @@
       if (t + 1 < ticks)
         for (const j of sites) {
           const a = arm(paths, w, t, j, center);
-          if (!a) continue;
+          if (!a || a.offset.some((x) => Math.abs(x) > K.rulerLimit)) continue;
           let sum = 0;
           for (let i = 0; i < m; i++) {
             let z = 0;
@@ -96,7 +96,9 @@
     }
     K.check(
       best && total > 1e-9 && best.gain > 1e-9,
-      "These settings predict essentially the same movement. Try a stronger change of direction.",
+      "No informative reading fits the ±" +
+        K.rulerLimit +
+        " mm ruler. Check the scale and try a different motion.",
     );
     const den = targets.length * (ticks - first);
     return {
@@ -136,8 +138,8 @@
   function update(q, mm) {
     const { best: b, w, sigma, paths } = q;
     K.check(
-      Number.isFinite(mm) && Math.abs(mm) <= 1e4,
-      "Enter a finite offset in millimetres.",
+      Number.isFinite(mm) && Math.abs(mm) <= K.rulerLimit,
+      "Use an offset within " + K.rulerLimit + " mm of the ruler center.",
     );
     const misses = b.offset.map((v) => Math.abs(mm - v)),
       nearest = Math.min(...misses);

@@ -291,7 +291,7 @@
   }
   // Compare only the four calibration exposures. A clipped normal contributes
   // the capped cost. Other wires, shadows and highlights can mimic ridges.
-  function evidence(path, images, { w, h, ppm, light }) {
+  function evidence(path, images, { w, h, ppm, light, bottom = h - 1 }) {
     const samples = [];
     for (const tick of shots) {
       const image = images.get(tick),
@@ -310,7 +310,7 @@
           const z = [];
           for (let offset = -28; offset <= 28; offset += 2) {
             const u = Math.round(ppm * (p[0] - (0.001 * offset * dy) / L)),
-              v = Math.round(h - 1 - ppm * (p[1] + (0.001 * offset * dx) / L));
+              v = Math.round(bottom - ppm * (p[1] + (0.001 * offset * dx) / L));
             if (u < 0 || v < 0 || u >= w || v >= h) break;
             const value = image[v * w + u];
             z.push(light ? 255 - value : value);
@@ -353,6 +353,42 @@
     });
     return records;
   }
+  // Rebuild the base and selected laws. Calibration photographs are private
+  // and optional, so scores can be checked for consistency only.
+  let replay;
+  function checkFit(doc) {
+    const { ranked, through } = doc.identification;
+    const matches = (a, b) => Object.keys(b).every((k) => a[k] === b[k]);
+    const laws = menu();
+    const scores = ranked.map((x) =>
+      Math.exp(-(x.loss - ranked[0].loss) / 0.75),
+    );
+    const total = K.sum(scores);
+    check(
+      doc.program.format === "rf-planar/1" &&
+        matches(doc.program.law, base()) &&
+        ranked.every(
+          (r, i) =>
+            (i === 0 || r.loss >= ranked[i - 1].loss) &&
+            Math.abs(r.weight - scores[i] / total) < 1e-10,
+        ) &&
+        laws.every((law) => ranked.some((r) => matches(r.law, law))),
+      "Inconsistent opening fit, model family or weights.",
+    );
+    replay ??= K.engine(
+      Uint8Array.from(atob(root.RF_PLANAR_WASM), (s) => s.charCodeAt(0)),
+    );
+    const first = replay(doc.program).output,
+      rest = replay({ ...doc.program, law: ranked[0].law }).output;
+    check(
+      doc.paths.fitted.every(([row], t) =>
+        row.every(
+          (pt, j) => K.dist(pt, (t <= through ? first : rest)[t][0][j]) <= 1e-7,
+        ),
+      ),
+      "Stored fitted history disagrees with simulation.",
+    );
+  }
   function build(tape, route, mm, run, { fit = true, example = false } = {}) {
     const { w, h, ends: history, pictures } = tape,
       n = history.length;
@@ -366,7 +402,11 @@
       "Enter the first center-to-center separation in millimetres, from 30 to 5,000.",
     );
     const ppm = (dist(...history[0]) * 1000) / mm;
-    const metric = ([x, y]) => [x / ppm, (h - 1 - y) / ppm];
+    const bottom =
+      tape.survey?.origin === "lower-left"
+        ? (tape.survey.height * ppm) / 1000
+        : h - 1;
+    const metric = ([x, y]) => [x / ppm, (bottom - y) / ppm];
     const ends = history.map((pair) => [pair.map(metric)]);
     const start = K.seed({ ends }, [route.main.xy.map(metric)]);
     const zero = [0, 0],
@@ -403,6 +443,8 @@
         assumed: example,
         mode: tape.mode,
         survey: tape.survey ?? null,
+        widthPx: w,
+        heightPx: h,
         light: route.light,
         source: example ? "example" : "user",
         waypoint: route.point,
@@ -415,7 +457,7 @@
       const ranked = identify(
         program,
         pictures,
-        { w, h, ppm, light: route.light },
+        { w, h, ppm, light: route.light, bottom },
         run,
       );
       const a = run(program).output,
@@ -470,6 +512,7 @@
     luminance,
     build,
     identify,
+    checkFit,
     menu,
     evidence,
     demo,

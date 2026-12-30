@@ -60,6 +60,8 @@ def page(doc, frames=None):
         "lens",
         "project",
         "capture",
+        "choice",
+        "goal",
         "app",
     ):
         js = data if name == "example" else (WEB / (name + ".js")).read_text()
@@ -92,6 +94,9 @@ def assets(doc, frames):
         + ";\n"
         + "globalThis.RF_PLANAR_WASM="
         + json.dumps(content(WEB.parent / "planar.wasm"))
+        + ";\n"
+        + "globalThis.RF_OPTION_WASM="
+        + json.dumps(content(WEB.parent / "option.wasm"))
         + ";\n"
         + "globalThis.RF_BUCKLE_WASM="
         + json.dumps(content(WEB.parent / "buckle.wasm"))

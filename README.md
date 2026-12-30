@@ -15,6 +15,8 @@ Open the saved HTML in a recent browser with WebAssembly, or open either file di
 
 **Start with your own movie.** Use a contrasting cable, a fixed camera and a measured starting distance. Add colored end tags or mark two distinctive grips. Fit the opening movement, inspect tracking warnings and test a new action. [The capture guide](docs/table.md) covers tilted cameras, one additional reading and replayable exports. This workflow assumes slow motion in a plane. A crossing in projection cannot establish physical contact.
 
+**Which move depends on a measurement?** In **Try symmetric compression**, pause at 6.50 s. Open **Place a point…**, choose P8 and set a target of (280, 0) mm. The planner compares 25 grip moves across opposing bends and material assumptions. It shows which point to check, what to do for that reading, and when even perfect information would leave a miss. [Walk through the simulated example and verify a decision](docs/placement.md).
+
 ## What improved on recordings
 
 **The clearest gain came from where we measured.** On 294 additional motions of 11 familiar specimens, cycling one delayed 3D reading among several markers lowered mean position error at points never sampled after initialization from 7.35 to 3.83 mm. All 11 specimens improved against the best fixed sensor site, history and model per specimen in hindsight. Sending all sites together less often gave 3.86 mm. The test subsampled recordings. It does not establish a hardware speedup or a general advantage of changing the physics. [See the comparison, costs and limitations](results/sweep).

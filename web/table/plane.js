@@ -76,7 +76,7 @@
       .map((i) => [b[i] * (1 + g) - a[i], d[i] * (1 + k) - a[i], a[i]])
       .concat([[g, k, 1]]);
   }
-  function survey(points, w, h, widthMM, heightMM) {
+  function survey(points, w, h, widthMM, heightMM, legacyRasterOrigin = false) {
     check(
       [widthMM, heightMM].every(
         (v) => Number.isFinite(v) && v >= 50 && v <= 8000,
@@ -103,7 +103,7 @@
       ],
       multiply(raw, [
         [ppm, 0, 0],
-        [0, -ppm, rh - 1],
+        [0, -ppm, legacyRasterOrigin ? rh - 1 : D * ppm],
         [0, 0, 1],
       ]),
     );
@@ -166,6 +166,7 @@
     );
     out.notes.push(...tape.notes.map((pair) => pair.slice()));
     out.survey = {
+      origin: "lower-left",
       corners,
       width,
       height,

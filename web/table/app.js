@@ -174,6 +174,7 @@
         ? "Reopen synthetic example"
         : "Reopen bundled recording";
   }
+  let previous = null;
   function load(doc, frames = []) {
     K.session(doc);
     if (frames.length)
@@ -183,6 +184,8 @@
       );
     // Verify that the proposed start can be simulated before changing the active document.
     run(doc.program);
+    previous = null;
+    $("returnBar").hidden = true;
     pause();
     cache.clear();
     pointer = null;
@@ -325,6 +328,22 @@
       const p = b.pairs[t];
       s.pair = p;
       $("seek").value = String(t);
+      $("moveOpen").disabled =
+        s.invalid ||
+        s.reading ||
+        t < 1 ||
+        t >= 2992 ||
+        !s.program.law.iterations;
+      $("moveHelp").textContent =
+        t < 1
+          ? "Advance to the second pose before choosing a move."
+          : t >= 2992
+            ? "Use a tick before 2992 to leave room for the proposed action."
+            : s.reading
+              ? "Finish or cancel the pending measurement."
+              : !s.program.law.iterations
+                ? "Placement needs a positive solver budget."
+                : "Compare 25 new grip moves and decide whether to measure before moving.";
       $("timeLabel").textContent = (t * 0.25).toFixed(2) + " s · " + t;
       s.photo = null;
       if (s.photoMode) {
@@ -621,6 +640,7 @@
     } catch (err) {
       pause();
       s.invalid = true;
+      $("moveOpen").disabled = true;
       $("save").disabled = true;
       say(
         "Edit not applied. " +
@@ -1060,8 +1080,8 @@
     const s = state;
     if (!s.reading || !s.plan) return;
     K.check(
-      Number.isFinite(mm) && Math.abs(mm) <= 120,
-      "Use an offset within 120 mm of the ruler center.",
+      Number.isFinite(mm) && Math.abs(mm) <= K.rulerLimit,
+      "Use an offset within " + K.rulerLimit + " mm of the ruler center.",
     );
     const q = K.measurement.update(s.plan, mm);
     const doc = K.session({
@@ -1091,6 +1111,34 @@
     reset();
   }
   function handlers() {
+    root.RF_CHOICE.dialog.bind({
+      current: () => state,
+      pause,
+      preview(program, parent, last) {
+        // Store the first interactive session in memory until the user
+        // explicitly opens another recording or returns to it.
+        const backup = previous ?? projectData(parent);
+        const doc = K.session(program);
+        doc.title = "Placement preview";
+        load(doc);
+        previous = backup;
+        $("returnBar").hidden = false;
+        selectTick(last);
+      },
+      save(packet) {
+        const a = document.createElement("a");
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify(packet)], { type: "application/json" }),
+        );
+        a.download = "placement.private.json";
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      },
+    });
+    $("moveBack").onclick = () => {
+      if (previous) restoreProject(previous);
+    };
     root.RF_VIDEO.bind({ load, run, pause });
     $("planReading").onclick = discover;
     $("applyReading").onclick = () => {
@@ -1265,7 +1313,7 @@
     };
     $("restore").onclick = () => load(root.RF_TABLE_DATA, root.RF_TABLE_FRAMES);
     document.addEventListener("keydown", (e) => {
-      if ($("captureDialog").open) return;
+      if ($("captureDialog").open || $("moveDialog").open) return;
       if (
         e.target.tagName === "INPUT" ||
         e.target.tagName === "SELECT" ||

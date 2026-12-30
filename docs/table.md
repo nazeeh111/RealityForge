@@ -13,6 +13,8 @@ Save [CableTable.html](https://raw.githubusercontent.com/nazeeh111/RealityForge/
 
 *Direct rendering from the demonstration. Teal follows one solution. The dashed curve follows the other. These are local numerical alternatives at a supplied movement. No particular side was observed.* See [the energy and analytical check](elastica.md).
 
+[Place a point](placement.md) uses the current time as a decision point. Try a new movement, compare what you could learn from a ruler and return to the experiment. This calculation has no access to later wire observations.
+
 ## Bring in your own cable
 
 Use one flexible lead on a flat, uncluttered surface with strong luminance contrast. Keep both endpoints in the image. Fix the camera above the table. Keep the cable close to the surface without crossing itself. Use slow movements and hold the start still for the first quarter second.
@@ -21,7 +23,7 @@ Use one flexible lead on a flat, uncluttered surface with strong luminance contr
 |---|---|
 | Two small colored dots | Put a saturated red dot at end 0 and a blue one at end 15. Avoid similar colors nearby. Measure the starting center-to-center distance in mm. |
 | Two distinctive grips or printed details | Turn on **No colored dots?** before choosing the movie. Click the first end, then the other end. Pick a high-contrast detail attached to each grip. The local tracker can drift during fast changes, rotation or occlusion. |
-| A tilted camera | Include a measured rectangle containing the entire motion. After reading the movie, choose **Correct a tilted camera**. Mark its corners clockwise from upper left and enter width and height in mm. The inferred end distance now comes from the rectangle. |
+| A tilted camera | Include a measured rectangle containing the entire motion. After reading the movie, choose **Correct a tilted camera**. Mark its corners clockwise from upper left and enter width and height in mm. The inferred end distance now comes from the rectangle. New projects measure XY from its bottom left. Older projects preserve their original lowest raster row as the vertical origin, within one rectified pixel. |
 | Numbers instead of footage | Open a complete or driver-only [track CSV](#track-csv) or a saved project. |
 | A depth camera and a mask | Use [the 3D workflow](depth.md). The tabletop reader cannot infer depth, over/under order or hidden topology. |
 

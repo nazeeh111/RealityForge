@@ -2,7 +2,7 @@
 // receives just a program. Measurements are used only by the comparison.
 (function (root) {
   "use strict";
-  const K = {};
+  const K = { rulerLimit: 120 };
   const types = ["viscous", "slide", "slider"];
   const fields = [
     "stretch",
@@ -171,6 +171,7 @@
           Number.isFinite(meta.ppm) &&
           meta.ppm > 0 &&
           Number.isFinite(meta.difference_mm) &&
+          meta.difference_mm >= 0 &&
           typeof meta.light === "boolean" &&
           Number.isFinite(meta.support) &&
           meta.support >= 0 &&
@@ -233,7 +234,7 @@
           r.tick > 12 &&
           r.tick < n - 1 &&
           Number.isFinite(r.mm) &&
-          Math.abs(r.mm) <= 120 &&
+          Math.abs(r.mm) <= K.rulerLimit &&
           pair(r.center) &&
           pair(r.normal) &&
           Math.abs(Math.hypot(...r.normal) - 1) < 1e-6 &&
@@ -358,6 +359,10 @@
           survey.sourceWidth,
           survey.sourceHeight,
         ].every((v) => Number.isFinite(v) && v > 0 && v <= 8000) &&
+          [undefined, "lower-left"].includes(survey.origin) &&
+          [survey.sourceWidth, survey.sourceHeight].every(
+            (v) => Number.isInteger(v) && v >= 32 && v <= 1920,
+          ) &&
           list(survey.corners, 4, (p) =>
             list(p, 2, (v) => Number.isFinite(v) && v >= 0 && v < 1920),
           ),
@@ -369,6 +374,7 @@
         survey.sourceHeight,
         survey.width,
         survey.height,
+        survey.origin === undefined,
       );
       check(Math.abs(m.ppm - x.capture.ppm) < 1e-6, "Unexpected board scale.");
       for (const a of [x.plane, x.fixture])
@@ -388,7 +394,40 @@
             ),
             "Unsupported camera map.",
           );
+      if (x.kind === "clip") {
+        const { ppm } = x.capture;
+        // Older session files encode both dimensions in the pixel-center
+        // intercept. Require a single affine map for cable and grips.
+        const w = x.capture.widthPx ?? Math.round(0.5 / x.plane[0][0]);
+        const h = x.capture.heightPx ?? Math.round(0.5 / (1 - x.plane[0][1]));
+        const expected = [
+          [0.5 / w, 1 - 0.5 / h],
+          [ppm / w, 0],
+          [0, -ppm / h],
+          [0, 0],
+          [0, 0],
+          [0, 0],
+        ];
+        check(
+          [w, h].every((d) => Number.isInteger(d) && d >= 32 && d <= 1920) &&
+            (x.capture.mm * ppm) / 1000 >= 1 &&
+            p.ends.every(([pair]) =>
+              pair.every(
+                ([a, b]) =>
+                  a * ppm >= -1e-6 &&
+                  b * ppm >= -1e-6 &&
+                  a * ppm < w &&
+                  b * ppm < h,
+              ),
+            ) &&
+            [x.plane, x.fixture].every((a) =>
+              a.every((row, i) => row.every((v, j) => v === expected[i][j])),
+            ),
+          "Check pixel dimensions, affine projection and cable scale.",
+        );
+      }
     }
+    if (x.kind === "clip" && x.identification) root.RF_VIDEO.checkFit(x);
     const h = x.hypotheses;
     if (h) {
       const N = h.weight?.length;

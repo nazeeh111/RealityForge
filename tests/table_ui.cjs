@@ -10,6 +10,8 @@ require("../web/table/draw.js");
 require("../web/table/reader.js");
 require("../web/table/plane.js");
 require("../web/table/capture.js");
+require("../web/table/choice.js");
+require("../web/table/goal.js");
 require("../web/table/stability.js");
 require("../web/table/lens.js");
 require("../web/table/project.js");
@@ -22,6 +24,8 @@ if (dir)
   );
 const d = globalThis.RF_TABLE_DATA;
 const html = fs.readFileSync("web/table/index.html", "utf8");
+const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (m) => m[1]);
+assert.equal(ids.length, new Set(ids).size, "Duplicate control id");
 const frames = new Map(),
   elements = new Map();
 let create,
@@ -54,6 +58,16 @@ class Node {
     this.attrs[k] = v;
   }
   setPointerCapture() {}
+  appendChild(n) {
+    this.children.push(n);
+  }
+  showModal() {
+    this.open = true;
+  }
+  close() {
+    this.open = false;
+    this.onclose?.();
+  }
   replaceChildren(...nodes) {
     this.children = nodes;
   }
@@ -92,7 +106,10 @@ class Node {
       return this.stage.getContext("2d");
     }
     return new Proxy(
-      { createLinearGradient: () => ({ addColorStop() {} }) },
+      {
+        measureText: (t) => ({ width: 7 * t.length }),
+        createLinearGradient: () => ({ addColorStop() {} }),
+      },
       { get: (o, k) => (k in o ? o[k] : () => {}) },
     );
   }
@@ -270,6 +287,96 @@ if (!d.plane) {
   flush();
   assert.equal($("error").textContent, current);
 }
+async function planning() {
+  if (d.kind !== "synthetic") return;
+  $("squeeze").onclick();
+  flush();
+  seek(26);
+  assert(!$("moveOpen").disabled);
+  async function settle(pending) {
+    let done = false;
+    pending.then(() => (done = true));
+    for (let i = 0; i < 220 && !done; i++) {
+      flush();
+      await Promise.resolve();
+    }
+    assert(done, "Plan did not finish");
+    await pending;
+  }
+  await settle($("moveOpen").onclick());
+  assert($("moveDialog").open);
+  $("moveX").value = "280";
+  $("moveY").value = "0";
+  $("moveAim").onclick();
+  assert(!$("moveReady").hidden, $("movePending").textContent);
+  assert(!$("moveForm").hidden, $("moveAsk").textContent);
+  assert.equal($("moveBefore").textContent, "87.3 mm");
+  assert.equal($("moveAfter").textContent, "76.9 mm");
+  snap("plan", "moveMap");
+  $("moveKnown").onclick();
+  assert.match($("moveDetails").textContent, /Simulated reading/);
+  assert(Math.abs(+$("moveMeasure").value - 138.839628) < 1e-4);
+  $("moveClear").onclick();
+  change("moveX", 290);
+  change("moveY", 28);
+  $("moveAim").onclick();
+  assert.match($("moveAsk").textContent, /perfect information/);
+  assert.equal($("moveAfter").textContent, "101.4 mm");
+  select("moveMetric", "regret");
+  assert.equal($("moveAfter").textContent, "0.0 mm");
+  assert.match($("moveDetails").textContent, /Worst target miss/);
+  change("moveX", 280);
+  change("moveY", 0);
+  select("moveMetric", "miss");
+  assert.match($("moveExact").textContent, /unit direction/);
+  change("moveX", 281);
+  assert($("moveSave").disabled && $("movePreview").disabled);
+  $("movePreview").onclick();
+  assert($("moveDialog").open);
+  change("moveX", 280);
+  $("moveAim").onclick();
+  change("moveMeasure", "2.123456789");
+  assert($("movePreview").disabled && $("moveSave").disabled);
+  $("moveAccept").onclick();
+  assert.equal($("moveMeasure").value, "2.123456789");
+  change("moveMeasure", "");
+  $("moveAccept").onclick();
+  assert($("moveSave").disabled && $("movePreview").disabled);
+  $("moveClear").onclick();
+  select("moveRadius", "");
+  assert($("moveReady").hidden && $("movePreview").disabled);
+  select("moveRadius", 4);
+  $("moveReach").value = "";
+  await settle($("moveReach").onchange());
+  select("moveMetric", "regret");
+  assert(
+    $("moveReady").hidden &&
+      $("movePreview").disabled &&
+      $("moveSave").disabled,
+  );
+  select("moveMetric", "miss");
+  $("moveReach").value = "90";
+  await settle($("moveReach").onchange());
+  assert(!$("moveReady").hidden && !$("movePreview").disabled);
+  $("moveMeasure").value = "500";
+  $("moveAccept").onclick();
+  assert($("movePreview").disabled);
+  assert.match($("moveAdvice").textContent, /No model/);
+  $("moveClear").onclick();
+  assert(!$("movePreview").disabled);
+  $("movePreview").onclick();
+  flush();
+  assert(!$("returnBar").hidden);
+  assert.equal($("seek").value, "34");
+  $("moveBack").onclick();
+  flush();
+  assert.equal($("seek").value, "26");
+  assert($("returnBar").hidden);
+  $("restore").onclick();
+  flush();
+  assert.equal($("error").textContent, current);
+  console.log("Plan, mismatch, simulated branch and return verified.");
+}
 async function movie() {
   if (!dest || !dir || !d.plane) return;
   const src = fs.readFileSync(path.join(dir, "CableTable.html"), "utf8"),
@@ -302,7 +409,9 @@ async function movie() {
   snap("observed");
   console.log("Camera frame render", tick, "of", images.length);
 }
-movie().catch((e) => {
-  console.error(e);
-  process.exitCode = 1;
-});
+planning()
+  .then(movie)
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  });

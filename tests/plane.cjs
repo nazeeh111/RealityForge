@@ -21,6 +21,15 @@ const corners = [
   [0, 0],
 ].map(camera);
 const map = V.survey(corners, w, h, 750, 500);
+for (const [i, p] of [
+  [0, 0.5],
+  [0.75, 0.5],
+  [0.75, 0],
+  [0, 0],
+].entries()) {
+  const [u, v] = V.project(map.plane, p);
+  assert(K.dist([u * w - 0.5, v * h - 0.5], corners[i]) < 1e-9);
+}
 for (let i = 0; i <= 7; i++)
   for (let j = 0; j <= 10; j++) {
     const u = 0.1 * i,

@@ -64,11 +64,21 @@ assert.deepEqual(
 );
 assert.notDeepEqual(positive.response.at(-1), negative.response.at(-1));
 assert(positive.info.weights[0] > w[0]);
-const impossible = F.update(result, 290);
+const impossible = F.update(result, 120);
 assert(impossible.info.incompatible);
 assert.deepEqual(impossible.response, result.center);
 assert.deepEqual(impossible.info.weights, w);
 assert.throws(() => F.update(result, Infinity));
+assert.throws(() => F.update(result, 120.001));
+const split = [-1, 1].map((side) =>
+  Array.from({ length: 20 }, (_, t) => [
+    Array.from({ length: 16 }, (_, j) => [
+      j / 15,
+      t < 13 ? 0 : side * 0.3 * Math.sin((Math.PI * j) / 15),
+    ]),
+  ]),
+);
+assert.throws(() => F.rank(split, [0.5, 0.5], 13, 4), /ruler/);
 assert.throws(() =>
   F.rank(
     w.map(() => paths[0]),

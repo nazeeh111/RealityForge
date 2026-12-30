@@ -61,6 +61,12 @@
         </dl>
       </section>
       <div id="notice" hidden role="alert"></div>
+      <div id="returnBar" hidden>
+        <span
+          >Simulated placement for one model. Original session saved while
+          previewing.</span
+        ><button id="moveBack">Back to experiment</button>
+      </div>
       <div class="studio">
         <section class="instrument" aria-label="Prediction and reference">
           <div class="bar">
@@ -158,6 +164,11 @@
               </button>
               <p class="help" id="witness"></p>
             </div>
+            <button id="moveOpen" class="width primary">Place a point…</button>
+            <p id="moveHelp" class="help">
+              Compare 25 new grip moves and decide whether to measure before
+              moving.
+            </p>
             <button id="squeeze" class="text">Try symmetric compression</button>
           </div>
           <div class="section">
@@ -323,7 +334,7 @@
               step="1"
               value="2"
             />
-            <p id="moveHelp" class="help">
+            <p class="help">
               One grip moves over up to two seconds. Editing a move disables
               comparison to the recording.
             </p>
@@ -357,6 +368,140 @@
         <button id="restore">Reopen bundled example</button>
       </details>
     </main>
+    <dialog id="moveDialog" aria-labelledby="moveTitle">
+      <div class="moveHeading">
+        <div>
+          <h2 id="moveTitle">Place a point</h2>
+          <p id="moveSource"></p>
+        </div>
+        <button id="moveClose">Close</button>
+      </div>
+      <div id="moveBody">
+        <section id="moveBoard">
+          <div class="moveControls">
+            <label
+              >Point
+              <select id="moveNode"></select
+            ></label>
+            <label
+              >Move
+              <select id="moveEnd">
+                <option value="1">End 15</option>
+                <option value="0">End 0</option>
+              </select></label
+            >
+            <label
+              >Limit
+              <select id="moveReach">
+                <option value="30">30 mm</option>
+                <option value="60">60 mm</option>
+                <option value="90" selected>90 mm</option>
+                <option value="120">120 mm</option>
+              </select></label
+            >
+          </div>
+          <canvas
+            id="moveMap"
+            width="1050"
+            height="690"
+            role="img"
+            aria-label="Click a target. Current cable shapes are gray, the simulated example is teal and the target has a crosshair."
+          ></canvas>
+          <p id="moveGuide">
+            Click the table to set a target. You can also enter its coordinates
+            in millimetres.
+          </p>
+          <div class="moveControls moveTarget">
+            <label
+              >X · mm<input
+                id="moveX"
+                type="number"
+                min="-90000"
+                max="90000"
+                step="any"
+            /></label>
+            <label
+              >Y · mm<input
+                id="moveY"
+                type="number"
+                min="-90000"
+                max="90000"
+                step="any"
+            /></label>
+            <button id="moveAim">Set target</button>
+          </div>
+          <p class="moveLimit">
+            Eight more steps over two seconds. The other grip and both turns
+            stay fixed. Only the selected lead is simulated. Contact, lift and
+            actuator limits are unknown.
+          </p>
+        </section>
+        <section id="moveCard" aria-label="Planned movement">
+          <label
+            >Minimize
+            <select id="moveMetric">
+              <option value="miss">Worst target miss</option>
+              <option value="regret">Worst avoidable miss</option>
+            </select>
+          </label>
+          <p class="help" id="moveMeaning"></p>
+          <div id="movePending" role="status"></div>
+          <div id="moveReady" hidden>
+            <div class="compareLoss">
+              <div>Before reading<strong id="moveBefore"></strong></div>
+              <div>With one reading<strong id="moveAfter"></strong></div>
+            </div>
+            <p class="moveLimit">
+              Worst case over the listed responses and allowed reading errors.
+              These are simulation bounds, without a physical guarantee.
+            </p>
+            <div id="moveQuestion">
+              <label class="spread"
+                >Reading error bound
+                <select id="moveRadius">
+                  <option value="1">±1 mm</option>
+                  <option value="4" selected>±4 mm</option>
+                  <option value="10">±10 mm</option>
+                  <option value="20">±20 mm</option>
+                </select>
+              </label>
+              <p id="moveAsk"></p>
+              <div id="moveForm" hidden>
+                <details class="moveLimit">
+                  <summary>Exact ruler setup</summary>
+                  <p id="moveExact"></p>
+                </details>
+                <div class="moveControls">
+                  <label
+                    >Signed offset · mm<input
+                      type="number"
+                      id="moveMeasure"
+                      step="any"
+                      placeholder="e.g. −18" /></label
+                  ><button id="moveAccept">Apply</button>
+                </div>
+                <div id="moveReadouts">
+                  <button id="moveKnown">Use reference</button>
+                  <button id="movePhoto">Mark on film</button>
+                  <button id="moveClear" class="text">Clear reading</button>
+                </div>
+              </div>
+            </div>
+            <p id="moveAdvice" role="status"></p>
+            <p id="moveDetails"></p>
+            <div id="moveOutput" class="moveControls">
+              <button id="movePreview" class="primary">Preview move</button>
+              <button id="moveSave">Save decision</button>
+            </div>
+            <p class="moveLimit">
+              The preview shows one compatible response with the worst
+              objective. The private decision file contains the model, pre-move
+              grip path, alternatives, target and reading.
+            </p>
+          </div>
+        </section>
+      </div>
+    </dialog>
     <dialog id="captureDialog" aria-labelledby="stepName">
       <div class="spread">
         <h2 id="stepName">Record one cable</h2>
@@ -471,6 +616,11 @@
           <button id="cancelSurvey">Cancel</button>
         </div>
         <div id="clipReview" hidden>
+          <p class="help">
+            You can see the full clip while guiding the start. Treat this replay
+            as retrospective. The numerical fit uses only the opening three
+            seconds.
+          </p>
           <button id="survey" class="text">Correct a tilted camera</button>
           <div class="clipSettings">
             <label for="caliper"
@@ -517,6 +667,8 @@
     <script src="lens.js"></script>
     <script src="project.js"></script>
     <script src="capture.js"></script>
+    <script src="choice.js"></script>
+    <script src="goal.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

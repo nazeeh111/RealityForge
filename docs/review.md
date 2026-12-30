@@ -59,3 +59,9 @@ These were bounded, fresh-context reviews by separate AI agents. They were given
 **D2. Scope of the bound.** The model-prior calculation is separate from measured simulation regret. The bound applies to expected cost for mixtures retaining 90% of each prior weight, with independent per-model error intervals, one uniformly noisy comparator, a perfect reset, and no trial cost. A particular world can fare worse. An unmodeled fixture can invalidate the assumptions.
 
 **D3. Missing forces.** The scorer now explicitly rejects nonfinite or negative contact-force magnitudes before converting them to binary contact events. The test injects a missing reading and verifies behavior exactly at the 5 mN threshold.
+
+## A measurement before a move
+
+The [placement planner](placement.md) was challenged with near-touching error intervals and with a rounded ruler origin that excluded the true model. Search, verification and response now share the same closed intervals, and the app gives full ruler coordinates. [Decision tests](../tests/choice.cjs) include both cases. An invalid move budget or an edited target could leave an older decision available. [Control tests](../tests/table_ui.cjs) exercise invalidation, recovery and return from a preview. The numerical audit now rejects altered witnesses and actions attached to an incompatible reading.
+
+The camera review also found that a suggested ruler reading could fall outside the range accepted on reload. The observation selector now excludes those questions. The importer checks the affine or surveyed map, calibration ranks, weights and fitted path against the simulator. It cannot establish that the loss measurements came from the claimed photographs. New tilted-camera projects use the actual surveyed lower left as origin. Project files from the earlier convention retain their previous coordinates. Manual guidance after watching a clip remains retrospective.
