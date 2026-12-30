@@ -89,6 +89,95 @@ def groups(names):
     }
 
 
+def check_motion(r, n):
+    total = 6 * (n - 2)
+    require(r["failed"] in ("0", "1"), "Invalid failure flag")
+    for prefix, rate in [("", "cross_error"), ("near_", "gap_error")]:
+        vals = {s: int(r[prefix + s]) for s in ("tp", "fp", "fn", "tn")}
+        require(
+            min(vals.values()) >= 0 and sum(vals.values()) == total,
+            "Inconsistent proximity support",
+        )
+        match(r[rate], (vals["fp"] + vals["fn"]) / total)
+    match(r["mm"], avg(float(r[f"wire{i}_mm"]) for i in range(4)))
+    if r["failed"] == "1":
+        require(float(r["mm"]) == 1000.0, "Failed rollout lost penalty")
+
+
+def check_replay(rows, names, info, *, sample=False):
+    """Check all date sentinels even if more expensive replays are included."""
+    sentinels = {v[0] for g, v in groups(names).items() if g.isdigit()}
+    expected = sentinels if sample else set(names)
+    require(
+        len(rows) == len(expected) and {r["record"] for r in rows} == expected,
+        "Wrong MuJoCo cases",
+    )
+    extra = ("endpoint_mm", "peak_endpoint_mm", "simulated_z_range_m")
+    fields = {
+        "record",
+        "sentinel",
+        "status",
+        "child_s",
+        "cpu_s",
+        "wall_s",
+        *extra,
+        "failed",
+        "mm",
+        "core_mm",
+        "tail_mm",
+        "last_mm",
+        "p95_mm",
+        "peak_mm",
+        "delta_mm",
+        "edge_mm",
+        "angle_deg",
+        "spread_mm",
+        "max_gain",
+        "pair_mm",
+        "pair_regret_mm",
+        "gap_error",
+        "miss",
+        "cross_error",
+        *(COUNTS - {"start_failed"}),
+        *(f"wire{j}_mm" for j in range(4)),
+    }
+    for r in rows:
+        require(set(r) == fields, "Incomplete replay fields")
+        key = r["record"]
+        require(r["sentinel"] == str(int(key in sentinels)), "Wrong date sentinel")
+        status = int(r["status"])
+        require(status in (0, 6, 8) or 32 <= status < 64, "Invalid driver status")
+        require((status != 0) == (r["failed"] == "1"), "Simulation status")
+        check_motion(r, int(info[key,]["n"]))
+        for field, value in r.items():
+            if field == "record":
+                continue
+            if status and field in extra:
+                require(value == "", "Unavailable geometry on failed replay")
+                continue
+            require(
+                value and math.isfinite(float(value)) and float(value) >= 0.0,
+                f"Invalid replay {field}",
+            )
+        require(0 <= float(r["miss"]) <= 1, "Invalid view miss rate")
+        require(0 <= float(r["angle_deg"]) <= 180, "Invalid edge angle")
+        for name in ("mm", "core_mm", "tail_mm", "last_mm", "p95_mm"):
+            require(float(r[name]) <= float(r["peak_mm"]), "Invalid peak error")
+        if not status:
+            require(
+                float(r["peak_endpoint_mm"]) >= float(r["endpoint_mm"]),
+                "Invalid peak endpoint discrepancy",
+            )
+        else:
+            require(
+                float(r["miss"])
+                == float(r["cross_error"])
+                == float(r["gap_error"])
+                == 1.0,
+                "Failed replay lost decision penalty",
+            )
+
+
 def valid_rows(rows, means, identities, methods, info):
     q = indexed(rows, "record", "method")
     sets = groups(identities)
@@ -97,18 +186,7 @@ def valid_rows(rows, means, identities, methods, info):
         "Missing, extra or substituted trial",
     )
     for (k, _), r in q.items():
-        total = 6 * (int(info[k,]["n"]) - 2)
-        require(r["failed"] in ("0", "1"), "Invalid failure flag")
-        for prefix, rate in [("", "cross_error"), ("near_", "gap_error")]:
-            vals = {s: int(r[prefix + s]) for s in ("tp", "fp", "fn", "tn")}
-            require(
-                min(vals.values()) >= 0 and sum(vals.values()) == total,
-                "Inconsistent proximity support",
-            )
-            match(r[rate], (vals["fp"] + vals["fn"]) / total)
-        match(r["mm"], avg(float(r[f"wire{i}_mm"]) for i in range(4)))
-        if r["failed"] == "1":
-            require(float(r["mm"]) == 1000.0, "Failed rollout lost penalty")
+        check_motion(r, int(info[k,]["n"]))
         if "remote_points" in r:
             require(0 <= int(r["remote_points"]) <= 36, "Wrong remote mask")
             require(
@@ -403,21 +481,10 @@ def check(folder=FOLDER, dev=False):
     )
     for filename in ("sample.csv", "table.csv"):
         path = folder / filename
-        if not path.exists():
-            continue
-        sample = table(path)
-        cases = [r["record"] for r in sample]
-        want = (
-            names
-            if filename == "table.csv"
-            else [g[0] for name, g in groups(names).items() if name.isdigit()]
-        )
-        require(sorted(cases) == sorted(want), "Wrong optional MuJoCo cases")
-        for r in sample:
-            require(
-                (int(r["status"]) != 0) == (r["failed"] == "1"), "Simulation status"
-            )
-            match(r["mm"], avg(float(r[f"wire{j}_mm"]) for j in range(4)))
+        if folder == FOLDER and not dev and filename == "table.csv":
+            require(path.is_file(), "Released MuJoCo table missing")
+        if path.exists():
+            check_replay(table(path), names, info, sample=filename == "sample.csv")
     print(
         "Planar audit",
         len(names),

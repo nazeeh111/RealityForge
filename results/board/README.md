@@ -48,6 +48,21 @@ The tracked-start cycle produced 38 returns with no same-wire intersection and 7
 
 **Appearance is separate.** Fraction of dark ridge samples rose from 0.548 to 0.642 for tracked-start cycling. The tracker itself scored 0.733. A darker line can represent the wrong wire. See the [appearance rows](appearance.csv), [measurement audit](readings.csv), [scan decisions](scan_decision.json) and full results for [tracked](scan_camera.csv) and [image](scan_reconstruction.csv) starts.
 
+## What if we replayed the same recordings in 3D?
+
+The [MuJoCo replay](table.csv) finished all 25 recordings without a simulation warning. Projected position error averaged **35.646 mm**. In the [separate 3D test](../../docs/board.md#separate-3d-simulation-check) the upstream scene generator used the tracked start and default parameters. We supplied measured endpoint paths and estimated delayed turns. The endpoints were then free to miss those commands. Their mean discrepancy was **5.948 mm**, with an 18.580 mm maximum. Comparing engines on that basis cannot isolate an effect of 3D mechanics.
+
+| Recordings by date | Count | Position | 1 s change | Edge | Late | Grip error |
+|---|---:|---:|---:|---:|---:|---:|
+| 2026-10-21 | 16 | 34.427 | 3.675 | 12.656 | 51.582 | 5.921 |
+| 2026-10-26 | 3 | 38.261 | 4.407 | 13.142 | 63.736 | 5.836 |
+| 2026-10-28 | 6 | 37.589 | 4.385 | 13.653 | 53.384 | 6.076 |
+| All | 25 | 35.646 | 3.934 | 12.954 | 53.473 | 5.948 |
+
+All distances are in mm. The three first-of-date checks scored 24.109, 30.224 and 33.432 mm. Each is lower than its full date mean. The largest interior error across all recordings was 267.806 mm. The virtual view missed 68.7% of the time on average. Of 1,009 projected crossings, only 90 were detected, with 143 false positives. The mean simulated vertical extent of 63.5 mm has no measured reference here.
+
+These runs add 6,217.43 child CPU seconds, 2.49 parent CPU seconds and 224,502.02 summed wall seconds, outside the ordinary budget below. Simulations ran concurrently on a shared machine. The rows include timing, endpoint error and failure status for every recording.
+
 ## Verification and compute
 
 Use `python3 -m scripts.check_tables` to audit the public numbers, or follow [reproduction instructions](../../docs/board.md#reproduce) for the original data. The released [receipt](receipt.json) contains hashes, selected grid indices and training counts. All 2,475 main method–recording cells were present with no charged solver failures. The [diagnostics](diagnostics.csv) retain tracker discontinuities, low-contrast measurements, choices and route ambiguity.
