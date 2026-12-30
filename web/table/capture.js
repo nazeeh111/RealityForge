@@ -204,6 +204,7 @@
         const route = q.tape.route({
           point,
           light: $("brightness").value === "light",
+          ridge: $("ridgeClip").checked,
         });
         q.shape = route;
         preview(canvas.getContext("2d"), q.first, route);
@@ -236,6 +237,7 @@
           true;
       $("progressMsg").textContent = "";
       $("brightness").value = "dark";
+      $("ridgeClip").checked = false;
       $("caliper").value = "";
       $("caliper").readOnly = false;
       $("fitClip").checked = true;
@@ -522,7 +524,7 @@
       if (file) read(file);
     };
     $("exampleVideo").onclick = () => read(null);
-    $("brightness").onchange = () => {
+    $("ridgeClip").onchange = $("brightness").onchange = () => {
       if (active) retrace(active, active.shape?.point);
     };
     $("undoPoint").onclick = () => {

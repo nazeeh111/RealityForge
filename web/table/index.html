@@ -168,6 +168,26 @@
               </button>
               <p class="help" id="witness"></p>
             </div>
+            <details id="anchorBox" hidden>
+              <summary>Check the coordinate origin</summary>
+              <p class="help">
+                Enter the hub center at tick 0 in your reference frame. This
+                shifts every estimate equally. It cannot correct scale, rotation
+                or drift.
+              </p>
+              <div class="moveControls">
+                <label
+                  >X · mm<input type="number" step="any" id="hubX"
+                /></label>
+                <label
+                  >Y · mm<input type="number" step="any" id="hubY"
+                /></label>
+                <button id="applyHub">Align</button>
+              </div>
+              <button class="text" id="useHub">Use first tracked hub</button>
+              <button class="text" id="undoHub">Undo alignment</button>
+              <p id="hubReport" class="help" role="status"></p>
+            </details>
             <button id="moveOpen" class="width primary">Place a point…</button>
             <p id="moveHelp" class="help">
               Compare 25 new grip moves and decide whether to measure before
@@ -645,6 +665,13 @@
             >
             <button id="undoPoint">Clear guide</button>
           </div>
+          <label class="lineCheck">
+            <input type="checkbox" id="ridgeClip" />
+            <span
+              >Trace a faint cable using nearby contrast. Compare the solid line
+              with the image. Shadows can look like another wire.</span
+            >
+          </label>
           <label class="lineCheck"
             ><input type="checkbox" id="fitClip" checked /><span
               id="fitReason"

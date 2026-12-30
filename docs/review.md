@@ -69,3 +69,9 @@ The camera review also found that a suggested ruler reading could fall outside t
 ## Two estimates of the same 25 recordings
 
 The experimental reviewer recomputed warning precision and recall, inspected the influence of the two largest apparent gains and separated the archive ablation from the wider rival set. The [video diagnosis](../results/video/diagnosis.json) reports all 25 takes and the concentration of gains. The [tracked result](../results/board) also reports the lower-error fixed-law comparison outside the primary selection set. These two studies share one apparatus and one evaluation cohort. The working interface now warns about the limited sensitivity of fixture checks.
+
+## Faint cables and the coordinate origin
+
+Two reviewers independently challenged the [exploratory correction](../results/exploratory/field). The mechanics review prompted a check for tangential motion of the scanned point and a permutation test for simultaneous updates. The implemented ray passes through the full predicted point, and the correction is clipped after all measurements in a batch. The separate normal-only control scored slightly better on average. A 180° turn followed by a missed observation checks that the displacement rotates and decays with the basis.
+
+The vision review distinguished a fixed two-sided contrast operation from illumination identification. It prompted crossing diagnostics on actual search lines and early and late checks on each unmeasured plug. A better fit after a translation cannot identify the source of a reference error. The [numerical tests](../tests/test_field.py) include a false anchor and the [application test](../tests/origin.cjs) verifies that the predicted camera projections remain unchanged.

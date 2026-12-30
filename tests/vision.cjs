@@ -10,7 +10,7 @@ const K = globalThis.RF_TABLE,
   V = globalThis.RF_VIDEO;
 const api = V.instruments(),
   solve = K.engine(Buffer.from(RF_PLANAR_WASM, "base64"));
-for (const key of ["eye", "trace", "planar"])
+for (const key of ["eye", "trace", "planar", "contrast"])
   assert.equal(
     fs.readFileSync("web/" + key + ".wasm").toString("base64"),
     globalThis["RF_" + key.toUpperCase() + "_WASM"],
@@ -160,3 +160,39 @@ console.log(
   worst.toFixed(2),
   "pixels · branch correction, masked endpoint, calibration cutoff and export passed",
 );
+// Thin wire under a smooth brightness ramp. Opposite flanks should
+// disagree with the center at the same locations under polarity reversal.
+const ramp = new Uint8Array(w * h);
+for (let y = 0; y < h; y++)
+  for (let x = 0; x < w; x++) ramp[y * w + x] = 179 + Math.round((53 * x) / w);
+const faint = scene().map(([x, y]) => [Math.round(x), Math.round(y)]);
+for (const [x, y] of faint)
+  for (let dy = -1; dy <= 1; dy++)
+    ramp[(y + dy) * w + x] = 123 + Math.round((53 * x) / w);
+const clean = ramp.slice();
+const raised = api.ridges(w, h, ramp);
+assert.deepEqual(ramp, clean);
+assert.deepEqual(
+  raised,
+  api.ridges(
+    w,
+    h,
+    Uint8Array.from(ramp, (x) => 255 - x),
+    true,
+  ),
+);
+assert.equal(raised[0], 230);
+for (const [x, y] of faint.slice(4, -4)) assert(raised[y * w + x] < 80);
+assert.throws(() => api.ridges(w, h, ramp.subarray(4)));
+const error = (route) =>
+  Math.max(...route.xy.map((q) => Math.min(...faint.map((p) => K.dist(q, p)))));
+const plainTrace = error(api.curve(w, h, ramp, ends)),
+  enhancedTrace = error(api.curve(w, h, raised, ends));
+console.log(
+  "Maximum trace distance under ramp",
+  plainTrace.toFixed(2),
+  "→",
+  enhancedTrace.toFixed(2),
+  "px",
+);
+assert(enhancedTrace < 5 && enhancedTrace < plainTrace);

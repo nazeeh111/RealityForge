@@ -132,7 +132,28 @@
         visible: values[34],
       };
     }
-    return { pins, curve };
+    let ridge;
+    function ridges(w, h, gray, light = false) {
+      check(
+        valid(w, h) &&
+          gray instanceof Uint8Array &&
+          gray.length === w * h &&
+          typeof light === "boolean",
+        "Expected a monochrome camera frame.",
+      );
+      ridge ??= engine(root.RF_CONTRAST_WASM);
+      const a = arena(ridge),
+        input = a.take(w * h),
+        output = a.take(w * h),
+        buffer = a.finish();
+      new Uint8Array(buffer, input, w * h).set(gray);
+      check(
+        ridge.rf_contrast(w, h, 6, Number(light), input, output) === 0,
+        "Unsupported local contrast.",
+      );
+      return new Uint8Array(buffer, output, w * h).slice();
+    }
+    return { pins, curve, ridges };
   }
   function isPath(x, n) {
     return (
@@ -237,24 +258,36 @@
       ends.push(points);
       if (t === 0 || shots.includes(t)) pictures.set(t, luminance(pixels));
     }
-    function route({ point = null, light = false } = {}) {
+    function route({ point = null, light = false, ridge = false } = {}) {
       check(ends.length, "Read the first frame first.");
+      check(typeof ridge === "boolean", "Choose the contrast setting.");
+      const frame = ridge
+        ? api.ridges(w, h, pictures.get(0), light)
+        : pictures.get(0);
       const args = {
-        light,
+        light: ridge ? false : light,
         point,
         radius: Math.min(
           w / 8,
           Math.max(2, ...(areas ?? []).map((a) => 1 + Math.sqrt(a / Math.PI))),
         ),
       };
-      const main = api.curve(w, h, pictures.get(0), ends[0], args);
-      const other = api.curve(w, h, pictures.get(0), ends[0], {
+      const main = api.curve(w, h, frame, ends[0], args);
+      const other = api.curve(w, h, frame, ends[0], {
         ...args,
         alternative: main.xy,
       });
       const differences = main.xy.map((p, i) => dist(p, other.xy[i]));
       const node = differences.indexOf(Math.max(...differences));
-      return { main, other, point, light, node, difference: differences[node] };
+      return {
+        main,
+        other,
+        point,
+        light,
+        ridge,
+        node,
+        difference: differences[node],
+      };
     }
     return { measure, accept, route, w, h, ends, notes, pictures, mode };
   }
@@ -447,6 +480,7 @@
         heightPx: h,
         light: route.light,
         source: example ? "example" : "user",
+        ridge: route.ridge ?? false,
         waypoint: route.point,
         support: route.main.support,
         difference_mm: (1000 * route.difference) / ppm,

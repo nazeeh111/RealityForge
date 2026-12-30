@@ -954,3 +954,25 @@ details button {
 #moveForm summary {
   cursor: pointer;
 }
+#anchorBox {
+  margin: 14px 0;
+  padding: 10px;
+  background: #edf5f1;
+  border-radius: 6px;
+}
+#anchorBox summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+#anchorBox input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid #acbaba;
+  border-radius: 5px;
+  margin-top: 4px;
+}
+#anchorBox .moveControls {
+  margin: 10px 0;
+}

@@ -173,6 +173,28 @@ assert.equal($("cameraLimit").hidden, d.kind !== "camera");
 if (d.observations) assert(current !== "—");
 snap("initial");
 snap("trend", "timeline");
+if (d.kind === "camera") {
+  assert(!$("anchorBox").hidden);
+  $("applyHub").onclick();
+  assert.match($("hubReport").textContent, /both initial/);
+  if (d.observations) {
+    $("useHub").onclick();
+    flush();
+    assert.match($("hubReport").textContent, /one tracked hub/);
+    assert.match($("hubReport").textContent, /Other four plugs/);
+    $("undoHub").onclick();
+    flush();
+    assert.equal($("error").textContent, current);
+  }
+  $("hubX").value = "220";
+  $("hubY").value = "775";
+  $("applyHub").onclick();
+  flush();
+  assert.match($("hubReport").textContent, /one entered hub/);
+  $("undoHub").onclick();
+  flush();
+  assert.equal($("error").textContent, current);
+}
 if (d.kind === "camera" && d.warning.some((r) => r.some(Boolean))) {
   assert(!$("diagnostic").hidden);
   $("jumpFlag").onclick();

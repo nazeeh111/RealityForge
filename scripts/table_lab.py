@@ -95,6 +95,9 @@ def assets(doc, frames):
         + "globalThis.RF_PLANAR_WASM="
         + json.dumps(content(WEB.parent / "planar.wasm"))
         + ";\n"
+        + "globalThis.RF_CONTRAST_WASM="
+        + json.dumps(content(WEB.parent / "contrast.wasm"))
+        + ";\n"
         + "globalThis.RF_OPTION_WASM="
         + json.dumps(content(WEB.parent / "option.wasm"))
         + ";\n"

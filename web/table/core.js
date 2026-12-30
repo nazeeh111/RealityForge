@@ -173,6 +173,7 @@
           Number.isFinite(meta.difference_mm) &&
           meta.difference_mm >= 0 &&
           typeof meta.light === "boolean" &&
+          [true, false, undefined].includes(meta.ridge) &&
           Number.isFinite(meta.support) &&
           meta.support >= 0 &&
           meta.support <= 1.00001 &&
@@ -270,6 +271,25 @@
       check(
         x.paths?.joint && x.paths.recovery && x.trace?.recovery,
         "Incomplete movie replay.",
+      );
+    }
+    if (x.estimator != null)
+      check(
+        x.kind === "camera" && x.estimator === "moving-line/1",
+        "Invalid projection method.",
+      );
+    if (x.alignment != null) {
+      const a = x.alignment;
+      check(
+        x.kind === "camera" &&
+          pair(a.before) &&
+          pair(a.point) &&
+          ["manual", "tracker"].includes(a.source) &&
+          dist(p.ends[0][0][0], a.point) < 1e-8 &&
+          (a.source !== "tracker" ||
+            (pair(x.observations?.[0]?.[0]?.[0]) &&
+              dist(x.observations[0][0][0], a.point) < 1e-8)),
+        "The origin adjustment and initial hub disagree.",
       );
     }
     if (x.observations != null) {

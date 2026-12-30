@@ -126,6 +126,9 @@ async function test() {
   assert($("caliper").readOnly);
   $("survey").onclick();
   assert.equal($("caliper").value, "544");
+  $("ridgeClip").checked = true;
+  $("ridgeClip").onchange();
+  assert(!$("takeClip").disabled, $("progressMsg").textContent);
   await $("takeClip").onclick();
   assert(doc, $("progressMsg").textContent);
   assert(!dialog.open);
@@ -133,6 +136,7 @@ async function test() {
   assert.equal(doc.identification.ranked.length, 24);
   assert.equal(doc.capture.source, "example");
   assert.equal(doc.capture.survey, null);
+  assert.equal(doc.capture.ridge, true);
   console.log(
     "48 private preview frames, guide and reset, plane calibration and confirmation tested.",
   );

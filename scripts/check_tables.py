@@ -664,6 +664,7 @@ if __name__ == "__main__":
     from scripts.check_board import check as board
     from scripts.check_channel import check as channel
     from scripts.check_elastica import verify as elastica
+    from scripts.check_field import check as field
     from scripts.check_force import check as force
     from scripts.check_regrasp import check as regrasp
     from scripts.check_sweep import checks as scheduled
@@ -690,3 +691,4 @@ if __name__ == "__main__":
     board()
     video(board=BASE / "board")
     sensitivity()
+    field()

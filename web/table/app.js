@@ -139,7 +139,7 @@
           : doc.kind === "camera"
             ? "The camera supplies all five fixture positions and the starting route. The second pose follows the movement of the ends. " +
               (doc.observations
-                ? "Independent tracker coordinates are for comparison only, unless you request the stored starting point."
+                ? "Reference points come from a separate tracker. Only points you request can change the estimate."
                 : "No reference coordinates were supplied.") +
               " Warnings reflect tracking quality and can miss errors."
             : "A local recording supplies the comparison. Its reference positions may have tracking errors.") +
@@ -169,6 +169,40 @@
         (z.waypoint ? " uses your guide" : " is inferred") +
         " and the second pose uses the observed end displacements. Turns are assumed zero. Browser seeks approximate a 4 Hz clock. No free-point tracking reference is available.";
     }
+    $("anchorBox").hidden = doc.kind !== "camera";
+    if (doc.kind === "camera") {
+      const a = doc.alignment,
+        errors = K.projects.plugErrors(doc);
+      $("useHub").hidden = !doc.observations;
+      $("undoHub").hidden = !a;
+      $("hubX").value = $("hubY").value = "";
+      const origin = doc.program.ends[0][0][0];
+      $("hubX").placeholder = (1000 * origin[0]).toFixed(1);
+      $("hubY").placeholder = (1000 * origin[1]).toFixed(1);
+      const label = a
+        ? "Aligned using one " +
+          (a.source === "tracker" ? "tracked" : "entered") +
+          " hub position. "
+        : "Camera origin. ";
+      $("hubReport").textContent =
+        label +
+        (errors
+          ? "Other four plugs over the full replay, mean discrepancy " +
+            errors[0].toFixed(2) +
+            (a ? " → " + errors[1].toFixed(2) : "") +
+            " mm. The tracker can also be wrong."
+          : "No separate plug positions for a check.");
+      if (doc.estimator === "moving-line/1")
+        $("source").textContent +=
+          " First-frame local contrast and a moving scan line. The line can return the wrong wire.";
+      if (a)
+        $("source").textContent +=
+          " " +
+          label +
+          "The origin change is included in the displayed errors.";
+    }
+    if (doc.kind === "clip" && doc.capture.ridge)
+      $("source").textContent += " The opening trace uses local contrast.";
     $("restore").textContent =
       root.RF_TABLE_DATA.kind === "synthetic"
         ? "Reopen synthetic example"
@@ -435,6 +469,7 @@
         details =
           "Drag a grip or use Change action. A solid line is predicted. The thin links show position differences for the selected lead.";
       $("cameraLimit").hidden = s.edited || s.doc.kind !== "camera";
+      $("anchorBox").hidden = $("cameraLimit").hidden;
       $("diagnostic").hidden = s.edited || !s.flagged.length;
       if (!$("diagnostic").hidden) {
         const row =
@@ -1111,7 +1146,33 @@
     populate(state);
     reset();
   }
+  function alignHub(source) {
+    pause();
+    try {
+      const xy = ["hubX", "hubY"].map((id) => $(id).value.trim());
+      K.check(
+        source !== "manual" || xy.every((v) => v !== "" && Number.isFinite(+v)),
+        "Enter both initial hub coordinates.",
+      );
+      K.check(
+        !state.invalid && !state.edited,
+        "Clear the new move or invalid edit before changing the origin.",
+      );
+      const next = K.projects.alignProject(
+        projectData(state),
+        xy.map((v) => +v / 1000),
+        source,
+      );
+      restoreProject(next);
+      $("anchorBox").open = true;
+    } catch (err) {
+      $("hubReport").textContent = err.message;
+    }
+  }
   function handlers() {
+    $("applyHub").onclick = () => alignHub("manual");
+    $("useHub").onclick = () => alignHub("tracker");
+    $("undoHub").onclick = () => alignHub("undo");
     root.RF_CHOICE.dialog.bind({
       current: () => state,
       pause,

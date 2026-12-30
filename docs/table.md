@@ -15,6 +15,8 @@ Save [CableTable.html](https://raw.githubusercontent.com/nazeeh111/RealityForge/
 
 [Place a point](placement.md) uses the current time as a decision point. Try a new movement, compare what you could learn from a ruler and return to the experiment. This calculation has no access to later wire observations.
 
+**When a dark neighboring wire wins.** After opening a movie, toggle **Trace a faint cable using nearby contrast**. The reader looks for thin features against both flanks. This changes only the starting trace. End tracking, recorded pixels and the later image evidence for fitting are unchanged. Compare both traces and guide the bend. Thick cable, specular lines, nearby edges and shadows can all break this assumption. The same filter works with the Light cable setting.
+
 ## Bring in your own cable
 
 Use one flexible lead on a flat, uncluttered surface with strong luminance contrast. Keep both endpoints in the image. Fix the camera above the table. Keep the cable close to the surface without crossing itself. Use slow movements and hold the start still for the first quarter second.
@@ -60,6 +62,20 @@ python3 -m scripts.one_movie --case 20261021_165246
 Open `work/one-movie/replay/CableTable.html`. This is a **development** example on one profiled apparatus. The comparison uses the first image and current fixture positions inferred from the film, plus previous image evidence of relative turns. The violet line shows the request at the displayed sample. Its offset affects the following sample. **Next warning** can point to a questionable fixture. Check every grip against a measured reference. In the [25-take test](../results/video) the warning caught only 235 of 5,543 fixture discrepancies over 5 mm. Compare **Editable rod**, **One-image reconstruction** and **Image + strip sensor**. The latter two have an archive of eight previous takes. The terminal reports error on all 56 free nodes and separately on the 36 outside the allowed measurement addresses. Camera projections can still overlap.
 
 Use a new `--out work/another-replay` for a different clip. The default case if omitted is `20261021_170550`. Supply `--no-video` to omit the embedded JPEG playback. With `--movie path/to/file.mp4` the input must use this same camera, resolution, 4 Hz clock and five-fixture arrangement. It receives no reference score. For other setups use the single-cable importer. Running `python3 -m scripts.feature_check` with the same `--base` as the first command tests the optional tracking kernel on all three development movies. It starts with five automatic dot locations, propagates texture and counts requests for corrections without actually applying manual resets. The browser supplies two user-selected locations and resizes the image. The development check does not validate that entire browser workflow.
+
+## Diagnose a four-lead replay
+
+With the same profiled rig and FFmpeg, try the separate [exploratory reconstruction](../results/exploratory/field). It uses local contrast in frame 0 and samples one moving line from each later usable camera frame. Estimated turns remain delayed. One command prepares the eight earlier calibration takes if necessary.
+
+```sh
+python3 -m scripts.field_lab --case 20261026_125511 --out work/faint
+```
+
+Open `work/faint/replay/CableTable.html`. Use **Image + strip sensor** and compare **One-image reconstruction**. The purple scan is a measurement request, and its marker shows the returned offset. It can land on another wire. The first new reading can affect the next tick only. The sensor is specific to the recorded action. Editing grip motion turns it off.
+
+Open **Check the coordinate origin**. Enter the measured X and Y of the initial hub in mm, or use the first tracked hub if it exists. Compare the discrepancy on the other four plugs. This operation charges one measured XY point. The same translation applies to every predicted position and both projection maps are updated. Neither the recorded points nor any camera pixels change. Inspect motion separately because a constant shift cannot correct deformation. Use **Undo alignment** to restore the camera origin. The project remembers the adjustment. Apply it before choosing **Updated from one point**.
+
+Use `--base work/board` to reuse a completed calibration, `--no-video` to omit the photo panels, or `--movie PATH` instead of `--case` to process an unscored local capture matching this exact camera and rig. The field command writes private sensor logs and model data under `work/`. For a phone movie use **Trace video** instead.
 
 ## Track CSV
 

@@ -27,6 +27,8 @@ In a [follow-up simulation](results/exploratory/channel), adding 3 mm of indepen
 
 **On a profiled table, video and earlier motions worked together.** Using eight prior takes to correct a rod forecast cut average error on all 25 later videos from 23.354 to 19.365 mm. Two tracked starting poses and tracked grips still won on 24 takes. Switching friction laws missed the registered criteria. [See every take](results/video), [compare the physical and learned models](results/board) and inspect failed acquisition and sensing tests on this single apparatus.
 
+In a [retrospective follow-up](results/exploratory/field), reading a faint wire against the nearby background cut the same 25-take average to 14.295 mm. Most of the gain came from a few large corrections. [Check the coordinate origin](docs/table.md#diagnose-a-four-lead-replay) with one measured hub position and compare the four remaining grips.
+
 ## Try an experiment
 
 ![Simulation of a two-grip harness. Teal is the predicted motion and amber is the synthetic reference.](docs/scene.png)
