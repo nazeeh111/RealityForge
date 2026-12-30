@@ -1,0 +1,19 @@
+{
+  "cases": 24,
+  "commitments": "9d39845fe1e35fd7229631c4eba94043ee06aa900fa3f0e85d829642b98cbd35",
+  "development": false,
+  "history": "f65b981386e43dcbe70936ad921f8c8cda73967bb0240282bdc7621edef2e378",
+  "responses": "7dda8157bf34d107c9ca764cba9473952a947f5a75bedcbd1be95abc040aa36b",
+  "sources": {
+    "docs/clearance.md": "8b9167942f750d7fca8ab2a5128dcb4cdb1f0dc7cafcf6aa47c83efb5ee56689",
+    "experiments/clearance/__init__.py": "c7a610d2c4561d526016fa7dc540c02b8e9723131b171bee7d700e16adfbaf62",
+    "experiments/clearance/method.py": "007ddde1bd5d9ffeca7a724a0b4735bc3415ff89dd34af540780e4bdfbf7d49e",
+    "experiments/clearance/rig.py": "85d67b71eea2f8e9e2c4e97c56ba0b1d68385baec71829d2cb875aaf2da82624",
+    "experiments/clearance/run.py": "a042e1226d7cd4b8e64c69b8dc978eb64aa28272591ca876b24791cc9a0147e4",
+    "experiments/clearance/score.py": "c1bb93a991c9a978175b28f62b6455862d3fbba14fcef6799c0282aa3477340e",
+    "experiments/touch/lock.json": "c09bb6a840998584749f951d3319d53cda58993fef793212d77576a869d38fd0",
+    "forge/banks.py": "8b686034b9acaee5425b8ababc816c5301116521b0728796fab7973e90096c9a",
+    "native/banks.cpp": "6a5ea1a2fa08e6486bec071a6fbd5d51511f77a83eff21afbafecd083c06cab9",
+    "native/banks.mk": "91fcb86571842a7c3116bb15c72e69e90727e96b3e2eebe20c618ff9b008e640"
+  }
+}

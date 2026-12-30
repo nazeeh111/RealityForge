@@ -663,6 +663,7 @@ if __name__ == "__main__":
     from scripts.camera_audit import check as sensitivity
     from scripts.check_board import check as board
     from scripts.check_channel import check as channel
+    from scripts.check_clearance import check as clearance
     from scripts.check_elastica import verify as elastica
     from scripts.check_field import check as field
     from scripts.check_force import check as force
@@ -672,6 +673,7 @@ if __name__ == "__main__":
     from scripts.check_video import check as video
     from scripts.force_limits import check as limits
     from scripts.matched_report import check as matched_noise
+    from scripts.probe_opportunity import check as opportunity
 
     validate_files()
     recorded()
@@ -694,3 +696,5 @@ if __name__ == "__main__":
     sensitivity()
     field()
     touch()
+    clearance()
+    opportunity()

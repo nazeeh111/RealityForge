@@ -1,0 +1,750 @@
+{
+  "known": {
+    "coin": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "worst_mm",
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.665667479338987,
+      "pass": false,
+      "reference": "corrected_unrestricted",
+      "rival": 0.665667479338987,
+      "rule": "corrected_protect",
+      "selections": {
+        "corrected_unrestricted": 20000
+      },
+      "wins": 0
+    },
+    "decision": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "worst_mm",
+      "gain": -0.11804678005911863,
+      "interval": [
+        -0.36842679995277566,
+        0.06110886061558787
+      ],
+      "mean": 0.665667479338987,
+      "pass": false,
+      "reference": "shared_mix",
+      "rival": 0.5476206992798683,
+      "rule": "corrected_protect",
+      "selections": {
+        "ball_fixed": 0,
+        "ball_mix": 0,
+        "ball_prior": 0,
+        "corrected_fixed": 1023,
+        "corrected_mix": 0,
+        "corrected_prior": 2308,
+        "empirical_fixed": 0,
+        "empirical_mix": 64,
+        "empirical_prior": 0,
+        "half_fixed": 0,
+        "half_mix": 31,
+        "half_prior": 0,
+        "local_fixed": 0,
+        "local_mix": 5365,
+        "local_prior": 0,
+        "mechanics_fixed": 0,
+        "mechanics_mix": 0,
+        "mechanics_prior": 0,
+        "none_fixed": 0,
+        "none_mix": 0,
+        "none_prior": 0,
+        "plane_fixed": 0,
+        "plane_mix": 0,
+        "plane_prior": 0,
+        "shared_fixed": 0,
+        "shared_mix": 11209,
+        "shared_prior": 0
+      },
+      "wins": 9
+    },
+    "fixed_support": {
+      "checks": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "integrity": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "position_mm",
+      "gain": 1.5954980941853438,
+      "interval": [
+        1.2599381886079448,
+        1.970080170632568
+      ],
+      "mean": 5.366660073131768,
+      "pass": true,
+      "reference": "ball_bit",
+      "rival": 6.962158167317111,
+      "rule": "corrected_bit",
+      "selections": {
+        "ball_bit": 19878,
+        "none_bit": 122,
+        "plane_bit": 0
+      },
+      "wins": 24
+    },
+    "ignorance": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "worst_mm",
+      "gain": 0.011694312744566294,
+      "interval": [
+        -0.010281546236836815,
+        0.034225227781625206
+      ],
+      "mean": 0.665667479338987,
+      "pass": false,
+      "reference": "corrected_uniform",
+      "rival": 0.6773617920835533,
+      "rule": "corrected_protect",
+      "selections": {
+        "corrected_uniform": 20000
+      },
+      "wins": 6
+    },
+    "mean": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mean_mm",
+      "gain": -0.007139798433714049,
+      "interval": [
+        -0.10736826652516158,
+        0.07210119732786559
+      ],
+      "mean": 0.22977953827157038,
+      "pass": false,
+      "reference": "empirical_prior",
+      "rival": 0.22263973983785634,
+      "rule": "corrected_protect",
+      "selections": {
+        "ball_fixed": 0,
+        "ball_mix": 0,
+        "ball_prior": 0,
+        "corrected_fixed": 2472,
+        "corrected_mix": 0,
+        "corrected_prior": 4704,
+        "empirical_fixed": 0,
+        "empirical_mix": 0,
+        "empirical_prior": 12824,
+        "half_fixed": 0,
+        "half_mix": 0,
+        "half_prior": 0,
+        "local_fixed": 0,
+        "local_mix": 0,
+        "local_prior": 0,
+        "mechanics_fixed": 0,
+        "mechanics_mix": 0,
+        "mechanics_prior": 0,
+        "none_fixed": 0,
+        "none_mix": 0,
+        "none_prior": 0,
+        "plane_fixed": 0,
+        "plane_mix": 0,
+        "plane_prior": 0,
+        "shared_fixed": 0,
+        "shared_mix": 0,
+        "shared_prior": 0
+      },
+      "wins": 11
+    },
+    "motion": {
+      "checks": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "integrity": true,
+        "interval": true,
+        "relative": false,
+        "wins": true
+      },
+      "field": "position_mm",
+      "gain": 0.38857797664511073,
+      "interval": [
+        0.04201142067454635,
+        0.7293330491653389
+      ],
+      "mean": 5.366660073131768,
+      "pass": false,
+      "reference": "local_prior",
+      "rival": 5.755238049776878,
+      "rule": "corrected_bit",
+      "selections": {
+        "ball_prior": 0,
+        "corrected_prior": 0,
+        "empirical_prior": 0,
+        "half_prior": 0,
+        "local_prior": 20000,
+        "mechanics_prior": 0,
+        "none_prior": 0,
+        "plane_prior": 0,
+        "shared_prior": 0
+      },
+      "wins": 16
+    },
+    "other_bits": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "worst_mm",
+      "gain": -0.18908947787774455,
+      "interval": [
+        -0.430988303809739,
+        -0.010834412022247154
+      ],
+      "mean": 0.665667479338987,
+      "pass": false,
+      "reference": "half_common",
+      "rival": 0.4765780014612424,
+      "rule": "corrected_protect",
+      "selections": {
+        "ball_common": 0,
+        "ball_motion": 0,
+        "ball_priced": 0,
+        "ball_protect": 0,
+        "ball_uniform": 0,
+        "ball_unrestricted": 0,
+        "corrected_common": 94,
+        "corrected_motion": 0,
+        "corrected_priced": 0,
+        "corrected_uniform": 0,
+        "corrected_unrestricted": 139,
+        "empirical_common": 76,
+        "empirical_motion": 187,
+        "empirical_priced": 0,
+        "empirical_protect": 385,
+        "empirical_uniform": 0,
+        "empirical_unrestricted": 0,
+        "half_common": 12664,
+        "half_motion": 566,
+        "half_priced": 0,
+        "half_protect": 1716,
+        "half_uniform": 0,
+        "half_unrestricted": 0,
+        "local_common": 0,
+        "local_motion": 874,
+        "local_priced": 0,
+        "local_protect": 293,
+        "local_uniform": 0,
+        "local_unrestricted": 0,
+        "mechanics_common": 0,
+        "mechanics_motion": 0,
+        "mechanics_priced": 0,
+        "mechanics_protect": 0,
+        "mechanics_uniform": 0,
+        "mechanics_unrestricted": 0,
+        "none_common": 0,
+        "none_motion": 0,
+        "none_priced": 0,
+        "none_protect": 0,
+        "none_uniform": 0,
+        "none_unrestricted": 0,
+        "plane_common": 2,
+        "plane_motion": 23,
+        "plane_priced": 0,
+        "plane_protect": 0,
+        "plane_uniform": 0,
+        "plane_unrestricted": 0,
+        "shared_common": 992,
+        "shared_motion": 1704,
+        "shared_priced": 0,
+        "shared_protect": 285,
+        "shared_uniform": 0,
+        "shared_unrestricted": 0
+      },
+      "wins": 4
+    },
+    "randomize": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "worst_mm",
+      "gain": -0.11782631044480268,
+      "interval": [
+        -0.368205453409898,
+        0.06129485206508097
+      ],
+      "mean": 0.6654470097246711,
+      "pass": false,
+      "reference": "shared_mix",
+      "rival": 0.5476206992798683,
+      "rule": "corrected_option",
+      "selections": {
+        "ball_fixed": 0,
+        "ball_mix": 0,
+        "ball_prior": 0,
+        "corrected_fixed": 1023,
+        "corrected_mix": 0,
+        "corrected_prior": 2308,
+        "empirical_fixed": 0,
+        "empirical_mix": 64,
+        "empirical_prior": 0,
+        "half_fixed": 0,
+        "half_mix": 31,
+        "half_prior": 0,
+        "local_fixed": 0,
+        "local_mix": 5365,
+        "local_prior": 0,
+        "mechanics_fixed": 0,
+        "mechanics_mix": 0,
+        "mechanics_prior": 0,
+        "none_fixed": 0,
+        "none_mix": 0,
+        "none_prior": 0,
+        "plane_fixed": 0,
+        "plane_mix": 0,
+        "plane_prior": 0,
+        "shared_fixed": 0,
+        "shared_mix": 11209,
+        "shared_prior": 0
+      },
+      "wins": 10
+    },
+    "transfer": {
+      "checks": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": false,
+        "edge_mm": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "position_mm",
+      "gain": -0.6530492988692079,
+      "interval": [
+        -0.8938234929035677,
+        -0.43097209101461903
+      ],
+      "mean": 5.366660073131768,
+      "pass": false,
+      "reference": "local_bit",
+      "rival": 4.71361077426256,
+      "rule": "corrected_bit",
+      "selections": {
+        "ball_bit": 0,
+        "empirical_bit": 0,
+        "half_bit": 0,
+        "local_bit": 20000,
+        "mechanics_bit": 0,
+        "none_bit": 0,
+        "plane_bit": 0,
+        "shared_bit": 0
+      },
+      "wins": 3
+    }
+  },
+  "rail": {
+    "coin": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "worst_mm",
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 3.201257557405763,
+      "pass": false,
+      "reference": "corrected_unrestricted",
+      "rival": 3.201257557405763,
+      "rule": "corrected_protect",
+      "selections": {
+        "corrected_unrestricted": 20000
+      },
+      "wins": 0
+    },
+    "decision": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "worst_mm",
+      "gain": -1.0011081116983318,
+      "interval": [
+        -2.033073108623555,
+        -0.32154553540449815
+      ],
+      "mean": 3.201257557405763,
+      "pass": false,
+      "reference": "corrected_prior",
+      "rival": 2.200149445707431,
+      "rule": "corrected_protect",
+      "selections": {
+        "ball_fixed": 0,
+        "ball_mix": 0,
+        "ball_prior": 0,
+        "corrected_fixed": 7226,
+        "corrected_mix": 0,
+        "corrected_prior": 12774,
+        "empirical_fixed": 0,
+        "empirical_mix": 0,
+        "empirical_prior": 0,
+        "half_fixed": 0,
+        "half_mix": 0,
+        "half_prior": 0,
+        "local_fixed": 0,
+        "local_mix": 0,
+        "local_prior": 0,
+        "mechanics_fixed": 0,
+        "mechanics_mix": 0,
+        "mechanics_prior": 0,
+        "none_fixed": 0,
+        "none_mix": 0,
+        "none_prior": 0,
+        "plane_fixed": 0,
+        "plane_mix": 0,
+        "plane_prior": 0,
+        "shared_fixed": 0,
+        "shared_mix": 0,
+        "shared_prior": 0
+      },
+      "wins": 0
+    },
+    "fixed_support": {
+      "checks": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "position_mm",
+      "gain": -2.8191169748385456,
+      "interval": [
+        -3.4429350621974213,
+        -2.19748357202325
+      ],
+      "mean": 8.403555698200167,
+      "pass": false,
+      "reference": "none_bit",
+      "rival": 5.584438723361623,
+      "rule": "corrected_bit",
+      "selections": {
+        "ball_bit": 0,
+        "none_bit": 20000,
+        "plane_bit": 0
+      },
+      "wins": 0
+    },
+    "ignorance": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "worst_mm",
+      "gain": 0.05966296085913351,
+      "interval": [
+        -0.0012468408111346863,
+        0.16871098963527395
+      ],
+      "mean": 3.201257557405763,
+      "pass": false,
+      "reference": "corrected_uniform",
+      "rival": 3.2609205182648964,
+      "rule": "corrected_protect",
+      "selections": {
+        "corrected_uniform": 20000
+      },
+      "wins": 4
+    },
+    "mean": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mean_mm",
+      "gain": -0.9439520164881174,
+      "interval": [
+        -1.9615451124148555,
+        -0.29116115234946166
+      ],
+      "mean": 3.144101462195549,
+      "pass": false,
+      "reference": "corrected_prior",
+      "rival": 2.200149445707431,
+      "rule": "corrected_protect",
+      "selections": {
+        "ball_fixed": 0,
+        "ball_mix": 0,
+        "ball_prior": 0,
+        "corrected_fixed": 7226,
+        "corrected_mix": 0,
+        "corrected_prior": 12774,
+        "empirical_fixed": 0,
+        "empirical_mix": 0,
+        "empirical_prior": 0,
+        "half_fixed": 0,
+        "half_mix": 0,
+        "half_prior": 0,
+        "local_fixed": 0,
+        "local_mix": 0,
+        "local_prior": 0,
+        "mechanics_fixed": 0,
+        "mechanics_mix": 0,
+        "mechanics_prior": 0,
+        "none_fixed": 0,
+        "none_mix": 0,
+        "none_prior": 0,
+        "plane_fixed": 0,
+        "plane_mix": 0,
+        "plane_prior": 0,
+        "shared_fixed": 0,
+        "shared_mix": 0,
+        "shared_prior": 0
+      },
+      "wins": 0
+    },
+    "motion": {
+      "checks": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "position_mm",
+      "gain": -2.843632178083285,
+      "interval": [
+        -3.4617763150850824,
+        -2.2291353952947692
+      ],
+      "mean": 8.403555698200167,
+      "pass": false,
+      "reference": "none_prior",
+      "rival": 5.559923520116883,
+      "rule": "corrected_bit",
+      "selections": {
+        "ball_prior": 0,
+        "corrected_prior": 0,
+        "empirical_prior": 0,
+        "half_prior": 0,
+        "local_prior": 0,
+        "mechanics_prior": 0,
+        "none_prior": 20000,
+        "plane_prior": 0,
+        "shared_prior": 0
+      },
+      "wins": 0
+    },
+    "other_bits": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "worst_mm",
+      "gain": -0.979896628204664,
+      "interval": [
+        -2.0182932313368065,
+        -0.3145746817054268
+      ],
+      "mean": 3.201257557405763,
+      "pass": false,
+      "reference": "empirical_motion",
+      "rival": 2.221360929201099,
+      "rule": "corrected_protect",
+      "selections": {
+        "ball_common": 0,
+        "ball_motion": 0,
+        "ball_priced": 0,
+        "ball_protect": 0,
+        "ball_uniform": 0,
+        "ball_unrestricted": 0,
+        "corrected_common": 0,
+        "corrected_motion": 9,
+        "corrected_priced": 0,
+        "corrected_uniform": 0,
+        "corrected_unrestricted": 0,
+        "empirical_common": 0,
+        "empirical_motion": 12822,
+        "empirical_priced": 0,
+        "empirical_protect": 0,
+        "empirical_uniform": 0,
+        "empirical_unrestricted": 0,
+        "half_common": 0,
+        "half_motion": 0,
+        "half_priced": 0,
+        "half_protect": 0,
+        "half_uniform": 0,
+        "half_unrestricted": 0,
+        "local_common": 0,
+        "local_motion": 0,
+        "local_priced": 0,
+        "local_protect": 0,
+        "local_uniform": 0,
+        "local_unrestricted": 0,
+        "mechanics_common": 0,
+        "mechanics_motion": 0,
+        "mechanics_priced": 0,
+        "mechanics_protect": 0,
+        "mechanics_uniform": 0,
+        "mechanics_unrestricted": 0,
+        "none_common": 0,
+        "none_motion": 0,
+        "none_priced": 0,
+        "none_protect": 0,
+        "none_uniform": 0,
+        "none_unrestricted": 0,
+        "plane_common": 5654,
+        "plane_motion": 0,
+        "plane_priced": 0,
+        "plane_protect": 0,
+        "plane_uniform": 0,
+        "plane_unrestricted": 0,
+        "shared_common": 136,
+        "shared_motion": 290,
+        "shared_priced": 0,
+        "shared_protect": 1089,
+        "shared_uniform": 0,
+        "shared_unrestricted": 0
+      },
+      "wins": 0
+    },
+    "randomize": {
+      "checks": {
+        "absolute": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "worst_mm",
+      "gain": -1.0018695590555498,
+      "interval": [
+        -2.033156733246963,
+        -0.32251724947290566
+      ],
+      "mean": 3.202019004762981,
+      "pass": false,
+      "reference": "corrected_prior",
+      "rival": 2.200149445707431,
+      "rule": "corrected_option",
+      "selections": {
+        "ball_fixed": 0,
+        "ball_mix": 0,
+        "ball_prior": 0,
+        "corrected_fixed": 7226,
+        "corrected_mix": 0,
+        "corrected_prior": 12774,
+        "empirical_fixed": 0,
+        "empirical_mix": 0,
+        "empirical_prior": 0,
+        "half_fixed": 0,
+        "half_mix": 0,
+        "half_prior": 0,
+        "local_fixed": 0,
+        "local_mix": 0,
+        "local_prior": 0,
+        "mechanics_fixed": 0,
+        "mechanics_mix": 0,
+        "mechanics_prior": 0,
+        "none_fixed": 0,
+        "none_mix": 0,
+        "none_prior": 0,
+        "plane_fixed": 0,
+        "plane_mix": 0,
+        "plane_prior": 0,
+        "shared_fixed": 0,
+        "shared_mix": 0,
+        "shared_prior": 0
+      },
+      "wins": 0
+    },
+    "transfer": {
+      "checks": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": false,
+        "integrity": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "position_mm",
+      "gain": -2.8191169748385456,
+      "interval": [
+        -3.4429350621974213,
+        -2.19748357202325
+      ],
+      "mean": 8.403555698200167,
+      "pass": false,
+      "reference": "none_bit",
+      "rival": 5.584438723361623,
+      "rule": "corrected_bit",
+      "selections": {
+        "ball_bit": 0,
+        "empirical_bit": 0,
+        "half_bit": 0,
+        "local_bit": 0,
+        "mechanics_bit": 0,
+        "none_bit": 20000,
+        "plane_bit": 0,
+        "shared_bit": 0
+      },
+      "wins": 0
+    }
+  }
+}
