@@ -29,6 +29,8 @@ In a [follow-up simulation](results/exploratory/channel), adding 3 mm of indepen
 
 In a [retrospective follow-up](results/exploratory/field), reading a faint wire against the nearby background cut the same 25-take average to 14.295 mm. Most of the gain came from a few large corrections. [Check the coordinate origin](docs/table.md#diagnose-a-four-lead-replay) with one measured hub position and compare the four remaining grips.
 
+**Decide whether a measurement is worth paying for.** In the 3D lab choose P5, then **Plan → Compare moves → Is a reading worth it?** The [instrument comparison](docs/instrument.md) checks one reading against every random mix of the same moves. Try a higher reset cost or enter a reading that none of the models can explain.
+
 ## Try an experiment
 
 ![Simulation of a two-grip harness. Teal is the predicted motion and amber is the synthetic reference.](docs/scene.png)

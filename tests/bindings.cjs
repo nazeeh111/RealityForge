@@ -9,6 +9,7 @@ require("../web/experiment.js");
 require("../web/measure.js");
 require("../web/beam.js");
 require("../web/roll.js");
+require("../web/banks.js");
 
 const elements = new Map(),
   buttons = [],
@@ -202,6 +203,40 @@ async function run() {
   hit("dialogBody", "Portable simulator");
   assert.equal(files.at(-1)[0], "model.json");
   check();
+  tab("plan");
+  $("point").onchange({ target: { value: "5" } });
+  $("optimize").click();
+  check();
+  hit("advice", "Is a reading worth it?");
+  check();
+  assert.match($("probe-score").textContent, /Test before moving/);
+  assert.match($("probe-score").textContent, /1.421 mm/);
+  hit("probe-score", "Try simulated");
+  assert.match($("probe-score").textContent, /Simulated example/);
+  $("probe-reading").value = "30000";
+  $("probe-reading").oninput();
+  assert.doesNotMatch($("probe-score").textContent, /Preview chosen/);
+  hit("probe-score", "Check reading");
+  assert.match($("probe-score").textContent, /Withhold/);
+  $("probe-price").value = "1";
+  $("probe-price").oninput();
+  assert.match($("probe-score").textContent, /Skip the test/);
+  assert.doesNotMatch($("probe-score").textContent, /Withhold/);
+  $("probe-price").value = "";
+  $("probe-price").oninput();
+  assert.doesNotMatch($("probe-score").textContent, /Save comparison/);
+  $("probe-price").value = "0";
+  $("probe-price").oninput();
+  hit("probe-score", "Try simulated");
+  hit("probe-score", "Save comparison");
+  assert.equal(files.at(-1)[0], "instrument.json");
+  hit("probe-score", "Preview chosen move");
+  check();
+  assert.equal($("program").value, "reset");
+  assert.equal(+$("scrub").value, 320);
+  $("undo").click();
+  assert.equal($("program").value, "record");
+  tab("model");
   await load("hidden support", /./);
   assert(!$("fixtureControls").hidden);
   await load("tracking point", /fork/);

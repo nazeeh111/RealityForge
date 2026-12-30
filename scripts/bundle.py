@@ -39,6 +39,7 @@ def bundle(session=None):
             "shape.json",
             "scan.json",
             "beam.wasm",
+            "banks.wasm",
             "beam.json",
         ]
     }
@@ -60,6 +61,7 @@ def bundle(session=None):
         "scan.js",
         "beam.js",
         "roll.js",
+        "banks.js",
         "app.js",
     ]:
         code = (WEB / name).read_text()

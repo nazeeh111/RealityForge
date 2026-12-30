@@ -356,17 +356,30 @@
         continue;
       }
       F.validate(job);
-      const paths = job.world.members.map(
-        (m) => simulate(m.model, F.guided(job.trial, m)).xyz,
+      const results = job.world.members.map((m) =>
+        simulate(m.model, F.guided(job.trial, m)),
       );
+      const paths = results.map((r) => r.xyz);
+      const tail = Math.min(
+        t.driver.length,
+        Math.max(1, Math.round(0.12 / t.dt)),
+      );
+      const contact = results.map(({ flags, n }) => {
+        let hit = 0;
+        for (let j = flags.length - tail * n; j < flags.length; j += n)
+          if (flags.slice(j, j + n).some((f) => f & 6)) hit++;
+        return hit / tail;
+      });
       const loss = paths.map((q) =>
-        average(
-          q
-            .slice(-Math.max(1, Math.round(0.12 / t.dt)))
-            .map((p) => norm(sub(p[id], goal)) * 1000),
-        ),
+        average(q.slice(-tail).map((p) => norm(sub(p[id], goal)) * 1000)),
       );
-      const action = { title, settings, loss, risk: dot(weights, loss) };
+      const action = {
+        title,
+        settings,
+        loss,
+        contact,
+        risk: dot(weights, loss),
+      };
       plans.push(action);
       for (const mark of ids)
         for (const f of [0.36, 0.7, 1])
@@ -420,6 +433,7 @@
       guard.index < 0 ? null : { ...guard, ...coordinates[guard.index] };
     return {
       plans,
+      coordinates,
       rank,
       probe,
       robust,

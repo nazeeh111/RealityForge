@@ -1800,6 +1800,24 @@
   }
   function describe(m) {
     const q = m.law || {};
+    if (!Number.isFinite(q.bend) && m.model) {
+      const { settings, bends } = m.model;
+      const features = [
+        settings[4] > -999 ? "Plane" : "",
+        settings[7] > 0 ? "Sphere" : "",
+        m.tangent ? "Fixed tangent" : "",
+      ].filter(Boolean);
+      if (bends.length) {
+        const rates = bends.map((b) => b[4]);
+        const low = Math.min(...rates),
+          high = Math.max(...rates);
+        features.push(
+          "Bend " + fmt(low) + (high > low ? "–" + fmt(high) : "") + " s⁻²",
+        );
+      }
+      features.push("Damping " + fmt(settings[2]) + " s⁻¹");
+      return features.join(" · ");
+    }
     if (typeof m.tangent === "boolean")
       return (
         (m.tangent ? "Fixed tangent" : "Free tangent") +
@@ -2421,6 +2439,28 @@
         play();
       }),
     );
+    list.append(
+      button(
+        "Is a reading worth it?",
+        () => {
+          check(displayed === activePlan, "Recompute the moves first.");
+          const data = F.probeTable(displayed, doc, c, selected);
+          F.instrumentPanel(modal("Is a reading worth it?"), data, {
+            node,
+            button,
+            save: (file) => download(file, "json", "instrument"),
+            preview: (index, frame) => {
+              check(displayed === activePlan, "Recompute the moves first.");
+              $("modal").close();
+              commit({ ...plans[index].settings, member: "mean" });
+              panel("action");
+              seek(frame);
+            },
+          });
+        },
+        "wide primary",
+      ),
+    );
     block.append(list);
     const b = node("section");
     b.append(node("h3", "Next measurement"));
@@ -2920,13 +2960,18 @@
     return name.endsWith("json") ? res.json() : res.arrayBuffer();
   }
   async function start() {
-    const [cpu, blood, probe, beam] = await Promise.all([
+    const [cpu, blood, probe, beam, banks] = await Promise.all([
       resource("solver.wasm"),
       resource("decision.wasm"),
       resource("probe.wasm"),
       resource("beam.wasm"),
+      resource("banks.wasm"),
     ]);
-    await Promise.all([F.init(cpu, blood, probe), F.initBeam(beam)]);
+    await Promise.all([
+      F.init(cpu, blood, probe),
+      F.initBeam(beam),
+      F.initBanks(banks),
+    ]);
     let data;
     try {
       data = await resource("session.json");

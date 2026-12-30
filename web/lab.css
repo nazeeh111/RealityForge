@@ -1241,3 +1241,52 @@ dialog a {
   min-height: 2em;
   margin-block: 7px;
 }
+.instrument-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+  gap: 12px 14px;
+}
+.instrument-grid label,
+.instrument-result label {
+  display: block;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 0;
+}
+.instrument-grid select,
+.instrument-grid input,
+.instrument-result input {
+  display: block;
+  width: 100%;
+  padding: 7px 9px;
+  margin-top: 5px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  font: inherit;
+}
+.instrument-result {
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--raised);
+}
+.instrument-result h3 {
+  color: var(--accent);
+  font-size: 16px;
+}
+.instrument-result button,
+.instrument-result label {
+  margin-top: 10px;
+}
+.instrument-result button {
+  height: auto;
+  min-height: 36px;
+  white-space: normal;
+}
+.instrument-result + details summary {
+  color: var(--accent);
+  cursor: pointer;
+}

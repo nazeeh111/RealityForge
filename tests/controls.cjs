@@ -23,6 +23,7 @@ async function run() {
     "scan.json",
     "beam.json",
     "beam.wasm",
+    "banks.wasm",
   ])
     assert.deepEqual(load(n), fs.readFileSync("web/" + n));
   for (const n of [
@@ -34,6 +35,7 @@ async function run() {
     "view.js",
     "beam.js",
     "roll.js",
+    "banks.js",
     "app.js",
   ])
     assert(html.includes(fs.readFileSync("web/" + n, "utf8")));
