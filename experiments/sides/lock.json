@@ -1,0 +1,9 @@
+{
+  "docs/sides.md": "94e42b36e9f5ef287038d807c685daf7ac215b15b3b7521f7ae65030c3d5b7f1",
+  "experiments/clearance/lock.json": "dbf69faacdcd26d10af37916ccfa1d35cbacb2d53563c18ef2da223fa9734379",
+  "experiments/sides/__init__.py": "6c7df6a55293e415dced1144806286eac23e14c7277f6594a9887fd13945b4c6",
+  "experiments/sides/method.py": "cf400c39004c9a7f09ab53c65fa1faa838fe2258b5f5bd2b10fb316bfdd25af0",
+  "experiments/sides/rig.py": "f54aac3400daed33338502e25583e12ea55b9998bc47aa3aca8cce776d01ecc5",
+  "experiments/sides/run.py": "e0d787e70d7d2485f4b7764b93383d6bb3c9a2f60e41581af63a7e7d65f7db60",
+  "experiments/sides/score.py": "b7982c1aa6633c269717e67aaf3160b7ab939a26c607afa172240b80c4dbd1dc"
+}
