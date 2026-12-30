@@ -10,6 +10,7 @@ require("../web/measure.js");
 require("../web/beam.js");
 require("../web/roll.js");
 require("../web/banks.js");
+require("../web/repeat.js");
 
 const elements = new Map(),
   buttons = [],
@@ -198,6 +199,55 @@ async function run() {
   assert.equal(+$("scrub").value, 27);
   tab("inspect");
   assert($("inspect").textContent.includes("Extra distance"));
+  hit("inspect", "Compare a repeat");
+  check();
+  hit("dialogBody", "Save forecast inputs first");
+  assert.equal(files.at(-1)[0], "repeat-model.json");
+  hit("dialogBody", "Try a 40 mm grip miss");
+  check();
+  assert.match($("dialogBody").textContent, /Simulation exercise/);
+  assert.match($("dialogBody").textContent, /15.45 mm/);
+  assert.match($("dialogBody").textContent, /9.99 mm/);
+  assert.match($("dialogBody").textContent, /24 point samples/);
+  $("repeat-time").value = "44";
+  $("repeat-time").oninput();
+  const repeatAt44 = scene.ref;
+  assert(repeatAt44 !== null);
+  hit("dialogBody", "Both replaced");
+  assert.deepEqual(scene.ref, repeatAt44);
+  hit("dialogBody", "Largest miss");
+  assert(+$("repeat-time").value >= 2);
+  hit("dialogBody", "Save measured replay");
+  assert.equal(files.at(-1)[0], "measured-replay.json");
+  hit("dialogBody", "Save private comparison");
+  assert.equal(files.at(-1)[0], "repeat.private.json");
+  $("modal").close();
+  $("modal").onclose?.();
+  hit("inspect", "Compare a repeat");
+  check();
+  const demo = JSON.parse(fs.readFileSync("web/example.json"));
+  const repeatFile = {
+    format: "realityforge.capture/1",
+    label: "Simulated follow-up",
+    units: "m",
+    up: "z",
+    source: { kind: "simulation" },
+    grips: [0, 1, 9, 10],
+    chains: demo.trial.chains,
+    dt: demo.trial.dt,
+    xyz: demo.observation,
+  };
+  const readRepeat = (doc) =>
+    $("repeat-file").onchange({
+      target: { files: [{ size: 1, text: async () => JSON.stringify(doc) }] },
+    });
+  await readRepeat({ ...repeatFile, dt: 0.02 });
+  assert.match($("dialogBody").textContent, /clock/);
+  await readRepeat(repeatFile);
+  assert.match($("dialogBody").textContent, /Mean free-point error/);
+  $("modal").close();
+  $("modal").onclose?.();
+  check();
   tab("model");
   $("export").click();
   hit("dialogBody", "Portable simulator");

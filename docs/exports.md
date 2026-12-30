@@ -14,6 +14,8 @@ Open the comparison JSON. Turn on **Alternatives** to see the uncorrected physic
 
 The lab accepts metric inputs of 3–96 exposed points, up to 3,000 frames or 150,000 exposed positions, and files under 32 MiB. Solver work, regression dimensions and latent subdivisions are bounded separately. For a large file use the native replay. A browser session is ephemeral unless you explicitly save it.
 
+Use **Inspect → Compare a repeat** to [check a saved program against a new recording](repeat.md). The tool holds the fitted model fixed and compares four combinations of initial shape and grip travel.
+
 ## Native and WebAssembly
 
 A `realityforge.world/1` document is numeric JSON with `units=m`, `up=z` and time in seconds. `trial.chains` is a tree of landmark IDs. Each later chain begins at an existing point. `start` is two XYZ poses. `observed` labels which of those positions were supplied. The driver stores an imposed flag followed by XYZ for every frame and landmark. A free point has four zeros. The orientation pair for learned features is `frame`. The mechanical material basis uses the trunk ends. Angles around the cable axis are unobserved.

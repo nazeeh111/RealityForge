@@ -31,6 +31,8 @@ In a [retrospective follow-up](results/exploratory/field), reading a faint wire 
 
 **Decide whether a measurement is worth paying for.** In the 3D lab choose P5, then **Plan → Compare moves → Is a reading worth it?** The [instrument comparison](docs/instrument.md) checks one reading against every random mix of the same moves. Try a higher reset cost or enter a reading that none of the models can explain.
 
+**Find out why a recording missed its prediction.** Choose **Inspect → Compare a repeat**. [Replay the same model four ways](docs/repeat.md) to separate the effects of starting pose and grip travel. The built-in example adds 40 mm of grip motion to a synthetic command. Your own follow-up stays local.
+
 ## Try an experiment
 
 ![Simulation of a two-grip harness. Teal is the predicted motion and amber is the synthetic reference.](docs/scene.png)

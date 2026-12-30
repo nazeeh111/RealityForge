@@ -2157,6 +2157,120 @@
       },
     );
   }
+  function compareRepeat() {
+    const box = modal("Compare a follow-up recording");
+    if (loaded() || c.member === "scan" || F.archive(doc, c)) {
+      box.append(
+        node(
+          "p",
+          "Switch to an editable 3D mechanical model or fitted hybrid first. Streaming estimates and loaded equilibrium models use different boundaries.",
+        ),
+      );
+      return;
+    }
+    const proposal = F.frozenProgram(F.experiment(doc, c));
+    const t = proposal.trial;
+    const showRepeat = (result) =>
+      F.repeatPanel(modal("Where did the forecast miss?"), result, {
+        node,
+        button,
+        download,
+        dialog: $("modal"),
+      });
+    const grip = t.driver[0].flatMap((v, i) => (v[0] ? [i] : []));
+    box.append(
+      node(
+        "p",
+        "Compare the selected model and grip program with a complete repeat. The original experiment stays open.",
+      ),
+      node(
+        "strong",
+        t.driver.length +
+          " samples · " +
+          Number((t.dt * 1000).toFixed(5)) +
+          " ms · grips " +
+          grip.join(", "),
+      ),
+      node(
+        "p",
+        "Use the same object, starting clock, point IDs and lab coordinates. The CSV columns must match this model. No unit, time or viewpoint alignment is inferred.",
+      ),
+      button("Save forecast inputs first", () =>
+        download(proposal, "json", "repeat-model"),
+      ),
+    );
+    const input = node("input");
+    input.type = "file";
+    input.id = "repeat-file";
+    input.hidden = true;
+    const source = node("select");
+    source.id = "repeat-type";
+    for (const [k, title] of [
+      ["json", "Capture JSON · metres"],
+      ["m", "XYZ CSV · metres"],
+      ["mm", "XYZ CSV · millimetres"],
+    ]) {
+      const a = node("option", title);
+      a.value = k;
+      source.append(a);
+    }
+    const label = node("label", "Follow-up format", "field");
+    label.htmlFor = "repeat-type";
+    const message = node("p", null, "warning");
+    message.setAttribute("role", "alert");
+    box.append(
+      label,
+      source,
+      input,
+      button("Load follow-up", () => input.click(), "wide primary"),
+      message,
+    );
+    let generation = 0;
+    input.onchange = async (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const stamp = ++generation,
+        units = source.value;
+      message.textContent = "";
+      try {
+        check(file.size <= 50 * 1024 * 1024, "Use a capture under 50 MB.");
+        const text = await file.text();
+        if (
+          stamp !== generation ||
+          !$("modal").open ||
+          source.isConnected === false ||
+          source.value !== units
+        )
+          return;
+        showRepeat(
+          F.compareRepeat(proposal, F.repeatCapture(proposal, text, units)),
+        );
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    };
+    if (
+      doc.source?.kind === "simulation" &&
+      doc.observation &&
+      !F.changed(doc, c).edited
+    ) {
+      box.append(
+        node(
+          "p",
+          "Practice on this simulation with a deliberately mismatched grip command. Uses the original example mixture.",
+        ),
+        button("Try a 40 mm grip miss", () => showRepeat(F.missedGrip(doc))),
+      );
+    }
+    box.append(
+      node(
+        "p",
+        "For a prospective test, freeze and retain the forecast before capturing the repeat. This tool cannot verify specimen identity, reset or clock synchronization.",
+      ),
+    );
+  }
+
   function inspect() {
     const pane = $("inspect");
     pane.replaceChildren();
@@ -2164,6 +2278,9 @@
     shot = null;
     const el = node("section");
     pane.append(el);
+    if (!loaded()) {
+      el.append(button("Compare a repeat", compareRepeat, "wide primary"));
+    }
     el.append(node("h2", "Camera timing"));
     const canonical = doc.scan
       ? F.scanMarker(doc)

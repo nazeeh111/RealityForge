@@ -62,6 +62,7 @@ def bundle(session=None):
         "beam.js",
         "roll.js",
         "banks.js",
+        "repeat.js",
         "app.js",
     ]:
         code = (WEB / name).read_text()

@@ -36,6 +36,7 @@ async function run() {
     "beam.js",
     "roll.js",
     "banks.js",
+    "repeat.js",
     "app.js",
   ])
     assert(html.includes(fs.readFileSync("web/" + n, "utf8")));

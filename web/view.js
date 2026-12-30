@@ -15,7 +15,8 @@
       this.drag = null;
       this.over = -1;
       this.home();
-      new ResizeObserver(() => this.draw()).observe(canvas);
+      this.observer = new ResizeObserver(() => this.draw());
+      this.observer.observe(canvas);
       canvas.onpointerdown = (e) => this.down(e);
       canvas.onpointermove = (e) => this.move(e);
       canvas.onpointerup = (e) => this.up(e);
