@@ -1,0 +1,12 @@
+{
+  "docs/touch.md": "e8fe2ddf26ea6fbf652f51893f35e4f649228b27a4b779f54b917bc9c22a7614",
+  "examples/mujoco/driven.cpp": "b31ddf07ad13c39a8ee2d8b077361cd39d8ed941274e2bd0555c7d1d82a1aa22",
+  "experiments/lock.json": "f761f4aeecde310cb491091299adf18fdb2fdbb06bf5261e2ab2bb65353c9ca9",
+  "experiments/touch/__init__.py": "b3b46a8290b36dc78706556e1c3f8833346a7a5cec34e3ab73ab198ec84c9a34",
+  "experiments/touch/library.py": "772504f555cdbb280f0e862143c7b98fe8590e566b3df62838e09854bb323b72",
+  "experiments/touch/method.py": "16781e956cc84ba64c46e62d3d7de3c0e0b0d03cb56154bf8c9d1229991b4219",
+  "experiments/touch/run.py": "fb3cc5905809a5dc462d298f0dbb331934200be104cc921ef75f3cb2da110241",
+  "experiments/touch/score.py": "46ca256e5494159b25f56b47432ef45fb1e9f92e2f54478becd1b2c0c60ba3af",
+  "forge/questions.py": "3bfc28908c1bdbd45eccb03e8e208503e0a97dfc16af81781d94be4134058396",
+  "native/driven.mk": "5b7f09859ed1ca52a17e91fdc5482173240ed5e3718d2d6068af6cb5efd2a4b4"
+}
