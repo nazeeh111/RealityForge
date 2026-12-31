@@ -63,6 +63,7 @@ def bundle(session=None):
         "roll.js",
         "banks.js",
         "offset.js",
+        "challenge.js",
         "repeat.js",
         "app.js",
     ]:

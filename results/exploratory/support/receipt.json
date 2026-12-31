@@ -1,0 +1,16 @@
+{
+  "cost": {
+    "child_s": 0.0,
+    "cpu_s": 4.795990000000001,
+    "wall_s": 182.26116799999727
+  },
+  "method": "b99b57806acf017a1db5bc30bf596bbc74fcb8c25a44c6bbc7550fdacbfd2bc5",
+  "new_models": "971e59560c73c6b70a2509eb86796b37545aad6e41b8f258d605d643a05b948d",
+  "proposals": [
+    "7b22551a53a663f0231ec946bf09dfecf94f4c4d5d56fcddfc921cb6040362fe",
+    "28a77cd61dfd7d458aa04028e69604a61a9ceab6e8a3ff05da3a2f8240ffda34",
+    "93255b00d89279137db7d2e4897cdbc2a2d425da0e31b34ba4a9fb4e69301bbc"
+  ],
+  "scope": "post hoc simulated stress",
+  "source": "006f9843e3db6e88645597b375741c1875baf92af69a510f7b0a8a4e2ff08e38"
+}

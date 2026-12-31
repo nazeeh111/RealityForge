@@ -1291,6 +1291,27 @@ dialog a {
   cursor: pointer;
 }
 
+dialog:has(#challenge-result) {
+  width: min(680px, 96vw);
+}
+#tryShelf {
+  margin-bottom: 10px;
+}
+#challenge-result:empty {
+  display: none;
+}
+#challenge-result .repeat-view {
+  margin: 14px 0;
+}
+#follow-frame {
+  width: 100%;
+  margin-top: 12px;
+  padding: 0;
+}
+#follow-result:not(:empty) {
+  border-top: 1px solid var(--control);
+  margin-top: 12px;
+}
 dialog:has(.repeat-wrap) {
   width: min(800px, 96vw);
 }

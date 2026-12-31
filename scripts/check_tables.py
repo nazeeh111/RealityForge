@@ -693,6 +693,7 @@ if __name__ == "__main__":
     from scripts.check_offset import check as offset
     from scripts.check_regrasp import check as regrasp
     from scripts.check_sides import check as sides
+    from scripts.check_support import verify as support
     from scripts.check_sweep import checks as scheduled
     from scripts.check_touch import check as touch
     from scripts.check_video import check as video
@@ -727,3 +728,4 @@ if __name__ == "__main__":
     opportunity()
     sides()
     offset()
+    support()

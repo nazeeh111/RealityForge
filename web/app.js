@@ -2677,6 +2677,42 @@
       notice(err.message, true);
     }
   };
+  function challenge(displayed, automatic = false) {
+    const current = () =>
+      check(
+        displayed && displayed === activePlan,
+        "Recompute the moves first.",
+      );
+    current();
+    const data = F.probeTable(displayed, doc, c, selected);
+    F.challengePanel(modal("Test a missing support"), data, {
+      node,
+      button,
+      automatic,
+      dialog: $("modal"),
+      save: (object, name) => {
+        current();
+        download(object, "json", name);
+      },
+      program: (i) => {
+        current();
+        return F.experiment(doc, displayed.plans[i].settings, false).trial;
+      },
+      preview: (i, frame) => {
+        current();
+        $("modal").close();
+        commit({ ...displayed.plans[i].settings, member: "mean" });
+        panel("action");
+        seek(frame);
+      },
+    });
+  }
+  $("tryShelf").onclick = () =>
+    safe(() => {
+      check(!loaded(), "Use a support model for this check.");
+      plan();
+      challenge(activePlan, true);
+    });
   function plan() {
     stop();
     if (loaded()) return beamPlan();
@@ -2761,6 +2797,7 @@
           });
         }),
       );
+    list.append(button("Test a missing support", () => challenge(displayed)));
     block.append(list);
     const b = node("section");
     b.append(node("h3", "Next measurement"));
