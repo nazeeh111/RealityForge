@@ -1,0 +1,972 @@
+{
+  "all": {
+    "all_floor": {
+      "gain": -2.0879667391498535,
+      "interval": [
+        -2.431727409133075,
+        -1.7475981982090456
+      ],
+      "mean": 1.4693492205992353,
+      "wins": 0
+    },
+    "always_center": {
+      "before": 3.51029522357875,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.047020736170338584,
+      "interval": [
+        -0.1281803231242775,
+        0.031007366451484483
+      ],
+      "mean": 3.5573159597490895,
+      "pass": false,
+      "reference": "center",
+      "wins": 11
+    },
+    "both": {
+      "before": 3.5242699078131623,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.033046051935926406,
+      "interval": [
+        -0.21879928870506019,
+        0.16390451032948672
+      ],
+      "mean": 3.5573159597490895,
+      "pass": false,
+      "reference": "pooled",
+      "wins": 8
+    },
+    "camera": {
+      "before": 0.27424813171582074,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.006847815214906262,
+      "interval": [
+        -0.03290432902520576,
+        0.01820883835948213
+      ],
+      "mean": 0.28109594693072704,
+      "pass": false,
+      "reference": "closest",
+      "wins": 12
+    },
+    "camera_both": {
+      "before": 0.22171005158321902,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.059385895347507996,
+      "interval": [
+        -0.08350409557898948,
+        -0.0366637597522291
+      ],
+      "mean": 0.28109594693072704,
+      "pass": false,
+      "reference": "pooled",
+      "wins": 2
+    },
+    "challenge": 1944,
+    "earlier": {
+      "before": 3.749077276549977,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.19176131680088757,
+      "interval": [
+        0.05280587513116336,
+        0.3562476771783401
+      ],
+      "mean": 3.5573159597490895,
+      "pass": false,
+      "reference": "middle",
+      "wins": 15
+    },
+    "ignore_reading": {
+      "before": 5.491788660845768,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 1.9344727010966782,
+      "interval": [
+        1.6943315054260841,
+        2.1943162586686453
+      ],
+      "mean": 3.5573159597490895,
+      "pass": true,
+      "reference": "sphere_mean",
+      "wins": 24
+    },
+    "matched": {
+      "before": 4.559791243527374,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 1.002475283778285,
+      "interval": [
+        0.7227977395072757,
+        1.303497016855302
+      ],
+      "mean": 3.5573159597490895,
+      "pass": true,
+      "reference": "fallback",
+      "wins": 23
+    },
+    "material_floor": {
+      "gain": -1.8167601022534619,
+      "interval": [
+        -2.149051324881988,
+        -1.4930635035050839
+      ],
+      "mean": 1.740555857495627,
+      "wins": 0
+    },
+    "no_challenge": {
+      "before": 6.042421620422808,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 2.4851056606737196,
+      "interval": [
+        2.1754932646628307,
+        2.8089954536867805
+      ],
+      "mean": 3.5573159597490895,
+      "pass": true,
+      "reference": "sphere_fit",
+      "wins": 24
+    },
+    "old": {
+      "before": 4.06497296740544,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 0.507657007656351,
+      "interval": [
+        0.351203959112412,
+        0.6687546074428475
+      ],
+      "mean": 3.5573159597490895,
+      "pass": false,
+      "reference": "closest",
+      "wins": 21
+    },
+    "one_axis": {
+      "before": 3.8350815398029057,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": false,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 0.27776558005381663,
+      "interval": [
+        0.10546592141210703,
+        0.42917219570756626
+      ],
+      "mean": 3.5573159597490895,
+      "pass": false,
+      "reference": "lateral",
+      "wins": 16
+    },
+    "retune": {
+      "before": 4.559791243527374,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 1.002475283778285,
+      "interval": [
+        0.7227977395072758,
+        1.303497016855302
+      ],
+      "mean": 3.5573159597490895,
+      "pass": true,
+      "reference": "fallback",
+      "wins": 23
+    },
+    "spread": {
+      "before": 4.022726839995427,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 0.4654108802463373,
+      "interval": [
+        0.19874405705996392,
+        0.7387386188058728
+      ],
+      "mean": 3.5573159597490895,
+      "pass": false,
+      "reference": "disagreement",
+      "wins": 18
+    },
+    "sure_accept": 72,
+    "sure_reject": 24,
+    "unresolved": {
+      "before": 3.803267146024855,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.24595118627576598,
+      "interval": [
+        0.09361115596034254,
+        0.41031032886393265
+      ],
+      "mean": 3.5573159597490895,
+      "pass": false,
+      "reference": "cautious",
+      "wins": 14
+    },
+    "unsupported": 997
+  },
+  "detection": true,
+  "familiar": {
+    "all_floor": {
+      "gain": -2.629863173661045,
+      "interval": [
+        -2.990053362112819,
+        -2.272478357730487
+      ],
+      "mean": 0.7955399972721202,
+      "wins": 0
+    },
+    "always_center": {
+      "before": 3.425403170933165,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 3.425403170933165,
+      "pass": false,
+      "reference": "center",
+      "wins": 0
+    },
+    "both": {
+      "before": 3.080821729868107,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.3445814410650578,
+      "interval": [
+        -0.5284633065719362,
+        -0.17751630692647172
+      ],
+      "mean": 3.425403170933165,
+      "pass": false,
+      "reference": "pooled",
+      "wins": 3
+    },
+    "camera": {
+      "before": 0.16992729290504496,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.10059739845297973,
+      "interval": [
+        -0.12918625150034294,
+        -0.07319622163637407
+      ],
+      "mean": 0.27052469135802465,
+      "pass": false,
+      "reference": "closest",
+      "wins": 0
+    },
+    "camera_both": {
+      "before": 0.16992729290504496,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.10059739845297973,
+      "interval": [
+        -0.12918625150034294,
+        -0.07319622163637407
+      ],
+      "mean": 0.27052469135802465,
+      "pass": false,
+      "reference": "pooled",
+      "wins": 0
+    },
+    "challenge": 0,
+    "earlier": {
+      "before": 3.660546382737022,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.23514321180385722,
+      "interval": [
+        0.13223195093045456,
+        0.3465712289839739
+      ],
+      "mean": 3.425403170933165,
+      "pass": false,
+      "reference": "middle",
+      "wins": 14
+    },
+    "ignore_reading": {
+      "before": 6.1028534729168875,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 2.6774503019837232,
+      "interval": [
+        2.40209300156832,
+        2.963297923038533
+      ],
+      "mean": 3.425403170933165,
+      "pass": true,
+      "reference": "sphere_mean",
+      "wins": 24
+    },
+    "matched": {
+      "before": 3.425403170933165,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 3.425403170933165,
+      "pass": false,
+      "reference": "fallback",
+      "wins": 0
+    },
+    "material_floor": {
+      "gain": -2.396793015661916,
+      "interval": [
+        -2.742325232265342,
+        -2.0603985054018334
+      ],
+      "mean": 1.0286101552712492,
+      "wins": 0
+    },
+    "no_challenge": {
+      "before": 6.738877385164791,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 3.3134742142316256,
+      "interval": [
+        2.9006576862171074,
+        3.7453272715823736
+      ],
+      "mean": 3.425403170933165,
+      "pass": true,
+      "reference": "sphere_fit",
+      "wins": 24
+    },
+    "old": {
+      "before": 3.080821729868107,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.3445814410650578,
+      "interval": [
+        -0.5284633065719362,
+        -0.17751630692647172
+      ],
+      "mean": 3.425403170933165,
+      "pass": false,
+      "reference": "closest",
+      "wins": 3
+    },
+    "one_axis": {
+      "before": 3.425403170933165,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 3.425403170933165,
+      "pass": false,
+      "reference": "lateral",
+      "wins": 0
+    },
+    "retune": {
+      "before": 3.425403170933165,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 3.425403170933165,
+      "pass": false,
+      "reference": "fallback",
+      "wins": 0
+    },
+    "spread": {
+      "before": 3.361482978184139,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.0639201927490257,
+      "interval": [
+        -0.32877376926813856,
+        0.17833151646735654
+      ],
+      "mean": 3.425403170933165,
+      "pass": false,
+      "reference": "disagreement",
+      "wins": 11
+    },
+    "sure_accept": 72,
+    "sure_reject": 0,
+    "unresolved": {
+      "before": 3.425403170933165,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 3.425403170933165,
+      "pass": false,
+      "reference": "cautious",
+      "wins": 0
+    },
+    "unsupported": 0
+  },
+  "sphere": {
+    "all_floor": {
+      "gain": -0.4622774356162806,
+      "interval": [
+        -1.0032654123877207,
+        0.12062894572927833
+      ],
+      "mean": 3.4907768905805816,
+      "wins": 8
+    },
+    "always_center": {
+      "before": 3.764971381515507,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.18808294468135411,
+      "interval": [
+        -0.5127212924971101,
+        0.12402946580593804
+      ],
+      "mean": 3.9530543261968614,
+      "pass": false,
+      "reference": "center",
+      "wins": 11
+    },
+    "both": {
+      "before": 4.698845551560233,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.7457912253633722,
+      "interval": [
+        0.09701017819694337,
+        1.490269124518904
+      ],
+      "mean": 3.9530543261968614,
+      "pass": false,
+      "reference": "pooled_set",
+      "wins": 11
+    },
+    "camera": {
+      "before": 0.5772280092592593,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "outside",
+      "gain": 0.2644182956104253,
+      "interval": [
+        0.19502698831161408,
+        0.32316917974108333
+      ],
+      "mean": 0.312809713648834,
+      "pass": true,
+      "reference": "fallback",
+      "wins": 22
+    },
+    "camera_both": {
+      "before": 0.3731706532921811,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": 0.060360939643347045,
+      "interval": [
+        0.007339338277320531,
+        0.11190160429526744
+      ],
+      "mean": 0.312809713648834,
+      "pass": false,
+      "reference": "pooled_set",
+      "wins": 14
+    },
+    "challenge": 1944,
+    "earlier": {
+      "before": 4.01466995798884,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.06161563179197856,
+      "interval": [
+        -0.39914753523149976,
+        0.5647330539211237
+      ],
+      "mean": 3.9530543261968614,
+      "pass": false,
+      "reference": "middle",
+      "wins": 6
+    },
+    "ignore_reading": {
+      "before": 3.658594224632406,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.29446010156445573,
+      "interval": [
+        -0.6244409080270806,
+        0.023880166654263204
+      ],
+      "mean": 3.9530543261968614,
+      "pass": false,
+      "reference": "sphere_mean",
+      "wins": 7
+    },
+    "matched": {
+      "before": 7.962955461310003,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 4.00990113511314,
+      "interval": [
+        2.8911909580291026,
+        5.213988067421208
+      ],
+      "mean": 3.9530543261968614,
+      "pass": true,
+      "reference": "fallback",
+      "wins": 23
+    },
+    "material_floor": {
+      "gain": -0.07666136202810052,
+      "interval": [
+        -0.6138399138644414,
+        0.5063181292330803
+      ],
+      "mean": 3.8763929641687604,
+      "wins": 11
+    },
+    "no_challenge": {
+      "before": 3.9530543261968614,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "numerics": true,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "mean": 3.9530543261968614,
+      "pass": false,
+      "reference": "sphere_fit",
+      "wins": 0
+    },
+    "old": {
+      "before": 6.265578088113718,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 2.312523761916857,
+      "interval": [
+        1.762100739580672,
+        2.9370384070953346
+      ],
+      "mean": 3.9530543261968614,
+      "pass": true,
+      "reference": "original",
+      "wins": 24
+    },
+    "one_axis": {
+      "before": 4.8414164179355845,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 0.8883620917387232,
+      "interval": [
+        0.3127568784779417,
+        1.221612539080198
+      ],
+      "mean": 3.9530543261968614,
+      "pass": false,
+      "reference": "vertical",
+      "wins": 16
+    },
+    "retune": {
+      "before": 7.962955461310003,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 4.00990113511314,
+      "interval": [
+        2.8911909580291026,
+        5.213988067421208
+      ],
+      "mean": 3.9530543261968614,
+      "pass": true,
+      "reference": "fallback",
+      "wins": 23
+    },
+    "spread": {
+      "before": 6.006458425429288,
+      "conditions": {
+        "absolute": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 2.0534040992324263,
+      "interval": [
+        1.4982733636383112,
+        2.695003530684136
+      ],
+      "mean": 3.9530543261968614,
+      "pass": true,
+      "reference": "disagreement",
+      "wins": 24
+    },
+    "sure_accept": 0,
+    "sure_reject": 24,
+    "unresolved": {
+      "before": 4.936859071299925,
+      "conditions": {
+        "absolute": false,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "numerics": true,
+        "relative": true,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.9838047451030639,
+      "interval": [
+        0.37444462384137017,
+        1.6412413154557306
+      ],
+      "mean": 3.9530543261968614,
+      "pass": false,
+      "reference": "cautious",
+      "wins": 14
+    },
+    "unsupported": 997
+  }
+}

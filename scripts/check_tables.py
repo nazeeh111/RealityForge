@@ -688,6 +688,7 @@ if __name__ == "__main__":
     from scripts.check_clearance import check as clearance
     from scripts.check_delivery import check as delivery
     from scripts.check_elastica import verify as elastica
+    from scripts.check_expansion import check as expansion
     from scripts.check_field import check as field
     from scripts.check_force import check as force
     from scripts.check_offset import check as offset
@@ -729,3 +730,4 @@ if __name__ == "__main__":
     sides()
     offset()
     support()
+    expansion()
