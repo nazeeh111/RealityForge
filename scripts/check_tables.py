@@ -659,6 +659,28 @@ def repair():
     )
 
 
+def grip_sensitivity():
+    from scripts.drive_audit import check
+
+    rows = table(BASE / "exploratory/grip/sensitivity.csv")
+    check(rows)
+    known = keymap(table(BASE / "touch/quality.csv"), ("case", "surface"))
+    for r in rows:
+        if (int(r["substeps"]), int(r["inertia_kg"]), float(r["friction_scale"])) != (
+            20,
+            10000,
+            1.0,
+        ):
+            continue
+        reference = known[r["case"], "plane"]
+        for a, b in [
+            ("peak_N", "force_N"),
+            ("grip_mm", "max_tip_mm"),
+            ("accel_m_s2", "accel_m_s2"),
+        ]:
+            close(r[a], reference[b], 1.0e-12)
+
+
 if __name__ == "__main__":
     from scripts.camera_audit import check as sensitivity
     from scripts.check_board import check as board
@@ -668,6 +690,7 @@ if __name__ == "__main__":
     from scripts.check_field import check as field
     from scripts.check_force import check as force
     from scripts.check_regrasp import check as regrasp
+    from scripts.check_sides import check as sides
     from scripts.check_sweep import checks as scheduled
     from scripts.check_touch import check as touch
     from scripts.check_video import check as video
@@ -696,5 +719,7 @@ if __name__ == "__main__":
     sensitivity()
     field()
     touch()
+    grip_sensitivity()
     clearance()
     opportunity()
+    sides()

@@ -1,0 +1,1626 @@
+{
+  "absent": {
+    "adjustment": {
+      "conditions": {
+        "absolute": true,
+        "all_valid": true,
+        "brier": false,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 1.643325179371131,
+      "interval": [
+        1.3296661674486496,
+        1.9343638502955784
+      ],
+      "mean": 4.772958558051556,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 6.4162837374226855,
+      "rival": "shared_active",
+      "rivals": {
+        "shared_active": 20000
+      },
+      "wins": 23
+    },
+    "camera": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": false,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.09223428666257683,
+      "interval": [
+        -0.1350670677585206,
+        -0.05000763506487908
+      ],
+      "mean": 0.37877942555146576,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 0.2865451388888889,
+      "rival": "half_none",
+      "rivals": {
+        "collapsed_none": 0,
+        "half_none": 19997,
+        "mechanical_none": 0,
+        "minus_none": 3,
+        "plus_none": 0,
+        "reflected_none": 0,
+        "shape_only_none": 0,
+        "shared_none": 0,
+        "transport_none": 0,
+        "uniform_none": 0,
+        "unturned_none": 0
+      },
+      "wins": 6
+    },
+    "camera_bit": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.02694805581107425,
+      "interval": [
+        -0.05089350651255275,
+        -0.007643169290809257
+      ],
+      "mean": 0.37877942555146576,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 0.3518313697403915,
+      "rival": "uniform_active",
+      "rivals": {
+        "collapsed_active": 0,
+        "collapsed_fixed": 0,
+        "half_active": 0,
+        "half_fixed": 0,
+        "mechanical_active": 1554,
+        "mechanical_fixed": 6,
+        "minus_active": 1,
+        "minus_fixed": 0,
+        "plus_active": 0,
+        "plus_fixed": 3,
+        "reflected_fixed": 0,
+        "shape_only_active": 31,
+        "shape_only_fixed": 0,
+        "shared_active": 0,
+        "shared_fixed": 0,
+        "transport_active": 0,
+        "transport_fixed": 0,
+        "uniform_active": 15235,
+        "uniform_fixed": 3156,
+        "unturned_active": 14,
+        "unturned_fixed": 0
+      },
+      "wins": 10
+    },
+    "choice": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": false,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.1396955890996007,
+      "interval": [
+        -0.2883448230820747,
+        0.0013910417451058364
+      ],
+      "mean": 4.772958558051556,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 4.633262968951954,
+      "rival": "reflected_fixed",
+      "rivals": {
+        "reflected_fixed": 20000
+      },
+      "wins": 6
+    },
+    "other_bit": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": false,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.25447955162850416,
+      "interval": [
+        -0.5291012356322277,
+        -0.10537710443649267
+      ],
+      "mean": 4.772958558051556,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 4.5184790064230524,
+      "rival": "collapsed_fixed",
+      "rivals": {
+        "collapsed_active": 2682,
+        "collapsed_fixed": 12217,
+        "half_active": 0,
+        "half_fixed": 3,
+        "mechanical_active": 1190,
+        "mechanical_fixed": 1003,
+        "minus_active": 0,
+        "minus_fixed": 0,
+        "plus_active": 0,
+        "plus_fixed": 0,
+        "reflected_fixed": 4,
+        "shape_only_active": 2,
+        "shape_only_fixed": 0,
+        "shared_active": 0,
+        "shared_fixed": 0,
+        "transport_active": 0,
+        "transport_fixed": 0,
+        "uniform_active": 421,
+        "uniform_fixed": 2325,
+        "unturned_active": 9,
+        "unturned_fixed": 144
+      },
+      "wins": 10
+    },
+    "placement": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": false,
+        "change_mm": false,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.6317419095774,
+      "interval": [
+        -0.792351482435649,
+        -0.49832177005820644
+      ],
+      "mean": 4.772958558051556,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 4.141216648474156,
+      "rival": "collapsed_none",
+      "rivals": {
+        "collapsed_active": 1,
+        "collapsed_fixed": 0,
+        "collapsed_matched": 0,
+        "collapsed_none": 19999,
+        "minus_active": 0,
+        "minus_fixed": 0,
+        "minus_matched": 0,
+        "minus_none": 0,
+        "plus_active": 0,
+        "plus_fixed": 0,
+        "plus_matched": 0,
+        "plus_none": 0
+      },
+      "wins": 0
+    },
+    "reflection": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": -0.06560005285152777,
+      "interval": [
+        -0.26498446470723835,
+        0.08891400146592629
+      ],
+      "mean": 4.772958558051556,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 4.707358505200028,
+      "rival": "shape_only_active",
+      "rivals": {
+        "shape_only_active": 20000
+      },
+      "wins": 18
+    },
+    "same_observation": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.07099736254583901,
+      "interval": [
+        -0.17928788214017707,
+        -0.018325234123704806
+      ],
+      "mean": 4.772958558051556,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 4.701961195505716,
+      "rival": "mechanical_matched",
+      "rivals": {
+        "collapsed_matched": 657,
+        "half_matched": 2,
+        "mechanical_matched": 10320,
+        "minus_matched": 219,
+        "plus_matched": 0,
+        "shape_only_matched": 0,
+        "shared_matched": 0,
+        "transport_matched": 0,
+        "uniform_matched": 8555,
+        "unturned_matched": 247
+      },
+      "wins": 9
+    },
+    "sensing": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": false,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.6975223234284451,
+      "interval": [
+        -0.887709963840016,
+        -0.5684858554236993
+      ],
+      "mean": 4.772958558051556,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 4.075436234623111,
+      "rival": "mechanical_none",
+      "rivals": {
+        "collapsed_none": 56,
+        "half_none": 2924,
+        "mechanical_none": 16668,
+        "minus_none": 0,
+        "plus_none": 0,
+        "reflected_none": 23,
+        "shape_only_none": 191,
+        "shared_none": 0,
+        "transport_none": 0,
+        "uniform_none": 60,
+        "unturned_none": 78
+      },
+      "wins": 1
+    },
+    "transfer": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.10042037769606482,
+      "interval": [
+        -0.2563151481602296,
+        0.06764166225725876
+      ],
+      "mean": 4.772958558051556,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 4.672538180355491,
+      "rival": "mechanical_active",
+      "rivals": {
+        "mechanical_active": 20000
+      },
+      "wins": 10
+    },
+    "vector": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.004208842377655175,
+      "interval": [
+        -0.06346668643851167,
+        0.0462347493605728
+      ],
+      "mean": 4.772958558051556,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 4.768749715673901,
+      "rival": "unturned_matched",
+      "rivals": {
+        "unturned_matched": 20000
+      },
+      "wins": 12
+    },
+    "weighting": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.14961702973176103,
+      "interval": [
+        -0.29135023187753023,
+        -0.04086907508298511
+      ],
+      "mean": 4.772958558051556,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 4.623341528319795,
+      "rival": "uniform_active",
+      "rivals": {
+        "uniform_active": 20000
+      },
+      "wins": 6
+    }
+  },
+  "original": {
+    "adjustment": {
+      "conditions": {
+        "absolute": true,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 3.5269119729528016,
+      "interval": [
+        3.0373921188014155,
+        4.019190743079761
+      ],
+      "mean": 3.0093285252622946,
+      "method": "reflected_active",
+      "pass": true,
+      "reference": 6.536240498215096,
+      "rival": "shared_active",
+      "rivals": {
+        "shared_active": 20000
+      },
+      "wins": 24
+    },
+    "camera": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.02036574722796553,
+      "interval": [
+        -0.05125900375982741,
+        -0.0006942637531301638
+      ],
+      "mean": 0.12485070093166924,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 0.1044849537037037,
+      "rival": "minus_none",
+      "rivals": {
+        "collapsed_none": 0,
+        "half_none": 0,
+        "mechanical_none": 0,
+        "minus_none": 20000,
+        "plus_none": 0,
+        "reflected_none": 0,
+        "shape_only_none": 0,
+        "shared_none": 0,
+        "transport_none": 0,
+        "uniform_none": 0,
+        "unturned_none": 0
+      },
+      "wins": 8
+    },
+    "camera_bit": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.020094183584098695,
+      "interval": [
+        -0.05079430621935451,
+        -0.003995594952968231
+      ],
+      "mean": 0.12485070093166924,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 0.10475651734757054,
+      "rival": "shape_only_active",
+      "rivals": {
+        "collapsed_active": 0,
+        "collapsed_fixed": 0,
+        "half_active": 0,
+        "half_fixed": 0,
+        "mechanical_active": 236,
+        "mechanical_fixed": 0,
+        "minus_active": 32,
+        "minus_fixed": 0,
+        "plus_active": 0,
+        "plus_fixed": 0,
+        "reflected_fixed": 0,
+        "shape_only_active": 15662,
+        "shape_only_fixed": 0,
+        "shared_active": 0,
+        "shared_fixed": 0,
+        "transport_active": 0,
+        "transport_fixed": 0,
+        "uniform_active": 3948,
+        "uniform_fixed": 0,
+        "unturned_active": 122,
+        "unturned_fixed": 0
+      },
+      "wins": 8
+    },
+    "choice": {
+      "conditions": {
+        "absolute": true,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 1.3616990396353057,
+      "interval": [
+        0.6468445144324623,
+        2.148111208537467
+      ],
+      "mean": 3.0093285252622946,
+      "method": "reflected_active",
+      "pass": true,
+      "reference": 4.3710275648976,
+      "rival": "reflected_fixed",
+      "rivals": {
+        "reflected_fixed": 20000
+      },
+      "wins": 17
+    },
+    "other_bit": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.23022659103338525,
+      "interval": [
+        -0.5506175129481508,
+        -0.04485541369705038
+      ],
+      "mean": 3.0093285252622946,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.7791019342289096,
+      "rival": "shape_only_active",
+      "rivals": {
+        "collapsed_active": 0,
+        "collapsed_fixed": 0,
+        "half_active": 0,
+        "half_fixed": 0,
+        "mechanical_active": 558,
+        "mechanical_fixed": 0,
+        "minus_active": 181,
+        "minus_fixed": 3,
+        "plus_active": 0,
+        "plus_fixed": 0,
+        "reflected_fixed": 0,
+        "shape_only_active": 18280,
+        "shape_only_fixed": 0,
+        "shared_active": 0,
+        "shared_fixed": 0,
+        "transport_active": 0,
+        "transport_fixed": 0,
+        "uniform_active": 978,
+        "uniform_fixed": 0,
+        "unturned_active": 0,
+        "unturned_fixed": 0
+      },
+      "wins": 6
+    },
+    "placement": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.23229557177338248,
+      "interval": [
+        -0.5548446797074001,
+        -0.04785043609157172
+      ],
+      "mean": 3.0093285252622946,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.7770329534889115,
+      "rival": "minus_none",
+      "rivals": {
+        "collapsed_active": 0,
+        "collapsed_fixed": 0,
+        "collapsed_matched": 0,
+        "collapsed_none": 0,
+        "minus_active": 223,
+        "minus_fixed": 6,
+        "minus_matched": 3167,
+        "minus_none": 16604,
+        "plus_active": 0,
+        "plus_fixed": 0,
+        "plus_matched": 0,
+        "plus_none": 0
+      },
+      "wins": 6
+    },
+    "reflection": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.23022659103338525,
+      "interval": [
+        -0.5506037201826041,
+        -0.0336544556396869
+      ],
+      "mean": 3.0093285252622946,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.7791019342289096,
+      "rival": "shape_only_active",
+      "rivals": {
+        "shape_only_active": 20000
+      },
+      "wins": 6
+    },
+    "same_observation": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.18130013155838778,
+      "interval": [
+        -0.32798846519557845,
+        -0.10246727075872482
+      ],
+      "mean": 3.0093285252622946,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.8280283937039066,
+      "rival": "mechanical_matched",
+      "rivals": {
+        "collapsed_matched": 0,
+        "half_matched": 0,
+        "mechanical_matched": 13401,
+        "minus_matched": 6599,
+        "plus_matched": 0,
+        "shape_only_matched": 0,
+        "shared_matched": 0,
+        "transport_matched": 0,
+        "uniform_matched": 0,
+        "unturned_matched": 0
+      },
+      "wins": 6
+    },
+    "sensing": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.23229557177338248,
+      "interval": [
+        -0.5548446797074001,
+        -0.03443692225669704
+      ],
+      "mean": 3.0093285252622946,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.7770329534889115,
+      "rival": "minus_none",
+      "rivals": {
+        "collapsed_none": 0,
+        "half_none": 0,
+        "mechanical_none": 0,
+        "minus_none": 20000,
+        "plus_none": 0,
+        "reflected_none": 0,
+        "shape_only_none": 0,
+        "shared_none": 0,
+        "transport_none": 0,
+        "uniform_none": 0,
+        "unturned_none": 0
+      },
+      "wins": 6
+    },
+    "transfer": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": true,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.3685355089099776,
+      "interval": [
+        -0.18937892795006014,
+        1.0782667367301475
+      ],
+      "mean": 3.0093285252622946,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 3.3778640341722723,
+      "rival": "mechanical_active",
+      "rivals": {
+        "mechanical_active": 20000
+      },
+      "wins": 7
+    },
+    "vector": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.013074008761978778,
+      "interval": [
+        -0.009082583832916973,
+        0.048562541773207464
+      ],
+      "mean": 3.0093285252622946,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 3.0224025340242733,
+      "rival": "unturned_matched",
+      "rivals": {
+        "unturned_matched": 20000
+      },
+      "wins": 7
+    },
+    "weighting": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.015483601353141155,
+      "interval": [
+        -0.11456104434644444,
+        0.07869858118772713
+      ],
+      "mean": 3.0093285252622946,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.9938449239091534,
+      "rival": "uniform_active",
+      "rivals": {
+        "uniform_active": 20000
+      },
+      "wins": 13
+    }
+  },
+  "paired": {
+    "adjustment": {
+      "conditions": {
+        "absolute": true,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 3.566915904900156,
+      "interval": [
+        3.1378755733435963,
+        4.003332171606937
+      ],
+      "mean": 3.0877674195391,
+      "method": "reflected_active",
+      "pass": true,
+      "reference": 6.654683324439255,
+      "rival": "shared_active",
+      "rivals": {
+        "shared_active": 20000
+      },
+      "wins": 24
+    },
+    "camera": {
+      "conditions": {
+        "absolute": true,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "outside",
+      "gain": 0.2851206166569116,
+      "interval": [
+        0.22873445077435317,
+        0.32981816817814114
+      ],
+      "mean": 0.13086607315790322,
+      "method": "reflected_active",
+      "pass": true,
+      "reference": 0.41598668981481485,
+      "rival": "minus_none",
+      "rivals": {
+        "collapsed_none": 0,
+        "half_none": 0,
+        "mechanical_none": 0,
+        "minus_none": 12773,
+        "plus_none": 7227,
+        "reflected_none": 0,
+        "shape_only_none": 0,
+        "shared_none": 0,
+        "transport_none": 0,
+        "uniform_none": 0,
+        "unturned_none": 0
+      },
+      "wins": 24
+    },
+    "camera_bit": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.0070425313871231516,
+      "interval": [
+        -0.04321609317059433,
+        0.004784011698896543
+      ],
+      "mean": 0.13086607315790322,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 0.12382354177078005,
+      "rival": "uniform_active",
+      "rivals": {
+        "collapsed_active": 0,
+        "collapsed_fixed": 0,
+        "half_active": 0,
+        "half_fixed": 0,
+        "mechanical_active": 6063,
+        "mechanical_fixed": 0,
+        "minus_active": 0,
+        "minus_fixed": 0,
+        "plus_active": 0,
+        "plus_fixed": 0,
+        "reflected_fixed": 0,
+        "shape_only_active": 0,
+        "shape_only_fixed": 0,
+        "shared_active": 0,
+        "shared_fixed": 0,
+        "transport_active": 0,
+        "transport_fixed": 0,
+        "uniform_active": 13932,
+        "uniform_fixed": 0,
+        "unturned_active": 5,
+        "unturned_fixed": 0
+      },
+      "wins": 10
+    },
+    "choice": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 0.9363994110246233,
+      "interval": [
+        0.5108368783660927,
+        1.4047443642387771
+      ],
+      "mean": 3.0877674195391,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 4.024166830563723,
+      "rival": "reflected_fixed",
+      "rivals": {
+        "reflected_fixed": 20000
+      },
+      "wins": 21
+    },
+    "other_bit": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.05796914917090031,
+      "interval": [
+        -0.44670564576747174,
+        0.028918838926909236
+      ],
+      "mean": 3.0877674195391,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 3.0297982703682,
+      "rival": "mechanical_active",
+      "rivals": {
+        "collapsed_active": 0,
+        "collapsed_fixed": 0,
+        "half_active": 0,
+        "half_fixed": 0,
+        "mechanical_active": 11062,
+        "mechanical_fixed": 1,
+        "minus_active": 0,
+        "minus_fixed": 0,
+        "plus_active": 0,
+        "plus_fixed": 0,
+        "reflected_fixed": 0,
+        "shape_only_active": 5,
+        "shape_only_fixed": 0,
+        "shared_active": 0,
+        "shared_fixed": 0,
+        "transport_active": 0,
+        "transport_fixed": 0,
+        "uniform_active": 8751,
+        "uniform_fixed": 0,
+        "unturned_active": 181,
+        "unturned_fixed": 0
+      },
+      "wins": 8
+    },
+    "placement": {
+      "conditions": {
+        "absolute": true,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 1.7841312751518803,
+      "interval": [
+        1.3646882792755042,
+        2.104603337707602
+      ],
+      "mean": 3.0877674195391,
+      "method": "reflected_active",
+      "pass": true,
+      "reference": 4.87189869469098,
+      "rival": "collapsed_fixed",
+      "rivals": {
+        "collapsed_active": 4,
+        "collapsed_fixed": 10624,
+        "collapsed_matched": 2355,
+        "collapsed_none": 7017,
+        "minus_active": 0,
+        "minus_fixed": 0,
+        "minus_matched": 0,
+        "minus_none": 0,
+        "plus_active": 0,
+        "plus_fixed": 0,
+        "plus_matched": 0,
+        "plus_none": 0
+      },
+      "wins": 22
+    },
+    "reflection": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 0.6046640988302452,
+      "interval": [
+        0.21659572563970528,
+        1.0586917021531594
+      ],
+      "mean": 3.0877674195391,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 3.692431518369345,
+      "rival": "shape_only_active",
+      "rivals": {
+        "shape_only_active": 20000
+      },
+      "wins": 18
+    },
+    "same_observation": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.20958179586706405,
+      "interval": [
+        -0.31452082005591725,
+        -0.09659411634438761
+      ],
+      "mean": 3.0877674195391,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.8781856236720365,
+      "rival": "mechanical_matched",
+      "rivals": {
+        "collapsed_matched": 0,
+        "half_matched": 0,
+        "mechanical_matched": 19999,
+        "minus_matched": 0,
+        "plus_matched": 0,
+        "shape_only_matched": 0,
+        "shared_matched": 0,
+        "transport_matched": 0,
+        "uniform_matched": 0,
+        "unturned_matched": 1
+      },
+      "wins": 6
+    },
+    "sensing": {
+      "conditions": {
+        "absolute": true,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 1.7305170092447535,
+      "interval": [
+        1.3255714010194088,
+        2.101200983339919
+      ],
+      "mean": 3.0877674195391,
+      "method": "reflected_active",
+      "pass": true,
+      "reference": 4.818284428783854,
+      "rival": "mechanical_none",
+      "rivals": {
+        "collapsed_none": 55,
+        "half_none": 0,
+        "mechanical_none": 19682,
+        "minus_none": 0,
+        "plus_none": 0,
+        "reflected_none": 60,
+        "shape_only_none": 149,
+        "shared_none": 0,
+        "transport_none": 0,
+        "uniform_none": 48,
+        "unturned_none": 6
+      },
+      "wins": 21
+    },
+    "transfer": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.05796914917090031,
+      "interval": [
+        -0.4467056457674716,
+        0.367606482509519
+      ],
+      "mean": 3.0877674195391,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 3.0297982703682,
+      "rival": "mechanical_active",
+      "rivals": {
+        "mechanical_active": 20000
+      },
+      "wins": 8
+    },
+    "vector": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": 0.005094224201907055,
+      "interval": [
+        -0.04108033294875317,
+        0.05180426844099245
+      ],
+      "mean": 3.0877674195391,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 3.092861643741007,
+      "rival": "unturned_matched",
+      "rivals": {
+        "unturned_matched": 20000
+      },
+      "wins": 14
+    },
+    "weighting": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.036163141509878996,
+      "interval": [
+        -0.1072875026835247,
+        0.03507483138160307
+      ],
+      "mean": 3.0877674195391,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 3.0516042780292207,
+      "rival": "uniform_active",
+      "rivals": {
+        "uniform_active": 20000
+      },
+      "wins": 12
+    }
+  },
+  "reversed": {
+    "adjustment": {
+      "conditions": {
+        "absolute": true,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 3.60691983684751,
+      "interval": [
+        2.8777284208057727,
+        4.304878906624986
+      ],
+      "mean": 3.1662063138159056,
+      "method": "reflected_active",
+      "pass": true,
+      "reference": 6.7731261506634155,
+      "rival": "shared_active",
+      "rivals": {
+        "shared_active": 20000
+      },
+      "wins": 23
+    },
+    "camera": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.03783630649524832,
+      "interval": [
+        -0.10028792944619044,
+        0.005292379837926839
+      ],
+      "mean": 0.13688144538413718,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 0.09904513888888888,
+      "rival": "plus_none",
+      "rivals": {
+        "collapsed_none": 0,
+        "half_none": 0,
+        "mechanical_none": 0,
+        "minus_none": 0,
+        "plus_none": 20000,
+        "reflected_none": 0,
+        "shape_only_none": 0,
+        "shared_none": 0,
+        "transport_none": 0,
+        "uniform_none": 0,
+        "unturned_none": 0
+      },
+      "wins": 10
+    },
+    "camera_bit": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "outside",
+      "gain": -0.04446108675829163,
+      "interval": [
+        -0.1115718136382836,
+        0.0008449105721253508
+      ],
+      "mean": 0.13688144538413718,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 0.09242035862584558,
+      "rival": "mechanical_active",
+      "rivals": {
+        "collapsed_active": 0,
+        "collapsed_fixed": 0,
+        "half_active": 0,
+        "half_fixed": 0,
+        "mechanical_active": 14037,
+        "mechanical_fixed": 492,
+        "minus_active": 0,
+        "minus_fixed": 0,
+        "plus_active": 0,
+        "plus_fixed": 4425,
+        "reflected_fixed": 0,
+        "shape_only_active": 0,
+        "shape_only_fixed": 0,
+        "shared_active": 0,
+        "shared_fixed": 0,
+        "transport_active": 0,
+        "transport_fixed": 0,
+        "uniform_active": 1046,
+        "uniform_fixed": 0,
+        "unturned_active": 0,
+        "unturned_fixed": 0
+      },
+      "wins": 8
+    },
+    "choice": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 0.5110997824139408,
+      "interval": [
+        -0.048808580406445125,
+        1.0122991035578204
+      ],
+      "mean": 3.1662063138159056,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 3.6773060962298465,
+      "rival": "reflected_fixed",
+      "rivals": {
+        "reflected_fixed": 20000
+      },
+      "wins": 21
+    },
+    "other_bit": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.48447380725177824,
+      "interval": [
+        -0.9851873946948765,
+        -0.09994908818183293
+      ],
+      "mean": 3.1662063138159056,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.6817325065641273,
+      "rival": "mechanical_active",
+      "rivals": {
+        "collapsed_active": 0,
+        "collapsed_fixed": 0,
+        "half_active": 0,
+        "half_fixed": 0,
+        "mechanical_active": 17404,
+        "mechanical_fixed": 1408,
+        "minus_active": 0,
+        "minus_fixed": 0,
+        "plus_active": 41,
+        "plus_fixed": 1015,
+        "reflected_fixed": 0,
+        "shape_only_active": 0,
+        "shape_only_fixed": 0,
+        "shared_active": 0,
+        "shared_fixed": 0,
+        "transport_active": 0,
+        "transport_fixed": 0,
+        "uniform_active": 131,
+        "uniform_fixed": 0,
+        "unturned_active": 1,
+        "unturned_fixed": 0
+      },
+      "wins": 6
+    },
+    "placement": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.3641417052812758,
+      "interval": [
+        -0.8491973094521806,
+        -0.041275300723195706
+      ],
+      "mean": 3.1662063138159056,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.80206460853463,
+      "rival": "plus_none",
+      "rivals": {
+        "collapsed_active": 0,
+        "collapsed_fixed": 0,
+        "collapsed_matched": 0,
+        "collapsed_none": 0,
+        "minus_active": 0,
+        "minus_fixed": 0,
+        "minus_matched": 0,
+        "minus_none": 0,
+        "plus_active": 334,
+        "plus_fixed": 68,
+        "plus_matched": 2523,
+        "plus_none": 17075
+      },
+      "wins": 13
+    },
+    "reflection": {
+      "conditions": {
+        "absolute": true,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": true,
+        "relative": true,
+        "wins": true
+      },
+      "field": "mm",
+      "gain": 1.4395547886938758,
+      "interval": [
+        0.6506112731615878,
+        2.3360768344815313
+      ],
+      "mean": 3.1662063138159056,
+      "method": "reflected_active",
+      "pass": true,
+      "reference": 4.60576110250978,
+      "rival": "shape_only_active",
+      "rivals": {
+        "shape_only_active": 20000
+      },
+      "wins": 20
+    },
+    "same_observation": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.23786346017574034,
+      "interval": [
+        -0.4838476809005489,
+        -0.16476214727575247
+      ],
+      "mean": 3.1662063138159056,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.928342853640165,
+      "rival": "mechanical_matched",
+      "rivals": {
+        "collapsed_matched": 0,
+        "half_matched": 0,
+        "mechanical_matched": 11070,
+        "minus_matched": 0,
+        "plus_matched": 8928,
+        "shape_only_matched": 0,
+        "shared_matched": 0,
+        "transport_matched": 0,
+        "uniform_matched": 2,
+        "unturned_matched": 0
+      },
+      "wins": 5
+    },
+    "sensing": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.3641417052812758,
+      "interval": [
+        -0.84829521647326,
+        -0.00996502705542725
+      ],
+      "mean": 3.1662063138159056,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.80206460853463,
+      "rival": "plus_none",
+      "rivals": {
+        "collapsed_none": 0,
+        "half_none": 0,
+        "mechanical_none": 0,
+        "minus_none": 0,
+        "plus_none": 20000,
+        "reflected_none": 0,
+        "shape_only_none": 0,
+        "shared_none": 0,
+        "transport_none": 0,
+        "uniform_none": 0,
+        "unturned_none": 0
+      },
+      "wins": 13
+    },
+    "transfer": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.48447380725177824,
+      "interval": [
+        -0.981974373094974,
+        -0.08335277322624816
+      ],
+      "mean": 3.1662063138159056,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 2.6817325065641273,
+      "rival": "mechanical_active",
+      "rivals": {
+        "mechanical_active": 20000
+      },
+      "wins": 6
+    },
+    "vector": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.0028855603581647896,
+      "interval": [
+        -0.10104966744747305,
+        0.09239934765670006
+      ],
+      "mean": 3.1662063138159056,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 3.1633207534577408,
+      "rival": "unturned_matched",
+      "rivals": {
+        "unturned_matched": 20000
+      },
+      "wins": 15
+    },
+    "weighting": {
+      "conditions": {
+        "absolute": false,
+        "all_valid": true,
+        "brier": true,
+        "change_mm": true,
+        "edge_mm": true,
+        "interval": false,
+        "relative": false,
+        "wins": false
+      },
+      "field": "mm",
+      "gain": -0.05684268166661683,
+      "interval": [
+        -0.16297799195111445,
+        0.045887276805281235
+      ],
+      "mean": 3.1662063138159056,
+      "method": "reflected_active",
+      "pass": false,
+      "reference": 3.109363632149288,
+      "rival": "uniform_active",
+      "rivals": {
+        "uniform_active": 20000
+      },
+      "wins": 10
+    }
+  }
+}
