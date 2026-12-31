@@ -1,0 +1,11 @@
+{
+  "code": {
+    "experiments/sweep/lock.json": "7288f3db4049b248b2f08f6a53d86bbd02f51d4feb3074f127f9eb1d55814f2b",
+    "forge/delivery.py": "cc0b39b48d8dc12f72e6ab94d4ff53c5d88e378339a62769d1bc632c546677ea",
+    "forge/readout.py": "d8e195d4e1393f1a14850598e80b9a067c48e7cb0fcf09cf0207322aef385b12",
+    "scripts/delivery_stress.py": "6466fceb9ed9b7aeb1e9602d269f6d7d0da678bc08659742d3c860a8ca5ed915"
+  },
+  "input": "0d7bb5627c2731dce5ac8d2282d751c546a747e6829ce41a3116652daf95fb7d",
+  "scope": "Recorded trajectories, synthetic delivery disturbances, post hoc",
+  "study": "f00d61a4d6f5737e4efa44633a3167ad6cf7ca6b4a3373e484b15dc74a9ac1c8"
+}

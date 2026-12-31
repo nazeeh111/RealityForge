@@ -686,6 +686,7 @@ if __name__ == "__main__":
     from scripts.check_board import check as board
     from scripts.check_channel import check as channel
     from scripts.check_clearance import check as clearance
+    from scripts.check_delivery import check as delivery
     from scripts.check_elastica import verify as elastica
     from scripts.check_field import check as field
     from scripts.check_force import check as force
@@ -709,6 +710,7 @@ if __name__ == "__main__":
     repair()
     scheduled()
     channel()
+    delivery()
     force()
     limits()
     matched_noise()

@@ -16,7 +16,9 @@ from forge.scan import deploy, load_capture, program, signal
 from forge.world import Trial, edges
 
 
-def initialize(document, calibration, base="revision", *, sensor_sd_mm=0.0):
+def initialize(
+    document, calibration, base="revision", *, sensor_sd_mm=0.0, with_gaps=False
+):
     """Build from a two-pose prefix without accepting any command suffix."""
     if (
         set(document) != {"format", "units", "up", "dt", "chains", "grips", "start"}
@@ -39,7 +41,10 @@ def initialize(document, calibration, base="revision", *, sensor_sd_mm=0.0):
     # hold rows are discarded before export. No measured commands enter.
     hold = np.concatenate([x, np.repeat(x[1:], 48, axis=0)])
     t = Trial.measured(document["chains"], document["grips"], hold)
-    return compile_model(deploy(calibration, t, base, sensor_sd_mm=sensor_sd_mm))
+    return compile_model(
+        deploy(calibration, t, base, sensor_sd_mm=sensor_sd_mm, with_gaps=with_gaps),
+        with_gaps=with_gaps,
+    )
 
 
 def prefix(doc):
@@ -62,7 +67,7 @@ def fields(values):
     return " ".join(map(str, a.reshape(-1).tolist()))
 
 
-def compile_model(doc):
+def compile_model(doc, *, with_gaps=False):
     t, h = program(doc)
     w = doc["world"]
     c = w["correction"]
@@ -110,11 +115,20 @@ def compile_model(doc):
             fields(h.coef),
         ]
     )
+    if with_gaps:
+        from .delivery import matrices
+
+        raw[0] = "RF-ARRIVALS-1"
+        raw.append(fields(matrices(doc, k)))
     return "\n".join(raw) + "\n"
 
 
-def frames(doc, z=None):
+def frames(doc, z=None, *, arrivals=None):
     t, h = program(doc)
+    if arrivals is not None:
+        if z is not None:
+            raise ValueError("Choose a strict or arrival-timed log")
+        groups = arrivals.check(len(t.driver)).packets(h.plan.k)
     if z is not None and np.shape(z) != (len(t.driver) - 3, 3):
         raise ValueError("Supply exactly one XYZ per tick, delayed one sample")
     for f in range(2, len(t.driver)):
@@ -122,6 +136,12 @@ def frames(doc, z=None):
         if z is not None and f >= 3:
             site = h.plan.order[(f - 3) % h.plan.k]
             action += f" {f - 1} {site} " + fields(z[f - 3])
+        if arrivals is not None:
+            action += f" {len(groups[f])}"
+            for j in groups[f]:
+                action += f" {j + 2} {h.plan.order[j % h.plan.k]} " + fields(
+                    arrivals.xyz[j]
+                )
         yield f"{f} {action}\n"
 
 
@@ -129,6 +149,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode", choices=["compile", "frames", "prefix", "init"])
     p.add_argument("program", type=Path)
+    p.add_argument(
+        "--with-gaps",
+        action="store_true",
+        help="Compile or initialize a receiver for timed arrivals",
+    )
     p.add_argument("--sensor", type=Path)
     p.add_argument("--calibrate", nargs=8, type=Path)
     p.add_argument("--base", choices=("preload", "revision"))
@@ -139,6 +164,10 @@ def main():
     )
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
+    if args.with_gaps and args.mode not in ("init", "compile"):
+        p.error(
+            "Use --with-gaps for init or compile and forge.delivery frames to send a log"
+        )
     d = read(args.program)
     if args.mode != "init" and (
         args.calibrate or args.base or args.sensor_sd_mm is not None
@@ -154,13 +183,14 @@ def main():
             [load_capture(x) for x in args.calibrate],
             args.base or "revision",
             sensor_sd_mm=args.sensor_sd_mm or 0.0,
+            with_gaps=args.with_gaps,
         )
     elif args.mode == "prefix":
         import json
 
         content = json.dumps(prefix(d), allow_nan=False, indent=2) + "\n"
     elif args.mode == "compile":
-        content = compile_model(d)
+        content = compile_model(d, with_gaps=args.with_gaps)
     else:
         content = "".join(frames(d, signal(d, args.sensor) if args.sensor else None))
     with args.out.open("x") as f:

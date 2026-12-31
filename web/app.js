@@ -119,7 +119,11 @@
   const tracePoints = () =>
     c.member === "scan" ? result.scan : archive() || optimal() || result.mean;
   function attachReadings(d, group) {
-    if (d.scan && (d.observation || d.stream)) {
+    if (d.scan && d.arrivals) {
+      const { estimate, ...reading } = F.arrivalEstimate(d, group.hybrid);
+      group.scan = estimate;
+      group.delivery = reading;
+    } else if (d.scan && (d.observation || d.stream)) {
       group.scan = F.scanEstimate(
         d.trial,
         d.scan,
@@ -162,8 +166,18 @@
         doc === original && doc.scan && !F.changed(doc, c).edited,
         "Restore the unedited sensor program before adding a log.",
       );
-      const stream = F.scanLog(doc, input);
-      mount({ ...doc, stream });
+      const next = { ...doc };
+      delete next.arrivals;
+      delete next.stream;
+      if (
+        input
+          .replace(/^\ufeff/, "")
+          .trimStart()
+          .startsWith(F.arrivalHeader)
+      )
+        next.arrivals = F.arrivalLog(next, input);
+      else next.stream = F.scanLog(next, input);
+      mount(next);
       notice(
         "Loaded the addressed readings. Confirm clock and marker ID alignment.",
       );
@@ -171,9 +185,60 @@
       notice(err.message, true);
     }
   };
+  // This strip summarizes a completed replay. Only arrived readings enter the pose.
+  function deliveryPanel(el, r) {
+    const n = total() - 2;
+    const summary = node("div", null, "deliveryPanel");
+    const strip = button("", () => seek(r.first), "deliveryStrip");
+    strip.setAttribute("aria-label", "Jump to longest grip-only interval");
+    const bins = Math.min(n, 48);
+    for (let j = 0; j < bins; j++) {
+      let a = 2 + Math.floor((j * n) / bins),
+        b = 2 + Math.floor(((j + 1) * n) / bins);
+      let gap = false,
+        late = false;
+      for (let i = a; i < b; i++) {
+        const v = r.status[i];
+        gap ||= !v.known;
+        late ||= !v.delivered;
+      }
+      strip.append(
+        node("span", null, gap ? "unread" : late ? "priorOnly" : "received"),
+      );
+    }
+    summary.append(
+      node(
+        "strong",
+        doc.arrivals.length + " of " + (total() - 3) + " readings delivered",
+      ),
+      node(
+        "p",
+        r.lost +
+          " missing · " +
+          r.delayed +
+          " delayed · " +
+          r.expired +
+          " expired",
+      ),
+      strip,
+      node(
+        "p",
+        "Teal shows arrivals. Violet uses history. Amber marks a grip-only frame. Long outages and noisy delays can favor interpolation.",
+      ),
+      button(
+        "Longest grip-only interval · " + 10 * r.longest + " ms",
+        () => seek(r.first),
+        "link",
+      ),
+    );
+    el.append(summary);
+  }
+
   function scanPanel(el) {
     const key = doc.scan;
-    el.append(node("h3", "One reading per frame"));
+    el.append(
+      node("h3", doc.arrivals ? "Timed sensor log" : "One reading per frame"),
+    );
     if (key.sensor_sd_mm)
       el.append(
         node(
@@ -183,11 +248,15 @@
             " mm per axis. This value was supplied during calibration.",
         ),
       );
-    const on = (doc.observation || doc.stream) && !F.changed(doc, c).edited;
+    const on =
+      (doc.observation || doc.stream || doc.arrivals) &&
+      !F.changed(doc, c).edited;
     if (!doc.observation && !F.changed(doc, c).edited) {
       el.append(
         button(
-          doc.stream ? "Replace sensor log" : "Attach sensor log",
+          doc.stream || doc.arrivals
+            ? "Replace sensor log"
+            : "Attach sensor log",
           () => $("scanLog").click(),
           "wide",
         ),
@@ -195,7 +264,10 @@
       el.append(
         node(
           "p",
-          "Use this program’s schedule and units. Check the marker IDs and clock independently. Replacing the log resets the view.",
+          (key.precision
+            ? "Accepts a complete schedule or a timed CSV with missing readings. "
+            : "Use a complete schedule. ") +
+            "Check units, marker IDs and the clock. Replacing the log resets the view.",
         ),
       );
     }
@@ -218,19 +290,54 @@
     el.append(
       node(
         "p",
-        on && doc.stream
-          ? doc.observation
-            ? "Independent score mask. Readings come from a separate log. Instrument independence is unverified."
-            : "One-channel log loaded. No full observation is attached."
-          : on
-            ? "Mean error at " +
-              key.score_ids.length +
-              " other points. Each marker reading arrives one frame late. The reference always shows the full pose."
-            : doc.observation || doc.stream
-              ? "Restore the original motion and model to use the measured stream."
-              : "Input program only. Use the separate CSV log to estimate the unsensed points.",
+        on && doc.arrivals
+          ? doc.demoOutage
+            ? "Synthetic interruption. A half-second gap and delayed readings. Only unsampled points count."
+            : doc.observation
+              ? "Separate arrival log and reference. Instrument independence is unverified."
+              : "Timed log loaded. No reference recording is attached."
+          : on && doc.stream
+            ? doc.observation
+              ? "Independent score mask. Readings come from a separate log. Instrument independence is unverified."
+              : "One-channel log loaded. No full observation is attached."
+            : on
+              ? "Mean error at " +
+                key.score_ids.length +
+                " other points. Each marker reading arrives one frame late. The reference always shows the full pose."
+              : doc.observation || doc.stream || doc.arrivals
+                ? "Restore the original motion and model to use the measured stream."
+                : "Input program only. Use the separate CSV log to estimate the unsensed points.",
       ),
     );
+    if (on && doc.arrivals) deliveryPanel(el, result.delivery);
+    if (
+      on &&
+      !doc.source?.separate_sensor &&
+      doc.observation &&
+      !doc.stream &&
+      key.precision &&
+      total() >= 170 &&
+      (!doc.arrivals || doc.demoOutage)
+    ) {
+      el.append(
+        button(
+          doc.demoOutage ? "Restore full sensor log" : "Try a sensor outage",
+          () => {
+            const tick = frame;
+            if (doc.demoOutage) {
+              const full = { ...doc };
+              delete full.arrivals;
+              delete full.demoOutage;
+              mount(full);
+              seek(tick);
+            } else {
+              mount(F.outage(doc));
+              seek(result.delivery.first);
+            }
+          },
+        ),
+      );
+    }
     const order = node("div", null, "slots");
     for (const j of key.sites) {
       const b = button("P" + j, () => pick(j), "slot");
@@ -245,11 +352,22 @@
       button(
         "Measurement rules",
         () => {
-          const p = modal("One XYZ reading per frame");
+          const p = modal("One scheduled XYZ reading per frame");
+          if (key.precision)
+            p.append(
+              node(
+                "p",
+                "A timed CSV uses arrival,frame,id,x,y,z. Use zero-based ticks and metres. Omit lost readings and sort by arrival. Multiple readings can arrive together. Keep at least one tick of delay.",
+              ),
+              node(
+                "p",
+                "The timed estimate uses only readings received by the current frame. A past estimate never changes. After nine cycles an old reading expires. Without usable samples it falls back to the grips. The violet ring marks the most recently captured point among this frame’s arrivals.",
+              ),
+            );
           p.append(
             node(
               "p",
-              "Two complete poses initialize the model. At 100 Hz the sensor cycles in the order shown, beginning at frame 2. The violet ring marks the last reading at its previous position. Predictions never use full later poses.",
+              "Two complete poses initialize the model. At 100 Hz the sensor cycles in the order shown, beginning at frame 2. A complete log provides each reading on the next tick. Predictions use the grips and the addressed stream only.",
             ),
             node(
               "p",
@@ -257,7 +375,7 @@
             ),
             node(
               "p",
-              "Existing dense tracks can simulate packet access. No instrument switching speed, missing data, noise robustness or physical response to a new grip motion has been verified. Editing restores the mechanical simulator.",
+              "Existing dense tracks can simulate packet access. Hardware timing, sensor noise and the physical response to a new grip motion require independent measurements. Editing restores the mechanical simulator.",
             ),
           );
         },
@@ -276,6 +394,31 @@
     if (!doc.scan || !slotButtons) return null;
     const pos = frame - 3,
       sites = doc.scan.sites;
+    if (doc.arrivals && c.member === "scan") {
+      const v = result.delivery.status[frame];
+      const marker = v?.newest?.[2];
+      for (const [i, k] of Array.from(slotButtons.children).entries())
+        k.setAttribute("aria-current", String(sites[i] === marker));
+      slotStatus.textContent = !v
+        ? "Measured starting pose."
+        : !v.known
+          ? v.newest
+            ? "Reading received · grips only on this tick"
+            : "No usable history · grips only"
+          : v.newest
+            ? (v.delivered > 1 ? v.delivered + " arrivals · " : "") +
+              "P" +
+              marker +
+              " · frame " +
+              v.newest[1] +
+              " · " +
+              10 * (frame - v.newest[1]) +
+              " ms delay"
+            : "No arrival · newest usable reading " +
+              10 * (frame - v.latest) +
+              " ms old";
+      return v?.newest ? v.newest.slice(3) : null;
+    }
     const index = c.member === "scan" && pos >= 0 ? pos % sites.length : -1;
     for (const [i, k] of Array.from(slotButtons.children).entries())
       k.setAttribute("aria-current", String(i === index));
@@ -781,10 +924,13 @@
     );
     if (
       doc.scan &&
-      (doc.observation || doc.stream) &&
+      (doc.observation || doc.stream || doc.arrivals) &&
       !F.changed(doc, c).edited
     )
-      list.unshift(["scan", "One reading per frame"]);
+      list.unshift([
+        "scan",
+        doc.arrivals ? "Timed sensor log" : "One reading per frame",
+      ]);
     if (doc.monitor && !F.changed(doc, c).edited)
       list.unshift(
         ["saved_open", "Saved · anchors only"],
@@ -1582,7 +1728,11 @@
           "Mean gap beyond the first free span. The short tail and both starting poses are excluded."
         : doc.scan
           ? (isSim() ? "Synthetic. " : "") +
-            (c.member === "scan" ? "10 ms delayed stream. " : "") +
+            (c.member === "scan"
+              ? doc.arrivals
+                ? "Arrival times applied. "
+                : "10 ms delayed stream. "
+              : "") +
             "Only points outside the grip and sensor sets count."
           : doc.monitor
             ? (isSim() ? "Synthetic. " : "Tracked data. ") +
@@ -1679,21 +1829,27 @@
     view.draw();
     const change = F.changed(doc, c);
     const warning =
-      c.member === "scan" && frame >= 3
-        ? "Violet · previous reading"
-        : doc.shape_goal
-          ? relaxedPose()
-            ? "Violet · static fit   /   Amber · goal"
-            : "Amber · target shape"
-          : change.simulation
-            ? "Simulation · New conditions"
-            : loaded() && show.ensemble && result.runs.length > 1
-              ? "Roll limits · ±" + c.angleRange.toFixed(1) + "°"
-              : omit
-                ? "Multiple support hypotheses"
-                : flags?.some((x) => x & 14)
-                  ? "Model contact"
-                  : "";
+      c.member === "scan" && doc.arrivals && frame >= 2
+        ? !result.delivery.status[frame].known
+          ? "Grips only · no usable reading"
+          : result.delivery.status[frame].newest
+            ? "Violet · arriving reading"
+            : "Using sensor history"
+        : c.member === "scan" && frame >= 3
+          ? "Violet · previous reading"
+          : doc.shape_goal
+            ? relaxedPose()
+              ? "Violet · static fit   /   Amber · goal"
+              : "Amber · target shape"
+            : change.simulation
+              ? "Simulation · New conditions"
+              : loaded() && show.ensemble && result.runs.length > 1
+                ? "Roll limits · ±" + c.angleRange.toFixed(1) + "°"
+                : omit
+                  ? "Multiple support hypotheses"
+                  : flags?.some((x) => x & 14)
+                    ? "Model contact"
+                    : "";
     set("callout", warning);
     set(
       "point-kind",
@@ -2055,7 +2211,7 @@
         b,
         "down",
         "Sensor program",
-        "Grip paths, first two poses and filter coefficients. Supply readings separately with python3 -m forge.scan replay.",
+        "Grip paths, first two poses and filter coefficients. Keep the separate log. Use forge.scan for a complete cycle and forge.delivery for a timed replay.",
         () => download(F.scanProgram(doc), "json", "program"),
       );
       choice(
@@ -2065,7 +2221,15 @@
         "Frame numbers and marker IDs. Fill the XYZ columns in metres.",
         () => download(F.scanCSV(doc, false), "csv", "schedule"),
       );
-      if (doc.observation || doc.stream)
+      if (doc.arrivals)
+        choice(
+          b,
+          "chart",
+          "Timed sensor log",
+          "Private arrival and capture ticks, marker IDs and measured positions in metres. Missing packets are omitted.",
+          () => download(F.arrivalCSV(doc), "csv", "arrivals"),
+        );
+      else if (doc.observation || doc.stream)
         choice(
           b,
           "chart",
@@ -2940,7 +3104,9 @@
                 !!F.archive(data.document, data.settings) ||
                 (member === "scan" &&
                   data.document.scan &&
-                  (data.document.observation || data.document.stream) &&
+                  (data.document.observation ||
+                    data.document.stream ||
+                    data.document.arrivals) &&
                   !F.changed(data.document, data.settings).edited) ||
                 (member === "hybrid" &&
                   (data.document.world.correction ||

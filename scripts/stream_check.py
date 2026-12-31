@@ -20,14 +20,14 @@ from forge.stream import compile_model, frames
 BINARY = ROOT / "build/stream"
 
 
-def transmit(doc, stream=None):
+def transmit(doc, stream=None, *, arrivals=None):
     """Return estimates and measured pipe round trips for one receiver."""
     timings = []
     with tempfile.TemporaryDirectory() as path:
         config = Path(path) / "model.rfs"
-        config.write_text(compile_model(doc))
+        config.write_text(compile_model(doc, with_gaps=arrivals is not None))
         cmd = [str(BINARY), str(config)]
-        if stream is None:
+        if stream is None and arrivals is None:
             cmd.append("--open")
         process = subprocess.Popen(
             cmd,
@@ -61,7 +61,7 @@ def transmit(doc, stream=None):
             if not header.startswith("time_s,0.x,0.y,0.z"):
                 raise ValueError("Wrong stream header")
             results = [line(), line()]
-            for frame in frames(doc, stream):
+            for frame in frames(doc, stream, arrivals=arrivals):
                 start = perf_counter_ns()
                 data = frame.encode()
                 if process.stdin.write(data) != len(data):
@@ -79,7 +79,12 @@ def transmit(doc, stream=None):
                 f.close()
     a = np.array([list(map(float, x.split(","))) for x in results])
     t, _ = program(doc)
-    expected = forecast(doc, stream)
+    if arrivals is None:
+        expected = forecast(doc, stream)
+    else:
+        from forge.delivery import run
+
+        expected = run(doc, arrivals)[0]
     np.testing.assert_allclose(
         a[:, 0], t.dt * np.arange(len(t.driver)), rtol=0, atol=1e-12
     )

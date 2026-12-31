@@ -13,6 +13,10 @@ Open `RealityForge.html` in a WebAssembly browser. Choose **Open → Cycle betwe
 
 The 3D view is illustrative. A marker can move away from its last observed location before the report arrives. Shadows and grip icons are drawing conventions. No release of control to hardware is supported.
 
+## When readings arrive late or go missing
+
+Choose **Model → Try a sensor outage** to interrupt a synthetic stream for half a second. To estimate from an incomplete external log, use [the timed CSV workflow](delivery.md) and fit with `--with-gaps`. That mode distinguishes the frame when the point was captured from the frame when it reached the estimator. The strict receiver below still requires every scheduled packet.
+
 ## Fit a program on your own captures
 
 Use the [metric capture workflow](capture.md) and a stable assignment of marker IDs. Use 100 Hz, metres, gravity along negative Z, 10–36 total points, a trunk of at least ten points and zero to three branches directly on the trunk. Each branch needs a junction and at least two added points. Number the trunk first, list each branch from its attachment, and impose the first and last pairs on the trunk. An illustrative 12-point capture with no branches has `grips` equal to `[0,1,10,11]`. Keep the same topology, IDs, sample period and grip layout throughout. Use 50–1,200 samples per trial for the importer.

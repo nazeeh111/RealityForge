@@ -114,7 +114,7 @@ def fingerprint(doc):
     ).hexdigest()
 
 
-def deploy(calibration, trial, base="revision", *, sensor_sd_mm=0.0):
+def deploy(calibration, trial, base="revision", *, sensor_sd_mm=0.0, with_gaps=False):
     if not 0 <= sensor_sd_mm <= 100:
         raise ValueError("Expected a finite standard deviation of 0–100 mm per axis")
     t = check(trial)
@@ -134,16 +134,31 @@ def deploy(calibration, trial, base="revision", *, sensor_sd_mm=0.0):
         raise ValueError("Duplicate calibration motion or repeated target")
     system = prepare(clips, samples, "personal")
     doc = make(t, system, base)
-    if sensor_sd_mm:
-        from .readout import from_world
+    if sensor_sd_mm or with_gaps:
+        from experiments.sweep.packet import residual
+
+        from .readout import fit_family
 
         sd = sensor_sd_mm / 1000.0
-        gain = from_world(clips, samples, system.models[base], [sd])[sd]
-        doc["scan"]["coef"] = gain.coef.tolist()
-        doc["scan"]["sensor_sd_mm"] = sensor_sd_mm
-        doc["source"]["note"] += (
-            f" Additional noise assumed independent at {sensor_sd_mm:g} mm per axis. Exploratory correction."
-        )
+        model = system.models[base]
+        errors = [
+            residual(u, model.forecast(u)[0]["hybrid"], y)
+            for u, y in zip(clips, samples, strict=True)
+        ]
+        if sensor_sd_mm:
+            gain = fit_family(clips, errors, model.geometry.rest, [sd])[sd]
+            doc["scan"]["coef"] = gain.coef.tolist()
+            doc["scan"]["sensor_sd_mm"] = sensor_sd_mm
+            doc["source"]["note"] += (
+                f" Additional noise assumed independent at {sensor_sd_mm:g} mm per axis. Exploratory correction."
+            )
+        if with_gaps:
+            from .delivery import precision
+
+            doc["scan"]["precision"] = precision(errors, Plan(sites(t)), sd).tolist()
+            doc["source"]["note"] += (
+                " Optional arrival model. Use forge.delivery for late or missing readings."
+            )
     return doc
 
 
@@ -249,6 +264,11 @@ def main():
                 type=Path,
                 help="World with two poses and a drive, or capture for retrospective evaluation",
             )
+            q.add_argument(
+                "--with-gaps",
+                action="store_true",
+                help="Also fit an arrival-aware filter for forge.delivery",
+            )
             q.add_argument("--calibrate", nargs=8, required=True, type=Path)
             q.add_argument(
                 "--sensor-sd-mm",
@@ -292,6 +312,7 @@ def main():
             t,
             o.base,
             sensor_sd_mm=o.sensor_sd_mm,
+            with_gaps=o.with_gaps,
         )
         write(o.out, doc)
         print("Address order", sites(t), "program", fingerprint(doc))

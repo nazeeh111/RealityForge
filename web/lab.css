@@ -1435,3 +1435,35 @@ dialog:has(.repeat-wrap) {
     min-height: 36px;
   }
 }
+
+.deliveryPanel {
+  margin-block: 10px 12px;
+  font-variant-numeric: tabular-nums;
+}
+.deliveryPanel p {
+  margin: 4px 0;
+}
+.deliveryStrip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.deliveryStrip span {
+  flex: 1;
+  min-width: 0;
+  height: 10px;
+  background: var(--accent);
+  border-right: 1px solid var(--surface);
+}
+.deliveryStrip .priorOnly {
+  background: #7858aa;
+  height: 7px;
+}
+.deliveryStrip .unread {
+  height: 16px;
+  background: var(--ochre);
+}

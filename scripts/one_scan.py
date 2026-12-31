@@ -18,7 +18,7 @@ from pathlib import Path
 from scripts.real_lab import keep
 
 
-def run(path):
+def run(path, *, with_gaps=False):
     import numpy as np
 
     from benchmarks.audit import windows
@@ -63,7 +63,7 @@ def run(path):
         raise ValueError("Embargo violation")
     # deploy receives the masked Trial only. The human-readable program
     # records the grip drive. The runtime configuration omits the drive.
-    d = deploy(clips, t)
+    d = deploy(clips, t, with_gaps=with_gaps)
     _, gain = program(d)
 
     def compact(d):
@@ -154,6 +154,11 @@ if __name__ == "__main__":
         type=Path,
         default=Path(__file__).resolve().parents[1] / "work/one-scan",
     )
+    p.add_argument(
+        "--with-gaps",
+        action="store_true",
+        help="Include the optional calibration for simulated delivery loss or a separate timed log",
+    )
     opt = p.parse_args()
     for k in (
         "OPENBLAS_NUM_THREADS",
@@ -162,4 +167,4 @@ if __name__ == "__main__":
         "OMP_NUM_THREADS",
     ):
         os.environ[k] = "1"
-    run(opt.run.resolve())
+    run(opt.run.resolve(), with_gaps=opt.with_gaps)

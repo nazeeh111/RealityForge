@@ -23,6 +23,8 @@ The [one-channel study](sweep.md) uses [revision e4894ef](https://github.com/naz
 
 The [force and moment study](tendon.md) uses a different instrument. The [freeze](https://github.com/nazeeh111/RealityForge/commit/9040c6e50f02f0e63228724e91002c8c016caea0) preceded all target requests. Use the [corrected source reader](tendon-review.md) in the current checkout. See the [bench results](../results/tendon) for calibration budgets and force prediction limits.
 
+For [arrival times and interruptions](delivery.md), run `python3 -m scripts.one_scan --with-gaps --run work/cycle-arrivals` and use **Model → Try a sensor outage**. For the exploratory comparison on all motion-capture specimens use [the delivery audit](../results/exploratory/delivery). No new physical recordings are claimed.
+
 ## One real forecast
 
 Use `python3 -m scripts.real_lab` after setup for a private standalone example on the DLO2 trajectory. It calls the smoke procedure, then reopens the raw source, verifies the recorded positions against the masked input, recomputes the score and trigger, compares four truncated replays, and checks the output CSV. Use a fresh `--run work/new-name` if inputs or code have changed. The following commands show the separate low-level steps.

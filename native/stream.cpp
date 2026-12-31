@@ -131,6 +131,64 @@ struct Member {
     V point(int i) const { return vec(state, n + i); }
 };
 
+// Quadratic form of the calibrated raw innovations. Restricting the
+// readout to observed variables needs just one small principal solve.
+// No inferred innovation is ever written back to receiver history.
+struct Quadratic {
+    int d = 0;
+    Values precision;
+
+    void solve(int phase, const std::vector<int> &absent, Values &raw) const {
+        const int m = int(absent.size());
+        const double *p = precision.data() + phase * d * d;
+        Values l(m * m), x(m);
+        for (int i = 0; i < m; i++) {
+            const double *row = p + d * absent[i];
+            for (int j = 0; j <= i; j++) {
+                double s = row[absent[j]];
+                for (int q = 0; q < j; q++)
+                    s -= l[i * m + q] * l[j * m + q];
+                if (i == j) {
+                    require(s > 1e-14 && std::isfinite(s), "invalid calibration matrix");
+                    l[i * m + j] = std::sqrt(s);
+                } else {
+                    l[i * m + j] = s / l[j * m + j];
+                }
+            }
+            double v = 0;
+            for (int j = 0; j < d; j++)
+                v -= row[j] * raw[j];
+            for (int j = 0; j < i; j++)
+                v -= l[i * m + j] * x[j];
+            x[i] = v / l[i * m + i];
+        }
+        for (int i = m - 1; i >= 0; i--) {
+            double v = x[i];
+            for (int j = i + 1; j < m; j++)
+                v -= l[j * m + i] * raw[absent[j]];
+            raw[absent[i]] = v / l[i * m + i];
+        }
+    }
+
+    void read(std::istream &in, int k) {
+        d = k * 12;
+        precision = vector(in, k * d * d);
+        std::vector<int> all;
+        for (int i = 0; i < d; i++)
+            all.push_back(i);
+        for (int phase = 0; phase < k; phase++) {
+            const double *p = precision.data() + phase * d * d;
+            for (int i = 0; i < d; i++)
+                for (int j = 0; j <= i; j++)
+                    require(std::abs(p[i * d + j]) <= 1.00000001 &&
+                                std::abs(p[i * d + j] - p[j * d + i]) <= 1e-12,
+                            "asymmetric or unscaled calibration matrix");
+            Values zero(d);
+            solve(phase, all, zero);
+        }
+    }
+};
+
 struct Edge {
     int a, b;
     double rest;
@@ -144,6 +202,10 @@ struct Receiver {
     std::array<Member, Members> group;
     std::array<Pose, History> history;
     std::array<V, History> innovations;
+    std::array<V, History> expected;
+    std::array<int, History> stamp{};
+    Quadratic form;
+    bool timed;
     Pose previous;
     Values weights, center, scale, coef, offset, lift;
     std::string kind;
@@ -152,7 +214,8 @@ struct Receiver {
     explicit Receiver(std::istream &in) {
         std::string tag;
         in >> tag;
-        require(tag == "RF-CYCLE-1", "unknown model format");
+        timed = tag == "RF-ARRIVALS-1";
+        require(timed || tag == "RF-CYCLE-1", "unknown model format");
         n = integer(in, 10, 36);
         k = integer(in, 3, 6);
         fixed.assign(n, false);
@@ -216,6 +279,8 @@ struct Receiver {
         coef = vector(in, features * 3 * n);
         offset = vector(in, 3 * n);
         lift = vector(in, k * 12 * k * 3 * n);
+        if (timed)
+            form.read(in, k);
         end(in);
     }
 
@@ -291,7 +356,52 @@ struct Receiver {
         project(y);
         return y;
     }
-    V residual(int tick) const { return tick < 2 ? V{} : innovations[tick % History]; }
+    void receive(int f, std::istream &line) {
+        const int count = integer(line, 0, std::min(f - 2, 9 * k));
+        for (int j = 0; j < count; j++) {
+            const int s = integer(line, std::max(2, f - 9 * k), f - 1);
+            const int slot = s % History;
+            const int site = integer(line, 0, n - 1);
+            require(site == sensors[(s - 2) % k], "wrong sensor ID");
+            require(stamp[slot] != s, "duplicate reading");
+            // Always subtract the prediction made for the acquisition tick.
+            const Basis b(at(s), grip[0], grip[3]);
+            innovations[slot] = b.local(position(line) - expected[slot]);
+            stamp[slot] = s;
+        }
+    }
+    bool design(int f, Values &features0) const {
+        Values raw(k * 12);
+        std::vector<int> absent;
+        int known = 0;
+        int j = 0;
+        for (int lag : {0, 1, 3, 8})
+            for (int i = 0; i < k; i++, j++) {
+                int s = f - 1 - i - lag * k;
+                if (s < 2)
+                    continue;
+                if (timed && stamp[s % History] != s) {
+                    for (int a = 0; a < 3; a++)
+                        absent.push_back(j * 3 + a);
+                } else {
+                    set(raw, j, innovations[s % History]);
+                    known++;
+                }
+            }
+        if (known == 0 && timed)
+            return false;
+        if (!absent.empty())
+            form.solve(f % k, absent, raw);
+        for (int i = 0; i < k; i++) {
+            V a = vec(raw, i), b = vec(raw, i + k), c = vec(raw, i + 2 * k),
+              d = vec(raw, i + 3 * k);
+            set(features0, i, a);
+            set(features0, k + i, a - b);
+            set(features0, 2 * k + i, b - c);
+            set(features0, 3 * k + i, c - d);
+        }
+        return true;
+    }
     Pose step(int f, std::istream &line, bool measured) {
         require(integer(line, 2, 19999) == f, "out-of-sequence drive");
         std::array<V, 4> drive;
@@ -299,7 +409,9 @@ struct Receiver {
             v = position(line);
         V chord = drive[3] - drive[0];
         require(std::hypot(chord.x, chord.y) > 1.e-8, "horizontal grip direction undefined");
-        if (measured && f >= 3) {
+        if (measured && timed) {
+            receive(f, line);
+        } else if (measured && f >= 3) {
             require(integer(line, 2, 19999) == f - 1, "wrong reading time");
             int site = integer(line, 0, n - 1);
             require(site == sensors[(f - 3) % k], "wrong sensor ID");
@@ -319,17 +431,12 @@ struct Receiver {
         previous = correct(f); // before measurement fusion
         if (!measured)
             return previous;
+        if (timed)
+            expected[f % History] = previous[sensors[(f - 2) % k]];
         Basis basis(current, grip[0], grip[3]);
         Values features0(12 * k);
-        for (int i = 0; i < k; i++) {
-            int s = f - 1 - i;
-            V a = residual(s), b = residual(s - k), c = residual(s - 3 * k),
-              d = residual(s - 8 * k);
-            set(features0, i, a);
-            set(features0, k + i, a - b);
-            set(features0, 2 * k + i, b - c);
-            set(features0, 3 * k + i, c - d);
-        }
+        if (!design(f, features0))
+            return previous;
         Values change(3 * n);
         for (int j = 0; j < 12 * k; j++)
             for (int a = 0; a < 3 * n; a++)
@@ -371,7 +478,7 @@ int main(int argc, char **argv) {
         std::string record;
         int f = 2;
         while (std::getline(std::cin, record)) {
-            require(record.size() <= 4096, "oversized input");
+            require(record.size() <= (receiver.timed ? 16384u : 4096u), "oversized input");
             std::istringstream line(record);
             output(f, receiver.step(f, line, argc == 2));
             ++f;

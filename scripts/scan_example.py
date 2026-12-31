@@ -62,7 +62,7 @@ def make(folder):
     for j, c in enumerate(clips):
         write(folder / f"take-{j}.json", c.to_dict())
     trial = clips[-1].trial()
-    base = deploy(clips[:-1], trial)
+    base = deploy(clips[:-1], trial, with_gaps=True)
     base["source"].update(
         synthetic=True,
         kind="simulation",

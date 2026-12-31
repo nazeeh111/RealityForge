@@ -353,6 +353,26 @@ async function run() {
   assert.equal($("member").value, "scan");
   assert(scene.sample);
   check();
+  hit("sitePanel", "Try a sensor outage");
+  check();
+  assert.equal($("member").value, "scan");
+  assert.match($("sitePanel").textContent, /79 missing/);
+  assert.match($("slotStatus").textContent, /grips only/);
+  assert.match($("callout").textContent, /Grips only/);
+  assert(!scene.sample);
+  assert.notEqual($("mean").textContent, active);
+  $("scrub").oninput({ target: { value: "3" } });
+  assert(scene.sample);
+  assert.match($("slotStatus").textContent, /frame 2/);
+  $("export").click();
+  hit("dialogBody", "Timed sensor log");
+  assert.equal(files.at(-1)[0], "arrivals.csv");
+  hit("sitePanel", "Longest grip-only interval");
+  assert(!scene.sample);
+  hit("sitePanel", "Restore full sensor log");
+  check();
+  assert(scene.sample);
+  assert.equal($("mean").textContent, active);
   const scanSource = JSON.parse(Buffer.from(packed["scan.json"], "base64"));
   const program = JSON.stringify(F.scanProgram(scanSource));
   const log = F.scanCSV(scanSource, true);
@@ -382,6 +402,40 @@ async function run() {
   assert(!scene.ref && scene.sample);
   assert.match($("comparison").textContent, /No independent error/);
   assert.match($("sitePanel").textContent, /Replace sensor log/);
+  const arrivals = F.arrivalCSV(F.outage(scanSource));
+  await $("scanLog").onchange({
+    target: {
+      value: "arrivals.csv",
+      files: [
+        {
+          name: "arrivals.csv",
+          size: arrivals.length,
+          text: async () => arrivals,
+        },
+      ],
+    },
+  });
+  check();
+  assert.equal($("member").value, "scan");
+  assert(!scene.ref);
+  assert.match($("sitePanel").textContent, /Timed sensor log/);
+  assert.match($("sitePanel").textContent, /79 missing/);
+  assert.match($("comparison").textContent, /No independent error/);
+  hit("sitePanel", "Longest grip-only interval");
+  assert.match($("slotStatus").textContent, /grips only/);
+  hit("sitePanel", "Grips only");
+  assert.equal($("member").value, "hybrid");
+  hit("sitePanel", "Cycle");
+  assert.equal($("member").value, "scan");
+  await $("scanLog").onchange({
+    target: {
+      value: "strict.csv",
+      files: [{ name: "strict.csv", size: log.length, text: async () => log }],
+    },
+  });
+  assert.doesNotMatch($("sitePanel").textContent, /79 missing/);
+  assert(scene.sample);
+  check();
   await load("Reach a target shape", /reconstructed shape/i);
   tab("plan");
   assert.equal($("metricName").textContent, "To goal");

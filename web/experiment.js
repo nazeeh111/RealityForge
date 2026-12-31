@@ -39,7 +39,7 @@
     const s = d.world.members[0].model.settings;
     return {
       member:
-        d.scan && (d.observation || d.stream)
+        d.scan && (d.observation || d.stream || d.arrivals)
           ? "scan"
           : d.monitor
             ? "saved_open"
