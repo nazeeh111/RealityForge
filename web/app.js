@@ -2742,6 +2742,25 @@
         "wide primary",
       ),
     );
+    if (plans.length > 1 && c.weights.filter((w) => w > 0).length >= 2)
+      list.append(
+        button("Compare two readings", () => {
+          check(displayed === activePlan, "Recompute the moves first.");
+          const data = F.probeTable(displayed, doc, c, selected);
+          F.offsetPanel(modal("Compare two readings"), data, {
+            node,
+            button,
+            save: (file) => download(file, "json", "paired-test"),
+            preview: (index, frame) => {
+              check(displayed === activePlan, "Recompute the moves first.");
+              $("modal").close();
+              commit({ ...plans[index].settings, member: "mean" });
+              panel("action");
+              seek(frame);
+            },
+          });
+        }),
+      );
     block.append(list);
     const b = node("section");
     b.append(node("h3", "Next measurement"));

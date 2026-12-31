@@ -2,6 +2,8 @@
 
 The [3D laboratory](https://raw.githubusercontent.com/nazeeh111/RealityForge/main/RealityForge.html) can test whether the choice of a move really depends on one reading. A noisy sensor can sometimes look useful just because its noise flips a coin. The checker gives that coin, and every other lottery over moves, to the alternative that takes **no** measurement.
 
+If you can take numerical readings after two separate resets, [compare two moves with a shared offset](paired-test.md). That calculation asks how much the models could still disagree. It does not charge for the measurements.
+
 ## Try it on the example harness
 
 1. Open the saved file. Use the original example with default settings, select point **P5**, open **Plan**, keep the +95 mm target and select **Compare moves**. Choose **Is a reading worth it?**

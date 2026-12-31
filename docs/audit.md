@@ -79,3 +79,7 @@ The [Stuttgart rope-slip dataset](https://doi.org/10.18419/DARUS-5171) lists pub
 ## Incomplete sensor logs
 
 The [arrival-aware receiver](delivery.md) uses a standard block matrix identity to evaluate a restricted regularized prediction when some observations are missing. [Le Morvan et al., AISTATS 2020](https://proceedings.mlr.press/v108/morvan20a.html) analyze dependence of predictors on the pattern of missing inputs. The contribution here is the deployment and cross-runtime test of a phase-specific cable estimator that can change its inputs during a motion. Its extra matrices are fitted locally. It uses no external pretrained model. The [separate stress test](../results/exploratory/delivery) replays simulated channel faults over real trajectories.
+
+## Designing paired measurements
+
+[Scott, Findeisen, Braatz and Raimondo](https://doi.org/10.1016/j.automatica.2014.03.016) studied input design for guaranteed fault diagnosis using sets of possible outputs. The [paired tool](paired-test.md) specializes the intersection test to two readings of a simulated cable with an unknown common offset. It minimizes worst remaining disagreement over a finite set of physical explanations. Both endpoints of a compatible offset interval can be checked by substitution. Its guarantee concerns the entered models and tolerances. There is no guarantee of physical model coverage.
