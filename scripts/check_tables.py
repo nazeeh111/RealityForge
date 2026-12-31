@@ -690,6 +690,7 @@ if __name__ == "__main__":
     from scripts.check_elastica import verify as elastica
     from scripts.check_field import check as field
     from scripts.check_force import check as force
+    from scripts.check_offset import check as offset
     from scripts.check_regrasp import check as regrasp
     from scripts.check_sides import check as sides
     from scripts.check_sweep import checks as scheduled
@@ -725,3 +726,4 @@ if __name__ == "__main__":
     clearance()
     opportunity()
     sides()
+    offset()

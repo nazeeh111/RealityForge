@@ -1,0 +1,19 @@
+{
+  "cases": 24,
+  "dev": false,
+  "history": "d2c3678692319cccc116a6f4a3ed993e1cfa6ba94e62ed072b0069fda0a6be95",
+  "inputs": "b6cf5526d1660e9cd2394ecb5699a9168b0586b3ff8ff80cc75c4ba4a1e88e39",
+  "method": {
+    "docs/offset-test.md": "bf37206c4a629e6f9b89d739cc811695b5fb488df1d88155b3e3d8fcea18470c",
+    "experiments/offset/__init__.py": "783638582a214a0b9edc3d8d98ec8fe9f7d6e6e3f3dd490da942a286caf5183c",
+    "experiments/offset/method.py": "c35de18f7b49891186192a32bfe32f9965aedd09bad5c7cb71a3873fc836cada",
+    "experiments/offset/rig.py": "e455893b5d37164c3fb07d550881050bcc53376117476e4a985346afa16b9c39",
+    "experiments/offset/run.py": "a3b3e0506dc9ff88e39618a8fdc2f297d419c17165b425d17814de350263d5a8",
+    "experiments/offset/score.py": "cd5fd99e684af7794b4695dbf2f46afb9e338201453d42cff7eb0368b4c0d13d",
+    "experiments/sides/lock.json": "18a9393f41ba6b1212902e6f5cd42e612c644b77214a7382d8087b73901bb68e",
+    "forge/offset.py": "a131e4589db7f7fafd0aea561b09a62067e57d48e6f696a3f38328ec1494b099"
+  },
+  "nominal": "33f21450e0237a4d1fb55268047036dc6e5eabf31e6d3f91ee9a3f4857892a0d",
+  "predictions": "6f4f9ff0f46e0cbdb9a3e48866d778cad64d90a92c3014a49f70e4060f24876a",
+  "reference": "c19038eb2b591d3104399116eeccd9197b234264ce59483dc6a60d0a6eeb2ceb"
+}

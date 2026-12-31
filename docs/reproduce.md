@@ -5,6 +5,7 @@ Use a fresh clone on a local disk. From its root, start with a C++17 compiler, M
 | Evidence | Protocol | Pre-outcome revision |
 |---|---|---|
 | Four cables at 4 Hz | [Table models](board.md) and [video-only input](video.md). Seal both before either score | [05265c7](https://github.com/nazeeh111/RealityForge/commit/05265c7504cb529ce161e07511b1290ffdd1c271) |
+| Common sensor zero | [Two reset measurements with an uncertain offset](offset-test.md) | [d49ce8f](https://github.com/nazeeh111/RealityForge/commit/d49ce8f956682b1f0bde02cd6e5974c68c150fc8) |
 | Two possible rail positions | [One-sided history and measurements shared across predictors](sides.md) | [cfcd187](https://github.com/nazeeh111/RealityForge/commit/cfcd187f096a4b8aa64847c2589b06165b65e02b) |
 | Shorter simulated actions | [End-link clearance, motion and the price of a measurement](clearance.md) | [0066439](https://github.com/nazeeh111/RealityForge/commit/00664391a7dd97032abb3f5b08daab3774770b9d) |
 | New simulated cables | [Hidden supports, one reading and two drive conventions](touch.md). Commit both response branches first | [9eb83af](https://github.com/nazeeh111/RealityForge/commit/9eb83af6bb5cc28d57547a1de6d7ee8798e19a19) |
@@ -17,7 +18,7 @@ The [branched sensor comparison](branches.md) was locked at [6ce8fe2](https://gi
 
 The [additional grip test](regrasp.md) was frozen at [69cba35](https://github.com/nazeeh111/RealityForge/commit/69cba352d87ded0649922da0efce6cd4dff51473). Use the [individual replay](loaded.md) for a CPU workflow with a concealed starting point, a [conditional camera decision](roll.md) and an editable loaded shape. The full study needs PyTorch. The [pre-outcome review](regrasp-review.md) explains the signed comparisons and failure costs.
 
-For a check without downloading external data, run `python3 -m scripts.check_tables`. It checks the fourteen studies’ method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
+For a check without downloading external data, run `python3 -m scripts.check_tables`. It checks the fifteen studies’ method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
 
 The [one-channel study](sweep.md) uses [revision e4894ef](https://github.com/nazeeh111/RealityForge/commit/e4894ef3c97bf9c9e6331708c1582af712068fa4). The roster for the additional motions used file metadata. Their coordinate arrays were decoded only after the lock was published. The same eleven physical specimens were studied previously. For the short reproduction run `python3 -m scripts.one_scan`. For the [streaming receiver](cycle.md) also run `make -f native/stream.mk` before `make test`.
 
