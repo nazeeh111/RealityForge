@@ -1,0 +1,9 @@
+{
+  "docs/expansion.md": "8523b7b89cb760d6844f899fce2b93616db66c25ad0210ffb75ec03bafd080a3",
+  "experiments/expansion/__init__.py": "7e5ca969b61c313849ce9b5b01e61aa29126be4082fee5e5f644bd310314664c",
+  "experiments/expansion/lab.py": "f358c4f3c3834c3666250ceb1a489a4b72391ed8e3a39fd8c6b2f3788cb6681e",
+  "experiments/expansion/method.py": "2e0ce393d3b633fe0c14551296e887b420e145ffa6d08eb90a23212461c56c69",
+  "experiments/expansion/run.py": "854e2bda9f25a7fd7acc52a9615b4869de18757d5548318644fe608efe369213",
+  "experiments/expansion/score.py": "f4c1b09aabbbea9f2a93c25795f44b1c1a5fd229aeb0a0034d6ab67d8fc4e30e",
+  "experiments/offset/lock.json": "874129fd6ed5b51f381d42a1aa225f12106fde5f890fbcff5d7aa38044ebb1ff"
+}
