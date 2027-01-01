@@ -683,6 +683,7 @@ def grip_sensitivity():
 
 if __name__ == "__main__":
     from scripts.camera_audit import check as sensitivity
+    from scripts.check_blends import check as blends
     from scripts.check_board import check as board
     from scripts.check_channel import check as channel
     from scripts.check_clearance import check as clearance
@@ -731,3 +732,4 @@ if __name__ == "__main__":
     offset()
     support()
     expansion()
+    blends()

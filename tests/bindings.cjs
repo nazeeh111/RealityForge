@@ -12,6 +12,7 @@ require("../web/roll.js");
 require("../web/banks.js");
 require("../web/offset.js");
 require("../web/challenge.js");
+require("../web/witness.js");
 require("../web/repeat.js");
 
 const elements = new Map(),
@@ -201,6 +202,37 @@ async function run() {
   assert.equal(+$("scrub").value, 27);
   tab("inspect");
   assert($("inspect").textContent.includes("Extra distance"));
+  hit("inspect", "Can reweighting fix this?");
+  check();
+  const witness = () => $("witness-report").textContent;
+  assert.match(witness(), /12.260 to 12.263 mm/);
+  assert.match(witness(), /at least 301 frames/);
+  assert.match(witness(), /Removing any one free track/);
+  assert.match(witness(), /shift is unrestricted/);
+  assert.match(witness(), /grip histories/);
+  hit("witness-report", "Save private verification case");
+  assert.equal(files.at(-1)[0], "verification.private.json");
+  const bound = $("witness-tolerance");
+  for (const [input, state] of [
+    ["", "up to three decimals"],
+    ["12.261", "unresolved"],
+    ["13", "A fixed blend fits"],
+    ["10", "Recheck P13"],
+    ["5", "cannot explain"],
+  ]) {
+    bound.value = input;
+    bound.oninput();
+    assert.doesNotMatch(witness(), /Save private/);
+    hit("dialogBody", "Check tolerance");
+    assert(witness().includes(state), witness());
+  }
+  hit("witness-report", "P13 · frame 107");
+  assert.equal(+$("scrub").value, 107);
+  assert.equal(+$("point").value, 13);
+  assert(!$("modal").open);
+  $("point").onchange({ target: { value: "5" } });
+  $("scrub").oninput({ target: { value: "27" } });
+  check();
   hit("inspect", "Compare a repeat");
   check();
   hit("dialogBody", "Save forecast inputs first");

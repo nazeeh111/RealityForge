@@ -40,6 +40,7 @@ def bundle(session=None):
             "scan.json",
             "beam.wasm",
             "banks.wasm",
+            "witness.wasm",
             "beam.json",
         ]
     }
@@ -64,6 +65,7 @@ def bundle(session=None):
         "banks.js",
         "offset.js",
         "challenge.js",
+        "witness.js",
         "repeat.js",
         "app.js",
     ]:

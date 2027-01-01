@@ -5,6 +5,7 @@ Use a fresh clone on a local disk. From its root, start with a C++17 compiler, M
 | Evidence | Protocol | Pre-outcome revision |
 |---|---|---|
 | Four cables at 4 Hz | [Table models](board.md) and [video-only input](video.md). Seal both before either score | [05265c7](https://github.com/nazeeh111/RealityForge/commit/05265c7504cb529ce161e07511b1290ffdd1c271) |
+| Extra support versus material fit | [Compression check](expansion.md) on fresh simulated cables | [8f3ba1d](https://github.com/nazeeh111/RealityForge/commit/8f3ba1df1c41532e5cfb588a40ec4a0989117ae6) |
 | Common sensor zero | [Two reset measurements with an uncertain offset](offset-test.md) | [d49ce8f](https://github.com/nazeeh111/RealityForge/commit/d49ce8f956682b1f0bde02cd6e5974c68c150fc8) |
 | Two possible rail positions | [One-sided history and measurements shared across predictors](sides.md) | [cfcd187](https://github.com/nazeeh111/RealityForge/commit/cfcd187f096a4b8aa64847c2589b06165b65e02b) |
 | Shorter simulated actions | [End-link clearance, motion and the price of a measurement](clearance.md) | [0066439](https://github.com/nazeeh111/RealityForge/commit/00664391a7dd97032abb3f5b08daab3774770b9d) |
@@ -18,7 +19,7 @@ The [branched sensor comparison](branches.md) was locked at [6ce8fe2](https://gi
 
 The [additional grip test](regrasp.md) was frozen at [69cba35](https://github.com/nazeeh111/RealityForge/commit/69cba352d87ded0649922da0efce6cd4dff51473). Use the [individual replay](loaded.md) for a CPU workflow with a concealed starting point, a [conditional camera decision](roll.md) and an editable loaded shape. The full study needs PyTorch. The [pre-outcome review](regrasp-review.md) explains the signed comparisons and failure costs.
 
-For a check without downloading external data, run `python3 -m scripts.check_tables`. It checks the fifteen studies’ method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
+For a check without downloading external data, run `python3 -m scripts.check_tables`. It checks the sixteen studies’ method locks, row inventories and numerical decisions against the published tables. Rechecking raw observations and predictions requires the experiments below.
 
 The [one-channel study](sweep.md) uses [revision e4894ef](https://github.com/nazeeh111/RealityForge/commit/e4894ef3c97bf9c9e6331708c1582af712068fa4). The roster for the additional motions used file metadata. Their coordinate arrays were decoded only after the lock was published. The same eleven physical specimens were studied previously. For the short reproduction run `python3 -m scripts.one_scan`. For the [streaming receiver](cycle.md) also run `make -f native/stream.mk` before `make test`.
 
@@ -140,6 +141,8 @@ After the full recorded and fixture runs, regenerate the [exploratory analysis](
 - `trigger_mm` measures excess distance from selecting a camera time after seeing a full predicted program. `online_mm` uses the first predicted hit and otherwise the last frame. A breach is a virtual crossing. The `coverage` field describes a calibrated mechanical spread, and `xz_iou` measures overlap in one schematic projection.
 - `receipts.json` contains inputs, forecast hashes, costs and fitting information. `sources.json` records the source identities and overlap audit. `decision.json` contains the joint verdict, bootstrap interval and leave-one-out sensitivity. The separately calculated [analysis](../results/recorded/analysis.json) has additional descriptive intervals. The [per-clip table](../results/recorded/sequences.csv) can be examined without any downloads.
 
+The [recording diagnosis](witness.md) and [hindsight study](../results/exploratory/blends) are strictly post-run checks. The first permits a constant shift of the comparison and bounds peak coordinate error. The second bounds mean position error without a shift.
+
 ## Web builds
 
 Use the shipped HTML or serve the app locally with `python3 -m forge.serve`. For a private standalone session use `python3 scripts/bundle.py --session work/recording.json --out work/lab.html`. The public bundle is deterministic and uses synthetic data only. Do not distribute private session bundles.
@@ -152,6 +155,10 @@ node tests/import.cjs
 node tests/observer.cjs
 node tests/reach.cjs
 node tests/scan.cjs
+node tests/delivery.cjs
+node tests/offset.cjs
+node tests/challenge.cjs
+node tests/witness.cjs
 python3 -m forge.reach web/shape.json tests/fixtures/shape-check.json
 node tests/bindings.cjs work/recording.json
 node tests/kernel.cjs work/recording.json
@@ -163,6 +170,8 @@ The tests use Node with WebAssembly and structured cloning. To regenerate the sc
 make wasm WASM_CXX=clang++
 make -f native/experimental.mk wasm WASM_CXX=clang++
 make -f native/beam.mk wasm WASM_CXX=clang++
+make -f native/banks.mk wasm WASM_CXX=clang++
+make -f native/witness.mk wasm WASM_CXX=clang++
 make plan BLOOD=/absolute/path/to/blood WASM_CC=clang WASM_LD=wasm-ld
 python3 scripts/bundle.py
 make test

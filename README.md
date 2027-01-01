@@ -35,6 +35,8 @@ In a [retrospective follow-up](results/exploratory/field), reading a faint wire 
 
 **When the sensor zero is uncertain**, choose P5 and **Plan → Compare moves → Compare two readings**. The lab picks two reset motions, shows which models can explain both readings with one fixed offset, and withholds a move when none fit. [Try a compatible pair and a contradiction](docs/paired-test.md).
 
+**Before spending another hour tuning model weights**, choose **Inspect → Can reweighting fix this?** in the 3D lab. It finds a few pairs of recorded positions that rule out every fixed blend at your tolerance, if the evidence allows it. Jump to those points and see whether discarding one free marker or a brief interval could explain the miss. [Try it and verify the bounds](docs/witness.md).
+
 **Find out why a recording missed its prediction.** Choose **Inspect → Compare a repeat**. [Replay the same model four ways](docs/repeat.md) to separate the effects of starting pose and grip travel. The built-in example adds 40 mm of grip motion to a synthetic command. Your own follow-up stays local.
 
 ## Try an experiment
@@ -112,6 +114,8 @@ Changing the representation helped mechanics alone on all seven objects. **The r
 | [One extra sensor](results/branches) | On 90 primary double-fork tracks the delayed reading cut position error from 21.99 to 19.94 mm. The 100 ms motion error increased, and one broken graph invalidated a pass. |
 | [Two rope snapshots](docs/shape-planning.md) | The single-view fit lowered median surface discrepancy by 0.485 mm but missed more visible rays. In simulation, a 138.85 mm goal gap remained. The second snapshot supplies a target only. |
 | [Forces on a cable-driven joint](results/tendon) | Eight heavier-load trials used the same nominal waveform up to phase. Fitting each sensor channel separately scored 26.79 mN against 26.80 mN for partial sharing. Active timing lost to uniform readings. |
+
+**What could a perfect choice of weights do?** In a [retrospective check](results/exploratory/blends) on the simulated spheres, even a new blend of the old forecasts chosen after seeing each complete motion averaged at least **4.6215 mm**. Adding the missing shape had scored **3.9531 mm** before seeing those motions. The advantage shrank when weights could change every frame. A fixed library that already included the shape remained competitive.
 
 The [interleaved sensor test](results/sweep) passed its scheduling criteria. There is no general advantage for revising the representation after learning. A controlled simulation found a benefit of retaining multiple support types on familiar supports. The [error decomposition](results/exploratory/diagnostics.json) examines why the rankings changed. See the [release and compute audit](docs/audit.md), [independent review findings and fixes](docs/review.md) and [reproduction guide](docs/reproduce.md). Run `python3 -m scripts.check_tables` to recompute the sixteen studies’ decisions and the separate analytical controls from the included numbers with NumPy alone.
 

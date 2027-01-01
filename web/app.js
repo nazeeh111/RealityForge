@@ -2444,6 +2444,57 @@
     pane.append(el);
     if (!loaded()) {
       el.append(button("Compare a repeat", compareRepeat, "wide primary"));
+      if (doc.observation && !F.changed(doc, c).action) {
+        el.append(
+          button("Can reweighting fix this?", () => {
+            const revised = F.changed(doc, c).edited;
+            const proposal = revised ? F.experiment(doc, c, false) : doc;
+            const session = {
+              format: proposal.format,
+              units: proposal.units,
+              up: proposal.up,
+              trial: proposal.trial,
+              world: proposal.world,
+              observation: doc.observation,
+              source: {
+                kind: doc.source?.kind,
+                synthetic: isSim(),
+                edited: revised,
+              },
+              label: doc.label,
+            };
+            const box = modal("Can reweighting fix this?");
+            if (revised)
+              box.append(
+                node(
+                  "p",
+                  "Using your edited hypotheses on the original recording. No new conditions were observed.",
+                  "warning",
+                ),
+              );
+            F.witnessPanel(box, session, {
+              node,
+              button,
+              example: isSim(),
+              jump: (f, i) => {
+                $("modal").close();
+                pick(i);
+                seek(f);
+                notice("P" + i + " · frame " + f + " · current forecast");
+              },
+              save: (object) =>
+                download(object, "json", "verification.private"),
+            });
+          }),
+        );
+      } else if (doc.observation) {
+        el.append(
+          node(
+            "p",
+            "Restore the recorded action to test whether reweighting can explain the motion.",
+          ),
+        );
+      }
     }
     el.append(node("h2", "Camera timing"));
     const canonical = doc.scan
@@ -3299,17 +3350,19 @@
     return name.endsWith("json") ? res.json() : res.arrayBuffer();
   }
   async function start() {
-    const [cpu, blood, probe, beam, banks] = await Promise.all([
+    const [cpu, blood, probe, beam, banks, witness] = await Promise.all([
       resource("solver.wasm"),
       resource("decision.wasm"),
       resource("probe.wasm"),
       resource("beam.wasm"),
       resource("banks.wasm"),
+      resource("witness.wasm"),
     ]);
     await Promise.all([
       F.init(cpu, blood, probe),
       F.initBeam(beam),
       F.initBanks(banks),
+      F.initWitness(witness),
     ]);
     let data;
     try {

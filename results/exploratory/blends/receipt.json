@@ -1,0 +1,11 @@
+{
+  "bounds": "42602ec03ff49582539cc875d3739433c11df9b6e8b1198789424fa9ae51de43",
+  "cost": {
+    "child_s": 0.0,
+    "cpu_s": 26.401397,
+    "wall_s": 1282.7354603330023
+  },
+  "method": "6bf5563fb18c9a452b00afa718f7e89c2a9234e6b3135f3ea78fd65dcbf45a2d",
+  "program": "ebe425e451e32e5a4410e360346fbb83fffa8531e15d4f4d807c6bc4737603df",
+  "study": "da1017fc59bf54708553058482c105475f5925baafd5e9e83dffc957588d0a21"
+}

@@ -1531,3 +1531,55 @@ dialog:has(.repeat-wrap) {
     grid-area: 2 / 1 / 3 / 3;
   }
 }
+
+dialog:has(#witness-report) {
+  width: min(654px, 96vw);
+}
+dialog:has(#witness-report) .instrument-grid {
+  align-items: end;
+}
+#witness-report details {
+  margin-top: 12px;
+}
+#witness-report summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 500;
+}
+.witness-time {
+  position: relative;
+  background: var(--control);
+  height: 8px;
+  border-radius: 3px;
+  margin: 12px 0;
+}
+.witness-time div {
+  position: absolute;
+  background: #aa5528;
+  height: 100%;
+  border-radius: 3px;
+}
+.witness-pair {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.witness-pair button {
+  font-size: 13px;
+  padding: 5px;
+  margin: 0;
+  border: 1px solid var(--control);
+  border-radius: 5px;
+}
+@media (max-width: 440px) {
+  .witness-pair {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .witness-pair strong {
+    grid-column: 1/-1;
+  }
+}
