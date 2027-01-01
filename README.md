@@ -96,7 +96,7 @@ The [precommitted comparison](https://github.com/nazeeh111/RealityForge/commit/9
 | Fixed graph with inferred preload and learned correction | **12.70 mm** |
 | Revised mechanics with learned correction | 13.06 mm |
 
-Changing the representation helped mechanics alone on all seven objects. **The revised hybrid missed the success criteria.** It beat the strongest fixed hybrid on two objects. Moving a grip gave 51.39 mm for the revised hybrid, worse than a rigid transport heuristic. This is a conditional motion benchmark. Grip paths can reflect cable forces. The data do not establish collision accuracy, unique material parameters or the consequences of an unrecorded robot command.
+With mechanics alone, revision beat the straight-rest baseline on seven of seven objects and the stronger preload baseline on five of seven. **The revised hybrid missed the success criteria.** It beat the strongest fixed hybrid on two objects. Moving a grip gave 51.39 mm for the revised hybrid, worse than a rigid transport heuristic. This is a conditional motion benchmark. Grip paths can reflect cable forces. The data do not establish collision accuracy, unique material parameters or the consequences of an unrecorded robot command.
 
 ### What changed under other conditions?
 
